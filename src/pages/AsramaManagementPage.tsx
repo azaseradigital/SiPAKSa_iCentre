@@ -1387,11 +1387,11 @@ const AsramaManagementPage = () => {
             <p className="text-2xl font-black text-info">{studentsList.length}</p>
           </Card>
           <Card className="rounded-3xl border-none shadow-sm bg-card p-5">
-            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">Sudah Berasrama</p>
+            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">Asrama</p>
             <p className="text-2xl font-black text-primary">{studentsList.filter(isAssignedToAsrama).length}</p>
           </Card>
           <Card className="rounded-3xl border-none shadow-sm bg-card p-5">
-            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">Belum Berasrama</p>
+            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">Non Asrama</p>
             <p className="text-2xl font-black text-destructive dark:text-red-300">{studentsList.filter(s => !isAssignedToAsrama(s)).length}</p>
           </Card>
           <Card className="rounded-3xl border-none shadow-sm bg-card p-5">
@@ -1452,8 +1452,8 @@ const AsramaManagementPage = () => {
                   </SelectTrigger>
                   <SelectContent className="rounded-2xl border-none shadow-2xl">
                     <SelectItem value="all">Semua Status</SelectItem>
-                    <SelectItem value="assigned">Sudah Berasrama</SelectItem>
-                    <SelectItem value="unassigned">Belum Berasrama</SelectItem>
+                    <SelectItem value="assigned">Asrama</SelectItem>
+                    <SelectItem value="unassigned">Non Asrama</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -1610,12 +1610,12 @@ const AsramaManagementPage = () => {
                           {hasAsrama ? (
                             <Badge className="bg-primary/10 text-primary border-none text-[9px] font-black">
                               <CheckCircle2 className="w-3 h-3 mr-1" />
-                              Sudah Berasrama
+                              Asrama
                             </Badge>
                           ) : (
                             <Badge className="bg-destructive/10 text-destructive dark:text-red-300 border-none text-[9px] font-black">
                               <AlertCircle className="w-3 h-3 mr-1" />
-                              Belum Berasrama
+                              Non Asrama
                             </Badge>
                           )}
                         </td>
