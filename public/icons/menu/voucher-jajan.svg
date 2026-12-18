@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+
+    <path d="M8 20H56V28C53 28 51 30 51 32C51 34 53 36 56 36V44H8V36C11 36 13 34 13 32C13 30 11 28 8 28V20Z" fill="#F59E0B"/>
+    <line x1="24" y1="20" x2="24" y2="44" stroke="#FEF3C7" stroke-width="2" stroke-dasharray="3 3"/>
+    <circle cx="40" cy="32" r="7" fill="#FEF3C7"/>
+    <text x="40" y="35" text-anchor="middle" font-size="9" font-weight="bold" fill="#B45309">%</text>
+  
+</svg>

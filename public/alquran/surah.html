@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Baca Surat - Mushaf-Qu</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mobile.css">
+    <style>
+    /* ── Load UthmanicHafs font ── */
+    @font-face {
+        font-family: 'UthmanicHafs';
+        src: url('https://verses.quran.foundation/fonts/quran/hafs/uthmanic_hafs/UthmanicHafs1Ver18.woff2') format('woff2');
+        font-display: swap;
+    }
+
+    /* Override arabic-text agar pakai UthmanicHafs, bukan LPMQ dari style.css */
+    .arabic-text,
+    .verse-text,
+    .bismillah,
+    .mushaf-text,
+    .mushaf-bismillah {
+        font-family: 'UthmanicHafs', 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif !important;
+    }
+    /* ═══════════════════════════════════════════════════════
+       SURAH PAGE — Premium Layout
+       Design: Clean white + emerald + gold accents
+    ═══════════════════════════════════════════════════════ */
+
+    :root {
+        --sidebar-w: 260px;
+        --header-h:  56px;
+        --green:     #1a6b3c;
+        --green-dk:  #0d4f2e;
+        --gold:      #c9a84c;
+        --surface:   #fafafa;
+        --border:    #e8e8e8;
+        --text:      #1a1a1a;
+        --muted:     #6b7280;
+        --radius:    12px;
+        --shadow:    0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.06);
+        --mushaf-max-w: 480px;
+    }
+
+    /* ── Reset desktop-sidebar dari mobile.css ── */
+    .desktop-sidebar { display: none !important; }
+
+    body.app-body {
+        background: var(--surface);
+        overflow-y: auto !important;
+    }
+
+    /* ── Header ── */
+    .app-header {
+        left: 0 !important;
+        width: 100% !important;
+        height: var(--header-h);
+        background: var(--green) !important;
+        border-bottom: none !important;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.15) !important;
+    }
+
+    /* ── Main ── */
+    body.app-body .app-main {
+        margin-left: 0 !important;
+        margin-top: var(--header-h) !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        overflow-y: visible !important;
+        height: auto !important;
+        background: var(--surface);
+    }
+
+    /* ══════════════════════════════════════════════════════
+       SIDEBAR — Fixed, always visible
+    ══════════════════════════════════════════════════════ */
+    .surah-sidebar { display: none; }
+
+    @media (min-width: 900px) {
+        :root {
+            --mushaf-max-w: 760px;
+        }
+
+        .app-header {
+            left: var(--sidebar-w) !important;
+            width: calc(100% - var(--sidebar-w)) !important;
+        }
+        body.app-body .app-main {
+            margin-left: var(--sidebar-w) !important;
+            width: calc(100% - var(--sidebar-w)) !important;
+            display: flex;
+            justify-content: center;
+        }
+
+        .surah-sidebar {
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-w);
+            height: 100vh;
+            background: #fff;
+            border-right: 1px solid var(--border);
+            z-index: 200;
+            overflow: hidden;
+        }
+
+        /* Sidebar top brand */
+        .surah-sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 16px;
+            height: var(--header-h);
+            background: var(--green);
+            flex-shrink: 0;
+        }
+        .surah-sidebar-brand-icon {
+            width: 32px; height: 32px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; color: #fff;
+        }
+        .surah-sidebar-brand-text {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.01em;
+        }
+        .surah-sidebar-brand-sub {
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.65);
+            margin-top: 1px;
+        }
+
+        /* Search */
+        .surah-sidebar-header {
+            padding: 10px 12px 8px;
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+            background: #fff;
+        }
+        .surah-sidebar-header input {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 7px 12px 7px 32px;
+            font-size: 0.8rem;
+            outline: none;
+            background: var(--surface);
+            color: var(--text);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .surah-sidebar-header input:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(26,107,60,0.1);
+            background: #fff;
+        }
+        .surah-sidebar-search-wrap {
+            position: relative;
+        }
+        .surah-sidebar-search-wrap i {
+            position: absolute;
+            left: 10px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 0.75rem;
+            pointer-events: none;
+        }
+
+        /* List */
+        .surah-sidebar-list {
+            overflow-y: auto;
+            flex: 1;
+            padding: 4px 0 16px;
+            scrollbar-width: thin;
+            scrollbar-color: #ddd transparent;
+        }
+        .surah-sidebar-list::-webkit-scrollbar { width: 3px; }
+        .surah-sidebar-list::-webkit-scrollbar-thumb {
+            background: #ddd; border-radius: 2px;
+        }
+
+        /* Item */
+        .surah-sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 14px;
+            cursor: pointer;
+            transition: background 0.12s;
+            text-decoration: none;
+            color: var(--text);
+            border-left: 3px solid transparent;
+            position: relative;
+        }
+        .surah-sidebar-item:hover {
+            background: #f0faf4;
+        }
+        .surah-sidebar-item.active {
+            background: linear-gradient(90deg, #e8f5ee, #f0faf4);
+            border-left-color: var(--green);
+        }
+
+        .surah-sidebar-num {
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--muted);
+            flex-shrink: 0;
+            transition: all 0.15s;
+        }
+        .surah-sidebar-item.active .surah-sidebar-num {
+            background: var(--green);
+            border-color: var(--green);
+            color: #fff;
+        }
+
+        .surah-sidebar-info { flex: 1; min-width: 0; }
+        .surah-sidebar-name {
+            font-size: 0.82rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--text);
+            line-height: 1.3;
+        }
+        .surah-sidebar-item.active .surah-sidebar-name { color: var(--green); }
+        .surah-sidebar-meta {
+            font-size: 0.68rem;
+            color: var(--muted);
+            margin-top: 1px;
+        }
+        .surah-sidebar-ar {
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-family: 'Traditional Arabic', serif;
+            direction: rtl;
+            flex-shrink: 0;
+        }
+        .surah-sidebar-item.active .surah-sidebar-ar { color: var(--green); }
+
+        /* Main content */
+        .surah-layout { display: block; width: 100%; max-width: 1200px; }
+        .surah-main-content { display: block; width: 100%; }
+    }
+
+    /* ══════════════════════════════════════════════════════
+       PAGE NAV BAR (halaman X / 604)
+    ══════════════════════════════════════════════════════ */
+    #surahPageNav {
+        background: rgba(255,255,255,0.95) !important;
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border) !important;
+        padding: 6px 16px !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+    #surahPageNav .page-prev-btn,
+    #surahPageNav .page-next-btn {
+        background: var(--surface) !important;
+        color: var(--green) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 8px !important;
+        padding: 5px 14px !important;
+        font-size: 0.85rem;
+        transition: all 0.15s;
+    }
+    #surahPageNav .page-prev-btn:hover:not(:disabled),
+    #surahPageNav .page-next-btn:hover:not(:disabled) {
+        background: var(--green) !important;
+        color: #fff !important;
+        border-color: var(--green) !important;
+    }
+    #surahPageNav .page-prev-btn:disabled,
+    #surahPageNav .page-next-btn:disabled {
+        opacity: 0.35;
+    }
+    #pageNavLabel {
+        font-size: 0.82rem !important;
+        font-weight: 600 !important;
+        color: var(--text) !important;
+        letter-spacing: 0.02em;
+    }
+
+    /* ══════════════════════════════════════════════════════
+       CONTENT AREA
+    ══════════════════════════════════════════════════════ */
+    .app-main > .surah-layout > .surah-main-content {
+        padding: 16px 20px 100px;
+        max-width: 860px;
+        margin: 0 auto;
+    }
+
+    @media (min-width: 900px) {
+        .app-main > .surah-layout > .surah-main-content {
+            padding: 30px 40px 120px;
+            max-width: 1000px;
+        }
+    }
+
+    /* Verse items */
+    .verse-item {
+        background: #fff;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        padding: 20px 20px 16px;
+        margin-bottom: 12px;
+        box-shadow: var(--shadow);
+        transition: box-shadow 0.2s;
+    }
+    .verse-item:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.1), 0 8px 24px rgba(0,0,0,0.07); }
+    .verse-item.verse-highlighted {
+        border-color: var(--green);
+        box-shadow: 0 0 0 2px rgba(26,107,60,0.15), var(--shadow);
+    }
+
+    .verse-number {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #fff;
+        background: var(--green);
+        padding: 3px 10px;
+        border-radius: 20px;
+        letter-spacing: 0.03em;
+    }
+
+    .verse-text {
+        font-size: 1.65rem;
+        line-height: 2.2;
+        direction: rtl;
+        text-align: right;
+        color: var(--text);
+        font-family: 'UthmanicHafs', 'Traditional Arabic', serif;
+        margin: 12px 0 10px;
+    }
+
+    .verse-translation {
+        font-size: 0.88rem;
+        color: #4b5563;
+        line-height: 1.75;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+        margin-top: 4px;
+    }
+
+    .verse-actions .btn {
+        border-radius: 8px;
+        font-size: 0.78rem;
+        padding: 4px 10px;
+    }
+
+    /* Mushaf view */
+    .mushaf-view {
+        background: #fff;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        padding: 24px 20px;
+        box-shadow: var(--shadow);
+        max-width: var(--mushaf-max-w, 480px);
+        margin: 0 auto;
+    }
+    .mushaf-text {
+        font-size: 1.7rem;
+        line-height: 2.4;
+        direction: rtl;
+        text-align: justify;
+        color: var(--text);
+        font-family: 'UthmanicHafs', 'Traditional Arabic', serif;
+        margin-bottom: 8px;
+    }
+    .mushaf-surah-header {
+        text-align: center;
+        padding: 14px 0 10px;
+        margin-bottom: 8px;
+        border-bottom: 1px solid rgba(201,168,76,0.3);
+    }
+    .surah-name-ar {
+        display: block;
+        font-size: 1.8rem;
+        font-family: 'Traditional Arabic', serif;
+        color: var(--green);
+        direction: rtl;
+    }
+    .surah-name-id {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-top: 4px;
+    }
+    .mushaf-bismillah {
+        text-align: center;
+        font-size: 1.5rem;
+        font-family: 'UthmanicHafs', 'Traditional Arabic', serif;
+        color: var(--text);
+        padding: 10px 0 14px;
+        direction: rtl;
+    }
+    .mushaf-page-number {
+        text-align: center;
+        font-size: 0.72rem;
+        color: var(--muted);
+        margin-bottom: 16px;
+        letter-spacing: 0.08em;
+        font-weight: 600;
+    }
+    .aya-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px; height: 26px;
+        border-radius: 50%;
+        background: rgba(201,168,76,0.12);
+        border: 1px solid rgba(201,168,76,0.3);
+        font-size: 0.7rem;
+        color: #8b6914;
+        cursor: pointer;
+        margin: 0 2px;
+        vertical-align: middle;
+        transition: background 0.15s;
+    }
+    .aya-number:hover, .aya-number.playing {
+        background: var(--green);
+        border-color: var(--green);
+        color: #fff;
+    }
+    .aya-span { cursor: pointer; }
+    .aya-span.aya-highlighted { background: rgba(201,168,76,0.2); border-radius: 4px; }
+
+    /* Bottom nav buttons */
+    .d-flex.justify-content-between .btn {
+        border-radius: 10px;
+        padding: 8px 20px;
+        font-weight: 600;
+    }
+
+    /* Surah header in list mode */
+    .surah-break-header {
+        background: linear-gradient(135deg, #f0faf4, #e8f5ee);
+        border-radius: var(--radius);
+        padding: 20px !important;
+        border: 1px solid rgba(26,107,60,0.15) !important;
+        margin-bottom: 16px !important;
+    }
+    .bismillah {
+        font-size: 1.4rem;
+        font-family: 'UthmanicHafs', 'Traditional Arabic', serif;
+        color: var(--text);
+        direction: rtl;
+    }
+
+    /* Translation panel */
+    .mushaf-translation-panel {
+        background: #f8fffe;
+        border: 1px solid rgba(26,107,60,0.15);
+        border-radius: var(--radius);
+        padding: 14px 16px;
+        margin-top: 12px;
+        display: none;
+    }
+    .mushaf-translation-panel.visible { display: block; }
+
+    /* Quick settings panel position */
+    #quickSettingsPanel {
+        top: calc(var(--header-h) + 8px) !important;
+    }
+
+    /* Mobile: no sidebar */
+    @media (max-width: 899px) {
+        .app-main > .surah-layout > .surah-main-content {
+            padding: 8px 8px 100px;
+        }
+        .verse-item { padding: 14px 14px 12px; }
+        .verse-text { font-size: 1.4rem; }
+        .mushaf-text { font-size: 1.4rem; }
+    }
+    /* ══════════════════════════════════════════════════════
+       AUDIO PLAYER — Premium Dark Bar
+    ══════════════════════════════════════════════════════ */
+    #audioPlayerContainer {
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+    }
+
+    .audio-controls {
+        background: linear-gradient(135deg, #0d1f14 0%, #111a0f 100%);
+        border-top: 1px solid rgba(201,168,76,0.2);
+        box-shadow: 0 -4px 24px rgba(0,0,0,0.25);
+        font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    /* Progress bar */
+    .audio-mini-progress {
+        height: 3px;
+        background: rgba(255,255,255,0.08);
+        position: relative;
+        cursor: pointer;
+    }
+    .audio-mini-progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #1a6b3c, #c9a84c);
+        width: 0%;
+        transition: width 0.3s linear;
+        box-shadow: 0 0 8px rgba(26,107,60,0.5);
+    }
+
+    /* Main bar */
+    .audio-mini-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 16px 8px;
+    }
+
+    /* Control buttons */
+    .audio-mini-btn {
+        width: 34px; height: 34px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.07);
+        border: 1px solid rgba(255,255,255,0.08);
+        color: rgba(255,255,255,0.6);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 0.78rem;
+        cursor: pointer;
+        transition: all 0.15s;
+        flex-shrink: 0;
+    }
+    .audio-mini-btn:hover {
+        background: rgba(255,255,255,0.14);
+        color: #fff;
+        border-color: rgba(255,255,255,0.15);
+        transform: scale(1.08);
+    }
+
+    /* Play button — larger, green */
+    .audio-mini-play {
+        width: 42px; height: 42px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #1a6b3c, #0d4f2e);
+        border: none;
+        color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.15s;
+        flex-shrink: 0;
+        box-shadow: 0 2px 12px rgba(26,107,60,0.5);
+    }
+    .audio-mini-play:hover {
+        background: linear-gradient(135deg, #27ae60, #1a6b3c);
+        transform: scale(1.08);
+        box-shadow: 0 4px 16px rgba(26,107,60,0.6);
+    }
+
+    /* Info */
+    .audio-mini-info {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+    .audio-mini-title {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #e8cc80;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        letter-spacing: 0.01em;
+    }
+    .audio-mini-qari {
+        font-size: 0.68rem;
+        color: rgba(255,255,255,0.38);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Expand button */
+    .audio-expand-btn {
+        background: transparent !important;
+        border: none !important;
+        color: rgba(255,255,255,0.3) !important;
+        font-size: 0.72rem !important;
+    }
+    .audio-expand-btn:hover {
+        color: rgba(255,255,255,0.7) !important;
+        background: rgba(255,255,255,0.06) !important;
+        transform: none !important;
+    }
+
+    /* Expanded panel */
+    .audio-expanded-panel {
+        border-top: 1px solid rgba(255,255,255,0.06);
+        background: linear-gradient(135deg, #0d1f14 0%, #111a0f 100%);
+    }
+    .audio-expanded-inner {
+        padding: 8px 16px 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .audio-exp-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+    }
+    /* Compact: semua dalam satu baris */
+    .audio-expanded-inner .audio-exp-row:first-child {
+        flex: 1;
+    }
+    .audio-exp-select {
+        flex: 1;
+        background: rgba(255,255,255,0.07);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 8px;
+        color: rgba(255,255,255,0.8);
+        padding: 6px 10px;
+        font-size: 0.8rem;
+        outline: none;
+        cursor: pointer;
+    }
+    .audio-exp-select:focus {
+        border-color: rgba(26,107,60,0.6);
+        box-shadow: 0 0 0 2px rgba(26,107,60,0.2);
+    }
+    .audio-exp-select option { background: #1a2a1e; color: #fff; }
+
+    .audio-exp-select-sm {
+        background: rgba(255,255,255,0.07);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 8px;
+        color: rgba(255,255,255,0.8);
+        padding: 5px 8px;
+        font-size: 0.75rem;
+        outline: none;
+        cursor: pointer;
+        min-width: 60px;
+    }
+    .audio-exp-select-sm option { background: #1a2a1e; color: #fff; }
+
+    .audio-exp-vol {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex: 1;
+        color: rgba(255,255,255,0.4);
+        font-size: 0.78rem;
+    }
+    .audio-exp-vol input[type="range"] {
+        flex: 1;
+        accent-color: #1a6b3c;
+        height: 3px;
+        cursor: pointer;
+    }
+
+    .audio-exp-repeat {
+        width: 32px; height: 32px;
+        border-radius: 8px;
+        background: rgba(255,255,255,0.07);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: rgba(255,255,255,0.5);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 0.75rem;
+        cursor: pointer;
+        transition: all 0.15s;
+        flex-shrink: 0;
+    }
+    .audio-exp-repeat:hover, .audio-exp-repeat.active {
+        background: rgba(26,107,60,0.25);
+        border-color: rgba(26,107,60,0.4);
+        color: #4ade80;
+    }
+
+    /* Desktop: player geser kanan sejauh sidebar */
+    @media (min-width: 900px) {
+        #audioPlayerContainer {
+            left: var(--sidebar-w) !important;
+            width: calc(100% - var(--sidebar-w)) !important;
+        }
+        .audio-mini-bar {
+            padding: 12px 30px 10px;
+            gap: 24px;
+        }
+        .audio-mini-info {
+            gap: 4px;
+        }
+        .audio-mini-title {
+            font-size: 0.95rem;
+        }
+    }
+
+    /* Mobile: full width */
+    @media (max-width: 899px) {
+        .audio-mini-bar { padding: 8px 12px 6px; gap: 8px; }
+        .audio-mini-play { width: 38px; height: 38px; font-size: 0.88rem; }
+        .audio-mini-btn { width: 30px; height: 30px; }
+    }
+
+    </style>
+</head>
+<body class="app-body">
+
+    <!-- HEADER -->
+    <header class="app-header" style="padding-bottom:0;">
+        <div class="app-header-inner">
+            <div class="app-header-title">
+                <button onclick="history.back()" class="app-search-btn me-2" aria-label="Kembali">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div>
+                    <div class="app-name" id="surahHeaderTitle">Mushaf-Qu</div>
+                    <div class="app-tagline" id="surahHeaderSub">Al-Quran Digital</div>
+                </div>
+            </div>
+            <!-- View toggle -->
+            <div class="view-toggle" style="
+                display:flex;
+                gap:4px;
+                background:rgba(255,255,255,0.15);
+                border-radius:10px;
+                padding:3px;
+            ">
+                <button data-mode="list" class="active" onclick="switchSurahViewMode('list')" title="Per Ayat" style="
+                    background:white;
+                    color:#1a7a3c;
+                    border:none;
+                    border-radius:7px;
+                    width:34px;height:34px;
+                    display:flex;align-items:center;justify-content:center;
+                    font-size:0.9rem;
+                    transition:all 0.2s;
+                    cursor:pointer;
+                ">
+                    <i class="fas fa-list"></i>
+                </button>
+                <button data-mode="mushaf" onclick="switchSurahViewMode('mushaf')" title="Mushaf" style="
+                    background:transparent;
+                    color:rgba(255,255,255,0.85);
+                    border:none;
+                    border-radius:7px;
+                    width:34px;height:34px;
+                    display:flex;align-items:center;justify-content:center;
+                    font-size:0.9rem;
+                    transition:all 0.2s;
+                    cursor:pointer;
+                ">
+                    <i class="fas fa-book-open"></i>
+                </button>
+            </div>
+            <!-- Quick Settings button -->
+            <button class="app-search-btn ms-1" onclick="toggleQuickSettings()" title="Pengaturan Tampilan"
+                    style="background:rgba(255,255,255,0.15); border-radius:8px; flex-shrink:0;"
+                    id="btnQuickSettings">
+                <i class="fas fa-sliders-h"></i>
+            </button>
+        </div>
+        <!-- Navigasi halaman (muncul setelah data load) -->
+        <div class="d-flex align-items-center justify-content-between px-3 pb-2 gap-2" id="surahPageNav" style="display:none!important;">
+            <button class="page-prev-btn" style="background:rgba(255,255,255,0.2);color:white;border:none;border-radius:8px;padding:6px 14px;" disabled>
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <span id="pageNavLabel" class="text-white small fw-semibold">—</span>
+            <button class="page-next-btn" style="background:rgba(255,255,255,0.2);color:white;border:none;border-radius:8px;padding:6px 14px;" disabled>
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- KONTEN -->
+    <main class="app-main" style="margin-top:64px; padding:8px 8px 90px;">
+        <div class="surah-layout">
+
+            <!-- ── SIDEBAR DAFTAR SURAH (desktop) ── -->
+            <aside class="surah-sidebar" id="surahSidebar" aria-label="Daftar Surah">
+                <!-- Brand -->
+                <div class="surah-sidebar-brand">
+                    <div class="surah-sidebar-brand-icon">
+                        <i class="fas fa-quran"></i>
+                    </div>
+                    <div>
+                        <div class="surah-sidebar-brand-text">Mushaf-Qu</div>
+                        <div class="surah-sidebar-brand-sub">114 Surah</div>
+                    </div>
+                </div>
+                <!-- Search -->
+                <div class="surah-sidebar-header">
+                    <div class="surah-sidebar-search-wrap">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="sidebarSearch" placeholder="Cari surah..."
+                               oninput="filterSidebar(this.value)">
+                    </div>
+                </div>
+                <div class="surah-sidebar-list" id="sidebarList">
+                    <!-- diisi JS -->
+                </div>
+            </aside>
+
+            <!-- ── KONTEN UTAMA ── -->
+            <div class="surah-main-content">
+
+                <!-- Loading -->
+                <div id="loading" class="text-center py-5" style="display:none;">
+                    <div class="spinner-border text-success"></div>
+                    <p class="mt-2 text-muted small">Memuat surat...</p>
+                </div>
+
+                <!-- Error -->
+                <div id="errorContainer" class="alert alert-danger" style="display:none;" role="alert"></div>
+
+                <!-- Header surat (mode list) -->
+                <div class="surah-header text-center mb-3"></div>
+
+                <!-- Swipe hint (mobile) -->
+                <div class="swipe-hint d-md-none text-center mb-2 text-muted small">
+                    <i class="fas fa-hand-point-left"></i> Geser untuk pindah halaman
+                    <i class="fas fa-hand-point-right ms-1"></i>
+                </div>
+
+                <!-- Konten ayat -->
+                <div id="versesContainer" class="verses-container swipe-area"></div>
+
+                <!-- Navigasi bawah -->
+                <div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+                    <button class="btn btn-success page-prev-btn" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <span id="pageNavLabel2" class="text-muted small fw-semibold"></span>
+                    <button class="btn btn-success page-next-btn" disabled>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Padding audio player -->
+                <div style="height:80px;"></div>
+
+            </div><!-- /surah-main-content -->
+        </div><!-- /surah-layout -->
+    </main>
+
+    <!-- Audio Player -->
+    <div id="audioPlayerContainer" class="fixed-bottom" style="z-index:150;"></div>
+
+    <!-- ── QUICK SETTINGS PANEL ── -->
+    <div id="quickSettingsPanel" style="
+        display:none;
+        position:fixed;
+        top:70px; right:12px;
+        width:280px;
+        background:#fff;
+        border-radius:14px;
+        box-shadow:0 8px 32px rgba(0,0,0,0.18);
+        border:1px solid #e0e0e0;
+        z-index:1050;
+        padding:16px;
+        font-family:sans-serif;
+        max-height:calc(100vh - 90px);
+        overflow-y:auto;
+    ">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <strong style="font-size:0.95rem;color:#1a7a3c;">⚙ Pengaturan Tampilan</strong>
+            <button onclick="toggleQuickSettings()" style="background:none;border:none;font-size:1.1rem;cursor:pointer;color:#888;">✕</button>
+        </div>
+
+        <!-- Mode List settings -->
+        <div id="qsListSettings">
+            <div style="font-size:0.78rem;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Mode List</div>
+
+            <label style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;cursor:pointer;">
+                <span style="font-size:0.88rem;font-weight:500;">Terjemahan</span>
+                <input type="checkbox" id="toggleTranslation" checked onchange="applyDisplaySettings()"
+                       style="width:18px;height:18px;accent-color:#1a7a3c;cursor:pointer;">
+            </label>
+
+            <label style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;cursor:pointer;">
+                <span style="font-size:0.88rem;font-weight:500;">Kata Per Kata</span>
+                <input type="checkbox" id="toggleWordByWord" checked onchange="applyDisplaySettings()"
+                       style="width:18px;height:18px;accent-color:#1a7a3c;cursor:pointer;">
+            </label>
+
+            <label style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;cursor:pointer;">
+                <span style="font-size:0.88rem;font-weight:500;">Nomor Ayat</span>
+                <input type="checkbox" id="toggleVerseNum" checked onchange="applyDisplaySettings()"
+                       style="width:18px;height:18px;accent-color:#1a7a3c;cursor:pointer;">
+            </label>
+        </div>
+
+        <!-- Mode Mushaf settings -->
+        <div id="qsMushafSettings" style="display:none;">
+            <div style="font-size:0.78rem;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Mode Mushaf</div>
+
+            <div style="font-size:0.85rem;font-weight:600;margin-bottom:8px;">Font Mushaf</div>
+
+            <label style="display:flex;align-items:center;gap:10px;margin-bottom:8px;cursor:pointer;padding:8px;border-radius:8px;border:1px solid #eee;" id="fontOpt1">
+                <input type="radio" name="mushafFont" value="uthmanic" checked onchange="applyMushafFont(this.value)"
+                       style="accent-color:#1a7a3c;">
+                <div>
+                    <div style="font-size:0.85rem;font-weight:600;">Unicode (UthmanicHafs)</div>
+                    <div style="font-size:0.75rem;color:#888;">Teks Arab standar</div>
+                </div>
+            </label>
+
+            <label style="display:flex;align-items:center;gap:10px;margin-bottom:8px;cursor:pointer;padding:8px;border-radius:8px;border:1px solid #eee;" id="fontOpt2">
+                <input type="radio" name="mushafFont" value="amiri" onchange="applyMushafFont(this.value)"
+                       style="accent-color:#1a7a3c;">
+                <div>
+                    <div style="font-size:0.85rem;font-weight:600;">Amiri (Klasik)</div>
+                    <div style="font-size:0.75rem;color:#888;">Font kaligrafi Arab</div>
+                </div>
+            </label>
+
+            <label style="display:flex;align-items:center;gap:10px;margin-bottom:12px;cursor:pointer;padding:8px;border-radius:8px;border:1px solid #eee;" id="fontOpt3">
+                <input type="radio" name="mushafFont" value="qcf" onchange="applyMushafFont(this.value)"
+                       style="accent-color:#1a7a3c;">
+                <div>
+                    <div style="font-size:0.85rem;font-weight:600;">QCF Madina (Mushaf)</div>
+                    <div style="font-size:0.75rem;color:#888;">Buka di tampilan Mushaf penuh</div>
+                </div>
+            </label>
+
+            <label style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;cursor:pointer;">
+                <span style="font-size:0.88rem;font-weight:500;">Rata Kiri-Kanan (Justify)</span>
+                <input type="checkbox" id="toggleJustify" checked onchange="applyMushafFont()"
+                       style="width:18px;height:18px;accent-color:#1a7a3c;cursor:pointer;">
+            </label>
+        </div>
+
+        <hr style="margin:10px 0;">
+
+        <!-- Font size Arab (berlaku kedua mode) -->
+        <div style="font-size:0.85rem;font-weight:600;margin-bottom:8px;">Ukuran Teks Arab</div>
+        <div style="display:flex;align-items:center;gap:10px;">
+            <button onclick="changeArabicFont(-1)" style="
+                width:32px;height:32px;border-radius:50%;border:1px solid #ddd;
+                background:#f5f5f5;font-size:1rem;cursor:pointer;font-weight:700;">−</button>
+            <span id="fontSizeLabel" style="flex:1;text-align:center;font-size:0.85rem;color:#555;">Sedang</span>
+            <button onclick="changeArabicFont(1)" style="
+                width:32px;height:32px;border-radius:50%;border:1px solid #ddd;
+                background:#f5f5f5;font-size:1rem;cursor:pointer;font-weight:700;">+</button>
+        </div>
+    </div>
+    <!-- Backdrop klik luar -->
+    <div id="qsBackdrop" onclick="toggleQuickSettings()" style="display:none;position:fixed;inset:0;z-index:1049;"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    <script src="settings.js"></script>
+    <script src="audio-player.js"></script>
+    <script src="audio-controls.js"></script>
+    <script src="surah.js"></script>
+
+    <script>
+    /* ── Quick Settings ── */
+    const FONT_SIZES = [
+        { label: 'Kecil',   size: '1.4rem' },
+        { label: 'Sedang',  size: '1.8rem' },
+        { label: 'Besar',   size: '2.2rem' },
+        { label: 'X-Besar', size: '2.8rem' },
+    ];
+    let fontSizeIdx = parseInt(localStorage.getItem('qs_fontIdx') || '1');
+
+    // Font definitions
+    const MUSHAF_FONTS = {
+        uthmanic: {
+            family: "'UthmanicHafs', 'Traditional Arabic', serif",
+            cdnUrl: 'https://verses.quran.foundation/fonts/quran/hafs/uthmanic_hafs/UthmanicHafs1Ver18.woff2',
+            loaded: false
+        },
+        amiri: {
+            family: "'Amiri', 'Traditional Arabic', serif",
+            cdnUrl: 'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap',
+            loaded: true // loaded via Google Fonts in head
+        }
+    };
+
+    function toggleQuickSettings() {
+        const panel = document.getElementById('quickSettingsPanel');
+        const backdrop = document.getElementById('qsBackdrop');
+        const open = panel.style.display === 'block';
+        panel.style.display = open ? 'none' : 'block';
+        backdrop.style.display = open ? 'none' : 'block';
+
+        // Show correct section based on current view mode
+        if (!open) updateQsPanelMode();
+    }
+
+    function updateQsPanelMode() {
+        // surahViewMode is defined in surah.js
+        const isMushaf = typeof surahViewMode !== 'undefined' && surahViewMode === 'mushaf';
+        document.getElementById('qsListSettings').style.display   = isMushaf ? 'none' : 'block';
+        document.getElementById('qsMushafSettings').style.display = isMushaf ? 'block' : 'none';
+    }
+
+    function applyDisplaySettings() {
+        const showTrans    = document.getElementById('toggleTranslation')?.checked;
+        const showWbW      = document.getElementById('toggleWordByWord')?.checked;
+        const showVerseNum = document.getElementById('toggleVerseNum')?.checked;
+
+        document.querySelectorAll('.verse-translation').forEach(el => {
+            el.style.display = showTrans ? '' : 'none';
+        });
+        document.querySelectorAll('.word-by-word, .wbw-grid').forEach(el => {
+            el.style.display = showWbW ? '' : 'none';
+        });
+        document.querySelectorAll('.verse-number').forEach(el => {
+            el.style.display = showVerseNum ? '' : 'none';
+        });
+
+        localStorage.setItem('qs_showTrans',    showTrans);
+        localStorage.setItem('qs_showWbW',      showWbW);
+        localStorage.setItem('qs_showVerseNum', showVerseNum);
+    }
+
+    function applyMushafFont(value) {
+        if (!value) value = document.querySelector('input[name="mushafFont"]:checked')?.value || 'uthmanic';
+
+        const justify = document.getElementById('toggleJustify')?.checked;
+        localStorage.setItem('qs_mushafFont', value);
+        localStorage.setItem('qs_justify', justify);
+
+        if (value === 'qcf') {
+            // Pastikan mode mushaf aktif dulu
+            if (typeof surahViewMode !== 'undefined' && surahViewMode !== 'mushaf') {
+                // Switch ke mushaf mode dulu, lalu QCF akan dirender otomatis
+                if (typeof switchSurahViewMode === 'function') {
+                    switchSurahViewMode('mushaf');
+                    return;
+                }
+            }
+            // Sudah di mode mushaf — render QCF langsung
+            if (typeof renderMushafQcf === 'function') {
+                renderMushafQcf(typeof currentMushafPage !== 'undefined' ? currentMushafPage : 1);
+            }
+            return;
+        }
+
+        // Untuk font lain: re-render tanpa scroll
+        if (typeof loadPage === 'function') {
+            loadPage(typeof currentMushafPage !== 'undefined' ? currentMushafPage : 1, false);
+        }
+    }
+
+    function changeArabicFont(delta) {
+        fontSizeIdx = Math.max(0, Math.min(FONT_SIZES.length - 1, fontSizeIdx + delta));
+        localStorage.setItem('qs_fontIdx', fontSizeIdx);
+        applyArabicFont();
+    }
+
+    function applyArabicFont() {
+        const { label, size } = FONT_SIZES[fontSizeIdx];
+        document.querySelectorAll('.verse-text, .arabic-text, .mushaf-text, .aya-span').forEach(el => {
+            el.style.fontSize = size;
+        });
+        const lbl = document.getElementById('fontSizeLabel');
+        if (lbl) lbl.textContent = label;
+    }
+
+    function loadQsSettings() {
+        const showTrans    = localStorage.getItem('qs_showTrans')    !== 'false';
+        const showWbW      = localStorage.getItem('qs_showWbW')      !== 'false';
+        const showVerseNum = localStorage.getItem('qs_showVerseNum') !== 'false';
+        const mushafFont   = localStorage.getItem('qs_mushafFont')   || 'uthmanic';
+        const justify      = localStorage.getItem('qs_justify')      !== 'false';
+
+        const t = document.getElementById('toggleTranslation');
+        const w = document.getElementById('toggleWordByWord');
+        const v = document.getElementById('toggleVerseNum');
+        const j = document.getElementById('toggleJustify');
+        if (t) t.checked = showTrans;
+        if (w) w.checked = showWbW;
+        if (v) v.checked = showVerseNum;
+        if (j) j.checked = justify;
+
+        // Set radio
+        const radio = document.querySelector(`input[name="mushafFont"][value="${mushafFont}"]`);
+        if (radio) radio.checked = true;
+
+        applyArabicFont();
+    }
+
+    // Re-apply setiap kali konten di-render ulang
+    document.addEventListener('surahRendered', () => {
+        loadQsSettings();
+        applyDisplaySettings();
+        applyArabicFont();
+        // Apply mushaf font if in mushaf mode (tanpa re-render loop)
+        if (typeof surahViewMode !== 'undefined' && surahViewMode === 'mushaf') {
+            const mushafFont = localStorage.getItem('qs_mushafFont') || 'uthmanic';
+            // Jika QCF, pastikan renderer QCF dipanggil jika belum ada elemen QCF
+            if (mushafFont === 'qcf' && !document.querySelector('.qcf-mushaf-page')) {
+                if (typeof renderMushafQcf === 'function') {
+                    renderMushafQcf(typeof currentMushafPage !== 'undefined' ? currentMushafPage : 1);
+                }
+            }
+        }
+        updateQsPanelMode();
+    });
+
+    document.addEventListener('DOMContentLoaded', loadQsSettings);
+
+    /* ── Sidebar surah list ── */
+    const SIDEBAR_API = 'https://api.quran.com/api/v4';
+    let sidebarSurahs = [];
+
+    async function loadSidebarSurahs() {
+        try {
+            const res = await fetch(`${SIDEBAR_API}/chapters?language=id`);
+            const data = await res.json();
+            sidebarSurahs = data.chapters || [];
+            renderSidebar(sidebarSurahs);
+        } catch(e) {
+            console.warn('Sidebar surah load failed:', e.message);
+        }
+    }
+
+    function renderSidebar(list) {
+        const params = new URLSearchParams(location.search);
+        const activeSurahId = parseInt(params.get('id') || '0');
+        const container = document.getElementById('sidebarList');
+        if (!container) return;
+
+        container.innerHTML = list.map(s => `
+            <a href="surah.html?id=${s.id}"
+               class="surah-sidebar-item${s.id === activeSurahId ? ' active' : ''}"
+               id="sidebar-item-${s.id}"
+               title="${s.name_simple} — ${s.translated_name?.name || ''}">
+                <div class="surah-sidebar-num">${s.id}</div>
+                <div class="surah-sidebar-info">
+                    <div class="surah-sidebar-name">${s.name_simple}</div>
+                    <div class="surah-sidebar-meta">${s.translated_name?.name || ''} &bull; ${s.verses_count} ayat</div>
+                </div>
+                <div class="surah-sidebar-ar">${s.name_arabic}</div>
+            </a>
+        `).join('');
+
+        // Scroll active item into view
+        setTimeout(() => {
+            const active = document.getElementById(`sidebar-item-${activeSurahId}`);
+            if (active) active.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }, 300);
+    }
+
+    function filterSidebar(q) {
+        q = q.toLowerCase().trim();
+        if (!q) { renderSidebar(sidebarSurahs); return; }
+        const filtered = sidebarSurahs.filter(s =>
+            s.name_simple.toLowerCase().includes(q) ||
+            s.name_arabic.includes(q) ||
+            String(s.id).includes(q) ||
+            (s.translated_name?.name || '').toLowerCase().includes(q)
+        );
+        renderSidebar(filtered);
+    }
+
+    // Load sidebar on page ready
+    document.addEventListener('DOMContentLoaded', () => {
+        loadSidebarSurahs();
+    });
+    </script>
+</body>
+</html>

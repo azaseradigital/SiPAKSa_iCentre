@@ -1,0 +1,30 @@
+{
+  "name": "Royal Purple",
+  "description": "Template elegan dengan warna ungu kerajaan",
+  "colors": {
+    "primary": "#6b46c1",
+    "secondary": "#9f7aea",
+    "accent": "#d6bcfa",
+    "text": "#2d3748"
+  },
+  "border": {
+    "style": "ornate",
+    "width": 2.5,
+    "color": "#6b46c1",
+    "innerWidth": 0.8,
+    "innerColor": "#9f7aea"
+  },
+  "ornaments": {
+    "corners": true,
+    "cornerSize": 5,
+    "cornerColor": "#6b46c1",
+    "decorative": true,
+    "useUnicode": true,
+    "unicodeChar": "﷽",
+    "ornamentSize": 6
+  },
+  "background": {
+    "type": "solid",
+    "colors": ["#ffffff"]
+  }
+}

@@ -1,0 +1,22 @@
+dibuat cloud
+
+quran-app/
+├── index.html
+├── css/
+│   ├── styles.css
+│   └── fonts.css
+├── js/
+│   ├── app.js
+│   ├── components/
+│   │   ├── Login.js
+│   │   ├── MainPage.js
+│   │   ├── Sidebar.js
+│   │   ├── AudioPlayer.js
+│   │   └── Controls.js
+│   └── data/
+│       ├── qori.js
+│       └── fonts.js
+└── assets/
+    └── fonts/
+        ├── DroidKufi-Regular.ttf
+        └── DroidKufi-Bold.ttf

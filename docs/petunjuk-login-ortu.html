@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Petunjuk Login Wali Santri — SiPAKSa iCentre</title>
+<style>
+  :root{
+    --green:#146c43;
+    --green-dark:#0e4f31;
+    --green-soft:#eef7f1;
+    --ink:#111827;
+    --muted:#4b5563;
+    --line:#d8dee4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:#e9edf1;}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .page{
+    width:210mm;
+    min-height:297mm;
+    margin:0 auto;
+    background:#fff;
+    padding:11mm 14mm 9mm;
+    display:flex;
+    flex-direction:column;
+    gap:4mm;
+    position:relative;
+  }
+  .page::before{
+    content:"";
+    position:absolute;
+    inset:0 auto 0 0;
+    width:4mm;
+    background:linear-gradient(180deg,var(--green) 0%,var(--green-dark) 100%);
+  }
+
+  /* ── Header ─────────────────────────────────────────── */
+  header{display:flex;align-items:center;gap:6mm;padding-left:2mm;}
+  header img{width:24mm;height:24mm;object-fit:contain;}
+  .eyebrow{
+    font-size:8.5pt;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--green);
+    margin-bottom:1.2mm;
+  }
+  h1{
+    font-size:22pt;
+    line-height:1.05;
+    letter-spacing:-.01em;
+    font-weight:800;
+  }
+  .subtitle{font-size:10pt;color:var(--muted);margin-top:1.5mm;}
+
+  /* ── Lead ───────────────────────────────────────────── */
+  .lead{
+    background:var(--green-soft);
+    border:1px solid #cde7d8;
+    border-left:1.6mm solid var(--green);
+    border-radius:2.5mm;
+    padding:3.8mm 5mm;
+    font-size:11pt;
+    line-height:1.45;
+  }
+  .lead strong{color:var(--green-dark);}
+
+  /* ── Section titles ─────────────────────────────────── */
+  .section-title{
+    display:flex;align-items:center;gap:2.5mm;
+    font-size:11pt;font-weight:800;
+    text-transform:uppercase;letter-spacing:.08em;
+    color:var(--green-dark);
+    margin-bottom:2.5mm;
+  }
+  .section-title::after{
+    content:"";flex:1;height:.35mm;background:var(--line);
+  }
+
+  /* ── Steps ──────────────────────────────────────────── */
+  .steps{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:3mm;
+  }
+  .step{
+    border:1px solid var(--line);
+    border-radius:3mm;
+    padding:3.2mm 4mm;
+    display:flex;
+    gap:3mm;
+    align-items:flex-start;
+    background:#fff;
+  }
+  .num{
+    flex:0 0 9mm;height:9mm;border-radius:50%;
+    background:var(--green);color:#fff;
+    font-weight:800;font-size:12.5pt;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .step h3{font-size:10.5pt;font-weight:800;margin-bottom:1mm;}
+  .step p{font-size:9.5pt;line-height:1.45;color:var(--muted);}
+  .step code{
+    font-family:"Segoe UI",system-ui,sans-serif;
+    font-size:9.5pt;font-weight:700;color:var(--ink);
+    background:#f3f5f7;border:1px solid var(--line);
+    border-radius:1.2mm;padding:0 1.2mm;
+  }
+
+  /* ── Highlight ──────────────────────────────────────── */
+  .highlight{
+    background:linear-gradient(135deg,var(--green) 0%,var(--green-dark) 100%);
+    color:#fff;border-radius:3mm;
+    padding:4.6mm 5mm;
+    display:flex;gap:4mm;align-items:flex-start;
+  }
+  .highlight .icon{
+    flex:0 0 11mm;height:11mm;border-radius:2.5mm;
+    background:rgba(255,255,255,.16);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .highlight h3{font-size:11.5pt;font-weight:800;margin-bottom:1.2mm;}
+  .highlight p{font-size:9.8pt;line-height:1.5;color:#e7f4ec;}
+
+  /* ── Identity options ───────────────────────────────── */
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:3mm;}
+  .option{
+    border:1px solid var(--line);border-radius:3mm;
+    padding:3.6mm 4mm;background:#fbfcfd;
+  }
+  .option .tag{
+    display:inline-block;font-size:7.5pt;font-weight:800;
+    letter-spacing:.08em;text-transform:uppercase;
+    color:var(--green);margin-bottom:1.4mm;
+  }
+  .option h3{font-size:10.5pt;margin-bottom:1.2mm;}
+  .option p{font-size:9.3pt;line-height:1.45;color:var(--muted);}
+
+  /* ── Help ───────────────────────────────────────────── */
+  .help{
+    display:grid;grid-template-columns:1.35fr 1fr;gap:4mm;
+    border:1px solid var(--line);border-radius:3mm;
+    padding:4mm 4.5mm;
+  }
+  .help h3{font-size:10.5pt;font-weight:800;margin-bottom:1.8mm;}
+  .help ol{padding-left:4.6mm;}
+  .help li{font-size:9.3pt;line-height:1.55;color:var(--muted);margin-bottom:.8mm;}
+  .help li:last-child{margin-bottom:0;}
+  .contact{
+    background:var(--green-soft);
+    border:1px dashed #9fcdb4;
+    border-radius:2.5mm;
+    padding:3.2mm 3.6mm;
+    align-self:start;
+  }
+  .contact h4{font-size:9.5pt;color:var(--green-dark);margin-bottom:1.2mm;}
+  .contact p{font-size:9.2pt;line-height:1.5;color:var(--muted);}
+
+  footer{
+    margin-top:auto;
+    padding-top:3mm;
+    border-top:.35mm solid var(--line);
+    display:flex;justify-content:space-between;gap:6mm;
+    font-size:8.2pt;color:var(--muted);
+    line-height:1.45;
+  }
+  footer strong{color:var(--ink);}
+  .privacy{max-width:104mm;}
+
+  @page{size:A4;margin:0;}
+  @media print{
+    html,body{background:#fff;}
+    .page{margin:0;box-shadow:none;}
+  }
+  @media screen{
+    .page{box-shadow:0 8px 30px rgba(17,24,39,.12);margin:8mm auto;}
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+
+    <header>
+      <img src="../public/logo-ict.png" alt="Logo Ponpes IC At-Tauhid">
+      <div>
+        <div class="eyebrow">Portal Orang Tua — SiPAKSa iCentre</div>
+        <h1>Petunjuk Login<br>Wali Santri</h1>
+        <div class="subtitle">Satu akun wali untuk seluruh anak dalam satu keluarga.</div>
+      </div>
+    </header>
+
+    <div class="lead">
+      <strong>Cukup hafal satu anak.</strong>
+      Masuk memakai <strong>Nomor HP terdaftar</strong> atau <strong>ID Santri</strong> milik anak,
+      lalu isi <strong>tanggal lahirnya</strong>. Tidak perlu email dan tidak perlu NIK.
+    </div>
+
+    <section>
+      <div class="section-title">Empat langkah masuk</div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <h3>Buka portal</h3>
+            <p>Ketik <code>icentresmart.my.id</code> di browser HP atau komputer, lalu tekan <strong>Masuk</strong>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <h3>Isi identitas anak</h3>
+            <p>Masukkan <strong>Nomor HP orang tua</strong> yang terdaftar di sekolah atau <strong>ID Santri</strong> (contoh: <code>24.01.005</code>).</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div>
+            <h3>Isi tanggal lahir anak</h3>
+            <p>Pilih tanggal, bulan, dan tahun lahir sesuai data sekolah — bukan tanggal hari ini.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <div>
+            <h3>Tekan Masuk ke Sistem</h3>
+            <p>Tunggu sebentar. Halaman wali akan terbuka dan menampilkan seluruh anak dalam keluarga.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="highlight">
+      <div class="icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+      <div>
+        <h3>Punya lebih dari satu anak? Gunakan data anak mana pun.</h3>
+        <p>Kakak atau adik sama-sama bisa dipakai. Akun wali yang terbuka tetap satu akun keluarga dan langsung menampilkan semua anak — tidak perlu membuat akun baru.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="section-title">Identitas yang bisa dipakai</div>
+      <div class="options">
+        <div class="option">
+          <span class="tag">Pilihan 1</span>
+          <h3>Nomor HP orang tua</h3>
+          <p>Gunakan nomor yang tercatat di sekolah. Boleh diawali <strong>08…</strong> atau <strong>+62…</strong>.</p>
+        </div>
+        <div class="option">
+          <span class="tag">Pilihan 2</span>
+          <h3>ID Santri</h3>
+          <p>Tertera pada kartu santri atau rapor. Contoh format: <strong>24.01.005</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="help">
+      <div>
+        <h3>Jika belum berhasil masuk</h3>
+        <ol>
+          <li>Pastikan Nomor HP/ID Santri dan tanggal lahir berasal dari <strong>anak yang sama</strong>.</li>
+          <li>Periksa kembali penulisan tanggal lahir (tanggal — bulan — tahun).</li>
+          <li>Coba memakai data saudara kandung — akun keluarga tetap terbuka.</li>
+          <li>Bila masih gagal, hubungi Admin SiPAKSa dengan menyebutkan nama anak dan kelas.</li>
+        </ol>
+      </div>
+      <div class="contact">
+        <h4>Sudah punya akun Google?</h4>
+        <p>Tekan <strong>Lanjutkan dengan Akun Google</strong>, lalu verifikasi memakai ID Santri dan tanggal lahir anak. Data anak tetap aman.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="privacy">
+        <strong>Simpan petunjuk ini.</strong> Tanggal lahir dan data anak bersifat rahasia —
+        jangan dibagikan kepada pihak lain.
+      </div>
+      <div style="text-align:right">
+        <strong>icentresmart.my.id</strong><br>
+        SiPAKSa iCentre — Ponpes IC At-Tauhid
+      </div>
+    </footer>
+
+  </main>
+</body>
+</html>

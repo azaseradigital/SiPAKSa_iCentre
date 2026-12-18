@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test JP2 Browser Support</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .warning { background: #fff3cd; color: #856404; }
+        img {
+            max-width: 100%;
+            border: 2px solid #ddd;
+            margin: 10px 0;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test JP2 Browser Support</h1>
+    
+    <div class="test-box">
+        <h2>Test 1: Load JP2 Image</h2>
+        <p>Trying to load: <code>Mushaf_AlMadina_jp2/Mushaf_AlMadina_0001.jp2</code></p>
+        <div id="jp2Status" class="status warning">Testing...</div>
+        <img id="jp2Image" src="Mushaf_AlMadina_jp2/Mushaf_AlMadina_0001.jp2" alt="JP2 Test">
+    </div>
+
+    <div class="test-box">
+        <h2>Test 2: Load PNG Image (from CDN)</h2>
+        <p>Trying to load: <code>https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@main/kfgqpc/1.png</code></p>
+        <div id="pngStatus" class="status warning">Testing...</div>
+        <img id="pngImage" src="https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@main/kfgqpc/1.png" alt="PNG Test">
+    </div>
+
+    <div class="test-box">
+        <h2>📋 Results</h2>
+        <div id="results"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>💡 Solution</h2>
+        <p><strong>If JP2 fails (which it will):</strong></p>
+        <ol>
+            <li>Install ImageMagick: <a href="https://imagemagick.org/script/download.php" target="_blank">Download here</a></li>
+            <li>Convert JP2 to PNG:</li>
+        </ol>
+        <pre>mkdir Mushaf_AlMadina_png
+magick mogrify -format png -path ./Mushaf_AlMadina_png Mushaf_AlMadina_jp2/*.jp2</pre>
+        <p>Or use JPG for smaller file size:</p>
+        <pre>mkdir Mushaf_AlMadina_jpg
+magick mogrify -format jpg -quality 90 -path ./Mushaf_AlMadina_jpg Mushaf_AlMadina_jp2/*.jp2</pre>
+    </div>
+
+    <script>
+        const jp2Img = document.getElementById('jp2Image');
+        const pngImg = document.getElementById('pngImage');
+        const jp2Status = document.getElementById('jp2Status');
+        const pngStatus = document.getElementById('pngStatus');
+        const results = document.getElementById('results');
+
+        let jp2Loaded = false;
+        let pngLoaded = false;
+
+        // Test JP2
+        jp2Img.onload = () => {
+            jp2Loaded = true;
+            jp2Status.className = 'status success';
+            jp2Status.textContent = '✅ JP2 loaded successfully! (Rare - your browser supports JP2)';
+            updateResults();
+        };
+
+        jp2Img.onerror = () => {
+            jp2Status.className = 'status error';
+            jp2Status.textContent = '❌ JP2 failed to load (Expected - browsers don\'t support JP2)';
+            jp2Img.style.display = 'none';
+            updateResults();
+        };
+
+        // Test PNG
+        pngImg.onload = () => {
+            pngLoaded = true;
+            pngStatus.className = 'status success';
+            pngStatus.textContent = '✅ PNG loaded successfully!';
+            updateResults();
+        };
+
+        pngImg.onerror = () => {
+            pngStatus.className = 'status error';
+            pngStatus.textContent = '❌ PNG failed to load (Check internet connection)';
+            pngImg.style.display = 'none';
+            updateResults();
+        };
+
+        function updateResults() {
+            let html = '<h3>Summary:</h3><ul>';
+            
+            if (jp2Loaded) {
+                html += '<li class="success">✅ Your browser supports JP2 (very rare!)</li>';
+                html += '<li>You can use JP2 images directly</li>';
+            } else {
+                html += '<li class="error">❌ Your browser does NOT support JP2 (normal)</li>';
+                html += '<li class="warning">⚠️ You MUST convert JP2 to PNG or JPG</li>';
+            }
+            
+            if (pngLoaded) {
+                html += '<li class="success">✅ PNG works fine</li>';
+                html += '<li>You can use online CDN as fallback</li>';
+            } else {
+                html += '<li class="error">❌ PNG from CDN failed</li>';
+                html += '<li>Check your internet connection</li>';
+            }
+            
+            html += '</ul>';
+            
+            html += '<h3>Recommendation:</h3>';
+            if (!jp2Loaded) {
+                html += '<p class="warning"><strong>Convert your JP2 images to PNG using ImageMagick (see solution above)</strong></p>';
+            }
+            
+            results.innerHTML = html;
+        }
+
+        // Timeout after 10 seconds
+        setTimeout(() => {
+            if (!jp2Loaded && jp2Status.textContent === 'Testing...') {
+                jp2Status.className = 'status error';
+                jp2Status.textContent = '❌ JP2 load timeout (browser doesn\'t support JP2)';
+                jp2Img.style.display = 'none';
+                updateResults();
+            }
+            if (!pngLoaded && pngStatus.textContent === 'Testing...') {
+                pngStatus.className = 'status error';
+                pngStatus.textContent = '❌ PNG load timeout (check internet)';
+                pngImg.style.display = 'none';
+                updateResults();
+            }
+        }, 10000);
+    </script>
+</body>
+</html>

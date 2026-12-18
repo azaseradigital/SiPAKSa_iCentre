@@ -1,0 +1,1 @@
+const https = require('https'); https.get('https://app-pelanggaranicete-default-rtdb.asia-southeast1.firebasedatabase.app/students.json?orderBy="nik"&equalTo="1971060101140001"', (res) => { let data = ''; res.on('data', chunk => data += chunk); res.on('end', () => console.log(data)); });

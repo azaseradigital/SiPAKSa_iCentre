@@ -1,0 +1,565 @@
+/* Pelanggaran.module.css */
+
+.screen {
+  min-height: 100vh;
+  background: #f5f6f8;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  position: relative;
+}
+
+/* ─── Header ─── */
+.header {
+  background: #B91C1C;
+  padding: 52px 18px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.backBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.backBtn:active { background: rgba(255,255,255,0.25); }
+
+.appTitle {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 500;
+  flex: 1;
+  letter-spacing: 0.01em;
+}
+
+.headerIcons { display: flex; gap: 8px; }
+
+.iconBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.iconBtn:active { background: rgba(255,255,255,0.3); }
+
+/* ─── Body ─── */
+.body {
+  flex: 1;
+  padding: 16px 14px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ─── Hero Card ─── */
+.heroCard {
+  background: #FEE2E2;
+  border-radius: 16px;
+  border: 0.5px solid #FCA5A5;
+  padding: 18px 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.heroLeft { flex: 1; min-width: 150px; }
+
+.heroTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: #7F1D1D;
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+
+.heroDesc {
+  font-size: 12px;
+  color: #B91C1C;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.heroStats {
+  display: flex;
+  gap: 12px;
+}
+
+.statBox {
+  background: #fff;
+  border: 0.5px solid #FCA5A5;
+  border-radius: 12px;
+  padding: 10px 14px;
+  text-align: center;
+  min-width: 70px;
+}
+
+.statNum {
+  font-size: 20px;
+  font-weight: 700;
+  color: #B91C1C;
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 10px;
+  color: #9CA3AF;
+  margin-top: 4px;
+}
+
+/* ─── Tabs ─── */
+.tabsWrap {
+  background: #fff;
+  border-radius: 14px;
+  border: 0.5px solid rgba(0,0,0,0.08);
+  padding: 4px;
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+}
+
+.tab {
+  flex: 1;
+  min-width: max-content;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #6B7280;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.tab:hover { background: #FEF2F2; color: #B91C1C; }
+
+.tabActive {
+  background: #B91C1C;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ─── Form Card ─── */
+.formCard {
+  background: #fff;
+  border-radius: 16px;
+  border: 0.5px solid rgba(0,0,0,0.08);
+  padding: 18px 16px;
+}
+
+.formTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.formGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.formRow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formLabel {
+  font-size: 12px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.formInput, .formSelect, .formTextarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #1a1a2e;
+  background: #F9FAFB;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.formInput:focus, .formSelect:focus, .formTextarea:focus {
+  border-color: #EF4444;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.08);
+}
+
+.formTextarea { resize: vertical; min-height: 72px; }
+
+.formDisabled {
+  background: #F3F4F6;
+  color: #9CA3AF;
+  cursor: not-allowed;
+}
+
+.submitBtn {
+  width: 100%;
+  padding: 13px;
+  background: #B91C1C;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  font-family: inherit;
+  margin-top: 4px;
+}
+
+.submitBtn:hover { background: #991B1B; }
+.submitBtn:active { transform: scale(0.98); }
+.submitBtn:disabled { background: #9CA3AF; cursor: not-allowed; }
+
+/* ─── Search ─── */
+.searchWrap {
+  background: #fff;
+  border-radius: 12px;
+  border: 0.5px solid rgba(0,0,0,0.08);
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+}
+
+.searchInput {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: #1a1a2e;
+  background: transparent;
+  font-family: inherit;
+}
+.searchInput::placeholder { color: #B4B2A9; }
+
+.clearBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 50%;
+}
+
+/* ─── Filter Row ─── */
+.filterRow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filterSelect {
+  padding: 8px 34px 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #E5E7EB;
+  background: white;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 500;
+  outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  cursor: pointer;
+  font-family: inherit;
+  flex: 1;
+  min-width: 120px;
+}
+
+/* ─── Table Card ─── */
+.tableCard {
+  background: #fff;
+  border-radius: 16px;
+  border: 0.5px solid rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+.tableHeader {
+  padding: 16px 16px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tableTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0 0 2px;
+}
+
+.tableDesc {
+  font-size: 12px;
+  color: #888780;
+  margin: 0;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  padding: 12px 0 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.th {
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #9CA3AF;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: left;
+  white-space: nowrap;
+  background: #F9FAFB;
+  border-top: 1px solid #F3F4F6;
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.tr {
+  border-bottom: 1px solid #F9FAFB;
+  transition: background 0.1s;
+  cursor: pointer;
+}
+
+.tr:last-child { border-bottom: none; }
+.tr:hover { background: #FEF2F2; }
+
+.td {
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #374151;
+  vertical-align: middle;
+}
+
+/* ─── Badges ─── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.badgeRed { background: #FEE2E2; color: #B91C1C; }
+.badgeOrange { background: #FFEDD5; color: #C2410C; }
+.badgeYellow { background: #FEF9C3; color: #854D0E; }
+
+/* ─── Action Buttons ─── */
+.actionBtns {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.editBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid #E5E7EB;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6B7280;
+  transition: all 0.12s;
+}
+
+.editBtn:hover { background: #EEF2FF; color: #4F46E5; border-color: #C7D2FE; }
+
+.deleteBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid #E5E7EB;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6B7280;
+  transition: all 0.12s;
+}
+
+.deleteBtn:hover { background: #FEF2F2; color: #EF4444; border-color: #FECACA; }
+
+/* ─── Empty State ─── */
+.emptyState {
+  padding: 40px 20px;
+  text-align: center;
+  color: #9CA3AF;
+}
+
+.emptyIcon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+.emptyText {
+  font-size: 14px;
+  font-weight: 500;
+  color: #6B7280;
+  margin: 0 0 4px;
+}
+
+.emptyDesc {
+  font-size: 12px;
+  color: #9CA3AF;
+  margin: 0;
+}
+
+/* ─── Points Input ─── */
+.pointsRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pointsInput {
+  width: 80px;
+  padding: 10px 12px;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #B91C1C;
+  background: #FEF2F2;
+  text-align: center;
+  outline: none;
+  font-family: inherit;
+}
+
+.pointsInput:focus {
+  border-color: #EF4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.08);
+}
+
+/* ─── Nama card style (mobile) ─── */
+.santriName {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.santriSub {
+  font-size: 11px;
+  color: #9CA3AF;
+  margin-top: 2px;
+}
+
+/* ─── Loading ─── */
+.loadingWrap {
+  padding: 40px;
+  text-align: center;
+  color: #9CA3AF;
+  font-size: 13px;
+}
+
+/* ─── Bulk action bar ─── */
+.bulkBar {
+  background: #7F1D1D;
+  color: #fff;
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bulkText { font-size: 13px; font-weight: 500; }
+
+.bulkDeleteBtn {
+  padding: 7px 14px;
+  background: #EF4444;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ─── Report Section ─── */
+.reportWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ─── Action button row ─── */
+.actionRow {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.actionBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #E5E7EB;
+  background: #fff;
+  color: #374151;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.12s;
+}
+
+.actionBtn:hover { border-color: #EF4444; color: #B91C1C; background: #FEF2F2; }
+
+/* ─── Responsive ─── */
+@media (min-width: 768px) {
+  .body { padding: 20px 24px 40px; }
+  .formGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .formGridFull { grid-column: 1 / -1; }
+  .heroCard { flex-wrap: nowrap; }
+}

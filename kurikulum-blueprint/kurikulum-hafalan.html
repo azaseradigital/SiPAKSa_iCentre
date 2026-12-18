@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kurikulum Hafalan — SIPELTAQU</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --primary:       #1a3a5c;
+      --primary-light: #2471a3;
+      --accent:        #148f77;
+      --accent2:       #8e44ad;
+      --bg:            #f0f4f8;
+      --card:          #ffffff;
+      --border:        #dce3ec;
+      --text:          #2c3e50;
+      --muted:         #7f8c8d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; }
+
+    /* ── HEADER ── */
+    .page-header {
+      background: linear-gradient(135deg, #1a3a5c 0%, #2471a3 100%);
+      color: #fff; padding: 16px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0,0,0,.2); position: sticky; top: 0; z-index: 100;
+    }
+    .page-header .left { display: flex; align-items: center; gap: 12px; }
+    .page-header .icon-wrap {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: rgba(255,255,255,.15);
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+    .page-header h1 { font-size: 18px; font-weight: 700; }
+    .page-header .sub { font-size: 11px; color: #aed6f1; margin-top: 2px; }
+    .back-btn {
+      background: rgba(255,255,255,.15); border: none; color: #fff;
+      padding: 7px 14px; border-radius: 7px; cursor: pointer; font-size: 12px;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .back-btn:hover { background: rgba(255,255,255,.25); }
+
+    /* ── LEMBAGA TABS ── */
+    .lembaga-bar {
+      background: #fff; border-bottom: 3px solid var(--border);
+      padding: 0 20px; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none;
+    }
+    .lembaga-bar::-webkit-scrollbar { display: none; }
+    .lembaga-btn {
+      padding: 13px 20px; border: none; background: none;
+      font-size: 13px; font-weight: 700; color: var(--muted);
+      cursor: pointer; border-bottom: 3px solid transparent;
+      margin-bottom: -3px; white-space: nowrap; transition: all .2s; flex-shrink: 0;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .lembaga-btn:hover { color: var(--primary); }
+    .lembaga-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .lembaga-btn .lembaga-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    /* ── KELAS TABS ── */
+    .tab-bar {
+      background: #f8fafc; border-bottom: 1px solid var(--border);
+      padding: 0 20px; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      padding: 9px 14px; border: none; background: none;
+      font-size: 12px; font-weight: 600; color: var(--muted);
+      cursor: pointer; border-bottom: 2px solid transparent;
+      white-space: nowrap; transition: all .2s; flex-shrink: 0;
+    }
+    .tab-btn:hover { color: var(--primary); }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary-light); }
+
+    /* ── VIEW TOGGLE ── */
+    .view-bar {
+      background: #fff; border-bottom: 1px solid var(--border);
+      padding: 8px 20px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .view-bar label { font-size: 11px; font-weight: 600; color: var(--muted); }
+    .toggle-group { display: flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+    .toggle-btn {
+      padding: 5px 12px; border: none; background: #fff;
+      font-size: 12px; cursor: pointer; color: var(--muted); transition: all .15s;
+    }
+    .toggle-btn.active { background: var(--primary); color: #fff; }
+    .legend { display: flex; gap: 10px; align-items: center; margin-left: auto; flex-wrap: wrap; }
+    .legend-item { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+
+    /* ── STATS ── */
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 8px; padding: 12px 20px;
+    }
+    @media(min-width:600px)  { .stats-bar { grid-template-columns: repeat(4, 1fr); } }
+    @media(min-width:1000px) { .stats-bar { grid-template-columns: repeat(6, 1fr); } }
+    .stat-card {
+      background: var(--card); border-radius: 10px; padding: 10px 14px;
+      box-shadow: 0 1px 5px rgba(0,0,0,.08); text-align: center;
+    }
+    .stat-card .num { font-size: 18px; font-weight: 700; color: var(--primary); }
+    .stat-card .lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .stat-card.green .num  { color: #148f77; }
+    .stat-card.purple .num { color: #8e44ad; }
+    .stat-card.orange .num { color: #e67e22; }
+
+    /* ── CONTENT ── */
+    .content { padding: 16px 20px 40px; }
+
+    /* ── GRID ── */
+    .kelas-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media(min-width:760px)  { .kelas-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media(min-width:1100px) { .kelas-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .kelas-card {
+      background: var(--card); border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.08); overflow: hidden; border: 1px solid var(--border);
+    }
+    .kelas-card-header {
+      padding: 13px 16px; display: flex; align-items: center; justify-content: space-between;
+      color: #fff; font-weight: 700; font-size: 14px;
+    }
+    .kelas-card-header .total-badge {
+      background: rgba(255,255,255,.2); padding: 2px 8px; border-radius: 10px; font-size: 11px;
+    }
+    .periode-row {
+      border-bottom: 1px solid #f0f4f8; padding: 10px 14px;
+      display: grid; grid-template-columns: 90px 1fr 1fr;
+      gap: 8px; align-items: center; transition: background .15s;
+    }
+    .periode-row:last-child { border-bottom: none; }
+    .periode-row:hover { background: #f8fafc; }
+    .badge-periode {
+      display: inline-flex; align-items: center; padding: 3px 8px;
+      border-radius: 6px; font-size: 11px; font-weight: 700; gap: 4px;
+    }
+    .badge-pts { background: #dbeafe; color: #1e40af; }
+    .badge-pas { background: #dcfce7; color: #15803d; }
+    .target-box { text-align: center; }
+    .target-box .target-label { font-size: 9px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 3px; }
+    .target-box .target-val { font-size: 15px; font-weight: 700; color: var(--primary); }
+    .target-box .target-sub { font-size: 10px; color: var(--muted); }
+    .target-box.sekolah .target-val { color: var(--accent2); }
+    .materi-text { font-size: 10px; color: #555; line-height: 1.5; grid-column: 1 / -1; padding-top: 4px; border-top: 1px dashed #eee; margin-top: 4px; }
+
+    /* ── TABLE ── */
+    .table-wrap { overflow-x: auto; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.08); font-size: 12px; }
+    thead tr { background: var(--primary); color: #fff; }
+    th { padding: 11px 10px; font-size: 11px; font-weight: 600; text-align: center; white-space: nowrap; }
+    th.left { text-align: left; }
+    td { padding: 9px 10px; font-size: 12px; text-align: center; border-bottom: 1px solid #f0f4f8; vertical-align: middle; }
+    td.left { text-align: left; }
+    tr:hover td { background: #f0f7ff; }
+    tr:last-child td { border-bottom: none; }
+    .td-kelas { font-weight: 700; color: var(--primary); }
+    .td-materi { font-size: 11px; color: #555; text-align: left; max-width: 240px; }
+    .td-ujian  { font-size: 10px; color: #444; text-align: left; max-width: 280px; }
+    .pill { display: inline-block; padding: 2px 7px; border-radius: 8px; font-size: 10px; font-weight: 600; }
+    .pill-pts { background: #dbeafe; color: #1e40af; }
+    .pill-pas { background: #dcfce7; color: #15803d; }
+    .num-hal  { font-size: 16px; font-weight: 700; color: var(--primary); }
+    .num-hal.sekolah { color: var(--accent2); }
+
+    /* ── WARNA KELAS ── */
+    .c1  { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+    .c2  { background: linear-gradient(135deg, #e67e22, #ca6f1e); }
+    .c3  { background: linear-gradient(135deg, #f1c40f, #d4ac0d); color: #333 !important; }
+    .c4  { background: linear-gradient(135deg, #27ae60, #1e8449); }
+    .c5  { background: linear-gradient(135deg, #2980b9, #1a5276); }
+    .c6  { background: linear-gradient(135deg, #8e44ad, #6c3483); }
+    .c7  { background: linear-gradient(135deg, #16a085, #0e6655); }
+    .c8  { background: linear-gradient(135deg, #2c3e50, #1a252f); }
+    .c9  { background: linear-gradient(135deg, #6c3483, #4a235a); }
+    .c10 { background: linear-gradient(135deg, #1abc9c, #148f77); }
+    .c11 { background: linear-gradient(135deg, #3498db, #2471a3); }
+    .c12 { background: linear-gradient(135deg, #e74c3c, #8e44ad); }
+    .c3 .total-badge, .c3 span { color: #333 !important; }
+
+    /* ── ADMIN EDIT BUTTON ── */
+    .admin-edit-btn {
+      display: none; /* hidden by default, shown for admin */
+      align-items: center; gap: 4px;
+      padding: 3px 8px; border-radius: 6px; border: none;
+      background: #fef3c7; color: #92400e;
+      font-size: 10px; font-weight: 600; cursor: pointer;
+      transition: all .15s; margin-left: auto; flex-shrink: 0;
+    }
+    .admin-edit-btn:hover { background: #fde68a; }
+
+    /* ── MODAL EDIT ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.5); z-index: 9999;
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #fff; border-radius: 14px; padding: 24px;
+      width: 90%; max-width: 480px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25); max-height: 90vh; overflow-y: auto;
+    }
+    .modal-box h3 { font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .modal-box .modal-sub { font-size: 11px; color: var(--muted); margin-bottom: 20px; }
+    .modal-section { margin-bottom: 16px; }
+    .modal-section-title {
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .5px; margin-bottom: 8px; padding: 4px 8px;
+      border-radius: 5px;
+    }
+    .modal-section-title.kelas-t   { background: #dbeafe; color: #1e40af; }
+    .modal-section-title.sekolah-t { background: #ede9fe; color: #6d28d9; }
+    .modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-field label { display: block; font-size: 11px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .modal-field input {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border);
+      border-radius: 7px; font-size: 13px; outline: none; transition: border .15s;
+    }
+    .modal-field input:focus { border-color: var(--primary-light); }
+    .modal-field .hint { font-size: 10px; color: var(--muted); margin-top: 3px; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .btn-cancel { padding: 8px 18px; border-radius: 7px; border: 1px solid var(--border); background: #fff; color: var(--text); font-size: 13px; cursor: pointer; }
+    .btn-save   { padding: 8px 20px; border-radius: 7px; border: none; background: var(--primary); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn-save:hover { background: var(--primary-light); }
+    .btn-save:disabled { opacity: .6; cursor: not-allowed; }
+    .modal-status { font-size: 12px; margin-top: 10px; padding: 8px 12px; border-radius: 7px; display: none; }
+    .modal-status.success { background: #dcfce7; color: #15803d; display: block; }
+    .modal-status.error   { background: #fee2e2; color: #b91c1c; display: block; }
+    .modal-status.loading { background: #dbeafe; color: #1e40af; display: block; }
+    @media(max-width:600px) { .page-header h1 { font-size: 15px; } .content { padding: 12px; } }
+  </style>
+</head>
+<body>
+
+<!-- ── MODAL EDIT KURIKULUM (ADMIN) ── -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal-box">
+    <h3 id="modalTitle">Edit Target Kurikulum</h3>
+    <div class="modal-sub" id="modalSub">—</div>
+    <div class="modal-section">
+      <div class="modal-section-title kelas-t">🎯 Target Kelas (Per Periode)</div>
+      <div class="modal-row">
+        <div class="modal-field">
+          <label>Halaman</label>
+          <input type="number" id="editTkHal" min="0" step="1" placeholder="0" />
+          <div class="hint">Jumlah halaman target kelas</div>
+        </div>
+        <div class="modal-field">
+          <label>Juz</label>
+          <input type="number" id="editTkJuz" min="0" step="0.01" placeholder="0.00" />
+          <div class="hint">Target dalam satuan juz</div>
+        </div>
+      </div>
+      <div class="modal-field" style="margin-top:8px">
+        <label>Range / Materi Baru</label>
+        <input type="text" id="editTkRange" placeholder="cth: Juz 29: Al-Mulk → Nuh" />
+        <div class="hint">Teks deskripsi materi periode ini</div>
+      </div>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title sekolah-t">🏫 Target Sekolah (Kumulatif)</div>
+      <div class="modal-row">
+        <div class="modal-field">
+          <label>Halaman</label>
+          <input type="number" id="editTsHal" min="0" step="1" placeholder="0" />
+          <div class="hint">Total halaman kumulatif</div>
+        </div>
+        <div class="modal-field">
+          <label>Juz</label>
+          <input type="number" id="editTsJuz" min="0" step="0.01" placeholder="0.00" />
+          <div class="hint">Total juz kumulatif</div>
+        </div>
+      </div>
+      <div class="modal-field" style="margin-top:8px">
+        <label>Range / Materi Ujian (Kumulatif)</label>
+        <input type="text" id="editTsRange" placeholder="cth: Juz 30 (An-Nas – An-Naba) + Juz 29 (Al-Mulk – Nuh)" />
+        <div class="hint">Teks deskripsi materi ujian kumulatif</div>
+      </div>
+    </div>
+    <div id="modalStatus" class="modal-status"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeEditModal()">Batal</button>
+      <button class="btn-save" id="btnSave" onclick="saveKurikulum()">
+        <i class="fas fa-save" style="margin-right:5px"></i>Simpan & Sync Raport
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── HEADER ── -->
+<div class="page-header">
+  <div class="left">
+    <div class="icon-wrap">📖</div>
+    <div>
+      <h1>Kurikulum Hafalan Al-Qur'an</h1>
+      <div class="sub" id="headerSub">Semua Lembaga · Target 5 Juz</div>
+    </div>
+  </div>
+  <button class="back-btn" onclick="history.back()">
+    <i class="fas fa-arrow-left"></i> Kembali
+  </button>
+</div>
+
+<!-- ── LEMBAGA TABS ── -->
+<div class="lembaga-bar">
+  <button class="lembaga-btn active" onclick="setLembaga('SDITA',this)">
+    <span class="lembaga-dot" style="background:#e74c3c"></span> SDITA
+  </button>
+  <button class="lembaga-btn" onclick="setLembaga('SMPITA',this)">
+    <span class="lembaga-dot" style="background:#2980b9"></span> SMPITA
+  </button>
+  <button class="lembaga-btn" onclick="setLembaga('SMAITA',this)">
+    <span class="lembaga-dot" style="background:#27ae60"></span> SMAITA
+  </button>
+  <button class="lembaga-btn" onclick="setLembaga('MTA',this)">
+    <span class="lembaga-dot" style="background:#8e44ad"></span> MTA
+  </button>
+</div>
+
+<!-- ── KELAS TABS ── -->
+<div class="tab-bar" id="kelasTabs"></div>
+
+<!-- ── VIEW TOGGLE ── -->
+<div class="view-bar">
+  <label>Tampilan:</label>
+  <div class="toggle-group">
+    <button class="toggle-btn active" id="btnGrid" onclick="setView('grid')"><i class="fas fa-th-large"></i> Kartu</button>
+    <button class="toggle-btn" id="btnTable" onclick="setView('table')"><i class="fas fa-table"></i> Tabel</button>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><div class="dot" style="background:#1e40af"></div> Target Kelas</div>
+    <div class="legend-item"><div class="dot" style="background:#6d28d9"></div> Target Sekolah</div>
+    <div class="legend-item"><div class="dot" style="background:#1e40af;opacity:.4"></div> PTS</div>
+    <div class="legend-item"><div class="dot" style="background:#15803d;opacity:.4"></div> PAS</div>
+  </div>
+</div>
+
+<!-- ── STATS ── -->
+<div class="stats-bar">
+  <div class="stat-card"><div class="num" id="statTotal">—</div><div class="lbl">Total Periode</div></div>
+  <div class="stat-card green"><div class="num" id="statKelas">—</div><div class="lbl">Kelas</div></div>
+  <div class="stat-card"><div class="num" id="statTargetAkhir">—</div><div class="lbl">Target Akhir (Juz)</div></div>
+  <div class="stat-card purple"><div class="num" id="statHalAkhir">—</div><div class="lbl">Hal. Kumulatif Akhir</div></div>
+  <div class="stat-card orange"><div class="num" id="statMaxHarian">—</div><div class="lbl">Max Baris/Hari</div></div>
+  <div class="stat-card"><div class="num" id="statJuzCovered" style="font-size:12px">—</div><div class="lbl">Cakupan Juz</div></div>
+</div>
+
+<!-- ── CONTENT ── -->
+<div class="content">
+  <div id="viewGrid"><div class="kelas-grid" id="gridContainer"><div class="state-msg"><i class="fas fa-spinner fa-spin"></i>Memuat...</div></div></div>
+  <div id="viewTable" style="display:none">
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Kelas</th><th>Periode</th><th>Bulan</th><th>Target Harian</th>
+          <th class="left">Materi Baru</th>
+          <th>TK Hal</th><th>TK Juz</th><th>TS Hal</th><th>TS Juz</th>
+          <th class="left">Materi Ujian</th>
+          <th></th>
+        </tr></thead>
+        <tbody id="tableBody"><tr><td colspan="10" class="state-msg">Memuat...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════
+// DATA KURIKULUM SEMUA LEMBAGA
+// ══════════════════════════════════════════════════════
+const DATA = {
+
+  SDITA: [
+    { kelas:'1', periode:'PTS 1', bulan:'Jul–Sept', harian:'1 baris', materi:"Juz 30: An-Nas → Al-Maun",            tkHal:2,  tkJuz:0.10, tsHal:2,   tsJuz:0.10, ujian:"Juz 30 (An-Nas – Al-Maun)" },
+    { kelas:'1', periode:'PAS 1', bulan:'Okt–Des',  harian:'1 baris', materi:"Juz 30: Al-Quraisy → Al-'Adiyat",    tkHal:3,  tkJuz:0.15, tsHal:3,   tsJuz:0.15, ujian:"Juz 30 (An-Nas – Al-'Adiyat)" },
+    { kelas:'1', periode:'PTS 2', bulan:'Jan–Mar',  harian:'2 baris', materi:"Juz 30: Al-Zalzalah → Asy-Syam",     tkHal:4,  tkJuz:0.20, tsHal:7,   tsJuz:0.35, ujian:"Juz 30 (An-Nas – Asy-Syam)" },
+    { kelas:'1', periode:'PAS 2', bulan:'Apr–Jun',  harian:'2 baris', materi:"Juz 30: Al-Balad → Al-Ghasyiyah",    tkHal:7,  tkJuz:0.35, tsHal:10,  tsJuz:0.50, ujian:"Juz 30 (An-Nas – Al-Ghasyiyah)" },
+    { kelas:'2', periode:'PTS 1', bulan:'Jul–Sept', harian:'2 baris', materi:"Juz 30: Al-A'la → Al-Muthaffifin",   tkHal:4,  tkJuz:0.20, tsHal:14,  tsJuz:0.70, ujian:"Juz 30 (An-Nas – Al-Muthaffifin)" },
+    { kelas:'2', periode:'PAS 1', bulan:'Okt–Des',  harian:'2 baris', materi:"Juz 30: Al-Infithar → An-Naazi'at",  tkHal:8,  tkJuz:0.40, tsHal:18,  tsJuz:0.90, ujian:"Juz 30 (An-Nas – An-Naazi'at)" },
+    { kelas:'2', periode:'PTS 2', bulan:'Jan–Mar',  harian:'2 baris', materi:"Juz 30: An-Naba + Juz 29: Al-Mulk",  tkHal:4,  tkJuz:0.20, tsHal:22,  tsJuz:1.10, ujian:"Juz 30 (An-Nas – An-Naba) + Juz 29 (Al-Mulk)" },
+    { kelas:'2', periode:'PAS 2', bulan:'Apr–Jun',  harian:'2 baris', materi:"Juz 29: Al-Qalam → Al-Haaqah:35",    tkHal:8,  tkJuz:0.40, tsHal:26,  tsJuz:1.30, ujian:"Juz 30 + Juz 29 (Al-Mulk – Al-Haaqah:35)" },
+    { kelas:'3', periode:'PTS 1', bulan:'Jul–Sept', harian:'2 baris', materi:"Juz 29: Al-Haaqah:36 → Nuh:10",      tkHal:4,  tkJuz:0.20, tsHal:30,  tsJuz:1.50, ujian:"Juz 30 + Juz 29 (Al-Mulk – Nuh)" },
+    { kelas:'3', periode:'PAS 1', bulan:'Okt–Des',  harian:'3 baris', materi:"Juz 29: Nuh:11 → Al-Muddatstsir:18", tkHal:8,  tkJuz:0.40, tsHal:34,  tsJuz:1.70, ujian:"Juz 30 + Juz 29 (Al-Mulk – Al-Muddatstsir:18)" },
+    { kelas:'3', periode:'PTS 2', bulan:'Jan–Mar',  harian:'3 baris', materi:"Juz 29: Al-Muddatstsir:19 → Al-Insan:25", tkHal:4, tkJuz:0.20, tsHal:38, tsJuz:1.90, ujian:"Juz 30 + Juz 29 (Al-Mulk:19 – Al-Insan:25)" },
+    { kelas:'3', periode:'PAS 2', bulan:'Apr–Jun',  harian:'3 baris', materi:"Juz 29: Al-Insan:26 → Juz 1: Al-Baqarah:29", tkHal:10, tkJuz:0.50, tsHal:44, tsJuz:2.20, ujian:"Juz 30 + Juz 29 + Juz 1 (Al-Baqarah:1–29)" },
+    { kelas:'4', periode:'PTS 1', bulan:'Jul–Sept', harian:'3 baris', materi:"Juz 1: Al-Baqarah:30–69",            tkHal:5,  tkJuz:0.25, tsHal:49,  tsJuz:2.45, ujian:"Juz 29, 30 s.d Juz 1 (Al-Baqarah:1–69)" },
+    { kelas:'4', periode:'PAS 1', bulan:'Okt–Des',  harian:'3 baris', materi:"Juz 1: Al-Baqarah:70–101",           tkHal:10, tkJuz:0.50, tsHal:54,  tsJuz:2.70, ujian:"Juz 29, 30 s.d Juz 1 (Al-Baqarah:1–101)" },
+    { kelas:'4', periode:'PTS 2', bulan:'Jan–Mar',  harian:'4 baris', materi:"Juz 1: Al-Baqarah:102–141",          tkHal:6,  tkJuz:0.30, tsHal:60,  tsJuz:3.00, ujian:"Juz 29, 30 s.d Juz 1 (Al-Baqarah:1–141)" },
+    { kelas:'4', periode:'PAS 2', bulan:'Apr–Jun',  harian:'4 baris', materi:"Juz 2: Al-Baqarah:142–181",          tkHal:12, tkJuz:0.60, tsHal:66,  tsJuz:3.30, ujian:"Juz 29, 30, 1 s.d Juz 2 (Al-Baqarah:142–181)" },
+    { kelas:'5', periode:'PTS 1', bulan:'Jul–Sept', harian:'3 baris', materi:"Juz 2: Al-Baqarah:182–210",          tkHal:5,  tkJuz:0.25, tsHal:71,  tsJuz:3.55, ujian:"Juz 29, 30, 1 s.d Juz 2 (Al-Baqarah:142–210)" },
+    { kelas:'5', periode:'PAS 1', bulan:'Okt–Des',  harian:'3 baris', materi:"Juz 2: Al-Baqarah:211–233",          tkHal:10, tkJuz:0.50, tsHal:76,  tsJuz:3.80, ujian:"Juz 29, 30, 1 s.d Juz 2 (Al-Baqarah:142–233)" },
+    { kelas:'5', periode:'PTS 2', bulan:'Jan–Mar',  harian:'3 baris', materi:"Juz 2: Al-Baqarah:234–256",          tkHal:5,  tkJuz:0.25, tsHal:81,  tsJuz:4.05, ujian:"Juz 29, 30, 1, 2" },
+    { kelas:'5', periode:'PAS 2', bulan:'Apr–Jun',  harian:'4 baris', materi:"Juz 3: Al-Baqarah:257–281",          tkHal:10, tkJuz:0.50, tsHal:86,  tsJuz:4.30, ujian:"Juz 29, 30, 1, 2 s.d Juz 3 (Al-Baqarah:253–281)" },
+    { kelas:'6', periode:'PTS 1', bulan:'Jul–Sept', harian:'3 baris', materi:"Juz 3: Al-Baqarah:282–286 + Ali Imran:1–22", tkHal:5, tkJuz:0.25, tsHal:91, tsJuz:4.55, ujian:"Juz 29, 30, 1, 2 s.d Juz 3 (Al-Baqarah:253–286 + Ali Imran:1–22)" },
+    { kelas:'6', periode:'PAS 1', bulan:'Okt–Des',  harian:'3 baris', materi:"Juz 3: Ali Imran:23–61",             tkHal:10, tkJuz:0.50, tsHal:96,  tsJuz:4.80, ujian:"Juz 29, 30, 1, 2 s.d Juz 3 (Al-Baqarah:253–286 + Ali Imran:1–61)" },
+    { kelas:'6', periode:'PTS 2', bulan:'Jan–Mar',  harian:'3 baris', materi:"Juz 3: Ali Imran:62–91",             tkHal:4,  tkJuz:0.20, tsHal:100, tsJuz:5.00, ujian:"Juz 29, 30, 1, 2 s.d Juz 3 (Al-Baqarah:253–286 + Ali Imran:1–91)" },
+    { kelas:'6', periode:'PAS 2', bulan:'Apr–Jun',  harian:'—',       materi:"UJIAN AKHIR",                        tkHal:100,tkJuz:5.00, tsHal:100, tsJuz:5.00, ujian:"Juz 29, 30, 1, 2 s.d Juz 3 (Al-Baqarah:253–286 + Ali Imran:1–91) (UJIAN AKHIR)" },
+  ],
+
+  SMPITA: [
+    { kelas:'7',  periode:'PTS 1', bulan:'Jul–Sept', harian:'3 baris', materi:"Juz 30: An-Nas → Al-'Alaq",          tkHal:5,   tkJuz:0.30, tsHal:5,   tsJuz:0.30, ujian:"Juz 30 (An-Nas – Al-'Alaq)" },
+    { kelas:'7',  periode:'PAS 1', bulan:'Okt–Des',  harian:'3 baris', materi:"Juz 30: At-Tin → Al-A'la",           tkHal:10,  tkJuz:0.60, tsHal:10,  tsJuz:0.60, ujian:"Juz 30 (An-Nas – Al-A'la)" },
+    { kelas:'7',  periode:'PTS 2', bulan:'Jan–Mar',  harian:'5 baris', materi:"Juz 30: At-Thariq → An-Naba",        tkHal:10,  tkJuz:0.50, tsHal:20,  tsJuz:1.00, ujian:"Juz 30 (An-Nas – An-Naba)" },
+    { kelas:'7',  periode:'PAS 2', bulan:'Apr–Jun',  harian:'5 baris', materi:"Juz 29: Al-Mulk → Nuh",            tkHal:10,  tkJuz:0.50, tsHal:30,  tsJuz:1.50, ujian:"Juz 30 (An-Nas – An-Naba) + Juz 29 (Al-Mulk – Nuh)" },
+    { kelas:'8',  periode:'PTS 1', bulan:'Jul–Sept', harian:'6 baris', materi:"Juz 29: Nuh:11 → Al-Mursalat",       tkHal:10,  tkJuz:0.50, tsHal:40,  tsJuz:2.00, ujian:"Juz 30 + Juz 29 (Al-Mulk – Al-Mursalat)" },
+    { kelas:'8',  periode:'PAS 1', bulan:'Okt–Des',  harian:'6 baris', materi:"Juz 1: Al-Baqarah:1–76",             tkHal:20,  tkJuz:1.00, tsHal:50,  tsJuz:2.50, ujian:"Juz 30 + Juz 29 + Juz 1 (Al-Baqarah:1–76)" },
+    { kelas:'8',  periode:'PTS 2', bulan:'Jan–Mar',  harian:'7 baris', materi:"Juz 1: Al-Baqarah:77–141",           tkHal:10,  tkJuz:0.50, tsHal:60,  tsJuz:3.00, ujian:"Juz 30 + Juz 29 + Juz 1 (Al-Baqarah:1–141)" },
+    { kelas:'8',  periode:'PAS 2', bulan:'Apr–Jun',  harian:'7 baris', materi:"Juz 2: Al-Baqarah:142–202",          tkHal:20,  tkJuz:1.00, tsHal:70,  tsJuz:3.50, ujian:"Juz 30 + Juz 29 + Juz 1 + Juz 2 (Al-Baqarah:142–202)" },
+    { kelas:'9',  periode:'PTS 1', bulan:'Jul–Sept', harian:'6 baris', materi:"Juz 2: Al-Baqarah:203–252",          tkHal:10,  tkJuz:0.50, tsHal:80,  tsJuz:4.00, ujian:"Juz 30 + Juz 29 + Juz 1 + Juz 2 (Al-Baqarah:142–252)" },
+    { kelas:'9',  periode:'PAS 1', bulan:'Okt–Des',  harian:'6 baris', materi:"Juz 3: Al-Baqarah:253 → Ali Imran:15", tkHal:20, tkJuz:1.00, tsHal:90, tsJuz:4.50, ujian:"Juz 30 + Juz 29 + Juz 1 + Juz 2 + Juz 3 (Al-Baqarah:253–286 + Ali Imran:1–15)" },
+    { kelas:'9',  periode:'PTS 2', bulan:'Jan–Mar',  harian:'6 baris', materi:"Juz 3: Ali Imran:16–91",             tkHal:10,  tkJuz:0.50, tsHal:100, tsJuz:5.00, ujian:"Juz 30 + Juz 29 + Juz 1 + Juz 2 + Juz 3 (Al-Baqarah:253–286 + Ali Imran:1–91)" },
+    { kelas:'9',  periode:'PAS 2', bulan:'Apr–Jun',  harian:'—',       materi:"UJIAN AKHIR",                        tkHal:100, tkJuz:5.00, tsHal:100, tsJuz:5.00, ujian:"Juz 29, 30, 1, 2, 3 (UJIAN AKHIR)" },
+  ],
+
+  SMAITA: [
+    { kelas:'10', periode:'PTS 1', bulan:'Jul–Sept', harian:'3 baris', materi:"Juz 30: An-Nas → Al-'Alaq",          tkHal:5,   tkJuz:0.30, tsHal:5,   tsJuz:0.30, ujian:"Juz 30 (An-Nas – Al-'Alaq)" },
+    { kelas:'10', periode:'PAS 1', bulan:'Okt–Des',  harian:'3 baris', materi:"Juz 30: At-Tin → Al-A'la",           tkHal:10,  tkJuz:0.60, tsHal:10,  tsJuz:0.60, ujian:"Juz 30 (An-Nas – Al-A'la)" },
+    { kelas:'10', periode:'PTS 2', bulan:'Jan–Mar',  harian:'5 baris', materi:"Juz 30: At-Thariq → An-Naba",        tkHal:10,  tkJuz:0.50, tsHal:20,  tsJuz:1.00, ujian:"Juz 30 (An-Nas – An-Naba)" },
+    { kelas:'10', periode:'PAS 2', bulan:'Apr–Jun',  harian:'5 baris', materi:"Juz 29: Al-Mulk → Nuh",            tkHal:10,  tkJuz:0.50, tsHal:30,  tsJuz:1.50, ujian:"Juz 30 (An-Nas – An-Naba) + Juz 29 (Al-Mulk – Nuh)" },
+    { kelas:'11', periode:'PTS 1', bulan:'Jul–Sept', harian:'6 baris', materi:"Juz 29: Al-Jinn → Al-Mursalat",      tkHal:10,  tkJuz:0.50, tsHal:40,  tsJuz:2.00, ujian:"Juz 30 + Juz 29 (Al-Mulk – Al-Mursalat)" },
+    { kelas:'11', periode:'PAS 1', bulan:'Okt–Des',  harian:'6 baris', materi:"Juz 1: Al-Baqarah:1–76",             tkHal:20,  tkJuz:1.00, tsHal:50,  tsJuz:2.50, ujian:"Juz 30 + Juz 29 + Juz 1 (Al-Baqarah:1–76)" },
+    { kelas:'11', periode:'PTS 2', bulan:'Jan–Mar',  harian:'7 baris', materi:"Juz 1: Al-Baqarah:77–141",           tkHal:10,  tkJuz:0.50, tsHal:60,  tsJuz:3.00, ujian:"Juz 30 + Juz 29 + Juz 1 (Al-Baqarah:1–141)" },
+    { kelas:'11', periode:'PAS 2', bulan:'Apr–Jun',  harian:'7 baris', materi:"Juz 2: Al-Baqarah:142–202",          tkHal:20,  tkJuz:1.00, tsHal:70,  tsJuz:3.50, ujian:"Juz 30 + Juz 29 + Juz 1 + Juz 2 (Al-Baqarah:142–202)" },
+    { kelas:'12', periode:'PTS 1', bulan:'Jul–Sept', harian:'6 baris', materi:"Juz 2: Al-Baqarah:203–252",          tkHal:10,  tkJuz:0.50, tsHal:80,  tsJuz:4.00, ujian:"Juz 30 + Juz 29 + Juz 1 + Juz 2 (Al-Baqarah:142–252)" },
+    { kelas:'12', periode:'PAS 1', bulan:'Okt–Des',  harian:'6 baris', materi:"Juz 3: Al-Baqarah:253 → Ali Imran:15", tkHal:20, tkJuz:1.00, tsHal:90, tsJuz:4.50, ujian:"Juz 30 + Juz 29 + Juz 1 + Juz 2 + Juz 3 (Al-Baqarah:253–286 + Ali Imran:1–15)" },
+    { kelas:'12', periode:'PTS 2', bulan:'Jan–Mar',  harian:'6 baris', materi:"Juz 3: Ali Imran:16–91",             tkHal:10,  tkJuz:0.50, tsHal:100, tsJuz:5.00, ujian:"Juz 30 + Juz 29 + Juz 1 + Juz 2 + Juz 3 (Al-Baqarah:253–286 + Ali Imran:1–91)" },
+    { kelas:'12', periode:'PAS 2', bulan:'Apr–Jun',  harian:'—',       materi:"UJIAN AKHIR",                        tkHal:100, tkJuz:5.00, tsHal:100, tsJuz:5.00, ujian:"Juz 29, 30, 1, 2, 3 (UJIAN AKHIR)" },
+  ],
+
+  MTA: [
+    // KELAS 1 — Juz 30 → 28 (mundur)
+    { kelas:'1', periode:'PTS 1', bulan:'Jul–Sept', harian:'—', materi:"Juz 30: Al-Fajr → An-Nas",         tkHal:12, tkJuz:0.60, tsHal:12,  tsJuz:0.60,  ujian:"Juz 30 (Al-Fajr – An-Nas)" },
+    { kelas:'1', periode:'PAS 1', bulan:'Okt–Des',  harian:'—', materi:"Juz 30: An-Naba → Al-Ghasyiyah",  tkHal:11, tkJuz:0.55, tsHal:23,  tsJuz:1.15,  ujian:"Juz 30 (An-Naba – Al-Ghasyiyah)" },
+    { kelas:'1', periode:'PTS 2', bulan:'Jan–Mar',  harian:'—', materi:"Juz 29: Al-Mulk → Al-Mursalat",   tkHal:20, tkJuz:1.00, tsHal:43,  tsJuz:2.15,  ujian:"Juz 29-30 (Al-Mulk – An-Nas)" },
+    { kelas:'1', periode:'PAS 2', bulan:'Apr–Jun',  harian:'—', materi:"Juz 28: Al-Mujadilah → At-Tahrim",tkHal:17, tkJuz:0.85, tsHal:60,  tsJuz:3.00,  ujian:"Juz 28-30 (Al-Mujadilah – An-Nas)" },
+    // KELAS 2 — Juz 26-27
+    { kelas:'2', periode:'PTS 1', bulan:'Jul–Sept', harian:'—', materi:"Juz 26-28: Qaf → Al-Mujadilah",   tkHal:25, tkJuz:1.25, tsHal:85,  tsJuz:4.25,  ujian:"Juz 27-30 (Qaf – An-Nas)" },
+    { kelas:'2', periode:'PAS 1', bulan:'Okt–Des',  harian:'—', materi:"Juz 25-26: Az-Zukhruf → Qaf",     tkHal:25, tkJuz:1.25, tsHal:110, tsJuz:5.50,  ujian:"Juz 26-30 (Az-Zukhruf – An-Nas)" },
+    { kelas:'2', periode:'PTS 2', bulan:'Jan–Mar',  harian:'—', materi:"Juz 24-25: Ghafir → Az-Zukhruf",  tkHal:25, tkJuz:1.25, tsHal:135, tsJuz:6.75,  ujian:"Juz 25-30 (Ghafir – An-Nas)" },
+    { kelas:'2', periode:'PAS 2', bulan:'Apr–Jun',  harian:'—', materi:"Juz 23-24: Ya-Sin → Ghafir",      tkHal:25, tkJuz:1.25, tsHal:160, tsJuz:8.00,  ujian:"Juz 24-30 (Ya-Sin – An-Nas)" },
+    // KELAS 3 — Juz 19-23
+    { kelas:'3', periode:'PTS 1', bulan:'Jul–Sept', harian:'—', materi:"Juz 21-23: Al-Ahzab → Ya-Sin",    tkHal:25, tkJuz:1.25, tsHal:185, tsJuz:9.25,  ujian:"Juz 23-30 (Al-Ahzab – An-Nas)" },
+    { kelas:'3', periode:'PAS 1', bulan:'Okt–Des',  harian:'—', materi:"Juz 20-21: Al-Qasas → Al-Ahzab",  tkHal:25, tkJuz:1.25, tsHal:210, tsJuz:10.50, ujian:"Juz 22-30 (Al-Qasas – An-Nas)" },
+    { kelas:'3', periode:'PTS 2', bulan:'Jan–Mar',  harian:'—', materi:"Juz 19-20: Asy-Syu'ara → Al-Qasas",tkHal:25,tkJuz:1.25, tsHal:235, tsJuz:11.75, ujian:"Juz 21-30 (Asy-Syu'ara – An-Nas)" },
+    { kelas:'3', periode:'PAS 2', bulan:'Apr–Jun',  harian:'—', materi:"Juz 18-19: Al-Mu'minun → Asy-Syu'ara",tkHal:25,tkJuz:1.25,tsHal:260,tsJuz:13.00,ujian:"Juz 20-30 (Al-Mu'minun – An-Nas)" },
+    // KELAS 4 — Juz 13-18
+    { kelas:'4', periode:'PTS 1', bulan:'Jul–Sept', harian:'—', materi:"Juz 16-18: Thaha → Al-Mu'minun",   tkHal:25, tkJuz:1.25, tsHal:285, tsJuz:14.25, ujian:"Juz 19-30 (Thaha – An-Nas)" },
+    { kelas:'4', periode:'PAS 1', bulan:'Okt–Des',  harian:'—', materi:"Juz 15-16: Al-Kahfi → Thaha",      tkHal:25, tkJuz:1.25, tsHal:310, tsJuz:15.50, ujian:"Juz 18-30 (Al-Kahfi – An-Nas)" },
+    { kelas:'4', periode:'PTS 2', bulan:'Jan–Mar',  harian:'—', materi:"Juz 14-15: An-Nahl → Al-Kahfi",    tkHal:25, tkJuz:1.25, tsHal:335, tsJuz:16.75, ujian:"Juz 17-30 (An-Nahl – An-Nas)" },
+    { kelas:'4', periode:'PAS 2', bulan:'Apr–Jun',  harian:'—', materi:"Juz 13-14: Yusuf → An-Nahl",       tkHal:25, tkJuz:1.25, tsHal:360, tsJuz:18.00, ujian:"Juz 16-30 (Yusuf – An-Nas)" },
+    // KELAS 5 — Juz 7-13
+    { kelas:'5', periode:'PTS 1', bulan:'Jul–Sept', harian:'—', materi:"Juz 11-13: Yunus → Yusuf",         tkHal:30, tkJuz:1.50, tsHal:390, tsJuz:19.50, ujian:"Juz 15-30 (Yunus – An-Nas)" },
+    { kelas:'5', periode:'PAS 1', bulan:'Okt–Des',  harian:'—', materi:"Juz 9-11: Al-Anfal → Yunus",       tkHal:30, tkJuz:1.50, tsHal:420, tsJuz:21.00, ujian:"Juz 13-30 (Al-Anfal – An-Nas)" },
+    { kelas:'5', periode:'PTS 2', bulan:'Jan–Mar',  harian:'—', materi:"Juz 7-9: Al-A'raf",                tkHal:30, tkJuz:1.50, tsHal:450, tsJuz:22.50, ujian:"Juz 10-30 (Al-A'raf – An-Nas)" },
+    { kelas:'5', periode:'PAS 2', bulan:'Apr–Jun',  harian:'—', materi:"Juz 5-7: Al-Maidah → Al-An'am",   tkHal:30, tkJuz:1.50, tsHal:480, tsJuz:24.00, ujian:"Juz 8-30 (Al-Maidah – An-Nas)" },
+    // KELAS 6 — Juz 1-5
+    { kelas:'6', periode:'PTS 1', bulan:'Jul–Sept', harian:'—', materi:"Juz 4-5: An-Nisa → Al-Maidah",     tkHal:30, tkJuz:1.50, tsHal:510, tsJuz:25.50, ujian:"Juz 6-30 (An-Nisa – An-Nas)" },
+    { kelas:'6', periode:'PAS 1', bulan:'Okt–Des',  harian:'—', materi:"Juz 2-3: Al-Baqarah 142–Ali Imran", tkHal:30,tkJuz:1.50, tsHal:540, tsJuz:27.00, ujian:"Juz 4-30 (Al-Baqarah – An-Nas)" },
+    { kelas:'6', periode:'PTS 2', bulan:'Jan–Mar',  harian:'—', materi:"Juz 1: Al-Fatihah → Al-Baqarah:141",tkHal:25,tkJuz:1.25, tsHal:565, tsJuz:28.25, ujian:"Juz 2-30 (Al-Baqarah – An-Nas)" },
+    { kelas:'6', periode:'PAS 2', bulan:'Apr–Jun',  harian:'—', materi:"UJIAN AKHIR",                       tkHal:604,tkJuz:30.0, tsHal:604, tsJuz:30.00, ujian:"30 Juz (UJIAN AKHIR)" },
+  ]
+};
+
+// ══════════════════════════════════════════════════════
+// CONFIG PER LEMBAGA
+// ══════════════════════════════════════════════════════
+const LEMBAGA_CONFIG = {
+  SDITA:  { nama:'SD Islam Tahfizh Al-Qur\'an', tahun:'6 Tahun', dot:'#e74c3c',
+            kelas:['1','2','3','4','5','6'], label:'Kelas',
+            colors:['c1','c2','c3','c4','c5','c6'] },
+  SMPITA: { nama:'SMP Islam Tahfizh Al-Qur\'an', tahun:'3 Tahun', dot:'#2980b9',
+            kelas:['7','8','9'], label:'Kelas',
+            colors:['c7','c8','c9'] },
+  SMAITA: { nama:'SMA Islam Tahfizh Al-Qur\'an', tahun:'3 Tahun', dot:'#27ae60',
+            kelas:['10','11','12'], label:'Kelas',
+            colors:['c10','c11','c12'] },
+  MTA:    { nama:'Madrasah Tahfizh Al-Qur\'an', tahun:'6 Tahun', dot:'#8e44ad',
+            kelas:['1','2','3','4','5','6'], label:'MTA',
+            colors:['c1','c2','c3','c4','c5','c6'] }
+};
+
+// ══════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════
+let activeLembaga = 'SDITA';
+let activeKelas   = 'all';
+let activeView    = 'grid';
+
+// ══════════════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════════════
+const fmtJuz = v => (v == null ? '—' : v.toFixed(2));
+const fmtHal = v => (v == null ? '—' : v);
+const isPTS  = p => p.startsWith('PTS');
+
+function getFiltered() {
+  const rows = DATA[activeLembaga] || [];
+  return activeKelas === 'all' ? rows : rows.filter(r => r.kelas === activeKelas);
+}
+
+function getColorForKelas(kelas) {
+  const cfg = LEMBAGA_CONFIG[activeLembaga];
+  const idx = cfg.kelas.indexOf(kelas);
+  return cfg.colors[idx] || 'c1';
+}
+
+// ══════════════════════════════════════════════════════
+// BUILD KELAS TABS
+// ══════════════════════════════════════════════════════
+function buildKelasTabs() {
+  const cfg = LEMBAGA_CONFIG[activeLembaga];
+  const bar = document.getElementById('kelasTabs');
+  let html = `<button class="tab-btn${activeKelas==='all'?' active':''}" onclick="setKelas('all',this)">Semua</button>`;
+  cfg.kelas.forEach(k => {
+    html += `<button class="tab-btn${activeKelas===k?' active':''}" onclick="setKelas('${k}',this)">${cfg.label} ${k}</button>`;
+  });
+  bar.innerHTML = html;
+}
+
+// ══════════════════════════════════════════════════════
+// STATS
+// ══════════════════════════════════════════════════════
+function updateStats() {
+  const data    = getFiltered();
+  const cfg     = LEMBAGA_CONFIG[activeLembaga];
+  const nonUjian = data.filter(r => r.materi !== 'UJIAN AKHIR');
+  const lastRow  = nonUjian[nonUjian.length - 1];
+  const kelasList = [...new Set(data.map(r => r.kelas))];
+  const maxH     = Math.max(...nonUjian.map(r => parseInt(r.harian)||0));
+
+  document.getElementById('statTotal').textContent       = data.length;
+  document.getElementById('statKelas').textContent       = kelasList.length;
+  document.getElementById('statTargetAkhir').textContent = lastRow ? fmtJuz(lastRow.tsJuz) : '—';
+  document.getElementById('statHalAkhir').textContent    = lastRow ? lastRow.tsHal : '—';
+  document.getElementById('statMaxHarian').textContent   = maxH || '—';
+
+  // Cakupan juz
+  const allKelas = [...new Set((DATA[activeLembaga]||[]).map(r=>r.kelas))];
+  const last = (DATA[activeLembaga]||[]).filter(r=>r.materi!=='UJIAN AKHIR').slice(-1)[0];
+  document.getElementById('statJuzCovered').textContent = last
+    ? `${fmtJuz(last.tsJuz)} Juz`
+    : '—';
+
+  // Update subtitle header
+  const cfg2 = LEMBAGA_CONFIG[activeLembaga];
+  const targetAkhir = activeLembaga === 'MTA' ? '30 Juz' : '5 Juz';
+  document.getElementById('headerSub').textContent = `${cfg2.nama} · ${cfg2.tahun} · ${targetAkhir}`;
+}
+
+// ══════════════════════════════════════════════════════
+// GRID RENDER
+// ══════════════════════════════════════════════════════
+function renderGrid() {
+  const data = getFiltered();
+  const container = document.getElementById('gridContainer');
+  if (!data.length) { container.innerHTML = '<div class="state-msg"><i class="fas fa-inbox"></i>Tidak ada data</div>'; return; }
+
+  const groups = {};
+  data.forEach(r => { if (!groups[r.kelas]) groups[r.kelas] = []; groups[r.kelas].push(r); });
+
+  let html = '';
+  const cfg = LEMBAGA_CONFIG[activeLembaga];
+  Object.keys(groups).sort((a,b)=>parseInt(a)-parseInt(b)).forEach(k => {
+    const rows  = groups[k];
+    const color = getColorForKelas(k);
+    const last  = rows[rows.length-1];
+
+    html += `<div class="kelas-card">
+      <div class="kelas-card-header ${color}">
+        <span><i class="fas fa-book-open" style="margin-right:6px"></i>${cfg.label} ${k}</span>
+        <span class="total-badge">Total ${fmtJuz(last.tsJuz)} Juz</span>
+      </div>
+      <div class="kelas-card-body">`;
+
+    rows.forEach(r => {
+      const isUjian = r.materi === 'UJIAN AKHIR';
+      const pCls    = isPTS(r.periode) ? 'badge-pts' : 'badge-pas';
+      html += `<div class="periode-row">
+        <div>
+          <span class="badge-periode ${pCls}">
+            <i class="fas fa-${isPTS(r.periode)?'pen':'check-circle'}" style="font-size:9px"></i>
+            ${r.periode}
+          </span>
+          <div style="font-size:10px;color:var(--muted);margin-top:3px">${r.bulan}</div>
+          <div style="font-size:9px;color:#aaa;margin-top:1px">📅 ${r.harian}</div>
+        </div>`;
+
+      if (isUjian) {
+        const ujianLabel = activeLembaga === 'MTA' ? '🎓 UJIAN AKHIR — 30 Juz' : '🎓 UJIAN AKHIR — Juz 29, 30, 1, 2, 3';
+        const tkVal  = activeLembaga === 'MTA' ? '604 Hal' : '100 Hal';
+        const tkJuzV = activeLembaga === 'MTA' ? '30.00 Juz' : '5.00 Juz';
+        html += `<div style="grid-column:2/-1;text-align:center;padding:10px 0">
+          <span style="background:#fff3cd;color:#856404;padding:6px 14px;border-radius:8px;font-size:12px;font-weight:700">
+            ${ujianLabel}
+          </span>
+          <div style="margin-top:6px;display:flex;gap:16px;justify-content:center">
+            <div class="target-box"><div class="target-label">Target Kelas</div><div class="target-val">${tkVal}</div><div class="target-sub">${tkJuzV}</div></div>
+            <div class="target-box sekolah"><div class="target-label">Target Sekolah</div><div class="target-val">${tkVal}</div><div class="target-sub">${tkJuzV}</div></div>
+          </div>
+        </div>`;
+      } else {
+        html += `
+        <div class="target-box">
+          <div class="target-label">Target Kelas</div>
+          <div class="target-val">${fmtHal(r.tkHal)} Hal</div>
+          <div class="target-sub">${fmtJuz(r.tkJuz)} Juz</div>
+        </div>
+        <div class="target-box sekolah">
+          <div class="target-label">Target Sekolah</div>
+          <div class="target-val">${fmtHal(r.tsHal)} Hal</div>
+          <div class="target-sub">${fmtJuz(r.tsJuz)} Juz</div>
+        </div>`;
+      }
+
+      html += `<div class="materi-text">
+        <strong>Materi Baru:</strong> ${r.materi}<br>
+        <strong>Ujian:</strong> ${r.ujian}
+        <button class="admin-edit-btn" onclick="openEditModal('${activeLembaga}','${r.kelas}','${r.periode}',${r.tkHal},${r.tkJuz},${r.tsHal},${r.tsJuz})">
+          <i class="fas fa-pencil-alt"></i> Edit
+        </button>
+      </div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+  container.innerHTML = html;
+}
+
+// ══════════════════════════════════════════════════════
+// TABLE RENDER
+// ══════════════════════════════════════════════════════
+function renderTable() {
+  const data  = getFiltered();
+  const tbody = document.getElementById('tableBody');
+  const cfg   = LEMBAGA_CONFIG[activeLembaga];
+  if (!data.length) { tbody.innerHTML = '<tr><td colspan="10" class="state-msg">Tidak ada data</td></tr>'; return; }
+
+  let html = '';
+  data.forEach(r => {
+    const pCls   = isPTS(r.periode) ? 'pill-pts' : 'pill-pas';
+    const isUjian = r.materi === 'UJIAN AKHIR';
+    const color  = getColorForKelas(r.kelas);
+    // dot color from gradient start
+    const dotMap = { c1:'#e74c3c',c2:'#e67e22',c3:'#d4ac0d',c4:'#27ae60',c5:'#2980b9',c6:'#8e44ad',
+                     c7:'#16a085',c8:'#2c3e50',c9:'#6c3483',c10:'#1abc9c',c11:'#3498db',c12:'#e74c3c' };
+    const dot = dotMap[color] || '#888';
+
+    html += `<tr>
+      <td class="td-kelas">
+        <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${dot};margin-right:5px"></span>
+        ${cfg.label} ${r.kelas}
+      </td>
+      <td><span class="pill ${pCls}">${r.periode}</span></td>
+      <td style="font-size:11px;color:var(--muted)">${r.bulan}</td>
+      <td style="font-size:11px">${r.harian}</td>
+      <td class="td-materi">${r.materi}</td>`;
+
+    if (isUjian) {
+      const ujianTbl = activeLembaga === 'MTA' ? '🎓 UJIAN AKHIR 30 Juz' : '🎓 UJIAN AKHIR';
+      html += `<td colspan="4" style="text-align:center;font-size:11px;color:#856404;background:#fef9c3;font-weight:700">${ujianTbl}</td>`;
+    } else {
+      html += `<td><span class="num-hal">${fmtHal(r.tkHal)}</span></td>
+               <td><span class="num-hal">${fmtJuz(r.tkJuz)}</span></td>
+               <td><span class="num-hal sekolah">${fmtHal(r.tsHal)}</span></td>
+               <td><span class="num-hal sekolah">${fmtJuz(r.tsJuz)}</span></td>`;
+    }
+    html += `<td class="td-ujian">${r.ujian}</td>
+      <td><button class="admin-edit-btn" onclick="openEditModal('${activeLembaga}','${r.kelas}','${r.periode}',${r.tkHal},${r.tkJuz},${r.tsHal},${r.tsJuz})"><i class="fas fa-pencil-alt"></i></button></td>
+    </tr>`;
+  });
+  tbody.innerHTML = html;
+}
+
+// ══════════════════════════════════════════════════════
+// CONTROLS
+// ══════════════════════════════════════════════════════
+function setLembaga(l, btn) {
+  activeLembaga = l;
+  activeKelas   = 'all';
+  document.querySelectorAll('.lembaga-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  buildKelasTabs();
+  refresh();
+}
+
+function setKelas(k, btn) {
+  activeKelas = k;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  refresh();
+}
+
+function setView(v) {
+  activeView = v;
+  document.getElementById('btnGrid').classList.toggle('active', v==='grid');
+  document.getElementById('btnTable').classList.toggle('active', v==='table');
+  document.getElementById('viewGrid').style.display  = v==='grid'  ? '' : 'none';
+  document.getElementById('viewTable').style.display = v==='table' ? '' : 'none';
+  refresh();
+}
+
+function refresh() {
+  updateStats();
+  if (activeView === 'grid') renderGrid();
+  else                       renderTable();
+  // Re-show admin buttons after re-render
+  if (document.body.classList.contains('gs-is-admin')) {
+    setTimeout(() => document.querySelectorAll('.admin-edit-btn').forEach(el => el.style.display = 'inline-flex'), 50);
+  }
+}
+
+// ══════════════════════════════════════════════════════
+// ADMIN EDIT FUNCTIONS
+// ══════════════════════════════════════════════════════
+let editCtx = {}; // context data yang sedang diedit
+let _sbClient = null; // internal cache, hindari konflik nama 'supabase'
+
+// Init supabase client — tunggu sampai siap
+async function getSupabase() {
+  if (_sbClient) return _sbClient;
+  // Coba beberapa cara
+  const tryGet = () => {
+    if (window.supabaseClient?.getClient?.()) return window.supabaseClient.getClient();
+    if (window.supabaseClient?.supabase) return window.supabaseClient.supabase;
+    if (window.supabaseClient?.from) return window.supabaseClient;
+    try {
+      const inst = SupabaseClient.getInstance();
+      if (inst?.getClient?.()) return inst.getClient();
+      if (inst?.supabase) return inst.supabase;
+    } catch(e) {}
+    return null;
+  };
+  _sbClient = tryGet();
+  if (_sbClient) return _sbClient;
+  // Tunggu sampai 3 detik
+  for (let i = 0; i < 15; i++) {
+    await new Promise(r => setTimeout(r, 200));
+    _sbClient = tryGet();
+    if (_sbClient) return _sbClient;
+  }
+  return null;
+}
+
+// Cek dan tampilkan tombol edit untuk admin
+function checkAdminAccess() {
+  const tryShow = () => {
+    let isAdmin = false;
+    if (document.body.classList.contains('gs-is-admin')) {
+      isAdmin = true;
+    } else {
+      const role = localStorage.getItem('userRole') || '';
+      if (['super_admin','admin','admin_lembaga'].includes(role)) isAdmin = true;
+    }
+    if (isAdmin) {
+      document.querySelectorAll('.admin-edit-btn').forEach(el => el.style.display = 'inline-flex');
+    }
+    return isAdmin;
+  };
+  // Coba beberapa kali untuk tunggu auth selesai
+  setTimeout(tryShow, 800);
+  setTimeout(tryShow, 2000);
+  setTimeout(tryShow, 4000);
+}
+
+// Buka modal edit
+function openEditModal(lembaga, kelas, periode, tkHal, tkJuz, tsHal, tsJuz) {
+  editCtx = { lembaga, kelas, periode };
+  // Cari data row untuk ambil teks range/materi
+  const row = (DATA[lembaga] || []).find(r => r.kelas === kelas && r.periode === periode);
+  const cfg = LEMBAGA_CONFIG[lembaga];
+  document.getElementById('modalTitle').textContent   = `Edit Kurikulum — ${cfg.label} ${kelas}`;
+  document.getElementById('modalSub').textContent     = `${lembaga} · ${periode}`;
+  document.getElementById('editTkHal').value          = tkHal ?? '';
+  document.getElementById('editTkJuz').value          = tkJuz ?? '';
+  document.getElementById('editTkRange').value        = row?.materi  ?? '';
+  document.getElementById('editTsHal').value          = tsHal ?? '';
+  document.getElementById('editTsJuz').value          = tsJuz ?? '';
+  document.getElementById('editTsRange').value        = row?.ujian   ?? '';
+  document.getElementById('modalStatus').className    = 'modal-status';
+  document.getElementById('modalStatus').textContent  = '';
+  document.getElementById('btnSave').disabled         = false;
+  document.getElementById('editModal').classList.add('open');
+}
+
+function closeEditModal() {
+  document.getElementById('editModal').classList.remove('open');
+  editCtx = {};
+}
+
+// Tampilkan status di modal
+function setModalStatus(msg, type) {
+  const el = document.getElementById('modalStatus');
+  el.textContent  = msg;
+  el.className    = `modal-status ${type}`;
+}
+
+// Normalize nama kelas ke format kurikulum_raport
+function normalizeKelasDB(kelas, lembaga) {
+  if (lembaga === 'MTA') return `MTA ${kelas}`;
+  return `Kelas ${kelas}`;
+}
+
+// Simpan ke kurikulum_raport + sync ke raport_data
+async function saveKurikulum() {
+  const btn   = document.getElementById('btnSave');
+  const { lembaga, kelas, periode } = editCtx;
+  const tkHal  = parseInt(document.getElementById('editTkHal').value)   || 0;
+  const tkJuz  = parseFloat(document.getElementById('editTkJuz').value) || 0;
+  const tkRange= document.getElementById('editTkRange').value.trim();
+  const tsHal  = parseInt(document.getElementById('editTsHal').value)   || 0;
+  const tsJuz  = parseFloat(document.getElementById('editTsJuz').value) || 0;
+  const tsRange= document.getElementById('editTsRange').value.trim();
+
+  if (!lembaga || !kelas || !periode) {
+    setModalStatus('Data tidak lengkap.', 'error'); return;
+  }
+
+  btn.disabled = true;
+  setModalStatus('Menyimpan ke database...', 'loading');
+
+  const sb       = await getSupabase();
+  if (!sb) {
+    setModalStatus('❌ Koneksi database tidak tersedia. Refresh halaman dan coba lagi.', 'error');
+    btn.disabled = false;
+    return;
+  }
+  const kelasDB  = normalizeKelasDB(kelas, lembaga);
+
+  try {
+    // ── 1. Update kurikulum_raport tipe Kelas ──
+    const { data: existK } = await sb.from('kurikulum_raport')
+      .select('id').eq('lembaga', lembaga).eq('kelas', kelasDB)
+      .eq('periode', periode).eq('tipe_target', 'Kelas').limit(1);
+
+    const payloadK = {
+      lembaga, kelas: kelasDB, periode, tipe_target: 'Kelas',
+      kurikulum_detail: {
+        juz: tkJuz, halaman: tkHal,
+        target: tkJuz, range: tkRange, detail_per_juz: tkRange
+      }
+    };
+    if (existK?.[0]?.id) {
+      const { error } = await sb.from('kurikulum_raport').update(payloadK).eq('id', existK[0].id);
+      if (error) throw error;
+    } else {
+      const { error } = await sb.from('kurikulum_raport').insert([payloadK]);
+      if (error) throw error;
+    }
+
+    // ── 2. Update kurikulum_raport tipe Sekolah ──
+    const { data: existS } = await sb.from('kurikulum_raport')
+      .select('id').eq('lembaga', lembaga).eq('kelas', kelasDB)
+      .eq('periode', periode).eq('tipe_target', 'Sekolah').limit(1);
+
+    const payloadS = {
+      lembaga, kelas: kelasDB, periode, tipe_target: 'Sekolah',
+      kurikulum_detail: {
+        juz: tsJuz, halaman: tsHal,
+        target: tsJuz, range: tsRange, detail_per_juz: tsRange
+      }
+    };
+    if (existS?.[0]?.id) {
+      const { error } = await sb.from('kurikulum_raport').update(payloadS).eq('id', existS[0].id);
+      if (error) throw error;
+    } else {
+      const { error } = await sb.from('kurikulum_raport').insert([payloadS]);
+      if (error) throw error;
+    }
+
+    setModalStatus('Sync ke raport siswa...', 'loading');
+
+    // ── 3. Sync ke raport_data ──
+    const syncCount = await syncToRaport(lembaga, kelasDB, periode, tkHal, tsHal);
+
+    // ── 4. Update data lokal (tampilan langsung) ──
+    const row = (DATA[lembaga] || []).find(r => r.kelas === kelas && r.periode === periode);
+    if (row) {
+      row.tkHal  = tkHal;  row.tkJuz  = tkJuz;
+      row.tsHal  = tsHal;  row.tsJuz  = tsJuz;
+      if (tkRange) row.materi = tkRange;
+      if (tsRange) row.ujian  = tsRange;
+    }
+
+    setModalStatus(`✅ Tersimpan! ${syncCount} raport siswa diperbarui.`, 'success');
+    btn.disabled = false;
+
+    // Refresh tampilan
+    setTimeout(() => { refresh(); checkAdminAccess(); }, 300);
+
+  } catch (err) {
+    console.error('Save error:', err);
+    setModalStatus('❌ Gagal: ' + (err.message || err), 'error');
+    btn.disabled = false;
+  }
+}
+
+// Sync target ke raport_data
+async function syncToRaport(lembaga, kelasDB, periode, tkHal, tsHal) {
+  const sb = await getSupabase();
+  if (!sb) return 0;
+  let updated = 0;
+
+  try {
+    // Ambil semua siswa lembaga ini
+    const { data: allStudents, error: sErr } = await sb
+      .from('students')
+      .select('id, kelas')
+      .eq('lembaga', lembaga);
+
+    if (sErr || !allStudents?.length) return 0;
+
+    // Normalisasi: "Kelas 7" → "7", "MTA 1" → "1"
+    const kelasNum = kelasDB.replace(/^(Kelas|MTA)\s+/i, '').trim();
+
+    // Match siswa yang kelasnya dimulai dengan angka kelas tsb
+    // "7A", "7B", "7" → semua match kelasNum "7"
+    // "1A", "1B", "1" → semua match kelasNum "1"
+    const matchedIds = allStudents
+      .filter(s => {
+        const kStr = String(s.kelas || '').trim();
+        // Ambil angka awal dari kelas siswa
+        const m = kStr.match(/^(\d+)/);
+        if (m) return m[1] === kelasNum;
+        // Untuk MTA: "MTA 1" → "1"
+        const mta = kStr.match(/^MTA\s*(\d+)/i);
+        if (mta) return mta[1] === kelasNum;
+        return false;
+      })
+      .map(s => s.id);
+
+    if (!matchedIds.length) {
+      console.warn(`⚠️ Tidak ada siswa ditemukan untuk ${lembaga} kelas ${kelasNum}`);
+      return 0;
+    }
+
+    console.log(`🔄 Sync ${lembaga} kelas ${kelasNum} periode ${periode}: ${matchedIds.length} siswa`);
+
+    // Update raport_data — batch per siswa
+    // periode contoh: "PTS 1", "PAS 2"
+    for (const sid of matchedIds) {
+      const { error, count } = await sb
+        .from('raport_data')
+        .update({
+          target_pts:             tkHal,
+          target_sekolah_pts:     tsHal,
+          updated_at:             new Date().toISOString()
+        })
+        .eq('student_id', sid)
+        .eq('exam_type', periode);
+
+      if (!error) updated++;
+      else console.warn(`  ⚠️ student ${sid}:`, error.message);
+    }
+
+    console.log(`✅ Sync selesai: ${updated}/${matchedIds.length} raport diperbarui`);
+
+    // Recalculate keterangan
+    await recalcKeterangan(lembaga, matchedIds, periode);
+
+  } catch (e) {
+    console.warn('Sync error:', e.message);
+  }
+  return updated;
+}
+
+// Recalculate keterangan setelah update target
+async function recalcKeterangan(lembaga, studentIds, periode) {
+  const sb = await getSupabase();
+  if (!sb) return;
+  try {
+    const { data: rows } = await sb.from('raport_data')
+      .select('id, capaian_target_pts, target_pts, capaian_target_sekolah_pts, target_sekolah_pts')
+      .in('student_id', studentIds)
+      .eq('exam_type', periode);
+
+    for (const row of (rows || [])) {
+      const kPts = calcKet(row.capaian_target_pts, row.target_pts);
+      const kSek = calcKet(row.capaian_target_sekolah_pts, row.target_sekolah_pts);
+      await sb.from('raport_data').update({
+        keterangan_pts: kPts,
+        keterangan_sekolah_pts: kSek
+      }).eq('id', row.id);
+    }
+  } catch(e) { console.warn('Recalc warn:', e.message); }
+}
+
+function calcKet(capaian, target) {
+  const cap = parseFloat(capaian) || 0;
+  const tgt = parseFloat(target);
+  if (isNaN(tgt)) return 'Tidak Tercapai';
+  // Target = 0 → tidak ada target kelas, tampilkan '-'
+  if (tgt === 0) return '-';
+  if (cap > tgt)  return 'Terlampaui';
+  if (cap >= tgt) return 'Tercapai';
+  return 'Tidak Tercapai';
+}
+
+// Tutup modal jika klik overlay
+document.addEventListener('click', e => {
+  if (e.target === document.getElementById('editModal')) closeEditModal();
+});
+
+// ══════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════
+
+// Load override dari kurikulum_raport dan patch DATA
+async function loadDBOverrides() {
+  const sb = await getSupabase();
+  if (!sb) { console.warn('⚠️ DB tidak tersedia, tampilkan data default'); return 0; }
+
+  try {
+    const { data, error } = await sb
+      .from('kurikulum_raport')
+      .select('lembaga, kelas, periode, tipe_target, kurikulum_detail');
+
+    if (error) { console.warn('⚠️ Gagal load kurikulum_raport:', error.message); return 0; }
+    if (!data || data.length === 0) { console.warn('⚠️ kurikulum_raport kosong'); return 0; }
+
+    console.log(`📚 kurikulum_raport loaded: ${data.length} records`);
+
+    let patched = 0;
+    let notFound = 0;
+
+    const normKelas  = (k) => String(k || '').replace(/^(Kelas|MTA)\s+/i, '').trim();
+    const normPeriode = (p) => String(p || '').replace(/^Target\s+/i, '').trim();
+
+    data.forEach(row => {
+      const lembaga  = row.lembaga;
+      if (!DATA[lembaga]) return;
+
+      const kelasStr = normKelas(row.kelas);
+      const periode  = normPeriode(row.periode);
+      const det      = row.kurikulum_detail || {};
+      const hal      = parseInt(det.halaman) || 0;
+      const range    = det.range || det.detail_per_juz || '';
+
+      const target = DATA[lembaga].find(r => r.kelas === kelasStr && r.periode === periode);
+      if (!target) { notFound++; return; }
+
+      // Override halaman dan range — izinkan nilai 0 (null/undefined di det berarti tidak ada data)
+      if (row.tipe_target === 'Kelas') {
+        if (det.halaman !== undefined && det.halaman !== null) { target.tkHal = hal; patched++; }
+        if (range)   target.materi = range;
+      } else if (row.tipe_target === 'Sekolah') {
+        if (det.halaman !== undefined && det.halaman !== null) { target.tsHal = hal; patched++; }
+        if (range)   target.ujian = range;
+      }
+    });
+
+    console.log(`✅ Patch selesai: ${patched} diperbarui, ${notFound} tidak cocok`);
+
+    // Spot check — tampilkan nilai SDITA kelas 1 PAS 2 setelah patch
+    const spot = (DATA['SDITA']||[]).find(r => r.kelas==='1' && r.periode==='PAS 2');
+    if (spot) console.log(`🔍 SDITA Kelas 1 PAS 2 setelah patch: tkHal=${spot.tkHal}, tsHal=${spot.tsHal}`);
+
+    return patched;
+  } catch(e) {
+    console.warn('⚠️ loadDBOverrides error:', e);
+    return 0;
+  }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  buildKelasTabs();
+  refresh(); // tampilkan data default dulu (cepat)
+
+  // Load DB override dengan retry sampai berhasil
+  let attempts = 0;
+  const tryLoad = async () => {
+    attempts++;
+    console.log(`⏳ loadDBOverrides attempt ${attempts}...`);
+    const sb = await getSupabase();
+    if (!sb) {
+      if (attempts < 15) setTimeout(tryLoad, 400);
+      else console.warn('⚠️ Gagal dapat koneksi DB setelah 15x');
+      return;
+    }
+    const patched = await loadDBOverrides();
+    console.log(`✅ loadDBOverrides selesai, patched=${patched}, refresh...`);
+    refresh();
+    setTimeout(checkAdminAccess, 200);
+  };
+  setTimeout(tryLoad, 500);
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="SupabaseClient.js"></script>
+<script src="AuthManager.js"></script>
+<script src="global-sidebar.js"></script>
+</body>
+</html>

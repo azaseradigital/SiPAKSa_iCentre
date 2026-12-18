@@ -1,0 +1,15 @@
+const qoriList = [
+    { id: 1, name: 'Mishari Rashid', country: 'Saudi Arabia' },
+    { id: 2, name: 'Abdul Rahman As-Sudais', country: 'Saudi Arabia' },
+    { id: 3, name: 'Saud Al-Shuraim', country: 'Saudi Arabia' },
+    { id: 4, name: 'Ahmad Al Ajmi', country: 'Kuwait' },
+    { id: 5, name: 'Maher Al Muaiqly', country: 'Saudi Arabia' },
+    { id: 6, name: 'Muhammad Ayyub', country: 'Saudi Arabia' },
+    { id: 7, name: 'Hani Ar-Rifai', country: 'Saudi Arabia' },
+    { id: 8, name: 'Ali Abdur-Rahman Al-Huthaify', country: 'Saudi Arabia' },
+    { id: 9, name: 'Abu Bakr Al-Shatri', country: 'Saudi Arabia' },
+    { id: 10, name: 'Sa`ad Al-Ghamidi', country: 'Saudi Arabia' }
+    { id: 11, name: 'Abdul Basit Abdus Samad', country: 'Egypt' },
+    { id: 12, name: 'Abdullah Basfar', country: 'Saudi Arabia' },
+      
+      ];

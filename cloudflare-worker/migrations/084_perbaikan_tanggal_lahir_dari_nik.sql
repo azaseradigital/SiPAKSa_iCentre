@@ -1,0 +1,252 @@
+-- 084: Selaraskan tanggal lahir & tempat lahir santri dengan NIK.
+--
+-- Latar belakang: data ortu memakai tanggal lahir di KTP/NIK, sedangkan
+-- sebagian baris D1 menyimpan tanggal yang meleset (salah hari/bulan) atau
+-- menempelkan tanggal ke kolom tempatLahir. Akibatnya login wali (ID Santri
+-- + TTL) dan dokumen keterangan diri tidak cocok dengan data ortu.
+--
+-- Perbaikan hanya menyentuh baris yang polanya terkonfirmasi:
+--   - tanggalLahir kosong diisi dari NIK;
+--   - tanggalLahir = tanggal NIK - 1 hari atau + 1 bulan dikoreksi ke NIK;
+--   - tanggal yang tertanam di ujung tempatLahir dibuang.
+-- Konflik lain (NIK/tanggal tidak berpola) TIDAK diubah otomatis.
+-- Idempoten: syarat WHERE memeriksa nilai lama sehingga aman dijalankan ulang.
+
+-- tanggal kosong → isi dari NIK
+-- tanggal = NIK - 1 hari → koreksi ke NIK
+-- tanggal = NIK + 1 bulan → koreksi ke NIK
+-- tanggal salah + tertanam di tempatLahir → koreksi
+-- tanggal sudah benar, bersihkan tanggal di tempatLahir
+
+UPDATE students SET tanggalLahir = '2015-12-01', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '-OrDnGZmyR6mLrKYj5O_' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2016-02-24', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '-OrDnGZmyR6mLrKYj5Oa' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2013-10-05', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '-Oxoghnv1H7cpf7gkzGE' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2016-04-29', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '-OxvM4MZIU1Uk8ib-68k' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2019-05-18', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '1901031805190002' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2015-10-17', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '6mYCnaCK1z2iJPGvWb8J' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2016-02-17', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '9cKS2dVhq83UC8TH5d7n' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2017-09-01', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'Bccl5b6HzeK7qL5szUFf' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2017-05-31', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'EmXlVEXkOMxpi0fdQmDj' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2020-03-15', tempatLahir = 'PANGKALPINANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'UWLYKnBVIQNOdhyFndfi' AND COALESCE(tanggalLahir, '') = '' AND COALESCE(tempatLahir, '') = 'PANGKALPINANG, 15 Mar 2020';
+UPDATE students SET tanggalLahir = '2014-01-28', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'fx2VSEaY7bNaIrRFufcv' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2018-01-03', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'jtCIM8d7ntPwNQwdBSdi' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2017-08-18', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'yUMyAApVbYKInvLpDi7l' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-07-26', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '0878a457-efe1-49e1-81e4-4fab8433da8d' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-06-23', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '134f86f2-2cb4-4d44-804c-d40ec6095ede' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2020-09-10', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '1354fa88-0e67-4cfe-bddf-f5f6aa490f72' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-11-01', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '151a7833-3676-4634-ba3b-583bebc80019' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2020-11-22', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '24ee9f94-56b9-4151-8ca6-6a6bab59ea51' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2020-12-16', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '33e8d1c2-8561-4a76-ae30-765396497591' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-01-15', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '41cbe7cc-30dc-4d5d-96d6-53ec1fc8e224' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2020-03-10', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '4393668b-39ed-454d-83f8-0cbe0ce4add5' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-11-09', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '5a27f015-c7ce-4ce8-a1cf-813bf46a616e' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-08-06', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '5e4190b9-db80-453b-a55c-8dd9419f1304' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2020-11-04', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '60374adb-6a45-401e-bfee-2a9fddb106f8' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-03-19', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '69a58480-70c4-4784-b697-1f9c9e74e22c' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-09-25', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '6c87113f-a683-439b-91d0-e508a8bb34b6' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2020-10-24', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '6d753337-ad90-4889-a2b7-685c285736aa' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-07-24', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '7b8b870a-2d6a-4c58-b828-5038d03cf4be' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2022-10-17', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '7c2e3e4e-99cb-42a2-83b7-f530bedbdcb3' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2020-10-11', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '7f558a0a-82e3-4ddb-992c-0b083810b8d5' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2020-12-15', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '816b9e2e-e24a-47c3-9d2f-a6069700ca51' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-07-17', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '8a815648-e335-45d1-ae4a-e31e5b55b139' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2020-10-31', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '8ac16a23-e2e0-4162-a7a1-ff2f792d8dfd' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2017-10-08', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '8b935e32-017f-47ba-8f55-1c09834d8424' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2012-02-17', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '8d7e01d7-e64d-4736-b951-d7052ce38895' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2020-12-15', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '9374dfba-47e0-46f4-92b8-c968fa46a151' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-10-12', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '95e537bf-096b-479f-b6da-23667d2ea31b' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2020-12-06', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '98dfae4c-661e-4ba2-89b7-82718d32fa7d' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2020-10-19', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '9ba78581-a33c-44aa-9c4b-8a97968bdfe3' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-04-30', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '9d7fe420-7a26-4397-97ee-7f47ac30760f' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-09-29', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '9f575406-42a3-490c-95e5-f3568c197ab0' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2022-01-13', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'a0dbd670-7759-49a0-aa7e-ca5427e50e80' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-05-01', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'a2ce8fd5-4653-45dc-a2b6-f8a0d8fca0ad' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2022-05-22', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'a4a021c3-fed2-440f-9f99-28095d5fad4c' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-09-13', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'a4c77e30-610a-47d9-8e4d-267aa8f0283d' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-01-19', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'a78ba333-c56b-4494-8856-0ea41410ba05' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2022-03-22', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'aa210331-0e11-450b-8281-736749895446' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-05-07', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'aaf52eaa-fb44-46c2-a0fb-d1cdce9b761a' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2022-12-07', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'ab6d2a98-415e-4d76-94c0-2b8c9ab57cc0' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-11-17', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'ad8b4075-7175-4cd8-9f37-3f07b5f38a97' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2022-07-03', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'b2062a64-5309-46c7-9f24-bb1135f83427' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-09-24', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'b2824dd6-507e-40f2-bcfb-30c84f148268' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-08-12', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'b84228c5-ccd2-4785-a40f-9e5b9f3f58ab' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2011-12-29', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'bf4f168d-f924-4362-bf20-09d65f504321' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2020-10-30', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'c047b2e9-35bd-4bdb-9e15-250057d37494' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2020-07-06', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'c73bbb7d-bc7b-44ba-a60b-26c3dad78e9d' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2022-03-28', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'c7694128-5225-4100-a633-5349e894c734' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-05-22', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'c7bb0f32-f461-42a6-b9d3-7bf041ebf823' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-09-25', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'c9332c1a-b2b2-488f-bd66-7e01d4212fa5' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-05-17', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'cc7e1898-1383-436c-be78-4375922482e2' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2020-08-13', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'cee450ac-7bb4-4a81-a5d4-d764ace12065' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-12-01', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'd471ffbb-9b1d-4474-9a6d-dfdc661817cb' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-05-28', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'd53d4869-c473-49c1-98fc-56b4f2af69f8' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2020-09-16', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'e2173c7e-0431-494a-ad56-02c2303e5708' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2022-06-09', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'e333fd59-a1e6-4817-be8c-1b9d04ab4480' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2020-05-02', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'e39380c9-a9b0-4c78-9bdd-ba33c8cee9a3' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2022-11-01', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'ee396f59-d936-4844-b4b7-26b000c8ef2b' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2020-09-23', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'f3236720-1317-40b0-ba42-399c16d704d5' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2020-10-08', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'f6c039b6-629e-419c-8eeb-0cf20ffd66d1' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-12-30', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'fe080cfe-d8ec-458f-8914-da9a8db6e1f4' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2019-09-02', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '09224415-1f5a-4ef3-9a20-0f9adad53060' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2015-09-25', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '09548029-6ac1-4c6c-8bfa-3c4d04563f44' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2015-03-08', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '6c758012-a91b-40e1-9901-33f62ab4ed75' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2022-12-13', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '01184048-8a46-4db2-8332-232b75aa57ad' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2022-02-22', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '562b98ff-abb8-4ecb-8394-5efde0427fe4' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2022-01-28', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '5baa3234-87e5-4312-8fc9-37a05c1c790d' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-09-14', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '71b793d6-b031-4d1b-b0b2-f2a62368c5c7' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-10-18', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '8798a101-c671-4be9-bf00-18442f91479a' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-05-09', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '87a6cd58-f9e8-490d-86bb-9afe654713f0' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2023-07-31', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'b26469e4-40c6-48a8-a5c1-a338b4c58e6d' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2023-07-14', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'b49b7363-739c-458d-bf95-4f1c277d156d' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2023-01-03', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'bd4481ce-d0d9-4862-879a-4a0530dfc66e' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2022-07-20', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'd246349b-a005-4a6f-89ec-87ff662a58fb' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-09-24', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'd8d3e59d-1f28-42f5-bb0e-cbc5c5fb07e8' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2022-06-20', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'e46c4e72-da09-4470-b110-3ed392ea3587' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2022-10-29', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'ef127e73-fce7-4a75-bc42-4e5480c7bffb' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-09-10', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '17e309e1-7185-4608-b71d-9161766a89c7' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2014-08-17', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '17e7f8c9-6c11-4273-84b5-2ac21ba12e20' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2023-05-22', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '32a6723b-5c89-4b1c-9fc6-b90927e569ea' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2014-07-15', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '33ba1b4e-48c8-46b9-94e5-da75f23cc74d' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2012-06-06', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '42830070-5b8e-49b5-a5dd-0923d1895e4a' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2022-01-28', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '45be62d6-df17-495b-82bc-1b3eff9be14f' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2023-05-29', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '502c747c-b183-4b72-87f2-20e6878f492f' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2022-07-18', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '59dc7b69-33e6-4f85-8571-5dd1edbd51a6' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2011-03-27', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '6754a462-40c9-47eb-bbbb-b71dac76af60' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-09-01', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '8df694b6-cecc-4161-89bf-f219fbf6bcdd' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-02-09', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '91e92924-607d-47d3-8974-1ab4df8c5f2a' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2022-07-06', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '96cd2def-8ce9-475d-bbfd-dbd74b3e7209' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2012-08-18', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '9e74ac48-471d-4aa4-bcd0-615c7c6d229e' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2022-01-09', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'a813beed-fcb0-463c-9cd0-72bb791cf196' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2020-03-04', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'aeb388e9-a643-41f7-88f5-342ec0e38f5b' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2011-12-20', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'b77576b6-0d8e-445f-800a-f8712760d215' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-10-06', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'c8d3ebdd-c4c2-4a31-ac60-eefb768bcf35' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2022-03-25', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'e44d7477-4b17-421b-ae9b-af22ed82aa40' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2022-12-29', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'eba4c8d3-2462-4ed5-8efd-77107d4a9046' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2021-08-27', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'f15f5e8a-0e2e-4214-a489-3cc06ea2b8c5' AND COALESCE(tanggalLahir, '') = '';
+UPDATE students SET tanggalLahir = '2023-02-17', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '3384bda1-1637-450a-b46b-3829c200c9d6' AND COALESCE(tanggalLahir, '') = '';
+
+UPDATE students SET tanggalLahir = '2011-04-06', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '-OvnDqNvgTseIfOnBigo' AND COALESCE(tanggalLahir, '') = '2011-04-05';
+UPDATE students SET tanggalLahir = '2010-10-05', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '-OvnDqNvgTseIfOnBigz' AND COALESCE(tanggalLahir, '') = '2010-10-04';
+UPDATE students SET tanggalLahir = '2011-02-14', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '-OvnDqNvgTseIfOnBih-' AND COALESCE(tanggalLahir, '') = '2011-02-13';
+UPDATE students SET tanggalLahir = '2011-01-06', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '-Ox_diScZCjn5jslVofk' AND COALESCE(tanggalLahir, '') = '2011-01-05';
+UPDATE students SET tanggalLahir = '2020-05-18', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '-Oyakf2kFXZbKJhN4kUB' AND COALESCE(tanggalLahir, '') = '2020-05-17';
+UPDATE students SET tanggalLahir = '2013-10-08', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '-OyazbZ33s_nadGLdcnI' AND COALESCE(tanggalLahir, '') = '2013-10-07';
+UPDATE students SET tanggalLahir = '2013-11-02', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '0QnzSBmVA1Tu9rZ4DMTD' AND COALESCE(tanggalLahir, '') = '2013-11-01';
+UPDATE students SET tanggalLahir = '2020-08-26', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '0Z4fpevUKFzMxF0KWIuj' AND COALESCE(tanggalLahir, '') = '2020-08-25';
+UPDATE students SET tanggalLahir = '2014-01-01', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '2YYcdwtAKmjQnhWbvOMF' AND COALESCE(tanggalLahir, '') = '2013-12-31';
+UPDATE students SET tanggalLahir = '2014-07-14', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '3KrJA6lYUYgAqe1rAyb6' AND COALESCE(tanggalLahir, '') = '2014-07-13';
+UPDATE students SET tanggalLahir = '2018-11-27', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '3wYzZGmTzWYvx7wNvgV0' AND COALESCE(tanggalLahir, '') = '2018-11-26';
+UPDATE students SET tanggalLahir = '2019-08-13', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '4zTkmOgmLVAQEdVtV2MZ' AND COALESCE(tanggalLahir, '') = '2019-08-12';
+UPDATE students SET tanggalLahir = '2014-08-08', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '5rP0gSJqlIqnkV2hAISs' AND COALESCE(tanggalLahir, '') = '2014-08-07';
+UPDATE students SET tanggalLahir = '2019-11-07', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '5wOUovmaf2hYDjvZAB5d' AND COALESCE(tanggalLahir, '') = '2019-11-06';
+UPDATE students SET tanggalLahir = '2014-01-29', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '64QvaDcwNw1hWTpWjwdD' AND COALESCE(tanggalLahir, '') = '2014-01-28';
+UPDATE students SET tanggalLahir = '2019-11-02', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '7IXR9FmKE6dvmL8mRIee' AND COALESCE(tanggalLahir, '') = '2019-11-01';
+UPDATE students SET tanggalLahir = '2014-03-25', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '84bENtyCklL3T0l30sne' AND COALESCE(tanggalLahir, '') = '2014-03-24';
+UPDATE students SET tanggalLahir = '2019-04-01', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '8RelNAgxqt3bdmpla3a2' AND COALESCE(tanggalLahir, '') = '2019-03-31';
+UPDATE students SET tanggalLahir = '2019-10-28', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '9GbtPOQZwkkJo8R8z0Zz' AND COALESCE(tanggalLahir, '') = '2019-10-27';
+UPDATE students SET tanggalLahir = '2020-05-15', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '9ddquuoBqJVMHlRG6UL9' AND COALESCE(tanggalLahir, '') = '2020-05-14';
+UPDATE students SET tanggalLahir = '2013-11-10', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'A4wEZtObnKU2DOWuUJPC' AND COALESCE(tanggalLahir, '') = '2013-11-09';
+UPDATE students SET tanggalLahir = '2020-06-15', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'BUrnG2JE69JaxmyGeMGY' AND COALESCE(tanggalLahir, '') = '2020-06-14';
+UPDATE students SET tanggalLahir = '2013-11-13', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'BhXu5KvUP1MDGgzCGboX' AND COALESCE(tanggalLahir, '') = '2013-11-12';
+UPDATE students SET tanggalLahir = '2019-11-07', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'DJtUvW8RHwuX7M9UjbZz' AND COALESCE(tanggalLahir, '') = '2019-11-06';
+UPDATE students SET tanggalLahir = '2020-05-06', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'EDn0rOyQVNVnRKqvQDcd' AND COALESCE(tanggalLahir, '') = '2020-05-05';
+UPDATE students SET tanggalLahir = '2014-06-23', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'GdgSkWKCzg9SW0b7aHhu' AND COALESCE(tanggalLahir, '') = '2014-06-22';
+UPDATE students SET tanggalLahir = '2019-08-12', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'GfEyUmMBNoaiUHpJfyWy' AND COALESCE(tanggalLahir, '') = '2019-08-11';
+UPDATE students SET tanggalLahir = '2014-03-25', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'HYybkxnmJYXQzOHuFvM9' AND COALESCE(tanggalLahir, '') = '2014-03-24';
+UPDATE students SET tanggalLahir = '2020-04-29', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'J3OrVWigzXs8QO6mz9yu' AND COALESCE(tanggalLahir, '') = '2020-04-28';
+UPDATE students SET tanggalLahir = '2020-06-29', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'LRWOzoburTZQY4jMLsKv' AND COALESCE(tanggalLahir, '') = '2020-06-28';
+UPDATE students SET tanggalLahir = '2014-04-08', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'LZQK5AkroJ5Zap78Nfoj' AND COALESCE(tanggalLahir, '') = '2014-04-07';
+UPDATE students SET tanggalLahir = '2019-12-29', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'Lt9p5KUegoAOKBbyo5pq' AND COALESCE(tanggalLahir, '') = '2019-12-28';
+UPDATE students SET tanggalLahir = '2014-01-28', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'M5RWCHl9aEsFD2cvu2Vd' AND COALESCE(tanggalLahir, '') = '2014-01-27';
+UPDATE students SET tanggalLahir = '2019-08-15', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'Mp8SSrU1ol8ZN1YWfL4A' AND COALESCE(tanggalLahir, '') = '2019-08-14';
+UPDATE students SET tanggalLahir = '2019-11-21', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'NcGu8feqL1atHn85rCGu' AND COALESCE(tanggalLahir, '') = '2019-11-20';
+UPDATE students SET tanggalLahir = '2014-04-10', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'OWdzgNw2GIxrT9z4fP93' AND COALESCE(tanggalLahir, '') = '2014-04-09';
+UPDATE students SET tanggalLahir = '2020-01-19', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'P1bOfFQ6FGbfBthpE9kd' AND COALESCE(tanggalLahir, '') = '2020-01-18';
+UPDATE students SET tanggalLahir = '2019-07-11', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'PJsHgusbulPLMbaXkAg1' AND COALESCE(tanggalLahir, '') = '2019-07-10';
+UPDATE students SET tanggalLahir = '2013-08-13', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'QJNNppnieotQCrVVMqrV' AND COALESCE(tanggalLahir, '') = '2013-08-12';
+UPDATE students SET tanggalLahir = '2020-10-31', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'QPJTZ0daBjFKtC6tyKtA' AND COALESCE(tanggalLahir, '') = '2020-10-30';
+UPDATE students SET tanggalLahir = '2019-11-11', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'QPUPAYv5HUaIZMu8dLGo' AND COALESCE(tanggalLahir, '') = '2019-11-10';
+UPDATE students SET tanggalLahir = '2019-09-20', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'QZASwXPNPiePZPJHbIlG' AND COALESCE(tanggalLahir, '') = '2019-09-19';
+UPDATE students SET tanggalLahir = '2019-11-25', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'QoUA4KXLSkChS4uHLFU3' AND COALESCE(tanggalLahir, '') = '2019-11-24';
+UPDATE students SET tanggalLahir = '2020-01-26', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'ROl8deVMigAiLLClP7TZ' AND COALESCE(tanggalLahir, '') = '2020-01-25';
+UPDATE students SET tanggalLahir = '2019-09-21', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'S5lfNyF72JbRh2J61aY6' AND COALESCE(tanggalLahir, '') = '2019-09-20';
+UPDATE students SET tanggalLahir = '2013-10-17', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'VLsetx52NeCkzyS8Q1kz' AND COALESCE(tanggalLahir, '') = '2013-10-16';
+UPDATE students SET tanggalLahir = '2014-04-03', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'VYZ48ha4x8gENJtHUfvW' AND COALESCE(tanggalLahir, '') = '2014-04-02';
+UPDATE students SET tanggalLahir = '2019-07-04', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'W7cDzf5BMANXdz1AUyI4' AND COALESCE(tanggalLahir, '') = '2019-07-03';
+UPDATE students SET tanggalLahir = '2019-10-21', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'WwzJb7u9PicW5Ra8abaT' AND COALESCE(tanggalLahir, '') = '2019-10-20';
+UPDATE students SET tanggalLahir = '2018-11-28', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'X6MUFqHet2tU8oLjte7o' AND COALESCE(tanggalLahir, '') = '2018-11-27';
+UPDATE students SET tanggalLahir = '2014-06-05', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'X6dhOJdG3ksIiplGMCRl' AND COALESCE(tanggalLahir, '') = '2014-06-04';
+UPDATE students SET tanggalLahir = '2019-11-03', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'as0aPBG07qHp11c2xTXg' AND COALESCE(tanggalLahir, '') = '2019-11-02';
+UPDATE students SET tanggalLahir = '2020-05-20', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'ckdVAj2v3NHuk9mgQykL' AND COALESCE(tanggalLahir, '') = '2020-05-19';
+UPDATE students SET tanggalLahir = '2014-06-11', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'dgOpedL0hDUbcKNUtDEt' AND COALESCE(tanggalLahir, '') = '2014-06-10';
+UPDATE students SET tanggalLahir = '2019-09-12', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'es1iE7vLTKKqpPu9VLjj' AND COALESCE(tanggalLahir, '') = '2019-09-11';
+UPDATE students SET tanggalLahir = '2014-03-02', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'f0OAYcbXDbPNb6G21pe8' AND COALESCE(tanggalLahir, '') = '2014-03-01';
+UPDATE students SET tanggalLahir = '2020-06-30', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'fUKWX26Vm7KgZe4QzjAL' AND COALESCE(tanggalLahir, '') = '2020-06-29';
+UPDATE students SET tanggalLahir = '2019-11-01', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'fYTYgOqAgpPc9nhV4mQ2' AND COALESCE(tanggalLahir, '') = '2019-10-31';
+UPDATE students SET tanggalLahir = '2014-06-01', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'fxM3fTU7Z9m1eJqYrerx' AND COALESCE(tanggalLahir, '') = '2014-05-31';
+UPDATE students SET tanggalLahir = '2020-09-22', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'gmVmGVpmCaSyaYd1mTWn' AND COALESCE(tanggalLahir, '') = '2020-09-21';
+UPDATE students SET tanggalLahir = '2014-07-09', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'hF9gUVHuxkPSlaq3ST4F' AND COALESCE(tanggalLahir, '') = '2014-07-08';
+UPDATE students SET tanggalLahir = '2019-02-12', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'iCi3CYeZ8mCRQVq47x9X' AND COALESCE(tanggalLahir, '') = '2019-02-11';
+UPDATE students SET tanggalLahir = '2019-10-08', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'jmeADLXmzhYFxONSAzf9' AND COALESCE(tanggalLahir, '') = '2019-10-07';
+UPDATE students SET tanggalLahir = '2013-08-01', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'm4YMwvtCfLeKV7JBhpiu' AND COALESCE(tanggalLahir, '') = '2013-07-31';
+UPDATE students SET tanggalLahir = '2020-03-23', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'mqKBIVzAfBGOSARD1IwX' AND COALESCE(tanggalLahir, '') = '2020-03-22';
+UPDATE students SET tanggalLahir = '2010-11-16', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'mta_2324_03_0003' AND COALESCE(tanggalLahir, '') = '2010-11-15';
+UPDATE students SET tanggalLahir = '2011-09-22', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'mta_2425_03_0010' AND COALESCE(tanggalLahir, '') = '2011-09-21';
+UPDATE students SET tanggalLahir = '2013-12-08', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'nis_0131481020' AND COALESCE(tanggalLahir, '') = '2013-12-07';
+UPDATE students SET tanggalLahir = '2013-07-02', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'nis_0131778207' AND COALESCE(tanggalLahir, '') = '2013-07-01';
+UPDATE students SET tanggalLahir = '2013-12-26', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'nis_0138400924' AND COALESCE(tanggalLahir, '') = '2013-12-25';
+UPDATE students SET tanggalLahir = '2014-06-16', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'nis_0142197506' AND COALESCE(tanggalLahir, '') = '2014-06-15';
+UPDATE students SET tanggalLahir = '2014-01-04', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'nis_0148348947' AND COALESCE(tanggalLahir, '') = '2014-01-03';
+UPDATE students SET tanggalLahir = '2019-06-07', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'olg01obQGm9NS04CF2Sb' AND COALESCE(tanggalLahir, '') = '2019-06-06';
+UPDATE students SET tanggalLahir = '2019-05-10', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'qUl9QnMiat4vyMmxnBIG' AND COALESCE(tanggalLahir, '') = '2019-05-09';
+UPDATE students SET tanggalLahir = '2013-10-13', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'qySoDN0F6RaDGoifoC3c' AND COALESCE(tanggalLahir, '') = '2013-10-12';
+UPDATE students SET tanggalLahir = '2019-03-05', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'sq6ZEozgLN4Xi5gc6EZr' AND COALESCE(tanggalLahir, '') = '2019-03-04';
+UPDATE students SET tanggalLahir = '2019-11-22', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'vd991zn6tM0iaxDzqPdd' AND COALESCE(tanggalLahir, '') = '2019-11-21';
+UPDATE students SET tanggalLahir = '2019-08-10', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'zN63H84iky0s8RFET9LT' AND COALESCE(tanggalLahir, '') = '2019-08-09';
+UPDATE students SET tanggalLahir = '2020-05-01', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'zcuMAAVBQCuw8XAlBPGB' AND COALESCE(tanggalLahir, '') = '2020-04-30';
+UPDATE students SET tanggalLahir = '2020-01-08', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'zjMgQDZX1xPT3IgAbBLK' AND COALESCE(tanggalLahir, '') = '2020-01-07';
+UPDATE students SET tanggalLahir = '2019-08-29', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '3bb114d6-52ed-4553-93be-51e9d137adc7' AND COALESCE(tanggalLahir, '') = '2019-08-28';
+UPDATE students SET tanggalLahir = '2020-06-07', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'a7c44328-f193-4db8-96ca-2a636728cd47' AND COALESCE(tanggalLahir, '') = '2020-06-06';
+UPDATE students SET tanggalLahir = '2019-08-14', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'e2547ea9-9a08-4cdb-922b-eb41f6203d87' AND COALESCE(tanggalLahir, '') = '2019-08-13';
+UPDATE students SET tanggalLahir = '2011-01-22', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '190105220110001' AND COALESCE(tanggalLahir, '') = '2011-01-21';
+UPDATE students SET tanggalLahir = '2014-04-24', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '1905012307820002' AND COALESCE(tanggalLahir, '') = '2014-04-23';
+
+UPDATE students SET tanggalLahir = '2010-09-22', tempatLahir = 'JAKARTA', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'LjSRyEvDbQkI7QFADdyM' AND COALESCE(tanggalLahir, '') = '2010-10-22' AND COALESCE(tempatLahir, '') = 'JAKARTA, 22 Sep 2010';
+UPDATE students SET tanggalLahir = '2011-06-17', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '-OvnDqNvgTseIfOnBigm' AND COALESCE(tanggalLahir, '') = '2011-07-17';
+UPDATE students SET tanggalLahir = '2012-08-10', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'nis_0126294788' AND COALESCE(tanggalLahir, '') = '2012-09-10';
+UPDATE students SET tanggalLahir = '2016-06-27', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'nis_3161781853' AND COALESCE(tanggalLahir, '') = '2016-07-27';
+UPDATE students SET tanggalLahir = '2012-10-20', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'uDXEhZ6msqwjxwgKMFaw' AND COALESCE(tanggalLahir, '') = '2012-11-20';
+
+UPDATE students SET tanggalLahir = '2020-05-05', tempatLahir = 'PANGKAL PINANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'IYLKAHrES0vm9zWAnrA7' AND COALESCE(tanggalLahir, '') = '2020-05-20' AND COALESCE(tempatLahir, '') = 'PANGKAL PINANG , 05 May 2020';
+UPDATE students SET tanggalLahir = '2020-03-18', tempatLahir = 'PANGKALPINANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'VAmr94YxScUFZFYuFFBo' AND COALESCE(tanggalLahir, '') = '2026-05-08' AND COALESCE(tempatLahir, '') = 'PANGKALPINANG, 18 Mar 2020';
+UPDATE students SET tanggalLahir = '2020-03-12', tempatLahir = 'PANGKALPINANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'g8DsmAzHxxYSuFp3nL4Q' AND COALESCE(tanggalLahir, '') = '2026-02-03' AND COALESCE(tempatLahir, '') = 'PANGKALPINANG, 12 Mar 2020';
+UPDATE students SET tanggalLahir = '2020-05-27', tempatLahir = 'PANGKALPINANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'jn0rqH3gFt88rb0KGdp1' AND COALESCE(tanggalLahir, '') = '2026-04-09' AND COALESCE(tempatLahir, '') = 'PANGKALPINANG , 27 May 2020';
+
+UPDATE students SET tempatLahir = 'PURBALINGGA', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '-OvnDqNvgTseIfOnBign' AND COALESCE(tempatLahir, '') = 'PURBALINGGA, 14 Jul 2011';
+UPDATE students SET tempatLahir = 'DENIANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '-OvnDqNvgTseIfOnBigr' AND COALESCE(tempatLahir, '') = 'DENIANG, 07 May 2011';
+UPDATE students SET tempatLahir = 'PANGKALPINANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '1901026611190001' AND COALESCE(tempatLahir, '') = 'PANGKALPINANG, 26 Nov 2019';
+UPDATE students SET tempatLahir = 'PANGKALPINANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '1971051611190004' AND COALESCE(tempatLahir, '') = 'PANGKALPINANG, 16 Nov 2019';
+UPDATE students SET tempatLahir = 'PANGKALPINANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '1971062411190001' AND COALESCE(tempatLahir, '') = 'PANGKALPINANG, 24 Nov 2019';
+UPDATE students SET tempatLahir = 'PANGKAL PINANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '4nJzemWSqvfoXWharZ2e' AND COALESCE(tempatLahir, '') = 'PANGKAL PINANG, 01 Jun 2019';
+UPDATE students SET tempatLahir = 'PANGKALPINANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '9npl7x5jgOekN7tMre89' AND COALESCE(tempatLahir, '') = 'PANGKALPINANG, 26 Jun 2020';
+UPDATE students SET tempatLahir = 'PANGKALPINANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'AeKADRGRNQkNQqgJNaP6' AND COALESCE(tempatLahir, '') = 'PANGKALPINANG, 06 May 2020';
+UPDATE students SET tempatLahir = 'PANGKALPINANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'CAKmOU7xL7yNWDZ0sX4J' AND COALESCE(tempatLahir, '') = 'PANGKALPINANG, 14 Feb 2020';
+UPDATE students SET tempatLahir = 'PANGKALPINANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'KiCOCO08yXoDsSUX8QEo' AND COALESCE(tempatLahir, '') = 'PANGKALPINANG, 28 Apr 2020';
+UPDATE students SET tempatLahir = 'PANGKALPINANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'LqSmAays7CoFbMqWW2zB' AND COALESCE(tempatLahir, '') = 'PANGKALPINANG, 07 Feb 2020';
+UPDATE students SET tempatLahir = 'PANGKALPINANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'PD63TOKi2m8QTg6pLhY0' AND COALESCE(tempatLahir, '') = 'PANGKALPINANG, 05 Sep 2020';
+UPDATE students SET tempatLahir = 'PANGKAL PINANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'V9ZRJ8829sMdoyue0Dur' AND COALESCE(tempatLahir, '') = 'PANGKAL PINANG, 09 Sep 2019';
+UPDATE students SET tempatLahir = 'JAKARTA', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'Vy1MXDVwEnvL9ltmyuul' AND COALESCE(tempatLahir, '') = 'JAKARTA, 17 Apr 2020';
+UPDATE students SET tempatLahir = 'BANGKA TENGAH', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'YQeCVnmJF73b3HiWOVPI' AND COALESCE(tempatLahir, '') = 'BANGKA TENGAH, 24 Jul 2019';
+UPDATE students SET tempatLahir = 'PANGKALPINANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'amZvw1bvObHWyJdLH1Ed' AND COALESCE(tempatLahir, '') = 'PANGKALPINANG , 21 Jan 2019';
+UPDATE students SET tempatLahir = 'PANGKALPINANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'ealSRhDV4itXn0rPncsf' AND COALESCE(tempatLahir, '') = 'PANGKALPINANG, 27 May 2020';
+UPDATE students SET tempatLahir = 'PANGKALPINANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'kx2ecCAMRZ8ypB2YtBq1' AND COALESCE(tempatLahir, '') = 'PANGKALPINANG, 03 Jan 2020';
+UPDATE students SET tempatLahir = 'BANGKA', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'n0X0LXNcy7hHwqVTJV1R' AND COALESCE(tempatLahir, '') = 'BANGKA, 20 Jun 2020';
+UPDATE students SET tempatLahir = 'PANGKALPINANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'vWe425KC91IRAfVH3uUL' AND COALESCE(tempatLahir, '') = 'PANGKALPINANG, 22 Jun 2020';
+UPDATE students SET tempatLahir = 'BANGKA', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = 'wyxIHUDrkw0V9v09kfsw' AND COALESCE(tempatLahir, '') = 'BANGKA, 07 Mar 2020';
+UPDATE students SET tempatLahir = 'PANGKALPINANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '7d7a1c2b-d261-42c8-8c6d-e42eb14bfb8b' AND COALESCE(tempatLahir, '') = 'PANGKALPINANG, 07 Nov 2020';
+UPDATE students SET tempatLahir = 'PANGKALPINANG', updatedAt = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = '8779dd94-88b7-42db-b023-74838f26228f' AND COALESCE(tempatLahir, '') = 'PANGKALPINANG, 04 Sep 2019';
+
+-- Verifikasi setelah migrasi.
+SELECT 'santri total' AS bagian, COUNT(*) AS jumlah FROM students;
+SELECT 'tanggalLahir masih kosong padahal NIK 16 digit' AS bagian, COUNT(*) AS jumlah FROM students WHERE TRIM(COALESCE(tanggalLahir, '')) = '' AND LENGTH(REPLACE(REPLACE(REPLACE(REPLACE(nik,' ',''),'-',''),'.',''),'+','')) = 16;

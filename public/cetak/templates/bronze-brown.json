@@ -1,0 +1,30 @@
+{
+  "name": "Bronze Brown",
+  "description": "Template klasik dengan warna coklat perunggu",
+  "colors": {
+    "primary": "#78350f",
+    "secondary": "#92400e",
+    "accent": "#d97706",
+    "text": "#1f2937"
+  },
+  "border": {
+    "style": "ornate",
+    "width": 2.5,
+    "color": "#78350f",
+    "innerWidth": 0.8,
+    "innerColor": "#92400e"
+  },
+  "ornaments": {
+    "corners": true,
+    "cornerSize": 5,
+    "cornerColor": "#78350f",
+    "decorative": true,
+    "useUnicode": true,
+    "unicodeChar": "✿",
+    "ornamentSize": 5
+  },
+  "background": {
+    "type": "solid",
+    "colors": ["#ffffff"]
+  }
+}

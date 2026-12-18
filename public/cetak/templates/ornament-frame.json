@@ -1,0 +1,30 @@
+{
+  "name": "Ornament Frame",
+  "description": "Template dengan ornamen dekoratif di sudut",
+  "colors": {
+    "primary": "#2c5f2d",
+    "secondary": "#97bc62",
+    "accent": "#c5a028",
+    "text": "#2d3748"
+  },
+  "border": {
+    "style": "ornate",
+    "width": 2,
+    "color": "#2c5f2d",
+    "innerWidth": 0.5,
+    "innerColor": "#97bc62"
+  },
+  "ornaments": {
+    "corners": true,
+    "cornerSize": 5,
+    "cornerColor": "#2c5f2d",
+    "decorative": true,
+    "useUnicode": true,
+    "unicodeChar": "۞",
+    "ornamentSize": 6
+  },
+  "background": {
+    "type": "solid",
+    "colors": ["#ffffff"]
+  }
+}

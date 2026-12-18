@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Soal & Ujian Tajwid</title>
+<style>
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  :root {
+    --primary: #0d5c4e;
+    --primary-dark: #083d34;
+    --primary-light: #147a67;
+    --accent: #f0c040;
+    --accent-hover: #e0b030;
+    --bg: #f4f6f8;
+    --card-bg: #ffffff;
+    --text: #1a2332;
+    --text-muted: #6b7a8d;
+    --border: #e2e8f0;
+    --success: #10b981;
+    --success-bg: #d1fae5;
+    --info: #3b82f6;
+    --info-bg: #dbeafe;
+    --warning: #f59e0b;
+    --warning-bg: #fef3c7;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --shadow: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,0.12);
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 20px 24px;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .header-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .back-btn {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: background 0.2s;
+  }
+
+  .back-btn:hover { background: rgba(255,255,255,0.25); }
+
+  .header-title h1 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .header-title p {
+    font-size: 13px;
+    opacity: 0.85;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .btn-accent {
+    background: var(--accent);
+    color: var(--primary-dark);
+  }
+
+  .btn-accent:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+  .btn-outline-white {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  .btn-outline-white:hover { background: rgba(255,255,255,0.2); }
+
+  /* Metadata bar */
+  .header-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    font-size: 12px;
+    opacity: 0.85;
+    flex-wrap: wrap;
+  }
+
+  .meta-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255,255,255,0.15);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .meta-badge.official {
+    background: var(--accent);
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+
+  /* ===== STEPPER NAV ===== */
+  .stepper-nav {
+    background: var(--primary-light);
+    padding: 12px 24px;
+    overflow-x: auto;
+  }
+
+  .stepper {
+    display: flex;
+    gap: 4px;
+    min-width: max-content;
+    align-items: center;
+  }
+
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: rgba(255,255,255,0.1);
+    border-radius: var(--radius-sm);
+    color: rgba(255,255,255,0.8);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    border: none;
+  }
+
+  .step:hover { background: rgba(255,255,255,0.2); color: white; }
+
+  .step.active {
+    background: white;
+    color: var(--primary-dark);
+    font-weight: 600;
+  }
+
+  .step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .step.active .step-num {
+    background: var(--primary);
+    color: white;
+  }
+
+  .step-divider {
+    width: 20px;
+    height: 2px;
+    background: rgba(255,255,255,0.3);
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .main {
+    padding: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* Hero section */
+  .hero {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: white;
+    padding: 28px 32px;
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(240,192,64,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent);
+    color: var(--primary-dark);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+
+  .hero h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .hero p {
+    font-size: 14px;
+    opacity: 0.9;
+    max-width: 700px;
+    line-height: 1.6;
+  }
+
+  /* Filter bar */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-label {
+    font-size: 13px;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+
+  .filter-chip {
+    padding: 6px 14px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-chip:hover { background: rgba(255,255,255,0.2); }
+
+  .filter-chip.active {
+    background: var(--accent);
+    color: var(--primary-dark);
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+
+  .search-box {
+    position: relative;
+    min-width: 280px;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 10px 16px 10px 40px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: var(--radius-sm);
+    background: rgba(255,255,255,0.1);
+    color: white;
+    font-size: 13px;
+    outline: none;
+    transition: all 0.2s;
+  }
+
+  .search-box input::placeholder { color: rgba(255,255,255,0.6); }
+
+  .search-box input:focus {
+    background: rgba(255,255,255,0.15);
+    border-color: var(--accent);
+  }
+
+  .search-box svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ===== CARD GRID ===== */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.25s;
+    position: relative;
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+    border-color: var(--primary-light);
+  }
+
+  .card-number {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .card-header-tags {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .tag-baku {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--primary);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .tag-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .tag-category.green { background: var(--success-bg); color: #065f46; }
+  .tag-category.blue { background: var(--info-bg); color: #1e40af; }
+  .tag-category.orange { background: var(--warning-bg); color: #92400e; }
+
+  .card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 14px;
+    flex-grow: 1;
+  }
+
+  .card-topics {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--primary-light);
+  }
+
+  .topic-item {
+    font-size: 12px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .topic-item::before {
+    content: '•';
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  .topic-more {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-left: 14px;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .card-meta svg { color: var(--primary); }
+
+  .card-level {
+    font-size: 11px;
+    color: var(--text-muted);
+    background: #f1f5f9;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .btn-card {
+    flex: 1;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+  }
+
+  .btn-primary:hover { background: var(--primary-dark); }
+
+  .btn-primary.active-use {
+    background: var(--success);
+  }
+
+  .btn-primary.active-use:hover { background: #059669; }
+
+  .btn-secondary {
+    background: white;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover { background: #f8fafc; border-color: var(--primary-light); }
+
+  .btn-icon {
+    width: 40px;
+    flex: none;
+    background: white;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  .btn-icon:hover { color: var(--primary); border-color: var(--primary); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .header { padding: 16px; }
+    .header-title h1 { font-size: 17px; }
+    .hero { padding: 20px; }
+    .hero h2 { font-size: 20px; }
+    .main { padding: 16px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .search-box { min-width: 100%; }
+    .filter-bar { flex-direction: column; align-items: stretch; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-top">
+    <div class="header-title-group">
+      <button class="back-btn">←</button>
+      <div class="header-title">
+        <h1>Bank Soal & Ujian Tajwid</h1>
+        <p>Bank naskah soal teori & lembar praktik ayat tajwid Al-Qur'an siap pakai dan mode penguji interaktif</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-accent">🖨️ Cetak Lembar Meja Santri</button>
+      <button class="btn btn-outline-white">⬇️ Unduh PDF</button>
+      <button class="btn btn-outline-white">📝 Buka Ujian</button>
+    </div>
+  </div>
+  <div class="header-meta">
+    <span class="meta-badge official">✓ SOP PENGUJI RESMI</span>
+    <span class="meta-badge">KBM 75</span>
+    <span class="meta-badge">📅 Updated: September 2026</span>
+    <span class="meta-badge"> Semua Jenjang: SMP/MTA · SMA/MTA · MTA · SD/TA</span>
+  </div>
+</header>
+
+<!-- STEPPER NAV -->
+<nav class="stepper-nav">
+  <div class="stepper">
+    <button class="step active">
+      <span class="step-num">1</span>
+      Bank Soal Tajwid
+    </button>
+    <div class="step-divider"></div>
+    <button class="step">
+      <span class="step-num">2</span>
+      Mode Uji Langsung
+    </button>
+    <div class="step-divider"></div>
+    <button class="step">
+      <span class="step-num">3</span>
+      Petunjuk & SOP
+    </button>
+    <div class="step-divider"></div>
+    <button class="step">
+      <span class="step-num">4</span>
+      Naskah Soal PG (5)
+    </button>
+    <div class="step-divider"></div>
+    <button class="step">
+      <span class="step-num">5</span>
+      Skora & Praktik Ayat (7)
+    </button>
+    <div class="step-divider"></div>
+    <button class="step">
+      <span class="step-num">6</span>
+      Rubrik Skor & KKM
+    </button>
+    <div class="step-divider"></div>
+    <button class="step">
+      <span class="step-num">7</span>
+      Pratinjau PDF Asli
+    </button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+  <!-- HERO -->
+  <section class="hero">
+    <span class="hero-badge">📋 BANK SOAL RESMI PONDOK</span>
+    <h2>Bank Soal Ujian Tajwid (Teori & Praktik)</h2>
+    <p>Koleksi lengkap materi ujian tajwid untuk semua jenjang santri: SMP/MTA (Kls 7, 8, 9), SMA/MTA (30 Juz Mandiri), dan SD/TA. Dibuat dengan format baku, siap cetak lembar meja penguji standar mushaf, atau langsung diuji ke santri.</p>
+    <span style="display:inline-block; margin-top:10px; font-size:12px; opacity:0.8;">Total 4 Paket Soal (0 Paket AI/Kustom)</span>
+
+    <div class="filter-bar">
+      <div class="filter-group">
+        <span class="filter-label">Jenjang:</span>
+        <button class="filter-chip active">Semua Paket</button>
+        <button class="filter-chip">SMP/MTA (Kls 7-9)</button>
+        <button class="filter-chip">SMA/MTA</button>
+        <button class="filter-chip">MTA At-Tauhid (30 Juz)</button>
+        <button class="filter-chip">SD/TA</button>
+        <button class="filter-chip">AI & Kustom Saja</button>
+      </div>
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" placeholder="Cari materi tajwid / kaidah...">
+      </div>
+    </div>
+  </section>
+
+  <!-- CARD GRID -->
+  <div class="card-grid">
+
+    <!-- CARD 1 -->
+    <div class="card">
+      <span class="card-number">#1</span>
+      <div class="card-header-tags">
+        <span class="tag-baku">BAKU PONDOK</span>
+        <span class="tag-category green">Makhraj Al-Halq</span>
+      </div>
+      <h3 class="card-title">Makharijul Huruf Al-Halq (Tenggorokan)</h3>
+      <p class="card-desc">Makhraj 6 huruf tenggorokan: Hamzah (ء), Ha (هـ), 'Ain (ع), Ha (ح), Ghain (غ), Kha (خ).</p>
+      <div class="card-topics">
+        <div class="topic-item">Alphabet Halqi (ء هـ ع ح غ خ)</div>
+        <div class="topic-item">Waqf/Hashr (ق ع)</div>
+        <div class="topic-item">Adhal Halqi (ع ح)</div>
+      </div>
+      <div class="card-footer">
+        <div class="card-meta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          5 Soal Teori & 5 Ayat
+        </div>
+        <span class="card-level">Kelas 7 (SMP/MTA)</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn-card btn-primary active-use">▶ Sedang Dipakai (UP)</button>
+        <button class="btn-card btn-icon">🔒</button>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="card">
+      <span class="card-number">#2</span>
+      <div class="card-header-tags">
+        <span class="tag-baku">BAKU PONDOK</span>
+        <span class="tag-category blue">Izhar · Idgham · Iqlab · Ikhfa</span>
+      </div>
+      <h3 class="card-title">Hukum Nun Sukun & Tanwin (Ahkam Nun Sakinah)</h3>
+      <p class="card-desc">Praktik bacaan Izhar Halqi, Idgham Bighunnah/Bilaghunnah, Iqlab, dan Ikhfa' Haqiqi.</p>
+      <div class="card-topics">
+        <div class="topic-item">Izhar Halqi (ء هـ ع ح غ خ) · Jelas tanpa dengung</div>
+        <div class="topic-item">Idgham Bighunnah (ي ن م و) · Melebur dengung 2 harakat</div>
+        <div class="topic-item">Idgham Bilaghunnah (ل ر) · Melebur tanpa dengung</div>
+      </div>
+      <div class="card-footer">
+        <div class="card-meta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          5 Soal Teori & 6 Ayat
+        </div>
+        <span class="card-level">Kelas 7-9 & Seluruh Jenjang</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn-card btn-secondary">▶ Gunakan Paket</button>
+        <button class="btn-card btn-icon">🔒</button>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="card">
+      <span class="card-number">#3</span>
+      <div class="card-header-tags">
+        <span class="tag-baku">BAKU PONDOK</span>
+        <span class="tag-category orange">Izhar Syafawi · Ikhfa Syafawi · Idgham Mimi</span>
+      </div>
+      <h3 class="card-title">Hukum Mim Sukun & Ghunnah Musyaddadah</h3>
+      <p class="card-desc">Praktik Izhar Syafawi (26 huruf), Ikhfa' Syafawi (huruf Ba'), Idgham Mimi, dan Nun/Mim Bertasydid.</p>
+      <div class="card-topics">
+        <div class="topic-item">Izhar Syafawi (Selain Mim & Ba') · Jelas, wauqaf pada huruf Wawu & Fa'</div>
+        <div class="topic-item">Ikhfa Syafawi (Huruf Ba') · Samar lembut berdengung</div>
+        <div class="topic-item">Idgham Mimi / Mutamatsilain (Huruf Mim) · Melebur dengung 2 harakat</div>
+      </div>
+      <div class="card-footer">
+        <div class="card-meta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          5 Soal Teori & 5 Ayat
+        </div>
+        <span class="card-level">Kelas 7-9 (Lanjutan)</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn-card btn-secondary">▶ Gunakan Paket</button>
+        <button class="btn-card btn-icon">🔒</button>
+      </div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="card">
+      <span class="card-number">#4</span>
+      <div class="card-header-tags">
+        <span class="tag-baku">BAKU PONDOK</span>
+        <span class="tag-category green">Mad Asli · Wajib · Jaiz · Lazim</span>
+      </div>
+      <h3 class="card-title">Hukum Mad & Qashr (Panjang & Pendek)</h3>
+      <p class="card-desc">Kaidah panjang mad: 2 harakat (Thabi'i/Badal/Iwad), 4-5 harakat (Wajib/Jaiz), dan 6 harakat (Lazim).</p>
+      <div class="card-topics">
+        <div class="topic-item">Mad Thabi'i (Asli) · 2 Harakat</div>
+        <div class="topic-item">Mad Wajib Muttashil · 4-5 Harakat (Dalam 1 kata)</div>
+        <div class="topic-item">Mad Jaiz Munfashil · 4-5 Harakat (Antar kata)</div>
+      </div>
+      <div class="card-footer">
+        <div class="card-meta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          5 Soal Teori & 4 Ayat
+        </div>
+        <span class="card-level">Kelas 7-9 (Komprehensif)</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn-card btn-secondary">▶ Gunakan Paket</button>
+        <button class="btn-card btn-icon">🔒</button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,529 @@
+/* AbsenPTK.module.css */
+
+.screen {
+  min-height: 100vh;
+  background: #f5f6f8;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  position: relative;
+}
+
+/* ─── Header ─── */
+.header {
+  background: #534AB7;
+  padding: 52px 18px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.backBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.backBtn:active {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.appTitle {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  flex: 1;
+  letter-spacing: 0.01em;
+}
+
+.headerIcons {
+  display: flex;
+  gap: 8px;
+}
+
+.iconBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+}
+
+.iconBtn:active {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ─── Body ─── */
+.body {
+  flex: 1;
+  padding: 20px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pageTitle {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0 0 2px;
+}
+
+.pageDate {
+  font-size: 11px;
+  color: #888780;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* ─── User Card ─── */
+.userCard {
+  background: #fff;
+  border-radius: 16px;
+  border: 0.5px solid rgba(0, 0, 0, 0.08);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #EEEDFE;
+  color: #3C3489;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+.userInfo {
+  flex: 1;
+}
+
+.userName {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0 0 2px;
+}
+
+.userRole {
+  font-size: 11px;
+  color: #888780;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.statusPill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #f1efe8;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #5F5E5A;
+}
+
+.statusPill.statusActive {
+  background: #EAF3DE;
+  color: #3B6D11;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #B4B2A9;
+  flex-shrink: 0;
+}
+
+.statusActive .statusDot {
+  background: #639922;
+}
+
+/* ─── Time Grid ─── */
+.timeGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.timeCard {
+  background: #fff;
+  border-radius: 14px;
+  border: 0.5px solid rgba(0, 0, 0, 0.08);
+  padding: 14px 14px 12px;
+}
+
+.timeLabel {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.timeLabelIcon {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.iconIn {
+  background: #EAF3DE;
+}
+
+.iconOut {
+  background: #FAECE7;
+}
+
+.timeLabelText {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.textIn {
+  color: #3B6D11;
+}
+
+.textOut {
+  color: #993C1D;
+}
+
+.timeValue {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1a1a2e;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 3px;
+}
+
+.timeSub {
+  font-size: 11px;
+  color: #888780;
+  margin: 0;
+}
+
+/* ─── CTA Button ─── */
+.ctaBtn {
+  width: 100%;
+  background: #534AB7;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.ctaBtn:active {
+  background: #3C3489;
+  transform: scale(0.98);
+}
+
+.ctaDisabled {
+  background: #B4B2A9;
+  cursor: not-allowed;
+}
+
+.ctaDisabled:active {
+  transform: none;
+}
+
+/* Spinner */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Footer Info ─── */
+.footerInfo {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 4px;
+}
+
+.footerItem {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #888780;
+}
+
+.footerItem span {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 400px) {
+  .timeValue {
+    font-size: 20px;
+  }
+  .header {
+    padding: 44px 14px 14px;
+  }
+}
+
+/* ─── QR Scanner Section ─── */
+.qrSection {
+  background: #fff;
+  border-radius: 18px;
+  border: 0.5px solid rgba(0, 0, 0, 0.08);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.qrSectionTitle {
+  font-size: 12px;
+  font-weight: 700;
+  color: #534AB7;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0;
+}
+
+.qrScannerWrapper {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f0eff5;
+  position: relative;
+}
+
+.qrScannerPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #9992C7;
+}
+
+.qrScannerPlaceholder svg {
+  opacity: 0.3;
+}
+
+.qrScannerPlaceholder p {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0;
+  opacity: 0.5;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.scanBtn {
+  width: 100%;
+  max-width: 320px;
+  background: #534AB7;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.scanBtn:active {
+  background: #3C3489;
+  transform: scale(0.97);
+}
+
+.scanBtnStop {
+  background: #888780;
+}
+
+.scanBtnStop:active {
+  background: #6b6a65;
+}
+
+.scanInstruction {
+  font-size: 11px;
+  color: #888780;
+  text-align: center;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ─── Scan Feedback Overlay ─── */
+.scanFeedback {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: feedbackIn 0.15s ease-out;
+}
+
+.scanFeedbackCard {
+  width: 100%;
+  max-width: 85%;
+  border-radius: 24px;
+  padding: 24px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.scanFeedbackSuccess {
+  background: #059669;
+  color: #fff;
+}
+
+.scanFeedbackError {
+  background: #DC2626;
+  color: #fff;
+}
+
+.scanFeedbackInfo {
+  background: #534AB7;
+  color: #fff;
+}
+
+.scanFeedbackIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scanFeedbackLabel {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin: 0;
+}
+
+.scanFeedbackText {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 0;
+}
+
+@keyframes feedbackIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ─── Done State ─── */
+.doneCard {
+  background: #EAF3DE;
+  border: 1.5px solid #C5E1A5;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.doneIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #3B6D11;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doneTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #3B6D11;
+  margin: 0;
+}
+
+.doneSub {
+  font-size: 11px;
+  color: #5A8A2A;
+  margin: 0;
+}
+
+.textMuted {
+  color: #888780;
+}

@@ -1,0 +1,265 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{font-family:var(--font-sans);padding:1rem 0}
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.section-title{font-size:15px;font-weight:500;color:var(--color-text-primary);display:flex;align-items:center;gap:8px}
+.toggle-group{display:flex;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);overflow:hidden}
+.tg-btn{background:transparent;border:none;padding:5px 12px;font-size:12px;cursor:pointer;color:var(--color-text-secondary)}
+.tg-btn.active{background:var(--color-background-secondary);color:var(--color-text-primary);font-weight:500}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:10px}
+.card-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.date-badge{width:38px;height:38px;border-radius:var(--border-radius-md);background:#0F6E56;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;color:#E1F5EE;flex-shrink:0}
+.date-info{margin-left:12px;flex:1}
+.date-title{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.date-sub{font-size:12px;color:var(--color-text-secondary);margin-top:1px}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:11px;padding:3px 9px;border-radius:20px;font-weight:500}
+.badge-wali{background:#EAF3DE;color:#27500A;border:0.5px solid #97C459}
+.badge-ortu{background:#FAEEDA;color:#633806;border:0.5px solid #EF9F27}
+.sholat-section{margin-bottom:10px}
+.sholat-label{font-size:10px;font-weight:500;color:var(--color-text-tertiary);letter-spacing:0.05em;margin-bottom:6px}
+.sholat-grid{display:flex;gap:4px}
+.sholat-pill{flex:1;text-align:center;padding:5px 0;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary)}
+.sholat-pill.hadir{background:#0F6E56;color:#E1F5EE;border-color:#0F6E56}
+.sholat-pill.absen{background:var(--color-background-secondary);color:var(--color-text-tertiary)}
+.divider{height:0.5px;background:var(--color-border-tertiary);margin:10px 0}
+.kegiatan-list{display:flex;flex-direction:column;gap:7px}
+.keg-row{display:flex;align-items:flex-start;gap:8px}
+.keg-badge{font-size:10px;font-weight:500;padding:3px 8px;border-radius:4px;flex-shrink:0;margin-top:1px}
+.keg-tilawah{background:#E6F1FB;color:#0C447C;border:0.5px solid #85B7EB}
+.keg-muroja{background:#EEEDFE;color:#3C3489;border:0.5px solid #AFA9EC}
+.keg-ziyadah{background:#EAF3DE;color:#27500A;border:0.5px solid #97C459}
+.keg-text{font-size:12px;color:var(--color-text-primary);line-height:1.5}
+.keg-note{font-size:11px;color:var(--color-text-secondary)}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;font-weight:500;color:var(--color-text-secondary);font-size:11px;padding:8px 10px;border-bottom:0.5px solid var(--color-border-secondary);white-space:nowrap}
+td{padding:8px 10px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--color-background-secondary)}
+.tbl-date{font-weight:500;white-space:nowrap}
+.sholat-dots{display:flex;gap:3px}
+.sd{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500}
+.sd.h{background:#0F6E56;color:#E1F5EE}
+.sd.a{background:var(--color-background-secondary);color:var(--color-text-tertiary);border:0.5px solid var(--color-border-tertiary)}
+.tbl-pill{font-size:10px;padding:2px 7px;border-radius:4px;white-space:nowrap;display:inline-block;margin-bottom:3px}
+</style>
+
+<div class="wrap">
+  <h2 style="position:absolute;width:1px;height:1px;overflow:hidden">Riwayat kegiatan harian santri bulan ini dengan tampilan kartu dan tabel</h2>
+
+  <div class="top-bar">
+    <div class="section-title">
+      <i class="ti ti-clock" style="font-size:18px;color:var(--color-text-secondary)" aria-hidden="true"></i>
+      Riwayat lengkap bulan ini
+    </div>
+    <div class="toggle-group">
+      <button class="tg-btn active" id="btn-card" onclick="setView('card')">
+        <i class="ti ti-layout-cards" aria-hidden="true"></i> Kartu
+      </button>
+      <button class="tg-btn" id="btn-tbl" onclick="setView('tabel')">
+        <i class="ti ti-table" aria-hidden="true"></i> Tabel
+      </button>
+    </div>
+  </div>
+
+  <div id="view-card">
+    <div class="card">
+      <div class="card-header">
+        <div style="display:flex;align-items:flex-start">
+          <div class="date-badge">18</div>
+          <div class="date-info">
+            <div class="date-title">Kamis, 18 Juni</div>
+            <div class="date-sub">Hari ke-18 dari 30 hari</div>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-wali"><i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i> Wali</span>
+          <span class="badge badge-ortu">Bantu ortu</span>
+        </div>
+      </div>
+      <div class="sholat-section">
+        <div class="sholat-label">Status kegiatan sholat: Berjamaah</div>
+        <div class="sholat-grid">
+          <div class="sholat-pill absen">Sb</div>
+          <div class="sholat-pill absen">Zh</div>
+          <div class="sholat-pill absen">As</div>
+          <div class="sholat-pill hadir">Mg</div>
+          <div class="sholat-pill hadir">Is</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="kegiatan-list">
+        <div class="keg-row">
+          <span class="keg-badge keg-tilawah">Tilawah</span>
+          <div>
+            <div class="keg-text">Juz 1 · Surat Al-Baqarah · ayat 8 – 20</div>
+            <div class="keg-note">Ba'da Maghrib, Ba'da Isya'</div>
+          </div>
+        </div>
+        <div class="keg-row">
+          <span class="keg-badge keg-muroja">Muroja'ah</span>
+          <div>
+            <div class="keg-text">Juz 30 · Surat An-Nazi'at · ayat 1 – 46</div>
+            <div class="keg-note">Lancar</div>
+          </div>
+        </div>
+        <div class="keg-row">
+          <span class="keg-badge keg-ziyadah">Ziyadah</span>
+          <div>
+            <div class="keg-text">Juz 1 · Surat Al-Fatihah · ayat 1 – 7</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div style="display:flex;align-items:flex-start">
+          <div class="date-badge" style="background:#185FA5">17</div>
+          <div class="date-info">
+            <div class="date-title">Rabu, 17 Juni</div>
+            <div class="date-sub">Hari ke-17 dari 30 hari</div>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-wali"><i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i> Wali</span>
+        </div>
+      </div>
+      <div class="sholat-section">
+        <div class="sholat-label">Status kegiatan sholat: Berjamaah</div>
+        <div class="sholat-grid">
+          <div class="sholat-pill hadir">Sb</div>
+          <div class="sholat-pill hadir">Zh</div>
+          <div class="sholat-pill hadir">As</div>
+          <div class="sholat-pill hadir">Mg</div>
+          <div class="sholat-pill hadir">Is</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="kegiatan-list">
+        <div class="keg-row">
+          <span class="keg-badge keg-tilawah">Tilawah</span>
+          <div>
+            <div class="keg-text">Juz 1 · Surat Al-Baqarah · ayat 1 – 7</div>
+            <div class="keg-note">Ba'da Subuh</div>
+          </div>
+        </div>
+        <div class="keg-row">
+          <span class="keg-badge keg-muroja">Muroja'ah</span>
+          <div>
+            <div class="keg-text">Juz 30 · Surat An-Naba' · ayat 1 – 40</div>
+            <div class="keg-note">Perlu diulang</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div style="display:flex;align-items:flex-start">
+          <div class="date-badge" style="background:#534AB7">16</div>
+          <div class="date-info">
+            <div class="date-title">Selasa, 16 Juni</div>
+            <div class="date-sub">Hari ke-16 dari 30 hari</div>
+          </div>
+        </div>
+      </div>
+      <div class="sholat-section">
+        <div class="sholat-label">Status kegiatan sholat: Berjamaah</div>
+        <div class="sholat-grid">
+          <div class="sholat-pill hadir">Sb</div>
+          <div class="sholat-pill hadir">Zh</div>
+          <div class="sholat-pill absen">As</div>
+          <div class="sholat-pill hadir">Mg</div>
+          <div class="sholat-pill hadir">Is</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="kegiatan-list">
+        <div class="keg-row">
+          <span class="keg-badge keg-ziyadah">Ziyadah</span>
+          <div>
+            <div class="keg-text">Juz 30 · Surat Al-Ghasyiyah · ayat 1 – 26</div>
+          </div>
+        </div>
+        <div class="keg-row">
+          <span class="keg-badge keg-muroja">Muroja'ah</span>
+          <div>
+            <div class="keg-text">Juz 30 · Surat Al-A'la · ayat 1 – 19</div>
+            <div class="keg-note">Lancar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-tabel" style="display:none">
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:80px">Tanggal</th>
+            <th style="width:120px">Sholat berjamaah</th>
+            <th>Tilawah</th>
+            <th>Muroja'ah</th>
+            <th>Ziyadah</th>
+            <th style="width:90px">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="tbl-date">18 Jun<br><span style="font-size:10px;color:var(--color-text-tertiary)">Kamis</span></td>
+            <td>
+              <div class="sholat-dots">
+                <div class="sd a" title="Subuh">Sb</div>
+                <div class="sd a" title="Zhuhur">Zh</div>
+                <div class="sd a" title="Ashar">As</div>
+                <div class="sd h" title="Maghrib">Mg</div>
+                <div class="sd h" title="Isya">Is</div>
+              </div>
+            </td>
+            <td><span class="tbl-pill keg-tilawah">Al-Baqarah 8–20</span><br><span style="font-size:10px;color:var(--color-text-secondary)">Juz 1</span></td>
+            <td><span class="tbl-pill keg-muroja">An-Nazi'at 1–46</span><br><span style="font-size:10px;color:var(--color-text-secondary)">Lancar</span></td>
+            <td><span class="tbl-pill keg-ziyadah">Al-Fatihah 1–7</span></td>
+            <td><span class="badge badge-wali" style="font-size:10px"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i> Wali</span><br><span class="badge badge-ortu" style="font-size:10px;margin-top:3px;display:inline-block">Bantu ortu</span></td>
+          </tr>
+          <tr>
+            <td class="tbl-date">17 Jun<br><span style="font-size:10px;color:var(--color-text-tertiary)">Rabu</span></td>
+            <td>
+              <div class="sholat-dots">
+                <div class="sd h">Sb</div><div class="sd h">Zh</div><div class="sd h">As</div><div class="sd h">Mg</div><div class="sd h">Is</div>
+              </div>
+            </td>
+            <td><span class="tbl-pill keg-tilawah">Al-Baqarah 1–7</span><br><span style="font-size:10px;color:var(--color-text-secondary)">Ba'da Subuh</span></td>
+            <td><span class="tbl-pill keg-muroja">An-Naba' 1–40</span><br><span style="font-size:10px;color:var(--color-text-secondary)">Perlu diulang</span></td>
+            <td style="color:var(--color-text-tertiary);font-size:11px">–</td>
+            <td><span class="badge badge-wali" style="font-size:10px"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i> Wali</span></td>
+          </tr>
+          <tr>
+            <td class="tbl-date">16 Jun<br><span style="font-size:10px;color:var(--color-text-tertiary)">Selasa</span></td>
+            <td>
+              <div class="sholat-dots">
+                <div class="sd h">Sb</div><div class="sd h">Zh</div><div class="sd a">As</div><div class="sd h">Mg</div><div class="sd h">Is</div>
+              </div>
+            </td>
+            <td style="color:var(--color-text-tertiary);font-size:11px">–</td>
+            <td><span class="tbl-pill keg-muroja">Al-A'la 1–19</span><br><span style="font-size:10px;color:var(--color-text-secondary)">Lancar</span></td>
+            <td><span class="tbl-pill keg-ziyadah">Al-Ghasyiyah 1–26</span></td>
+            <td style="color:var(--color-text-tertiary);font-size:11px">–</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+function setView(v){
+  document.getElementById('view-card').style.display=v==='card'?'block':'none';
+  document.getElementById('view-tabel').style.display=v==='tabel'?'block':'none';
+  document.getElementById('btn-card').classList.toggle('active',v==='card');
+  document.getElementById('btn-tbl').classList.toggle('active',v==='tabel');
+}
+</script>

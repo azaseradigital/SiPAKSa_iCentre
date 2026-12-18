@@ -1,0 +1,23 @@
+{
+    "name": "Frame Biru Profesional",
+    "description": "Frame biru putih yang profesional dan modern untuk sertifikat formal",
+    "background": {
+        "type": "image",
+        "imagePath": "frame/frame-sertifikat.png",
+        "opacity": 1
+    },
+    "border": {
+        "width": 0,
+        "color": "#ffffff"
+    },
+    "colors": {
+        "primary": "#0056b3",
+        "secondary": "#6c757d",
+        "accent": "#17a2b8"
+    },
+    "layout": {
+        "titleY": 80,
+        "contentY": 110,
+        "signatureY": 150
+    }
+}

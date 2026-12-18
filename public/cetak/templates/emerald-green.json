@@ -1,0 +1,30 @@
+{
+  "name": "Emerald Green",
+  "description": "Template segar dengan warna hijau zamrud",
+  "colors": {
+    "primary": "#065f46",
+    "secondary": "#059669",
+    "accent": "#10b981",
+    "text": "#1f2937"
+  },
+  "border": {
+    "style": "ornate",
+    "width": 2.5,
+    "color": "#065f46",
+    "innerWidth": 0.8,
+    "innerColor": "#059669"
+  },
+  "ornaments": {
+    "corners": true,
+    "cornerSize": 5,
+    "cornerColor": "#065f46",
+    "decorative": true,
+    "useUnicode": true,
+    "unicodeChar": "❋",
+    "ornamentSize": 5
+  },
+  "background": {
+    "type": "solid",
+    "colors": ["#ffffff"]
+  }
+}

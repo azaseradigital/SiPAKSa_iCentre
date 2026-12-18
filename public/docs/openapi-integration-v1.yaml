@@ -1,0 +1,292 @@
+openapi: 3.0.3
+info:
+  title: SiPAKSa iCentre Integration API
+  version: 1.0.0
+  description: >
+    Dokumentasi resmi API baca dan update terbatas untuk backend aplikasi pihak ketiga
+    (Hijrah At-Tauhid, Sistem Presensi Mesin, Sistem Keuangan & Akademik).
+servers:
+  - url: https://sipaksa.azaseradigital.workers.dev/api
+    description: Production Worker API
+  - url: https://app.icentresmart.my.id/api
+    description: Production Custom Domain
+paths:
+  /students:
+    get:
+      summary: Daftar Santri
+      description: Mengambil data santri aktif, lulus, atau keluar dengan berbagai filter.
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+          description: Pencarian nama santri atau NIS
+        - name: lembaga
+          in: query
+          schema:
+            type: string
+          description: Lembaga (SDITA, SMPITA, SMAITA, MTA)
+        - name: kelas
+          in: query
+          schema:
+            type: string
+          description: Nama kelas (misal 7A, 8B, 10-A)
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [Aktif, Calon, Lulus, Keluar]
+          description: Status santri
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        '200':
+          description: Berhasil mengambil daftar santri
+          content:
+            application/json:
+              example:
+                ok: true
+                total: 1622
+                limit: 50
+                offset: 0
+                data:
+                  - id: "-OqYzc6b8VCCUNJn68BG"
+                    nama: "Ahmad Fauzi"
+                    nis: "202401001"
+                    nisn: "0081234567"
+                    lembaga: "SMPITA"
+                    kelas: "7A"
+                    status: "Aktif"
+                    gender: "L"
+
+  /students/{id}:
+    get:
+      summary: Detail Santri
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Profil lengkap santri
+        '404':
+          description: Santri tidak ditemukan
+
+  /spmb:
+    get:
+      summary: Daftar Calon Santri SPMB
+      description: Mengambil data pendaftar baru SPMB tahun ajaran berjalan.
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: lembaga
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Berhasil mengambil daftar calon santri
+
+  /spmb/{id}/milestone:
+    post:
+      summary: Update Status Milestone SPMB
+      description: Memperbarui tahapan seleksi santri (Tes, Lulus, Tidak Lulus) ke SiPAKSa dan tersinkronisasi ke Hijrah API.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - action
+              properties:
+                action:
+                  type: string
+                  enum: [tes, lulus, tidak_lulus]
+                  description: Aksi milestone baru
+                catatan:
+                  type: string
+                  description: Catatan penguji / panitia SPMB
+            example:
+              action: "lulus"
+              catatan: "Lulus tes hafalan juz 30 dengan predikat Jayyid Jiddan"
+      responses:
+        '200':
+          description: Status milestone berhasil diperbarui
+
+  /classrooms:
+    get:
+      summary: Daftar Rombel Kelas
+      responses:
+        '200':
+          description: Daftar seluruh kelas di pesantren
+
+  /classrooms/{id}/members:
+    get:
+      summary: Anggota Santri per Kelas
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Daftar santri di kelas tersebut
+
+  /halaqah:
+    get:
+      summary: Daftar Grup Halaqah Qur'an
+      responses:
+        '200':
+          description: Daftar seluruh kelompok halaqah tahfizh
+
+  /sesi-ujian:
+    get:
+      summary: Riwayat Sesi Ujian Tahfizh
+      parameters:
+        - name: santri_id
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [aktif, selesai, dibatalkan]
+        - name: juz
+          in: query
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Daftar sesi ujian tahfizh
+
+  /bank-soal:
+    get:
+      summary: Bank Soal Al-Qur'an
+      parameters:
+        - name: juz
+          in: query
+          schema:
+            type: integer
+        - name: surah
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Daftar butir soal tahfizh
+
+  /attendance/santri:
+    get:
+      summary: Riwayat Presensi Santri
+      parameters:
+        - name: student_id
+          in: query
+          schema:
+            type: string
+        - name: date
+          in: query
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Data kehadiran santri
+
+  /attendance/staff:
+    get:
+      summary: Riwayat Kehadiran Staf / Asatidz
+      parameters:
+        - name: date
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Data kehadiran staf
+
+  /attendance/piket:
+    get:
+      summary: Riwayat Kehadiran Piket Guru
+      responses:
+        '200':
+          description: Data piket guru
+
+  /pelanggaran:
+    get:
+      summary: Riwayat Pelanggaran Kedisiplinan
+      parameters:
+        - name: student_id
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Riwayat catatan pelanggaran santri
+
+  /sanksi:
+    get:
+      summary: Catatan & Status Sanksi
+      responses:
+        '200':
+          description: Data sanksi santri
+
+  /calendar:
+    get:
+      summary: Kalender Akademik & Agenda Kegiatan
+      parameters:
+        - name: tp
+          in: query
+          schema:
+            type: string
+            default: "2026/2027"
+        - name: cat
+          in: query
+          schema:
+            type: string
+            enum: [kegiatan, libur, ujian, akademik]
+      responses:
+        '200':
+          description: Daftar agenda kalender akademik
+
+  /raport/all:
+    get:
+      summary: Data Lengkap Raport Tahfizh
+      description: Mengambil seluruh pengaturan rapor, target kurikulum, dan nilai raport per semester.
+      responses:
+        '200':
+          description: Paket data lengkap raport tahfizh
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key
+security:
+  - bearerAuth: []
+  - apiKeyAuth: []

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mushaf Al-Quran</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="mushaf-mobile.css">
+</head>
+<body class="mushaf-app-body">
+
+    <!-- ═══ TOP BAR ═══ -->
+    <header class="mq-topbar">
+        <button class="mq-tb-btn" onclick="history.back()">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="mq-tb-center">
+            <select class="mq-surah-select" id="surahSelect" onchange="onSurahSelectChange(this.value)">
+                <option value="">Memuat...</option>
+            </select>
+            <i class="fas fa-chevron-down mq-select-arrow"></i>
+        </div>
+        <div class="mq-tb-right">
+            <button class="mq-tb-btn" id="btnViewToggle" onclick="toggleViewMode()">
+                <i class="fas fa-list"></i>
+            </button>
+            <button class="mq-tb-btn" onclick="closePage()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══ KONTEN UTAMA ═══ -->
+    <main class="mq-main" id="mqMain">
+        <div id="mqLoading" class="mq-loading">
+            <div class="mq-spinner"></div>
+            <p>Memuat...</p>
+        </div>
+        <div id="mqError" class="mq-error" style="display:none;"></div>
+
+        <!-- Mode Mushaf -->
+        <div id="mqMushafWrap" class="mq-mushaf-wrap" style="display:none;">
+            <div class="mq-mushaf-page">
+                <div class="mq-page-header" id="mqPageHeader"></div>
+                <div class="mq-mushaf-body" id="mqMushafBody"></div>
+                <div class="mq-page-footer" id="mqPageFooter"></div>
+            </div>
+        </div>
+
+        <!-- Mode List -->
+        <div id="mqListWrap" class="mq-list-wrap" style="display:none;">
+            <div id="mqListBody"></div>
+        </div>
+    </main>
+
+    <!-- ═══ BOTTOM BAR — slider + 4 aksi (default) ═══ -->
+    <footer class="mq-bottombar" id="mqBottomBar">
+        <div class="mq-bottom-nav">
+            <!-- Info ayat aktif + slider halaman -->
+            <div class="mq-bnav-top">
+                <span class="mq-bnav-verse" id="mqVerseLabel">—</span>
+                <div class="mq-bnav-slider-row">
+                    <span class="mq-bnav-surah" id="mqPageSurahName"></span>
+                    <input type="range" class="mq-page-slider" id="mqPageSlider"
+                           min="1" max="604" value="1"
+                           oninput="onSliderInput(this.value)"
+                           onchange="onSliderChange(this.value)">
+                    <span class="mq-bnav-pagenum" id="mqPageNum">1</span>
+                </div>
+            </div>
+            <!-- 4 tombol aksi -->
+            <div class="mq-bnav-actions">
+                <button class="mq-act-btn" onclick="toggleBookmarkCurrent()" id="btnBookmark">
+                    <i class="far fa-bookmark"></i><span>Bookmark</span>
+                </button>
+                <button class="mq-act-btn" onclick="toggleTranslation()" id="btnTranslation">
+                    <i class="fas fa-language"></i><span>Terjemah</span>
+                </button>
+                <button class="mq-act-btn mq-act-play" onclick="togglePlayCurrent()" id="btnPlay">
+                    <i class="fas fa-play-circle"></i><span>Putar</span>
+                </button>
+                <button class="mq-act-btn" onclick="openTafsir()" id="btnTafsir">
+                    <i class="fas fa-book"></i><span>Tafsir</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══ PLAYER BAR — menggantikan bottom bar saat audio aktif ═══ -->
+    <div class="mq-player-bar" id="mqPlayerBar">
+        <!-- Progress bar di atas -->
+        <div class="mq-player-progress"><div class="mq-player-fill" id="mqProgressFill"></div></div>
+        <!-- Satu baris: info + kontrol + close -->
+        <div class="mq-player-row">
+            <div class="mq-player-info">
+                <span class="mq-player-verse" id="mqPlayerVerse">—</span>
+                <span class="mq-player-qari" id="mqPlayerQari">Misyari Rasyid Al-Afasi</span>
+            </div>
+            <div class="mq-player-controls">
+                <button class="mq-pc" onclick="playerPrev()"><i class="fas fa-step-backward"></i></button>
+                <button class="mq-pc mq-pc-main" id="mqBtnPlay" onclick="playerTogglePlay()">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button class="mq-pc" onclick="playerNext()"><i class="fas fa-step-forward"></i></button>
+                <button class="mq-pc" id="mqBtnRepeat" onclick="playerToggleRepeat()"><i class="fas fa-redo"></i></button>
+                <button class="mq-pc" onclick="toggleQariPanel()"><i class="fas fa-user-circle"></i></button>
+                <button class="mq-pc mq-pc-close" onclick="closePlayer()"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ PANEL TERJEMAH ═══ -->
+    <div class="mq-sheet" id="mqTransPanel">
+        <div class="mq-sheet-handle"></div>
+        <div class="mq-sheet-header">
+            <span id="mqTransTitle">Terjemahan</span>
+            <button onclick="closeTransPanel()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="mq-sheet-body" id="mqTransContent"></div>
+    </div>
+
+    <!-- ═══ PANEL QARI ═══ -->
+    <div class="mq-sheet mq-sheet-dark" id="mqQariPanel">
+        <div class="mq-sheet-handle"></div>
+        <div class="mq-sheet-header">
+            <span>Pilih Qari</span>
+            <button onclick="closeQariPanel()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="mq-sheet-body" id="mqQariList"></div>
+    </div>
+
+    <div class="mq-overlay" id="mqOverlay" onclick="closeAllPanels()"></div>
+
+    <script src="settings.js"></script>
+    <script src="audio-player.js"></script>
+    <script src="page-mushaf.js"></script>
+    
+    <script>
+        // Verify critical functions are loaded
+        window.addEventListener('load', () => {
+            const criticalFunctions = [
+                'closePage', 'closeQariPanel', 'closeTransPanel', 
+                'closeAllPanels', 'toggleViewMode', 'onSurahSelectChange'
+            ];
+            
+            const missing = criticalFunctions.filter(fn => typeof window[fn] !== 'function');
+            
+            if (missing.length > 0) {
+                console.error('❌ CRITICAL: Missing functions:', missing);
+                console.error('Please check if page-mushaf.js loaded correctly');
+            } else {
+                console.log('✅ All critical functions loaded successfully');
+            }
+        });
+    </script>
+</body>
+</html>

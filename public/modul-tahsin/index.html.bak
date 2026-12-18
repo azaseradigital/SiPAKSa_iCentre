@@ -1,0 +1,2199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="/logo-ict.png" />
+<link rel="apple-touch-icon" href="/logo-ict.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<title>Zadut Tilawah — Kurikulum Tahsin &amp; Tajwid Terstruktur IC At-Tauhid</title>
+<style>
+
+@font-face {
+  font-family: 'KFGQPC Uthmanic Script HAFS';
+  src: url('./fonts/KFGQPC_Uthmanic_Script_HAFS_Regular.otf') format('opentype'),
+       url('/alquran/fonts/KFGQPC_Uthmanic_Script_HAFS_Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Amiri Quran';
+  src: url('./fonts/AmiriQuran-Regular.ttf') format('truetype'),
+       url('/alquran/fonts/AmiriQuran-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root{
+  --primary:#0f3d5c;
+  --primary-2:#1a5a82;
+  --primary-3:#2a7ba8;
+  --accent:#c9a227;
+  --accent-2:#e8c547;
+  --bg:#f6f4ef;
+  --card:#ffffff;
+  --soft:#faf8f3;
+  --text:#1f2937;
+  --text-2:#4b5563;
+  --text-3:#6b7280;
+  --border:#e5e1d8;
+  --green:#2e7d32;
+  --green-bg:#e8f5e9;
+  --amber:#b45309;
+  --amber-bg:#fef3c7;
+  --red:#b91c1c;
+  --red-bg:#fee2e2;
+  --blue-bg:#e0f2fe;
+  --blue:#0369a1;
+  --radius:14px;
+  --radius-sm:10px;
+  --shadow:0 1px 3px rgba(15,61,92,.06),0 8px 24px -8px rgba(15,61,92,.10);
+  --shadow-lg:0 4px 12px rgba(15,61,92,.08),0 20px 40px -12px rgba(15,61,92,.15);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.75;font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+.ar {
+  font-family: 'KFGQPC Uthmanic Script HAFS', 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif;
+  font-size: 1.85rem;
+  line-height: 2.5;
+  direction: rtl;
+  unicode-bidi: embed;
+  color: var(--primary);
+  font-weight: normal;
+  letter-spacing: 0.5px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.ar-inline {
+  font-family: 'KFGQPC Uthmanic Script HAFS', 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif;
+  font-size: 1.45rem;
+  line-height: 2.2;
+  direction: rtl;
+  unicode-bidi: embed;
+  color: var(--primary);
+  font-weight: normal;
+  letter-spacing: 0.3px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg,#0a2a42 0%,#0f3d5c 45%,#1a5a82 100%);
+  color:#fff;padding:72px 24px 64px;text-align:center;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 15% 20%,rgba(201,162,39,.14) 0%,transparent 45%),
+    radial-gradient(circle at 85% 80%,rgba(42,123,168,.25) 0%,transparent 50%);
+  pointer-events:none;
+}
+.hero::after{
+  content:'﷽';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:'Traditional Arabic','Amiri',serif;font-size:18rem;
+  color:rgba(255,255,255,.035);pointer-events:none;line-height:1;white-space:nowrap;
+}
+.hero-inner{position:relative;z-index:1;max-width:860px;margin:0 auto}
+.hero .kicker{
+  display:inline-block;font-size:.8rem;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--accent-2);border:1px solid rgba(232,197,71,.4);padding:6px 18px;
+  border-radius:50px;margin-bottom:22px;font-weight:600;
+}
+.hero h1{font-size:clamp(1.7rem,4.5vw,2.75rem);font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-bottom:16px}
+.hero p{font-size:clamp(.95rem,2vw,1.15rem);color:rgba(255,255,255,.85);font-weight:300;max-width:640px;margin:0 auto 26px;line-height:1.7}
+.hero-meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.hero-meta span{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
+  padding:7px 16px;border-radius:50px;font-size:.82rem;color:rgba(255,255,255,.9);backdrop-filter:blur(8px);
+}
+
+/* CONTAINER */
+.container{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+
+/* OVERVIEW */
+.overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:-38px 0 40px;position:relative;z-index:2}
+.ov-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px 18px;text-align:center;box-shadow:var(--shadow);
+  transition:transform .25s ease,box-shadow .25s ease;position:relative;overflow:hidden;
+  display:block;text-decoration:none;color:inherit;cursor:pointer;
+}
+.ov-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.ov-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.ov-card .num{font-size:1.9rem;font-weight:800;color:var(--accent);line-height:1;margin-bottom:6px}
+.ov-card .name{font-weight:700;font-size:.95rem;color:var(--primary);margin-bottom:4px}
+.ov-card .desc{font-size:.8rem;color:var(--text-3);line-height:1.5}
+
+/* CALLOUT */
+.callout{border-radius:var(--radius-sm);padding:16px 20px;margin:16px 0;font-size:.92rem;line-height:1.7;border-left:4px solid}
+.callout strong{font-weight:700}
+.callout.info{background:var(--blue-bg);border-color:var(--blue);color:#0c4a6e}
+.callout.warn{background:var(--amber-bg);border-color:var(--amber);color:#78350f}
+.callout.ok{background:var(--green-bg);border-color:var(--green);color:#14532d}
+.callout.err{background:var(--red-bg);border-color:var(--red);color:#7f1d1d}
+
+/* LEVEL */
+.level{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:32px;overflow:hidden}
+.level-head{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-2) 100%);color:#fff;padding:22px 26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.level-head .badge{
+  width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--primary);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;flex-shrink:0;
+  box-shadow:0 4px 12px rgba(201,162,39,.4);
+}
+.level-head h2{font-size:clamp(1.05rem,2.5vw,1.35rem);font-weight:700;flex:1;min-width:180px;line-height:1.3}
+.level-head .meta{font-size:.78rem;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);padding:5px 14px;border-radius:50px;white-space:nowrap}
+.level-body{padding:26px}
+
+/* MODULE */
+.mod{background:var(--soft);border-radius:var(--radius-sm);padding:22px 24px;margin-bottom:20px;border-left:4px solid var(--accent);transition:background .2s}
+.mod:hover{background:#f5f2ea}
+.mod:last-child{margin-bottom:0}
+.mod h3{font-size:1.1rem;color:var(--primary);font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mod h3 .dur{font-size:.72rem;font-weight:600;background:var(--primary);color:#fff;padding:3px 12px;border-radius:50px;letter-spacing:.3px}
+.mod h4{font-size:.98rem;color:var(--primary-2);margin:20px 0 10px;font-weight:700;padding-bottom:6px;border-bottom:1px dashed var(--border)}
+.mod h4:first-of-type{margin-top:12px}
+.mod p{font-size:.92rem;color:var(--text-2);margin-bottom:10px}
+.mod ul,.mod ol{padding-left:22px;margin:8px 0;font-size:.92rem;color:var(--text-2)}
+.mod li{margin-bottom:5px}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto;margin:14px 0 16px;border-radius:var(--radius-sm);border:1px solid var(--border);-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:560px;background:#fff}
+thead{background:var(--primary);color:#fff}
+thead th{padding:11px 14px;text-align:left;font-weight:600;font-size:.78rem;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap}
+tbody td{padding:10px 14px;border-bottom:1px solid #f0ede6;vertical-align:top;color:var(--text);line-height:1.6}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fcfbf7}
+tbody tr:hover{background:#f7f4ec}
+td.center{text-align:center}
+td.ar-cell{font-family:'KFGQPC Uthmanic Script HAFS','Amiri Quran','Amiri',serif;font-size:1.6rem;line-height:2.3;direction:rtl;text-align:right;color:var(--primary);}
+
+/* LATIHAN */
+.lat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:12px 0}
+.lat{background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 15px;font-size:.88rem;transition:border-color .2s,box-shadow .2s,transform .2s}
+.lat:hover{border-color:var(--accent);box-shadow:0 4px 14px rgba(201,162,39,.15);transform:translateY(-2px)}
+.lat .n{
+  display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:var(--primary);
+  font-weight:700;font-size:.72rem;border-radius:50%;margin-right:8px;flex-shrink:0;
+}
+.lat .label{font-weight:600;color:var(--primary-2);font-size:.85rem}
+.lat .ar{display:block;margin-top:6px;font-size:1.35rem;text-align:right;color:var(--primary)}
+
+/* TARGET */
+.targets{list-style:none;padding:0;margin:12px 0}
+.targets li{padding:8px 0 8px 30px;position:relative;font-size:.92rem;color:var(--text);border-bottom:1px solid #f0ede6}
+.targets li:last-child{border-bottom:none}
+.targets li::before{content:'✓';position:absolute;left:4px;top:8px;color:var(--green);font-weight:700;font-size:1rem}
+
+/* EVAL */
+.eval{background:linear-gradient(135deg,#f8f6f0,#f0ede6);border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px 24px;margin-top:20px}
+.eval h4{color:var(--primary);font-size:1rem;margin-bottom:10px;font-weight:700}
+.eval ol{padding-left:20px;margin:8px 0}
+.eval li{margin-bottom:6px;font-size:.9rem;color:var(--text-2)}
+.eval .krit{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);font-size:.9rem}
+.eval .krit strong{color:var(--primary)}
+
+/* NOTE */
+.note{background:#fdf8e8;border:1px solid #f0d78c;border-radius:var(--radius-sm);padding:13px 18px;margin:14px 0;font-size:.88rem;color:#78350f;line-height:1.65}
+.note::before{content:'📌 ';margin-right:4px}
+
+/* DIVIDER */
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);margin:32px 0;opacity:.5}
+
+/* FOOTER */
+footer{text-align:center;padding:44px 20px;color:var(--text-3);font-size:.85rem;border-top:1px solid var(--border);background:var(--soft)}
+footer .ar{font-size:1.1rem;margin-bottom:10px;color:var(--primary);direction:rtl}
+footer .small{font-size:.78rem;margin-top:8px;opacity:.7}
+
+/* RESPONSIVE */
+
+@media (max-width:768px){
+  .hero{padding:48px 16px 40px}
+  .hero::after{font-size:8rem}
+  .container{padding:0 12px 50px}
+  .overview{grid-template-columns:repeat(2,1fr);margin:-24px 0 28px;gap:10px}
+  .ov-card{padding:14px 10px}
+  .level-head{padding:16px 18px;gap:12px}
+  .level-body{padding:16px 14px}
+  .mod{padding:16px 14px;border-left-width:3px}
+  .lat-grid{grid-template-columns:1fr;gap:8px}
+  .lat{padding:12px 14px}
+  .lat .ar{font-family:'KFGQPC Uthmanic Script HAFS','Amiri Quran',serif;font-size:1.85rem;line-height:2.5;margin-top:8px;}
+  .ar{font-size:1.55rem;line-height:2.4}
+  .ar-inline{font-size:1.35rem}
+  td.ar-cell{font-size:1.45rem;line-height:2.3}
+  table{font-size:.82rem}
+}
+@media (max-width:480px){
+  .overview{grid-template-columns:1fr}
+  .hero-meta span{font-size:.72rem;padding:5px 10px}
+  .level-head .badge{width:38px;height:38px;font-size:.9rem}
+  .mod h3{font-size:1rem}
+  .lat .ar{font-size:1.7rem;line-height:2.5}
+}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:#efece4}
+::-webkit-scrollbar-thumb{background:#c9bfa4;border-radius:5px}
+::-webkit-scrollbar-thumb:hover{background:#a89a78}
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 10mm 15mm 10mm;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 10.5pt;
+  }
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .hero {
+    background: #0f3d5c !important;
+    color: #ffffff !important;
+    padding: 30px 20px !important;
+    margin-bottom: 20px !important;
+    page-break-after: avoid;
+  }
+  .level {
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    margin-bottom: 24px !important;
+    page-break-inside: auto;
+  }
+  .level-head {
+    page-break-after: avoid;
+  }
+  .mod {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 16px !important;
+    border-left: 4px solid #c9a227 !important;
+  }
+  .tbl-wrap {
+    overflow: visible !important;
+  }
+  table {
+    page-break-inside: auto;
+  }
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  thead {
+    display: table-header-group;
+  }
+  .lat-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  .lat {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    flex: 1 1 calc(50% - 10px) !important;
+    min-width: 240px !important;
+  }
+}
+
+.badge-latin {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: 2px;
+  direction: ltr;
+  text-align: center;
+}
+.huruf-mad-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 75px;
+}
+.huruf-mad-box .ar-char {
+  font-family: 'KFGQPC Uthmanic Script HAFS', 'Amiri Quran', 'Amiri', serif;
+  font-size: 2.2rem;
+  line-height: 1.2;
+  color: var(--primary);
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="kicker">Metode Tahsin &amp; Tajwid Resmi Ponpes Islamic Centre At-Tauhid</span>
+    <h1 style="font-family:'Amiri',serif;font-size:clamp(2rem,5vw,3.2rem);margin-bottom:8px">زَادُ التِّلَاوَة</h1>
+    <h2 style="font-size:clamp(1.2rem,3vw,1.8rem);font-weight:700;color:var(--accent-2);margin-bottom:12px;letter-spacing:-.01em">Zadut Tilawah — Panduan Menuju Tilawah Shahihah</h2>
+    <p>Kurikulum Pembinaan Al-Qur'an Berjenjang &amp; Praktis (Level 1–5) Berlandaskan Kaidah Matan Al-Jazariyyah &amp; Tuhfatul Athfal</p>
+
+    <!-- TAGLINE RESMI & DALIL -->
+    <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(232,197,71,0.35);border-radius:12px;padding:16px 20px;max-width:680px;margin:18px auto 24px;backdrop-filter:blur(4px);">
+      <div class="ar" style="color:var(--accent-2);font-size:1.5rem;line-height:2.2;margin-bottom:6px;direction:rtl;">
+        وَتَزَوَّدُوا فَإِنَّ خَيْرَ الزَّادِ التَّقْوَىٰ
+      </div>
+      <div style="font-size:0.92rem;color:rgba(255,255,255,0.9);font-style:italic;margin-bottom:6px;">
+        &ldquo;Berbekallah, dan sesungguhnya sebaik-baik bekal adalah takwa.&rdquo;
+      </div>
+      <div style="font-size:0.85rem;font-weight:700;letter-spacing:1px;color:#fff;text-transform:uppercase;">
+        — ZĀDUT TILĀWAH <span style="color:var(--accent-2);font-weight:400;text-transform:none;">| Bekal dari Tilawah menuju Takwa</span>
+      </div>
+    </div>
+
+    <div class="hero-meta">
+      <span>📖 5 Jenjang Level</span>
+      <span>🕌 Makhraj • Sifat • Tajwid • Waqaf &amp; Ibtida' • Qira'at</span>
+      <span>✍️ Kurikulum Praktis Halaqah</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ===================== OVERVIEW ===================== -->
+  <div class="overview">
+    <a class="ov-card" href="#l1"><div class="num">1</div><div class="name">Dasar</div><div class="desc">Makharijul Huruf Hijaiyah</div></a>
+    <a class="ov-card" href="#l2"><div class="num">2</div><div class="name">Menengah</div><div class="desc">Sifat Huruf &amp; Mad Asli</div></a>
+    <a class="ov-card" href="#l3"><div class="num">3</div><div class="name">Lanjutan</div><div class="desc">Nun, Mim Mati &amp; Mad Far'i</div></a>
+    <a class="ov-card" href="#l4"><div class="num">4</div><div class="name">Mahir</div><div class="desc">Waqaf, Ibtida' &amp; Tartil</div></a>
+    <a class="ov-card" href="#l5"><div class="num">5</div><div class="name">Master</div><div class="desc">Qira'at, Variasi &amp; Muraja'ah</div></a>
+  </div>
+
+  <!-- ===================== LEVEL 1 ===================== -->
+  <section class="level" id="l1">
+    <div class="level-head">
+      <div class="badge">1</div>
+      <h2>Level 1 — Dasar (Makharijul Huruf)</h2>
+      <span class="meta">Fokus: Ketepatan Makhraj Huruf Hijaiyah • 2–3 Bulan</span>
+    </div>
+    <div class="level-body">
+
+      <div class="callout ok">
+        <strong>🎯 Tujuan Level 1:</strong> Santri mampu mengenali, melafalkan, dan membedakan seluruh huruf hijaiyah
+        dari makhraj aslinya secara tepat dan konsisten, membedakan pasangan huruf yang mirip (*mutasyabihat*),
+        serta membiasakan ketelitian artikulasi sejak awal.
+      </div>
+
+      
+      <!-- MODUL 1.0 (BARU: AL-JAUF & ITMAMUL HARAKAT) -->
+      <div class="mod" id="modul-jauf-itmam">
+        <h3>Modul 1.0 — Makhraj Al-Jauf &amp; Kaidah Itmamul Harakat</h3>
+        <p>
+          Sebelum mempelajari huruf konsonan bertenggorokan dan berlidah, santri wajib menguasai <strong>Makhraj Al-Jauf</strong> (rongga mulut &amp; tenggorokan) serta kaidah <strong>Itmamul Harakat</strong> (kesempurnaan membunyikan harakat vokal pokok).
+        </p>
+
+        <h4>1. Makhraj Al-Jauf (الْجَوْفُ — Rongga Terbuka Mulut &amp; Tenggorokan)</h4>
+        <p>
+          Al-Jauf adalah makhraj <em>muqaddar</em> (perkiraan ruang terbuka tanpa bertumpu pada titik sentuh organ tertentu). Merupakan tempat keluar bagi <strong>3 Huruf Mad</strong>:
+        </p>
+        <div class="note">
+          📜 <strong>Rujukan Matan Al-Jazariyyah:</strong><br>
+          <span class="ar-inline">فَأَلِفُ الْجَوْفِ وَأُخْتَاهَا وَهِي * حُرُوفُ مَدٍّ لِلْهَوَاءِ تَنْتَهِي</span><br>
+          <em>"Maka Alif keluar dari rongga (al-jauf) beserta kedua saudarinya (Wau mad dan Ya mad), yakni huruf-huruf mad yang suaranya berakhir pada udara bebas..."</em>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Huruf Mad</th><th>Syarat Harakat Sebelum</th><th>Bentuk Ruang &amp; Bibir</th><th>Contoh Lafaz</th><th>Panjang Wajib</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="huruf-mad-box">
+                    <span class="ar-char">ا</span>
+                    <span class="badge-latin">Alif</span>
+                  </div>
+                </td>
+                <td>Didahului huruf berharakat <strong>Fathah (ـَ)</strong></td>
+                <td>Mulut dibuka wajar seukuran satu jari vertikal, lidah dalam posisi rileks</td>
+                <td class="ar-cell">قَالَ – كَانَ – مَا</td>
+                <td>2 Harakat (Mad Asli)</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="huruf-mad-box">
+                    <span class="ar-char">وْ</span>
+                    <span class="badge-latin">Wau Sukun</span>
+                  </div>
+                </td>
+                <td>Didahului huruf berharakat <strong>Dhammah (ـُ)</strong></td>
+                <td>Kedua bibir dimonyongkan membulat ke depan secara sempurna</td>
+                <td class="ar-cell">يَقُولُ – نُور – تُوبُوا</td>
+                <td>2 Harakat (Mad Asli)</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="huruf-mad-box">
+                    <span class="ar-char">يْ</span>
+                    <span class="badge-latin">Ya Sukun</span>
+                  </div>
+                </td>
+                <td>Didahului huruf berharakat <strong>Kasrah (ـِ)</strong></td>
+                <td>Rahang bawah diturunkan sedikit secara lembut tanpa ditarik berlebihan</td>
+                <td class="ar-cell">قِيلَ – دِين – فِيهِ</td>
+                <td>2 Harakat (Mad Asli)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>2. Kaidah Itmamul Harakat (إِتْمَامُ الْحَرَكَاتِ — Kesempurnaan Vokal)</h4>
+        <p>
+          Imam Ahmad Ath-Thibi dalam matan <em>Al-Manzhumah Al-Mufidah</em> menegaskan kaidah menyempurnakan tiga harakat vokal pokok:
+        </p>
+        <div class="note">
+          <span class="ar-inline">وَكُلُّ مَضْمُومٍ فَلَنْ يَتِمَّا * إِلَّا بِضَمِّ الشَّفَتَيْنِ ضَمَّا</span><br>
+          <span class="ar-inline">وَانْخِفَاضٍ لِلْفَمِ * يَتِمُّ، وَالْمَفْتُوحُ بِالْفَتْحِ افْهَمِ</span><br>
+          <em>"Setiap huruf yang berharakat dhammah tidak akan sempurna melainkan dengan memonyongkan kedua bibir secara penuh. Dan huruf berharakat kasrah sempurna dengan menurunkan rahang, sedangkan yang fathah sempurna dengan membuka mulut, fahamilah!"</em>
+        </div>
+
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">Itmam Fathah (Buka wajar)</span><span class="ar">بَ – تَ – ثَ – جَ – حَ – خَ</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">Itmam Kasrah (Turunkan rahang)</span><span class="ar">بِ – تِ – ثِ – جِ – حِ – خِ</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">Itmam Dhammah (Monyong penuh)</span><span class="ar">بُ – تُ – ثُ – جُ – حُ – خُ</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">Pembeda Vokal Bersambung</span><span class="ar">كُتِبَ – رُسُلِهِ – خُلِقَ</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">Hindari Suara 'E/O' Miring</span><span class="ar">أَعُوذُ — بِسْمِ</span><small style="color:var(--text-3);font-size:0.8rem;display:block;margin-top:3px;">(bukan a'odzu / besmi)</small></div>
+        </div>
+      </div>
+
+      <!-- MODUL 1.1 -->
+      <div class="mod">
+        <h3>Modul 1.1 — Huruf Halqi (Tenggorokan)</h3>
+        <p>Huruf-huruf yang keluar dari rongga tenggorokan (<em>Al-Halq</em>), terbagi secara presisi menjadi tiga tingkatan:</p>
+        <ul>
+          <li><strong>Pangkal Tenggorokan (<em>Aqsha al-Halq</em>):</strong> Daerah pita suara, yaitu huruf <span class="ar-inline">ء</span> (Hamzah) dan <span class="ar-inline">هـ</span> (Ha').</li>
+          <li><strong>Tengah Tenggorokan (<em>Wasath al-Halq</em>):</strong> Daerah katup epiglotis, yaitu huruf <span class="ar-inline">ع</span> ('Ain) dan <span class="ar-inline">ح</span> (Ha').</li>
+          <li><strong>Ujung Tenggorokan (<em>Adna al-Halq</em>):</strong> Daerah tenggorokan terdekat ke pangkal rongga mulut, yaitu huruf <span class="ar-inline">غ</span> (Ghain) dan <span class="ar-inline">خ</span> (Kha').</li>
+        </ul>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>No</th><th>Huruf</th><th>Makhraj Khusus</th><th>Latihan Vokal</th><th>Contoh Lafaz Al-Qur'an</th><th>Karakter Artikulasi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="center">1</td><td class="ar-cell">ء</td><td>Pangkal tenggorokan (<em>aqsha al-halq</em>)</td><td class="ar-cell">أَ – إِ – أُ – يَأْ</td><td class="ar-cell">أَمَنَ – إِيمَان – أُخْت</td><td>Suara tegas dari pita suara tanpa ditekan berlebihan</td></tr>
+              <tr><td class="center">2</td><td class="ar-cell">هـ</td><td>Pangkal tenggorokan (<em>aqsha al-halq</em>)</td><td class="ar-cell">هَ – هِ – هُ – يَهْ</td><td class="ar-cell">هَدَى – هِلَال – هُدَى</td><td>Nafas mengalir lembut, tidak dari dada bagian bawah</td></tr>
+              <tr><td class="center">3</td><td class="ar-cell">ع</td><td>Tengah tenggorokan (<em>wasath al-halq</em>)</td><td class="ar-cell">عَ – عِ – عُ – يَعْ</td><td class="ar-cell">عَلِيم – عَمَل – عَيْن</td><td>Penyempitan katup epiglotis, jernih tanpa sengau hidung</td></tr>
+              <tr><td class="center">4</td><td class="ar-cell">ح</td><td>Tengah tenggorokan (<em>wasath al-halq</em>)</td><td class="ar-cell">حَ – حِ – حُ – يَحْ</td><td class="ar-cell">حَقّ – حِلْم – حُبّ</td><td>Nafas bersih berhembus lembut dan jernih (pedas alami)</td></tr>
+              <tr><td class="center">5</td><td class="ar-cell">غ</td><td>Ujung tenggorokan (<em>adna al-halq</em>)</td><td class="ar-cell">غَ – غِ – غُ – يَغْ</td><td class="ar-cell">غَفَرَ – غِلّ – غُرُور</td><td>Tebal (isti'la) dan suara mengalir (rakhawah), tidak berdesis</td></tr>
+              <tr><td class="center">6</td><td class="ar-cell">خ</td><td>Ujung tenggorokan (<em>adna al-halq</em>)</td><td class="ar-cell">خَ – خِ – خُ – يَخْ</td><td class="ar-cell">خَلَقَ – خِيَانَة – خُرُوج</td><td>Tebal (isti'la) disertai getaran gesekan halus dan nafas berhembus</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Latihan Pembedaan Pasangan Mirip (Tamyiz)</h4>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">ء — هـ</span><span class="ar">أَمَل — هَمَل</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">ع — ح</span><span class="ar">عِلْم — حِلْم</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">ح — هـ</span><span class="ar">حَدّ — هَدّ</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">ء — ع</span><span class="ar">أَلَم — عَلَم</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">ء — ح</span><span class="ar">أَخَذَ — حَذَفَ</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">هـ — ع</span><span class="ar">هَلْ — عَلْ</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">غ — خ</span><span class="ar">غَفَرَ — خَفَرَ</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">ع — غ</span><span class="ar">عَيْن — غَيْن</span></div>
+          <div class="lat"><span class="n">9</span><span class="label">ح — خ</span><span class="ar">حَبَق — خَبَق</span></div>
+          <div class="lat"><span class="n">10</span><span class="label">ح — هـ (mad)</span><span class="ar">حَامِد — هَامِد</span></div>
+          <div class="lat"><span class="n">11</span><span class="label">ع — ء (mad)</span><span class="ar">عَام — آم</span></div>
+          <div class="lat"><span class="n">12</span><span class="label">ح — ع</span><span class="ar">حَمْد — عَمْد</span></div>
+          <div class="lat"><span class="n">13</span><span class="label">ء — هـ (sukun)</span><span class="ar">يَأْكُلُ — يَهْدِي</span></div>
+          <div class="lat"><span class="n">14</span><span class="label">ع — ح (fathah)</span><span class="ar">عَلَّم — حَلَّم</span></div>
+          <div class="lat"><span class="n">15</span><span class="label">غ — خ (kasrah)</span><span class="ar">غِنَاء — خِنَاء</span></div>
+        </div>
+      </div>
+
+      <!-- MODUL 1.2 -->
+      <div class="mod">
+        <h3>Modul 1.2 — Huruf Lisan: Pangkal &amp; Tengah Lidah</h3>
+        <p>Huruf-huruf lisan bagian belakang dan tengah rongga mulut:</p>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>No</th><th>Huruf</th><th>Makhraj Khusus</th><th>Latihan Vokal</th><th>Contoh Lafaz</th><th>Karakter Artikulasi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="center">1</td><td class="ar-cell">ق</td><td>Pangkal lidah menempel ke langit-langit lunak (daging)</td><td class="ar-cell">قَ – قِ – قُ – يَقْ</td><td class="ar-cell">قَالَ – قِبْلَة – قُلْ</td><td>Tebal, suara tertahan kuat (syiddah), memantul saat sukun</td></tr>
+              <tr><td class="center">2</td><td class="ar-cell">ك</td><td>Pangkal lidah sedikit di depan Qaf menempel ke langit-langit keras &amp; lunak</td><td class="ar-cell">كَ – كِ – كُ – يَكْ</td><td class="ar-cell">كَتَبَ – كِتَاب – كُتُب</td><td>Tipis, suara tertahan lalu terlepas hembusan nafas halus (hams)</td></tr>
+              <tr><td class="center">3</td><td class="ar-cell">ج</td><td>Tengah lidah menempel kuat ke langit-langit keras atas</td><td class="ar-cell">جَ – جِ – جُ – يَجْ</td><td class="ar-cell">جَمَل – جِهَاد – جُمُعَة</td><td>Tertahan nafas dan suara (jahr &amp; syiddah), TIDAK boleh berdesis (bukan 'c' atau 'sy')</td></tr>
+              <tr><td class="center">4</td><td class="ar-cell">ش</td><td>Tengah lidah mendekat ke langit-langit (tidak menempel)</td><td class="ar-cell">شَ – شِ – شُ – يَشْ</td><td class="ar-cell">شَمْس – شِرْعَة – شُكْر</td><td>Angin menyebar deras di dalam mulut (tafasysyi) disertai hams</td></tr>
+              <tr><td class="center">5</td><td class="ar-cell">ي</td><td>Tengah lidah mendekat ke langit-langit (posisi konsonan/huruf berharakat)</td><td class="ar-cell">يَ – يِ – يُ – يَيْ</td><td class="ar-cell">يَد – يَمِين – يُسْر</td><td>Mengalir lembut tanpa hambatan dan tanpa tekanan berlebihan</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Latihan Pembedaan Pangkal &amp; Tengah Lidah</h4>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">ق — ك</span><span class="ar">قَلْب — كَلْب</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">ج — ش</span><span class="ar">جَمَل — شَمَل</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">ك — ج</span><span class="ar">كَبِير — جَبِير</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">ق — غ (halq)</span><span class="ar">قَال — غَال</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">ك — خ (halq)</span><span class="ar">كَاف — خَاف</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">ش — ي</span><span class="ar">شَارَ — يَارَ</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">ج — ي</span><span class="ar">جَار — يَار</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">ك — ق</span><span class="ar">كُتِب — قُتِب</span></div>
+          <div class="lat"><span class="n">9</span><span class="label">ش — ج</span><span class="ar">شَرّ — جَرّ</span></div>
+          <div class="lat"><span class="n">10</span><span class="label">ي — ج</span><span class="ar">يَد — جَدّ</span></div>
+          <div class="lat"><span class="n">11</span><span class="label">ق — ك (sukun)</span><span class="ar">اِقْرَأْ — اِكْرَهْ</span></div>
+          <div class="lat"><span class="n">12</span><span class="label">ج sukun (pantul)</span><span class="ar">يَجْعَلُ – اِجْتَمَعُوا</span></div>
+          <div class="lat"><span class="n">13</span><span class="label">ش sukun (tafasysyi)</span><span class="ar">يَشْرَبُ – اِشْتَرَى</span></div>
+          <div class="lat"><span class="n">14</span><span class="label">ك sukun (hams)</span><span class="ar">يَكْتُبُ – اِكْتَسَبَ</span></div>
+          <div class="lat"><span class="n">15</span><span class="label">Kombinasi Lidah</span><span class="ar">قَشَعَ – كَشَفَ – جَلَسَ</span></div>
+        </div>
+      </div>
+
+      <!-- MODUL 1.3 -->
+      <div class="mod">
+        <h3>Modul 1.3 — Huruf Lisan: Tepi &amp; Ujung Lidah</h3>
+        <p>Huruf-huruf yang keluar dari tepi lidah (<em>hafah al-lisan</em>) dan ujung lidah (<em>tharaf al-lisan</em>):</p>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>No</th><th>Huruf</th><th>Makhraj Khusus</th><th>Latihan Vokal</th><th>Contoh Lafaz</th><th>Karakter Artikulasi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="center">1</td><td class="ar-cell">ض</td><td>Salah satu atau kedua tepi lidah menyentuh dinding geraham atas</td><td class="ar-cell">ضَ – ضِ – ضُ – يَضْ</td><td class="ar-cell">ضَرَبَ – ضِيق – ضُرِبَ</td><td>Tebal, memanjangnya suara di sepanjang tepi geraham (istithalah)</td></tr>
+              <tr><td class="center">2</td><td class="ar-cell">ط</td><td>Ujung lidah menempel ke pangkal gigi seri atas</td><td class="ar-cell">طَ – طِ – طُ – يَطْ</td><td class="ar-cell">طَلَبَ – طِيب – طُهْر</td><td>Paling tebal dan kuat di antara huruf hijaiyah, memantul saat sukun</td></tr>
+              <tr><td class="center">3</td><td class="ar-cell">د</td><td>Ujung lidah menempel ke pangkal gigi seri atas</td><td class="ar-cell">دَ – دِ – دُ – يَدْ</td><td class="ar-cell">دَرَسَ – دِين – دُنْيَا</td><td>Tipis, tertahan suara dan nafas (syiddah &amp; jahr), memantul saat sukun</td></tr>
+              <tr><td class="center">4</td><td class="ar-cell">ت</td><td>Ujung lidah menempel ke pangkal gigi seri atas</td><td class="ar-cell">تَ – تِ – تُ – يَتْ</td><td class="ar-cell">تَعَلَّمَ – تِجَارَة – تُرَاب</td><td>Tipis, suara tertahan lalu terlepas hembusan nafas halus (hams)</td></tr>
+              <tr><td class="center">5</td><td class="ar-cell">ظ</td><td>Ujung lidah menempel ke ujung gigi seri atas</td><td class="ar-cell">ظَ – ظِ – ظُ – يَظْ</td><td class="ar-cell">ظَلَمَ – ظِلّ – ظُلُمَات</td><td>Tebal (isti'la &amp; ithbaq), suara mengalir lembut tanpa desis tajam</td></tr>
+              <tr><td class="center">6</td><td class="ar-cell">ذ</td><td>Ujung lidah menempel ke ujung gigi seri atas</td><td class="ar-cell">ذَ – ذِ – ذُ – يَذْ</td><td class="ar-cell">ذَهَبَ – ذِكْر – ذُنُوب</td><td>Tipis, suara mengalir lembut tanpa tertahan nafas</td></tr>
+              <tr><td class="center">7</td><td class="ar-cell">ث</td><td>Ujung lidah menempel ke ujung gigi seri atas</td><td class="ar-cell">ثَ – ثِ – ثُ – يَثْ</td><td class="ar-cell">ثَمَر – ثِلْث – ثُبُوت</td><td>Tipis, nafas dan suara mengalir berhembus lembut (hams &amp; rakhawah)</td></tr>
+              <tr><td class="center">8</td><td class="ar-cell">ص</td><td>Ujung lidah sejajar di atas dinding gigi seri bawah</td><td class="ar-cell">صَ – صِ – صُ – يَصْ</td><td class="ar-cell">صَبَرَ – صِرَاط – صُبْح</td><td>Tebal (ithbaq) disertai desisan tajam dan kokoh (shafir)</td></tr>
+              <tr><td class="center">9</td><td class="ar-cell">س</td><td>Ujung lidah sejajar di atas dinding gigi seri bawah</td><td class="ar-cell">سَ – سِ – سُ – يَسْ</td><td class="ar-cell">سَمِعَ – سِلْم – سُبْحَان</td><td>Tipis, desisan tajam (shafir) disertai hembusan nafas (hams)</td></tr>
+              <tr><td class="center">10</td><td class="ar-cell">ز</td><td>Ujung lidah sejajar di atas dinding gigi seri bawah</td><td class="ar-cell">زَ – زِ – زُ – يَزْ</td><td class="ar-cell">زَيْد – زِينَة – زُهُور</td><td>Tipis, desisan tajam bersuara getar mirip lebah (shafir &amp; jahr)</td></tr>
+              <tr><td class="center">11</td><td class="ar-cell">ل</td><td>Ujung tepi lidah ke gusi langit-langit depan dekat gigi</td><td class="ar-cell">لَ – لِ – لُ – يَلْ</td><td class="ar-cell">لَيْل – لِسَان – لُؤْلُؤ</td><td>Suara mengalir di kedua sisi lidah (inhiraf &amp; tawassuth)</td></tr>
+              <tr><td class="center">12</td><td class="ar-cell">ن</td><td>Ujung lidah menempel ke gusi gigi seri atas</td><td class="ar-cell">نَ – نِ – نُ – يَنْ</td><td class="ar-cell">نَصَرَ – نِعْمَة – نُور</td><td>Artikulasi lidah diiringi dengung murni dari rongga hidung (ghunnah)</td></tr>
+              <tr><td class="center">13</td><td class="ar-cell">ر</td><td>Ujung lidah (punggung ujung) menyentuh gusi atas dekat makhraj Nun</td><td class="ar-cell">رَ – رِ – رُ – يَرْ</td><td class="ar-cell">رَبّ – رِجَال – رُوح</td><td>Bergetar lembut hanya satu getaran halus (takrir khafiy), tebal saat fathah/dhammah, tipis saat kasrah</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Latihan Pembedaan Pasangan Kritis</h4>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">ض — د</span><span class="ar">ضَالّ — دَالّ</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">ط — ت</span><span class="ar">طَالِب — تَالِب</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">ظ — ذ</span><span class="ar">ظَلَم — ذَهَب</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">ض — ظ</span><span class="ar">ضَرَب — ظَرَب</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">ث — س</span><span class="ar">ثَمَر — سَمَر</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">ذ — ز</span><span class="ar">ذَكَر — زَكَر</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">ص — س</span><span class="ar">صَابِر — سَابِر</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">ز — س</span><span class="ar">زَادَ — سَادَ</span></div>
+          <div class="lat"><span class="n">9</span><span class="label">ل — ن</span><span class="ar">لَيْل — نَيْل</span></div>
+          <div class="lat"><span class="n">10</span><span class="label">ر — ل</span><span class="ar">رَجُل — لَجَل</span></div>
+          <div class="lat"><span class="n">11</span><span class="label">ط — د</span><span class="ar">طَبَق — دَبَق</span></div>
+          <div class="lat"><span class="n">12</span><span class="label">ت — د</span><span class="ar">تَمّ — دَمّ</span></div>
+          <div class="lat"><span class="n">13</span><span class="label">ث — ذ</span><span class="ar">ثَلَاث — ذَلَاذ</span></div>
+          <div class="lat"><span class="n">14</span><span class="label">ص — ض</span><span class="ar">صَلَّى — ضَلَّى</span></div>
+          <div class="lat"><span class="n">15</span><span class="label">ن — ر</span><span class="ar">نَار — رَار</span></div>
+        </div>
+      </div>
+
+      <!-- MODUL 1.4 -->
+      <div class="mod">
+        <h3>Modul 1.4 — Huruf Syafawi (Bibir)</h3>
+        <p>Huruf-huruf yang keluar dari kedua bibir (<em>Asy-Syafatain</em>):</p>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>No</th><th>Huruf</th><th>Makhraj Khusus</th><th>Latihan Vokal</th><th>Contoh Lafaz</th><th>Karakter Artikulasi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="center">1</td><td class="ar-cell">ف</td><td>Perut bibir bawah bersentuhan dengan ujung gigi seri atas</td><td class="ar-cell">فَ – فِ – فُ – يَفْ</td><td class="ar-cell">فَتَحَ – فِعْل – فُضْل</td><td>Hembusan nafas mengalir jelas (hams) tanpa bibir atas terlibat</td></tr>
+              <tr><td class="center">2</td><td class="ar-cell">ب</td><td>Kedua bibir tertutup merapat kuat bagian basah</td><td class="ar-cell">بَ – بِ – بُ – يَبْ</td><td class="ar-cell">بَيْت – بِسْم – بُشْرَى</td><td>Rapat tertahan (syiddah &amp; jahr), memantul bersih saat sukun</td></tr>
+              <tr><td class="center">3</td><td class="ar-cell">م</td><td>Kedua bibir tertutup merapat ringan bagian kering</td><td class="ar-cell">مَ – مِ – مُ – يَمْ</td><td class="ar-cell">مَلِك – مِثْل – مُحَمَّد</td><td>Rapat bibir diiringi dengung alami di hidung (ghunnah)</td></tr>
+              <tr><td class="center">4</td><td class="ar-cell">و</td><td>Kedua bibir dimoncongkan membulat ke depan</td><td class="ar-cell">وَ – وِ – وُ – يَوْ</td><td class="ar-cell">وَقْت – وِصَال – وُجُود</td><td>Bibir membulat terbuka tanpa menyentuh gigi seri</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Latihan Pembedaan Huruf Bibir</h4>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">ف — ب</span><span class="ar">فَجْر — بَجْر</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">ب — م</span><span class="ar">بَاب — مَاب</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">م — و</span><span class="ar">مَاتَ — وَاتَ</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">ف — و</span><span class="ar">فَادَ — وَادَ</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">ب — و</span><span class="ar">بَادَ — وَادَ</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">م — ب</span><span class="ar">مَال — بَال</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">ف — م</span><span class="ar">فَاز — مَاز</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">و — ف</span><span class="ar">وَصَل — فَصَل</span></div>
+          <div class="lat"><span class="n">9</span><span class="label">ب — ف (kasrah)</span><span class="ar">بِلَال — فِلَال</span></div>
+          <div class="lat"><span class="n">10</span><span class="label">م — و (dhammah)</span><span class="ar">مُدَّ — وُدَّ</span></div>
+          <div class="lat"><span class="n">11</span><span class="label">ب — م (sukun)</span><span class="ar">اِبْرَار — اِمْرَار</span></div>
+          <div class="lat"><span class="n">12</span><span class="label">ف — ب (fathah)</span><span class="ar">فَارِس — بَارِس</span></div>
+          <div class="lat"><span class="n">13</span><span class="label">و — م</span><span class="ar">وَعَدَ — مَعَدَ</span></div>
+          <div class="lat"><span class="n">14</span><span class="label">م — ف</span><span class="ar">مَنَعَ — فَنَعَ</span></div>
+          <div class="lat"><span class="n">15</span><span class="label">ب — و (mad)</span><span class="ar">بَاعَ — وَاعَ</span></div>
+        </div>
+      </div>
+
+      
+      <!-- SUB-BAB AL-KHAISYUM PADA MODUL MAKHRAJ -->
+      <div class="mod" id="modul-khaisyum">
+        <h3>Makhraj Al-Khaisyum (الْخَيْشُومُ — Rongga Hidung / Pangkal Hidung)</h3>
+        <p>
+          <strong>Al-Khaisyum</strong> adalah rongga hidung bagian dalam yang bermuara ke arah tenggorokan. Merupakan makhraj khusus tempat keluarnya suara <strong>Ghunnah (غُنَّة — Dengung)</strong>.
+        </p>
+        <div class="note">
+          📜 <strong>Rujukan Matan Al-Jazariyyah:</strong><br>
+          <span class="ar-inline">وَغُنَّةٌ مَخْرَجُهَا الخَيْشُومُ</span><br>
+          <em>"Dan sifat Ghunnah tempat keluarnya adalah dari rongga hidung (Al-Khaisyum)."</em>
+        </div>
+        <p>
+          <strong>Karakteristik Penting:</strong> Ghunnah adalah suara merdu yang melekat pada huruf <strong>Nun (<span class="ar-inline">ن</span>)</strong> dan <strong>Mim (<span class="ar-inline">م</span>)</strong> di setiap keadaan, dan memanjang sempurna (2 harakat) saat bertasydid, idgham bighunnah, ikhfa haqiqi, ikhfa syafawi, maupun iqlab.
+        </p>
+
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">Nun Bertasydid</span><span class="ar">إِنَّ – النَّاسِ</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">Mim Bertasydid</span><span class="ar">ثُمَّ – عَمَّ</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">Idgham Bighunnah</span><span class="ar">مَنْ يَقُولُ – مِنْ وَالٍ</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">Ikhfa Haqiqi</span><span class="ar">مِنْ قَبْلُ – كُنْتُمْ</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">Iqlab &amp; Ikhfa Syafawi</span><span class="ar">مِنْ بَعْدِ – تَرْمِيهِمْ بِحِجَارَةٍ</span></div>
+        </div>
+      </div>
+
+      <!-- MODUL 1.5 -->
+      <div class="mod">
+        <h3>Modul 1.5 — Latihan Integrasi Makhraj</h3>
+        <p>Latihan menggabungkan perpindahan makhraj yang berbeda dalam satu kesatuan kata dan ayat pendek.</p>
+
+        <h4>Latihan Kombinasi Perpindahan Makhraj</h4>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">Halqi + Lisan</span><span class="ar">عَقَلَ – خَلَقَ – عَلِمَ</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">Lisan Belakang + Depan</span><span class="ar">قَصَدَ – كَسَبَ – جَسَدَ</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">Lisan + Syafawi</span><span class="ar">فَصَلَ – بَصَرَ – مَصَبّ</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">Huruf Tebal Berurutan</span><span class="ar">ضَالّ – طَالِب – ظَالِم</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">Huruf Tebal &amp; Tipis</span><span class="ar">صَبَرَ – سَبَبَ – ذَهَبَ</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">Halqi + Syafawi</span><span class="ar">حَفِظَ – عَفَا – خَفِيَ</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">Tepi + Ujung Lidah</span><span class="ar">ضَرَبَ – طَرَدَ – ظَلَمَ</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">Tengah + Ujung Lidah</span><span class="ar">شَرِبَ – جَلَسَ – يَسُرَ</span></div>
+          <div class="lat"><span class="n">9</span><span class="label">Bibir + Tenggorokan</span><span class="ar">بَعَثَ – مَعَ – وَعَدَ</span></div>
+          <div class="lat"><span class="n">10</span><span class="label">Kombinasi Sempurna</span><span class="ar">سُبْحَانَ – الْحَمْدُ – اللَّهُ</span></div>
+          <div class="lat"><span class="n">11</span><span class="label">Qaf + Kaf + Jim</span><span class="ar">قَدْ كَانَ – كَجَنَّاتٍ</span></div>
+          <div class="lat"><span class="n">12</span><span class="label">Shad + Sin + Zai</span><span class="ar">صَابِرِينَ – سَابِقِينَ</span></div>
+          <div class="lat"><span class="n">13</span><span class="label">Tha + Ta + Dal</span><span class="ar">طَاعَة – تَوْبَة – دَعْوَة</span></div>
+          <div class="lat"><span class="n">14</span><span class="label">Lam + Ra + Nun</span><span class="ar">لِرَبِّكَ – نَارًا – لَيْل</span></div>
+          <div class="lat"><span class="n">15</span><span class="label">Fa + Ba + Mim</span><span class="ar">فَبِمَا – مَبْعُوثُونَ</span></div>
+        </div>
+
+        <h4>Latihan Ayat-Ayat Pendek</h4>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">Al-Fatihah: 1</span><span class="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">Al-Fatihah: 2</span><span class="ar">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">Al-Ikhlas: 1</span><span class="ar">قُلْ هُوَ اللَّهُ أَحَدٌ</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">Ad-Dhuha: 1–2</span><span class="ar">وَالضُّحَىٰ وَاللَّيْلِ إِذَا سَجَىٰ</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">Al-'Ashr: 1–2</span><span class="ar">وَالْعَصْرِ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">Al-Kautsar: 1</span><span class="ar">إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">An-Nas: 1</span><span class="ar">قُلْ أَعُوذُ بِرَبِّ النَّاسِ</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">Al-Falaq: 1</span><span class="ar">قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ</span></div>
+          <div class="lat"><span class="n">9</span><span class="label">Al-Ma'un: 1</span><span class="ar">أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ</span></div>
+          <div class="lat"><span class="n">10</span><span class="label">Al-Kafirun: 1</span><span class="ar">قُلْ يَا أَيُّهَا الْكَافِرُونَ</span></div>
+          <div class="lat"><span class="n">11</span><span class="label">Al-Fil: 1</span><span class="ar">أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ</span></div>
+          <div class="lat"><span class="n">12</span><span class="label">Quraisy: 1</span><span class="ar">لِإِيلَافِ قُرَيْشٍ</span></div>
+          <div class="lat"><span class="n">13</span><span class="label">Al-Masad: 1</span><span class="ar">تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ</span></div>
+          <div class="lat"><span class="n">14</span><span class="label">Al-Insyirah: 1</span><span class="ar">أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ</span></div>
+          <div class="lat"><span class="n">15</span><span class="label">At-Tin: 1</span><span class="ar">وَالتِّينِ وَالزَّيْتُونِ</span></div>
+        </div>
+      </div>
+
+      <ul class="targets">
+        <li>Santri mampu melafalkan 29 huruf hijaiyah sesuai makhraj aslinya</li>
+        <li>Santri mampu membedakan huruf-huruf yang berdekatan atau mirip sifatnya</li>
+        <li>Santri mampu melafalkan ayat pendek dengan artikulasi yang jernih dan tepat</li>
+        <li>Santri memahami letak anatomi keluarnya setiap huruf</li>
+        <li>Santri terbiasa membaca secara tartil, runtut, dan tidak terburu-buru</li>
+      </ul>
+
+      <div class="eval">
+        <h4>📋 Evaluasi Kelulusan Level 1</h4>
+        <ol>
+          <li>Melafalkan 10 lafaz acak yang mengandung huruf-huruf mutasyabihat.</li>
+          <li>Membaca 5 ayat pendek dengan ketepatan makhraj sempurna.</li>
+          <li>Menyebutkan dan mempraktikkan posisi makhraj dari 5 huruf yang diuji.</li>
+          <li>Membedakan pelafalan 5 pasang huruf mirip dalam satu tarikan nafas.</li>
+        </ol>
+        <div class="krit">
+          <strong>Standar Kelulusan:</strong> Minimal 80% ketepatan artikulasi; tidak ada lahn jali (kesalahan fatal yang menukar huruf); mampu membedakan huruf tebal dan tipis dengan jelas.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== LEVEL 2 ===================== -->
+  <section class="level" id="l2">
+    <div class="level-head">
+      <div class="badge">2</div>
+      <h2>Level 2 — Menengah (Sifat Huruf &amp; Mad Dasar)</h2>
+      <span class="meta">Fokus: 17 Sifat Lazimah &amp; Mad Thabi'i Konsisten • 2–3 Bulan</span>
+    </div>
+    <div class="level-body">
+
+      <div class="callout ok">
+        <strong>🎯 Tujuan Level 2:</strong> Santri menguasai <strong>17 sifat lazimah</strong> huruf hijaiyah
+        (10 berlawanan dan 7 tanpa lawan), mempraktikkan ketebalan (*tafkhim*) dan ketipisan (*tarqiq*),
+        serta menjaga konsistensi panjang <strong>Mad Thabi'i</strong> tepat 2 harakat.
+      </div>
+
+      <!-- MODUL 2.1 -->
+      <div class="mod">
+        <h3>Modul 2.1 — Sifat Huruf: 10 Sifat yang Memiliki Lawan</h3>
+        <p>Sifat lazimah berpasangan mengatur aliran nafas, suara, posisi lidah, dan kemudahan keluarnya huruf:</p>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>No</th><th>Sifat Utama</th><th>Lawan Sifat</th><th>Huruf Sifat Utama</th><th>Karakter Bunyi</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="center">1</td>
+                <td><strong>Hams</strong> (Nafas Berhembus)</td>
+                <td><strong>Jahr</strong> (Nafas Tertahan)</td>
+                <td class="ar-cell">ف ح ث هـ ش خ ص س ك ت</td>
+                <td>Udara mengalir bebas saat huruf diucapkan (<em>Fahatstsahu syakhshun sakat</em>)</td>
+              </tr>
+              <tr>
+                <td class="center">2</td>
+                <td><strong>Syiddah</strong> (Suara Tertahan Kuat)</td>
+                <td><strong>Rakhawah</strong> (Suara Mengalir Lembut)<br><small>*Antara keduanya: <strong>Tawassuth/Bainiyyah</strong> (ل ن ع م ر)</small></td>
+                <td class="ar-cell">ء ج د ق ط ب ك ت</td>
+                <td>Suara tertahan penuh di makhraj sebelum terlepas (<em>Ajidu qathin bakat</em>)</td>
+              </tr>
+              <tr>
+                <td class="center">3</td>
+                <td><strong>Isti'la</strong> (Pangkal Lidah Terangkat / Tebal)</td>
+                <td><strong>Istifal</strong> (Pangkal Lidah Menurun / Tipis)</td>
+                <td class="ar-cell">خ ص ض غ ط ق ظ</td>
+                <td>Pangkal lidah terangkat ke langit-langit atas, menghasilkan gema tebal (<em>Khushsha dhaghthin qizh</em>)</td>
+              </tr>
+              <tr>
+                <td class="center">4</td>
+                <td><strong>Ithbaq</strong> (Lidah Menempel Langit-langit)</td>
+                <td><strong>Infitah</strong> (Lidah Terbuka)</td>
+                <td class="ar-cell">ص ض ط ظ</td>
+                <td>Bagian tengah lidah melengkung mengepung langit-langit; tingkat ketebalan tertinggi</td>
+              </tr>
+              <tr>
+                <td class="center">5</td>
+                <td><strong>Idzlaq</strong> (Lancar Keluar dari Ujung Lidah/Bibir)</td>
+                <td><strong>Ishmat</strong> (Tertahan / Berat)</td>
+                <td class="ar-cell">ف ر م ن ل ب</td>
+                <td>Huruf keluar dengan ringan dan cepat dari ujung lidah atau bibir (<em>Farra min lubb</em>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Latihan Pembedaan Sifat Berlawanan</h4>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">Hams — Jahr</span><span class="ar">فَ — بَ</span><small style="color:var(--text-3);font-size:0.8rem;display:block;margin-top:2px;">(فَ nafas mengalir — بَ nafas tertahan)</small></div>
+          <div class="lat"><span class="n">2</span><span class="label">Syiddah — Rakhawah</span><span class="ar">قَ — خَ</span><small style="color:var(--text-3);font-size:0.8rem;display:block;margin-top:2px;">(قَ kuat tertahan — خَ suara mengalir)</small></div>
+          <div class="lat"><span class="n">3</span><span class="label">Isti'la — Istifal</span><span class="ar">خَ — سَ</span><small style="color:var(--text-3);font-size:0.8rem;display:block;margin-top:2px;">(خَ tebal naik — سَ tipis turun)</small></div>
+          <div class="lat"><span class="n">4</span><span class="label">Ithbaq — Infitah</span><span class="ar">صَ — سَ</span><small style="color:var(--text-3);font-size:0.8rem;display:block;margin-top:2px;">(صَ mengepung — سَ terbuka)</small></div>
+          <div class="lat"><span class="n">5</span><span class="label">Tawassuth (Bainiyyah)</span><span class="ar">عَ – لَ – مَ – نَ – رَ</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">Hams: س — ش</span><span class="ar">سَ – شَ</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">Syiddah: ق — ك</span><span class="ar">قَ – كَ</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">Isti'la: ط — ت</span><span class="ar">طَ – تَ</span></div>
+          <div class="lat"><span class="n">9</span><span class="label">Ithbaq: ض — د</span><span class="ar">ضَ – دَ</span></div>
+          <div class="lat"><span class="n">10</span><span class="label">Idzlaq: ف — ر</span><span class="ar">فَ – رَ</span></div>
+          <div class="lat"><span class="n">11</span><span class="label">Hams: ح — هـ</span><span class="ar">حَ – هَ</span></div>
+          <div class="lat"><span class="n">12</span><span class="label">Jahr: ب — ت</span><span class="ar">بَ – تَ</span></div>
+          <div class="lat"><span class="n">13</span><span class="label">Rakhawah: ث — ف</span><span class="ar">ثَ – فَ</span></div>
+          <div class="lat"><span class="n">14</span><span class="label">Istifal: ك — ق</span><span class="ar">كَ – قَ</span></div>
+          <div class="lat"><span class="n">15</span><span class="label">Infitah: ب — ض</span><span class="ar">بَ – ضَ</span></div>
+        </div>
+      </div>
+
+      <!-- MODUL 2.2 -->
+      <div class="mod">
+        <h3>Modul 2.2 — Sifat Huruf: 7 Sifat Tanpa Lawan</h3>
+        <p>Tujuh sifat khusus yang berdiri sendiri tanpa pasangan lawan:</p>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>No</th><th>Sifat</th><th>Arti Kaidah</th><th>Huruf</th><th>Karakter Khusus</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="center">1</td><td><strong>Shafir</strong></td><td>Desisan tajam</td><td class="ar-cell">ص س ز</td><td>Suara desisan tajam menyerupai unggas/lebah melalui celah gigi seri</td></tr>
+              <tr><td class="center">2</td><td><strong>Qalqalah</strong></td><td>Pantulan suara</td><td class="ar-cell">ق ط ب ج د</td><td>Pantulan getaran suara makhraj saat huruf berharakat sukun (<em>Quthbu jadin</em>)</td></tr>
+              <tr>
+                <td class="center">3</td>
+                <td><strong>Lin</strong></td>
+                <td>Lentur dan lembut</td>
+                <td class="center">
+                  <div style="font-family:'KFGQPC Uthmanic Script HAFS','Amiri Quran',serif;font-size:1.6rem;line-height:1.6;direction:rtl;color:var(--primary);">وْ &nbsp; يْ</div>
+                  <span style="font-size:0.75rem;font-weight:600;color:var(--text-3);background:var(--soft);padding:2px 8px;border-radius:20px;border:1px solid var(--border);display:inline-block;margin-top:3px;">didahului fathah</span>
+                </td>
+                <td>Pengucapan lembut dan lentur tanpa memberatkan lidah (<em>Bait, Khauf</em>)</td>
+              </tr>
+              <tr><td class="center">4</td><td><strong>Inhiraf</strong></td><td>Condong / miringnya suara</td><td class="ar-cell">ل ر</td><td>Condongnya suara dari makhraj aslinya (Lam ke tepi, Ra ke punggung lidah)</td></tr>
+              <tr><td class="center">5</td><td><strong>Takrir</strong></td><td>Getaran ujung lidah</td><td class="ar-cell">ر</td><td>Getaran halus ujung lidah yang dijaga agar tidak berlebihan</td></tr>
+              <tr><td class="center">6</td><td><strong>Tafasysyi</strong></td><td>Menyebarnya angin</td><td class="ar-cell">ش</td><td>Penyebaran udara secara luas di antara lidah dan langit-langit</td></tr>
+              <tr><td class="center">7</td><td><strong>Istithalah</strong></td><td>Memanjangnya makhraj</td><td class="ar-cell">ض</td><td>Suara memanjang dari pangkal tepi lidah hingga menyentuh makhraj Lam</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Tabel Khusus: Latihan Qalqalah Sugra &amp; Kubra yang Benar</h4>
+        <p>Qalqalah <strong>hanya terjadi</strong> ketika huruf dalam kondisi <strong>sukun asli</strong> di tengah kata (Sugra) atau disukunkan karena <strong>waqaf</strong> di akhir kata (Kubra):</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Huruf</th><th>Qalqalah Sugra (Sukun di Tengah)</th><th>Qalqalah Kubra (Waqaf di Akhir Kata)</th></tr></thead>
+            <tbody>
+              <tr><td class="ar-cell">ق</td><td class="ar-cell">يَقْطَعُونَ – يَقْرَأُ – نَقْعًا</td><td class="ar-cell">الْفَلَقِ – شَفَقٍ – خَلَقَ</td></tr>
+              <tr><td class="ar-cell">ط</td><td class="ar-cell">يَطْمَعُ – نُطْفَةٍ – قِطْمِيرٍ</td><td class="ar-cell">مُحِيطٌ – بَسَطَ – الصِّرَاطَ</td></tr>
+              <tr><td class="ar-cell">ب</td><td class="ar-cell">يَبْسُطُ – أَبْصَارِهِمْ – حَبْلٍ</td><td class="ar-cell">كَسَبَ – لَهَبٍ – رَبِّ</td></tr>
+              <tr><td class="ar-cell">ج</td><td class="ar-cell">يَجْعَلُ – تَجْرِي – وَاجْتَبَاهُ</td><td class="ar-cell">الْبُرُوجِ – بَهِيجٍ – الْمَعَارِجِ</td></tr>
+              <tr><td class="ar-cell">د</td><td class="ar-cell">يَدْعُونَ – قَدْ – أَدْبَارَهُمْ</td><td class="ar-cell">أَحَدٌ – الصَّمَدُ – مَسَدٍ</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        
+        <h4>Timbangan Durasi Huruf Sukun: Syiddah, Tawassuth (Bainiyyah) &amp; Rakhawah (Mizanul Huruf)</h4>
+        <p>
+          <strong>Mizanul Huruf (مِيزَانُ الْحُرُوفِ)</strong> adalah timbangan durasi waktu mengalirnya suara saat huruf berada dalam kondisi sukun/mati. Ketepatan mizan ini sangat menentukan keindahan dan kesahihan tilawah:
+        </p>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Kategori Mizan</th><th>Huruf-Hurufnya</th><th>Karakter Aliran Suara</th><th>Timbangan Durasi</th><th>Contoh Latihan Sukun</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Syiddah (شِدَّة)</strong></td>
+                <td class="center">
+                  <div class="ar-inline" style="font-weight:bold;font-size:1.45rem;">أَجِدْ قَطٍ بَكَتْ</div>
+                  <small style="color:var(--text-3);font-size:0.8rem;display:block;margin-top:4px;">(ء، ج، د، ق، ط، ب، ك، ت)</small>
+                </td>
+                <td>Suara tertahan mutlak, tidak mengalir sama sekali di makhrajnya.</td>
+                <td><strong>Paling Singkat</strong> (terputus tegas / dialirkan hembusan nafas hams untuk <span class="ar-inline">ك, ت</span> atau pantulan qalqalah untuk <span class="ar-inline">قطب جد</span>).</td>
+                <td class="ar-cell">يَأْكُلُونَ – يَكْتُبُونَ – قَدْ</td>
+              </tr>
+              <tr>
+                <td><strong>Bainiyyah / Tawassuth (بَيْنِيَّة)</strong></td>
+                <td class="center">
+                  <div class="ar-inline" style="font-weight:bold;font-size:1.45rem;">لِنْ عُمَرْ</div>
+                  <small style="color:var(--text-3);font-size:0.8rem;display:block;margin-top:4px;">(ل، ن، ع، م، ر)</small>
+                </td>
+                <td>Suara mengalir sedikit lalu tertahan di makhraj (pertengahan antara tertahan dan mengalir).</td>
+                <td><strong>Sedang</strong> (tidak terputus kasar seperti syiddah, dan tidak memanjang seperti rakhawah).</td>
+                <td class="ar-cell">الْحَمْدُ – يَعْلَمُونَ – أَنْعَمْتَ</td>
+              </tr>
+              <tr>
+                <td><strong>Rakhawah (رَخَاوَة)</strong></td>
+                <td class="center">
+                  <small style="color:var(--text-3);font-size:0.8rem;font-weight:600;display:block;margin-bottom:4px;">16 Huruf Selainnya:</small>
+                  <div class="ar-inline" style="font-size:1.2rem;line-height:2.2;">ث، ح، خ، ذ، ز، س، ش، ص، ض، ظ، غ، ف، هـ، و، ي</div>
+                </td>
+                <td>Suara mengalir bebas dan lembut melalui celah makhrajnya.</td>
+                <td><strong>Paling Panjang</strong> (suara wajib dialirkan sedikit lebih lama agar sifat aslinya terdengar sempurna).</td>
+                <td class="ar-cell">يَسْتَغْفِرُونَ – يَخْشَىٰ – أَفْوَاجًا</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Tingkatan Martabat Sifat Ghunnah (مَرَاتِبُ الْغُنَّةِ)</h4>
+        <p>
+          Sifat <strong>Ghunnah (الْغُنَّةُ)</strong> melekat pada huruf Nun dan Mim. Berdasarkan kesempurnaan dengungnya di Al-Khaisyum, para ulama membaginya menjadi 4 tingkatan (martabat):
+        </p>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Tingkatan</th><th>Kondisi Huruf Nun &amp; Mim</th><th>Tingkat Kesempurnaan</th><th>Durasi</th><th>Contoh Lafaz</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Akmalu ma takun (أَكْمَلُ مَا تَكُون)</strong></td>
+                <td>Nun &amp; Mim Bertasydid, Idgham Bighunnah sempurna, Idgham Mutamatsilain/Mimi</td>
+                <td>Paling Sempurna &amp; Jelas</td>
+                <td>2 Harakat Penuh</td>
+                <td class="ar-cell">إِنَّ – عَمَّ – مَنْ يَعْمَلْ – لَهُمْ مَّا</td>
+              </tr>
+              <tr>
+                <td><strong>2. Kamilah (كَامِلَة)</strong></td>
+                <td>Ikhfa Haqiqi, Ikhfa Syafawi, dan Iqlab</td>
+                <td>Sempurna</td>
+                <td>2 Harakat Stabil</td>
+                <td class="ar-cell">مِنْ قَبْلُ – تَرْمِيهِمْ بِحِجَارَةٍ – مِنْ بَعْدِ</td>
+              </tr>
+              <tr>
+                <td><strong>3. Naqishah (نَاقِصَة)</strong></td>
+                <td>Nun Sukun &amp; Mim Sukun yang dibaca Izhar (Izhar Halqi, Izhar Syafawi, Izhar Mutlaq)</td>
+                <td>Hanya Pokok Sifat Asal</td>
+                <td>1 Harakat (Tanpa Ditahan)</td>
+                <td class="ar-cell">أَنْعَمْتَ – سَمِيعٌ عَلِيمٌ – هُمْ فِيهَا</td>
+              </tr>
+              <tr>
+                <td><strong>4. Anqashu ma takun (أَنْقَصُ مَا تَكُون)</strong></td>
+                <td>Nun &amp; Mim yang berharakat hidup (Fathah, Kasrah, Dhammah)</td>
+                <td>Sangat Sedikit (Bawaan Huruf)</td>
+                <td>Sesuai tempo harakat hidup</td>
+                <td class="ar-cell">نَعْلَمُ – مَالِكِ – نَسْتَعِينُ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Latihan Terapan Sifat Tunggal (15 Contoh)</h4>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">Shafir: ز</span><span class="ar">زَيْد – زِينَة – رِزْق</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">Shafir: س</span><span class="ar">سَمِعَ – سِلْم – مَسْجِد</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">Shafir: ص</span><span class="ar">صَبَرَ – صِرَاط – فَصْل</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">Qalqalah: ق</span><span class="ar">يَقْرَأُ – الْفَلَقِ</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">Qalqalah: ط</span><span class="ar">يَطْمَعُ – مُحِيطٌ</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">Qalqalah: ب</span><span class="ar">أَبْصَار – كَسَبَ</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">Qalqalah: ج</span><span class="ar">يَجْعَلُ – الْبُرُوجِ</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">Qalqalah: د</span><span class="ar">قَدْ – أَحَدٌ</span></div>
+          <div class="lat"><span class="n">9</span><span class="label">Lin: و</span><span class="ar">خَوْف – يَوْم – دَوْحَة</span></div>
+          <div class="lat"><span class="n">10</span><span class="label">Lin: ي</span><span class="ar">صَيْف – بَيْت – عَيْن</span></div>
+          <div class="lat"><span class="n">11</span><span class="label">Inhiraf: ل</span><span class="ar">لَيْل – لِسَان – جَعَلْنَا</span></div>
+          <div class="lat"><span class="n">12</span><span class="label">Inhiraf: ر</span><span class="ar">رَبّ – رُوح – الْأَرْض</span></div>
+          <div class="lat"><span class="n">13</span><span class="label">Takrir: ر</span><span class="ar">رَجُل – رَحِيم – مَرْيَم</span></div>
+          <div class="lat"><span class="n">14</span><span class="label">Tafasysyi: ش</span><span class="ar">شَمْس – شُكْر – يَشْرَبُ</span></div>
+          <div class="lat"><span class="n">15</span><span class="label">Istithalah: ض</span><span class="ar">ضَرَبَ – وَلَا الضَّالِّينَ</span></div>
+        </div>
+      </div>
+
+      <!-- MODUL 2.3 -->
+      <div class="mod">
+        <h3>Modul 2.3 — Mad Thabi'i (Mad Asli)</h3>
+        <p>Mad Thabi'i (Mad Asli) adalah mad dasar dengan ukuran panjang tepat <strong>2 harakat</strong> (satu alif), tidak boleh kurang dan tidak boleh berlebih. Terjadi apabila:</p>
+        <ul>
+          <li>Fathah diikuti huruf Alif sukun <span class="ar-inline">(ـَ + ا)</span></li>
+          <li>Dhammah diikuti huruf Wau sukun <span class="ar-inline">(ـُ + وْ)</span></li>
+          <li>Kasrah diikuti huruf Ya sukun <span class="ar-inline">(ـِ + يْ)</span></li>
+        </ul>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>No</th><th>Huruf Mad</th><th>Syarat Harakat</th><th>Latihan Dasar</th><th>Contoh Lafaz Al-Qur'an</th><th>Panjang</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="center">1</td><td class="ar-cell">ا</td><td>Fathah diikuti Alif sukun</td><td class="ar-cell">قَا – كَا – مَا</td><td class="ar-cell">قَالَ – كَانَ – مَالِكِ</td><td>2 harakat</td></tr>
+              <tr><td class="center">2</td><td class="ar-cell">و</td><td>Dhammah diikuti Wau sukun</td><td class="ar-cell">قُو – نُو – تُو</td><td class="ar-cell">يَقُولُ – نُورٌ – يَتُوبُ</td><td>2 harakat</td></tr>
+              <tr><td class="center">3</td><td class="ar-cell">ي</td><td>Kasrah diikuti Ya sukun</td><td class="ar-cell">قِي – دِي – سِي</td><td class="ar-cell">قِيلَ – دِينٌ – سِيرَة</td><td>2 harakat</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Latihan Konsistensi Ritme 2 Harakat (15 Contoh)</h4>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">Alif: قَالَ</span><span class="ar">قَا-لَ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">2 Harakat</small></div>
+          <div class="lat"><span class="n">2</span><span class="label">Alif: كَانَ</span><span class="ar">كَا-نَ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">2 Harakat</small></div>
+          <div class="lat"><span class="n">3</span><span class="label">Alif: مَالِكِ</span><span class="ar">مَا-لِ-كِ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">2 Harakat</small></div>
+          <div class="lat"><span class="n">4</span><span class="label">Alif: صَالِحًا</span><span class="ar">صَا-لِ-حًا</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">2 Harakat</small></div>
+          <div class="lat"><span class="n">5</span><span class="label">Wau: يَقُولُ</span><span class="ar">يَ-قُو-لُ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">2 Harakat</small></div>
+          <div class="lat"><span class="n">6</span><span class="label">Wau: نُورٌ</span><span class="ar">نُو-رٌ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">2 Harakat</small></div>
+          <div class="lat"><span class="n">7</span><span class="label">Wau: قُولُوا</span><span class="ar">قُو-لُو</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">2 Harakat</small></div>
+          <div class="lat"><span class="n">8</span><span class="label">Wau: يَتُوبُ</span><span class="ar">يَ-تُو-بُ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">2 Harakat</small></div>
+          <div class="lat"><span class="n">9</span><span class="label">Ya: فِيهِ</span><span class="ar">فِي-هِ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">2 Harakat</small></div>
+          <div class="lat"><span class="n">10</span><span class="label">Ya: قِيلَ</span><span class="ar">قِي-لَ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">2 Harakat</small></div>
+          <div class="lat"><span class="n">11</span><span class="label">Ya: مِيزَان</span><span class="ar">مِي-زَان</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">2 Harakat</small></div>
+          <div class="lat"><span class="n">12</span><span class="label">Ya: دِين</span><span class="ar">دِي-نُ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">2 Harakat</small></div>
+          <div class="lat"><span class="n">13</span><span class="label">Kombinasi: نُوحِيهَا</span><span class="ar">نُو-حِي-هَا</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">3 Mad Asli</small></div>
+          <div class="lat"><span class="n">14</span><span class="label">Kombinasi: أُوتِينَا</span><span class="ar">أُو-تِي-نَا</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">3 Mad Asli</small></div>
+          <div class="lat"><span class="n">15</span><span class="label">Kombinasi: يُوصِيكُمُ</span><span class="ar">يُو-صِي-كُمُ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">2 Mad Asli</small></div>
+        </div>
+      </div>
+
+      <!-- MODUL 2.4 -->
+      <div class="mod">
+        <h3>Modul 2.4 — Mad Far'i Dasar</h3>
+
+        <h4>1. Mad Wajib Muttashil (4–5 Harakat)</h4>
+        <p>Huruf mad bertemu hamzah <strong>dalam satu kata bersambung</strong>. Wajib dibaca panjang 4 atau 5 harakat saat washal (dan boleh 6 harakat jika waqaf pada hamzah di akhir kata):</p>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">جَاءَ</span><span class="ar">إِذَا جَاءَ نَصْرُ اللَّهِ</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">سَاءَ</span><span class="ar">سَاءَ مَثَلًا الْقَوْمُ</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">شَاءَ</span><span class="ar">وَمَا تَشَاءُونَ إِلَّا أَنْ يَشَاءَ اللَّهُ</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">السَّمَاء</span><span class="ar">وَالسَّمَاءِ وَالطَّارِقِ</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">بِنَاء</span><span class="ar">وَالسَّمَاءَ بِنَاءً</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">سُوء</span><span class="ar">مَنْ يَعْمَلْ سُوءًا</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">دُعَاء</span><span class="ar">إِنَّكَ سَمِيعُ الدُّعَاءِ</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">نِدَاء</span><span class="ar">إِذْ نَادَىٰ رَبَّهُ نِدَاءً خَفِيًّا</span></div>
+          <div class="lat"><span class="n">9</span><span class="label">لِقَاء</span><span class="ar">يَرْجُونَ لِقَاءَنَا</span></div>
+          <div class="lat"><span class="n">10</span><span class="label">جِيءَ</span><span class="ar">وَجِيءَ يَوْمَئِذٍ بِجَهَنَّمَ</span></div>
+          <div class="lat"><span class="n">11</span><span class="label">شُهَدَاء</span><span class="ar">وَادْعُوا شُهَدَاءَكُمْ</span></div>
+          <div class="lat"><span class="n">12</span><span class="label">أَوْلِيَاء</span><span class="ar">اتَّخَذُوا مِنْ دُونِهِ أَوْلِيَاءَ</span></div>
+          <div class="lat"><span class="n">13</span><span class="label">جَزَاء</span><span class="ar">جَزَاءً مِنْ رَبِّكَ</span></div>
+          <div class="lat"><span class="n">14</span><span class="label">بَلَاء</span><span class="ar">إِنَّ هَٰذَا لَهُوَ الْبَلَاءُ الْمُبِينُ</span></div>
+          <div class="lat"><span class="n">15</span><span class="label">هَنِيئًا</span><span class="ar">فَكُلُوهُ هَنِيئًا مَرِيئًا</span></div>
+        </div>
+
+        <h4>2. Mad Jaiz Munfashil (4–5 Harakat dalam Thariq Syathibiyyah)</h4>
+        <p>Huruf mad di akhir kata bertemu hamzah di awal kata berikutnya (terpisah kata). Dibaca 4 atau 5 harakat (atau 2 harakat dalam thariq Thayyibatun Nasyr):</p>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">إِنَّا أَعْطَيْنَا</span><span class="ar">إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">بِمَا أُنْزِلَ</span><span class="ar">وَالَّذِينَ يُؤْمِنُونَ بِمَا أُنْزِلَ إِلَيْكَ</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">يَا أَيُّهَا</span><span class="ar">يَا أَيُّهَا الَّذِينَ آمَنُوا</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">مَا أَنْزَلَ</span><span class="ar">اتَّبِعُوا مَا أَنْزَلَ اللَّهُ</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">فِي أَنْفُسِكُمْ</span><span class="ar">وَفِي أَنْفُسِكُمْ أَفَلَا تُبْصِرُونَ</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">قُولُوا آمَنَّا</span><span class="ar">قُولُوا آمَنَّا بِاللَّهِ</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">قَالُوا إِنَّا</span><span class="ar">قَالُوا إِنَّا مَعَكُمْ</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">إِلَىٰ أَهْلِهِ</span><span class="ar">وَيَنْقَلِبُ إِلَىٰ أَهْلِهِ مَسْرُورًا</span></div>
+          <div class="lat"><span class="n">9</span><span class="label">عَلَىٰ أَنْفُسِهِمْ</span><span class="ar">الَّذِينَ أَسْرَفُوا عَلَىٰ أَنْفُسِهِمْ</span></div>
+          <div class="lat"><span class="n">10</span><span class="label">مَا أَصَابَكَ</span><span class="ar">مَا أَصَابَكَ مِنْ حَسَنَةٍ</span></div>
+          <div class="lat"><span class="n">11</span><span class="label">لَا إِلَٰهَ</span><span class="ar">فَاعْلَمْ أَنَّهُ لَا إِلَٰهَ إِلَّا اللَّهُ</span></div>
+          <div class="lat"><span class="n">12</span><span class="label">وَمَا أَدْرَاكَ</span><span class="ar">وَمَا أَدْرَاكَ مَا الْقَارِعَةُ</span></div>
+          <div class="lat"><span class="n">13</span><span class="label">إِنَّا أَنْزَلْنَاهُ</span><span class="ar">إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ</span></div>
+          <div class="lat"><span class="n">14</span><span class="label">تُوبُوا إِلَى</span><span class="ar">تُوبُوا إِلَى اللَّهِ تَوْبَةً</span></div>
+          <div class="lat"><span class="n">15</span><span class="label">هَٰؤُلَاءِ</span><span class="ar">هَٰأَنْتُمْ هَٰؤُلَاءِ</span></div>
+        </div>
+
+        <h4>3. Mad 'Aridh Lissukun (2, 4, atau 6 Harakat saat Waqaf)</h4>
+        <p>Huruf mad asli bertemu huruf hidup di akhir kata, lalu dibaca sukun karena berhenti (waqaf). Boleh dibaca 2, 4, atau 6 harakat (4 atau 6 lebih diutamakan):</p>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">الْعَالَمِينَ</span><span class="ar">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">(Waqaf)</small></div>
+          <div class="lat"><span class="n">2</span><span class="label">الرَّحِيمِ</span><span class="ar">الرَّحْمَٰنِ الرَّحِيمِ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">(Waqaf)</small></div>
+          <div class="lat"><span class="n">3</span><span class="label">الدِّينِ</span><span class="ar">مَالِكِ يَوْمِ الدِّينِ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">(Waqaf)</small></div>
+          <div class="lat"><span class="n">4</span><span class="label">نَسْتَعِينُ</span><span class="ar">وَإِيَّاكَ نَسْتَعِينُ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">(Waqaf)</small></div>
+          <div class="lat"><span class="n">5</span><span class="label">الْمُسْتَقِيمَ</span><span class="ar">الصِّرَاطَ الْمُسْتَقِيمَ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">(Waqaf)</small></div>
+          <div class="lat"><span class="n">6</span><span class="label">الْمُفْلِحُونَ</span><span class="ar">وَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">(Waqaf)</small></div>
+          <div class="lat"><span class="n">7</span><span class="label">الْمَجِيدِ</span><span class="ar">وَالْقُرْآنِ الْمَجِيدِ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">(Waqaf)</small></div>
+          <div class="lat"><span class="n">8</span><span class="label">الْكِتَابُ</span><span class="ar">ذَٰلِكَ الْكِتَابُ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">(Waqaf)</small></div>
+          <div class="lat"><span class="n">9</span><span class="label">الْعَذَابِ</span><span class="ar">لَهُمْ أَشَدُّ الْعَذَابِ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">(Waqaf)</small></div>
+          <div class="lat"><span class="n">10</span><span class="label">الْحِسَابِ</span><span class="ar">وَاللَّهُ سَرِيعُ الْحِسَابِ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">(Waqaf)</small></div>
+          <div class="lat"><span class="n">11</span><span class="label">يَعْلَمُونَ</span><span class="ar">كَلَّا سَوْفَ تَعْلَمُونَ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">(Waqaf)</small></div>
+          <div class="lat"><span class="n">12</span><span class="label">خَبِيرٌ</span><span class="ar">وَاللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">(Waqaf)</small></div>
+          <div class="lat"><span class="n">13</span><span class="label">قَدِيرٌ</span><span class="ar">إِنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">(Waqaf)</small></div>
+          <div class="lat"><span class="n">14</span><span class="label">الْمُؤْمِنِينَ</span><span class="ar">وَبَشِّرِ الْمُؤْمِنِينَ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">(Waqaf)</small></div>
+          <div class="lat"><span class="n">15</span><span class="label">الْكَافِرِينَ</span><span class="ar">عَذَابٌ لِلْكَافِرِينَ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">(Waqaf)</small></div>
+        </div>
+      </div>
+
+      <!-- MODUL 2.5 -->
+      <div class="mod">
+        <h3>Modul 2.5 — Latihan Integrasi Sifat &amp; Mad</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>No</th><th>Lafaz Ayat</th><th>Aplikasi Sifat Huruf</th><th>Aplikasi Mad</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="center">1</td><td class="ar-cell">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</td><td>Hams pada ح, Tawassuth pada ل dan م dan ن</td><td>Mad Thabi'i (لِلَّهِ), Mad 'Aridh (الْعَالَمِينَ)</td></tr>
+              <tr><td class="center">2</td><td class="ar-cell">الرَّحْمَٰنِ الرَّحِيمِ</td><td>Takrir &amp; Jahr pada ر, Hams pada ح</td><td>Mad Thabi'i (الرَّحْمَٰنِ), Mad 'Aridh (الرَّحِيمِ)</td></tr>
+              <tr><td class="center">3</td><td class="ar-cell">مَالِكِ يَوْمِ الدِّينِ</td><td>Jahr pada م, Hams pada ك, Lin pada يَوْمِ</td><td>Mad Thabi'i (مَالِكِ), Mad 'Aridh (الدِّينِ)</td></tr>
+              <tr><td class="center">4</td><td class="ar-cell">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</td><td>Syiddah pada د, Shafir &amp; Hams pada س</td><td>Mad Thabi'i (إِيَّاكَ), Mad 'Aridh (نَسْتَعِينُ)</td></tr>
+              <tr><td class="center">5</td><td class="ar-cell">اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ</td><td>Hams pada هـ, Shafir &amp; Ithbaq pada ص, Qaf tebal</td><td>Mad Thabi'i (اهْدِنَا), Mad 'Aridh (الْمُسْتَقِيمَ)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <ul class="targets">
+        <li>Santri mengenali dan mempraktikkan seluruh 17 sifat lazimah huruf</li>
+        <li>Santri mampu membedakan huruf berkarakter kuat (*syiddah*) dan mengalir (*rakhawah*)</li>
+        <li>Santri konsisten membaca Mad Thabi'i tepat 2 harakat tanpa goyang</li>
+        <li>Santri mampu membedakan mad bersambung (*muttashil*) dan terpisah (*munfashil*)</li>
+        <li>Santri membaca kalimat Al-Qur'an dengan keteraturan tajwid dan tartil</li>
+      </ul>
+
+      <div class="eval">
+        <h4>📋 Evaluasi Kelulusan Level 2</h4>
+        <ol>
+          <li>Melafalkan 10 contoh kata dengan mempraktikkan sifat lazimah yang diminta penguji.</li>
+          <li>Membaca 5 ayat dengan ketepatan panjang mad (membedakan 2, 4–5, dan 6 harakat).</li>
+          <li>Menjelaskan sifat-sifat yang terkandung pada 5 huruf tertentu.</li>
+          <li>Praktik Qalqalah Sugra dan Kubra secara tepat tanpa suara tambahan.</li>
+        </ol>
+        <div class="krit">
+          <strong>Standar Kelulusan:</strong> Minimal 80% ketepatan penerapan sifat huruf; Mad Thabi'i konsisten 2 harakat; tidak memantulkan huruf selain huruf qalqalah.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== LEVEL 3 ===================== -->
+  <section class="level" id="l3">
+    <div class="level-head">
+      <div class="badge">3</div>
+      <h2>Level 3 — Lanjutan (Hukum Nun, Mim Mati, Lam &amp; Mad Lanjutan)</h2>
+      <span class="meta">Fokus: Hukum Nun/Tanwin, Mim Sukun, Alif Lam &amp; Cabang Mad Far'i • 3–4 Bulan</span>
+    </div>
+    <div class="level-body">
+
+      <div class="callout ok">
+        <strong>🎯 Tujuan Level 3:</strong> Santri menguasai 5 hukum nun mati/tanwin,
+        3 hukum mim mati, hukum Alif Lam (Qamariyyah &amp; Syamsiyyah), serta ragam mad lanjutan (*Mad Lazim, Mad Badal, Mad Lin*),
+        dan mampu mengidentifikasi serta mempraktikkannya dengan dengung (*ghunnah*) yang presisi.
+      </div>
+
+      <!-- MODUL 3.1 -->
+      <div class="mod">
+        <h3>Modul 3.1 — Hukum Nun Mati &amp; Tanwin</h3>
+
+        <h4>1. Izhar Halqi (Jelas Tanpa Dengung)</h4>
+        <p>Nun mati atau tanwin bertemu 6 huruf tenggorokan: <span class="ar-inline">ء هـ ع ح غ خ</span> — dibaca jelas tanpa ditahan dengungnya:</p>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">نْ + ء</span><span class="ar">مَنْ آمَنَ</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">نْ + ع</span><span class="ar">مِنْ عِلْمٍ</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">تَنْوِين + هـ</span><span class="ar">جُرُفٍ هَارٍ</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">نْ + ح</span><span class="ar">فَانْحَرْ</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">تَنْوِين + ح</span><span class="ar">عَلِيمٌ حَكِيمٌ</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">نْ + غ</span><span class="ar">مِنْ غِلٍّ</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">نْ + خ</span><span class="ar">مِنْ خَيْرٍ</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">تَنْوِين + ء</span><span class="ar">كُلٌّ آمَنَ</span></div>
+          <div class="lat"><span class="n">9</span><span class="label">تَنْوِين + ع</span><span class="ar">أَجْرٌ عَظِيمٌ</span></div>
+          <div class="lat"><span class="n">10</span><span class="label">نْ + هـ</span><span class="ar">مِنْ هَادٍ</span></div>
+          <div class="lat"><span class="n">11</span><span class="label">تَنْوِين + غ</span><span class="ar">قَوْلًا غَيْرَ</span></div>
+          <div class="lat"><span class="n">12</span><span class="label">1 Kata: ء</span><span class="ar">وَيَنْأَوْنَ</span></div>
+          <div class="lat"><span class="n">13</span><span class="label">1 Kata: هـ</span><span class="ar">يَنْهَوْنَ</span></div>
+          <div class="lat"><span class="n">14</span><span class="label">1 Kata: ع</span><span class="ar">أَنْعَمْتَ</span></div>
+          <div class="lat"><span class="n">15</span><span class="label">1 Kata: خ</span><span class="ar">الْمُنْخَنِقَةُ</span></div>
+        </div>
+
+        <h4>2. Idgham Bighunnah (Melebur Disertai Dengung)</h4>
+        <p>Nun mati atau tanwin bertemu 4 huruf: <span class="ar-inline">ي ن م و</span> (terhimpun dalam kata <em>Yanmu</em>) dalam dua kata terpisah. Dilebur sempurna disertai ghunnah 2 harakat:</p>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">نْ + ي</span><span class="ar">مَنْ يَعْمَلْ</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">نْ + ن</span><span class="ar">مِنْ نِعْمَةٍ</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">نْ + م</span><span class="ar">مِنْ مَاءٍ</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">نْ + و</span><span class="ar">مِنْ وَلِيٍّ</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">تَنْوِين + ي</span><span class="ar">خَيْرًا يَرَهُ</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">تَنْوِين + ن</span><span class="ar">أَمَنَةً نُعَاسًا</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">تَنْوِين + م</span><span class="ar">قَوْلٌ مَعْرُوفٌ</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">تَنْوِين + و</span><span class="ar">غِشَاوَةٌ وَلَهُمْ</span></div>
+          <div class="lat"><span class="n">9</span><span class="label">نْ + ي</span><span class="ar">مَنْ يَقُولُ</span></div>
+          <div class="lat"><span class="n">10</span><span class="label">نْ + و</span><span class="ar">مِنْ وَاقٍ</span></div>
+          <div class="lat"><span class="n">11</span><span class="label">تَنْوِين + م</span><span class="ar">رَحِيمًا مُسْلِمًا</span></div>
+          <div class="lat"><span class="n">12</span><span class="label">تَنْوِين + و</span><span class="ar">خَيْرٌ وَأَبْقَىٰ</span></div>
+          <div class="lat"><span class="n">13</span><span class="label">نْ + م</span><span class="ar">مِنْ مَسَدٍ</span></div>
+          <div class="lat"><span class="n">14</span><span class="label">تَنْوِين + ي</span><span class="ar">يَوْمَئِذٍ يَصْدُرُ</span></div>
+          <div class="lat"><span class="n">15</span><span class="label">Izhar Mutlaq (1 kata)</span><span class="ar">دُنْيَا – بُنْيَانٌ – قِنْوَانٌ – صِنْوَانٌ</span></div>
+        </div>
+
+        <h4>3. Idgham Bilaghunnah (Melebur Tanpa Dengung)</h4>
+        <p>Nun mati atau tanwin bertemu huruf <span class="ar-inline">ل</span> atau <span class="ar-inline">ر</span> — dimasukkan tuntas tanpa mendengungkan hidung:</p>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">نْ + ل</span><span class="ar">مِنْ لَدُنْهُ</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">نْ + ر</span><span class="ar">مِنْ رَبِّهِمْ</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">تَنْوِين + ر</span><span class="ar">غَفُورٌ رَحِيمٌ</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">نْ + ل</span><span class="ar">أَنْ لَمْ يَنْتَهِ</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">تَنْوِين + ل</span><span class="ar">هُدًى لِلْمُتَّقِينَ</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">نْ + ر</span><span class="ar">مِنْ رِزْقِ اللَّهِ</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">تَنْوِين + ر</span><span class="ar">عِيشَةٍ رَاضِيَةٍ</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">نْ + ل</span><span class="ar">أَلَّا يَتَّخِذُوا</span></div>
+          <div class="lat"><span class="n">9</span><span class="label">تَنْوِين + ل</span><span class="ar">وَيْلٌ لِكُلِّ</span></div>
+          <div class="lat"><span class="n">10</span><span class="label">نْ + ر</span><span class="ar">مِنْ رَحْمَتِنَا</span></div>
+          <div class="lat"><span class="n">11</span><span class="label">تَنْوِين + ر</span><span class="ar">رَءُوفٌ رَحِيمٌ</span></div>
+          <div class="lat"><span class="n">12</span><span class="label">نْ + ل</span><span class="ar">وَلَكِنْ لَا يَعْلَمُونَ</span></div>
+          <div class="lat"><span class="n">13</span><span class="label">تَنْوِين + ل</span><span class="ar">فِتْنَةً لَهُمْ</span></div>
+          <div class="lat"><span class="n">14</span><span class="label">نْ + ر</span><span class="ar">مِنْ رُوحِنَا</span></div>
+          <div class="lat"><span class="n">15</span><span class="label">تَنْوِين + ل</span><span class="ar">خَيْرٌ لَكُمْ</span></div>
+        </div>
+
+        <h4>4. Iqlab (Mengubah Bunyi Menjadi Mim)</h4>
+        <p>Nun mati atau tanwin bertemu huruf <span class="ar-inline">ب</span> — bunyi nun berganti menjadi mim tersembunyi disertai dengung 2 harakat:</p>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">نْ + ب</span><span class="ar">مِنْ بَعْدِ</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">1 Kata</span><span class="ar">أَنْبِئْهُمْ</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">نْ + ب</span><span class="ar">مِنْ بَيْنِ أَيْدِيهِمْ</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">تَنْوِين + ب</span><span class="ar">سَمِيعٌ بَصِيرٌ</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">تَنْوِين + ب</span><span class="ar">رَحِيمٌ بِالْعِبَادِ</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">تَنْوِين + ب</span><span class="ar">عَلِيمٌ بِذَاتِ الصُّدُورِ</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">1 Kata</span><span class="ar">لَيُنْبَذَنَّ</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">تَنْوِين + ب</span><span class="ar">خَبِيرٌ بِمَا تَعْمَلُونَ</span></div>
+          <div class="lat"><span class="n">9</span><span class="label">1 Kata</span><span class="ar">يُنْبِتُ لَكُمْ</span></div>
+          <div class="lat"><span class="n">10</span><span class="label">تَنْوِين + ب</span><span class="ar">جَزَاءً بِمَا</span></div>
+          <div class="lat"><span class="n">11</span><span class="label">نْ + ب</span><span class="ar">مِنْ بَرَكَاتٍ</span></div>
+          <div class="lat"><span class="n">12</span><span class="label">تَنْوِين + ب</span><span class="ar">آيَةً بَيِّنَةً</span></div>
+          <div class="lat"><span class="n">13</span><span class="label">نْ + ب</span><span class="ar">مِنْ بُيُوتِكُمْ</span></div>
+          <div class="lat"><span class="n">14</span><span class="label">تَنْوِين + ب</span><span class="ar">كِرَامٍ بَرَرَةٍ</span></div>
+          <div class="lat"><span class="n">15</span><span class="label">نْ + ب</span><span class="ar">أَنْ بُورِكَ</span></div>
+        </div>
+
+        <h4>5. Ikhfa Haqiqi (Menyamarkan dengan Dengung)</h4>
+        <p>Nun mati atau tanwin bertemu 15 huruf: <span class="ar-inline">ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك</span> — dibaca samar di antara izhar dan idgham dengan ghunnah 2 harakat:</p>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">نْ + ت</span><span class="ar">أَنْتُمْ</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">نْ + ث</span><span class="ar">مِنْ ثَمَرَةٍ</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">نْ + ج</span><span class="ar">مِنْ جُوعٍ</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">نْ + د</span><span class="ar">مِنْ دُونِ اللَّهِ</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">نْ + ذ</span><span class="ar">مِنْ ذَهَبٍ</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">نْ + ز</span><span class="ar">أَنْزَلْنَا</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">نْ + س</span><span class="ar">مِنْ سُوءٍ</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">نْ + ش</span><span class="ar">مِنْ شَيْءٍ</span></div>
+          <div class="lat"><span class="n">9</span><span class="label">نْ + ص (tebal)</span><span class="ar">مِنْ صَلْصَالٍ</span></div>
+          <div class="lat"><span class="n">10</span><span class="label">نْ + ض (tebal)</span><span class="ar">مَنْ ضَلَّ</span></div>
+          <div class="lat"><span class="n">11</span><span class="label">نْ + ط (tebal)</span><span class="ar">مِنْ طِينٍ</span></div>
+          <div class="lat"><span class="n">12</span><span class="label">نْ + ظ (tebal)</span><span class="ar">مِنْ ظُلُمَاتٍ</span></div>
+          <div class="lat"><span class="n">13</span><span class="label">نْ + ف</span><span class="ar">مِنْ فَضْلِ اللَّهِ</span></div>
+          <div class="lat"><span class="n">14</span><span class="label">نْ + ق (tebal)</span><span class="ar">مِنْ قَبْلِكُمْ</span></div>
+          <div class="lat"><span class="n">15</span><span class="label">نْ + ك</span><span class="ar">مِنْ كُلِّ أَمْرٍ</span></div>
+        </div>
+      </div>
+
+      <!-- MODUL 3.2 -->
+      <div class="mod">
+        <h3>Modul 3.2 — Hukum Mim Mati (Sukun)</h3>
+
+        <h4>1. Ikhfa Syafawi (Samar di Bibir)</h4>
+        <p>Mim mati bertemu huruf <span class="ar-inline">ب</span> — kedua bibir dirapatkan secara lembut tanpa tekanan berlebih disertai dengung 2 harakat:</p>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">تَرْمِيهِمْ بِـ</span><span class="ar">تَرْمِيهِمْ بِحِجَارَةٍ</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">هُمْ بِـ</span><span class="ar">هُمْ بِرَبِّهِمْ</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">أَنْتُمْ بِـ</span><span class="ar">أَنْتُمْ بِهِ</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">كُنْتُمْ بِـ</span><span class="ar">كُنْتُمْ بِهِ تَكْذِبُونَ</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">عَلَيْهِمْ بِـ</span><span class="ar">عَلَيْهِمْ بِمُصَيْطِرٍ</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">رَبَّهُمْ بِـ</span><span class="ar">رَبَّهُمْ بِهِمْ يَوْمَئِذٍ</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">يَعْتَصِمْ بِـ</span><span class="ar">وَمَنْ يَعْتَصِمْ بِاللَّهِ</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">دَخَلْتُمْ بِـ</span><span class="ar">دَخَلْتُمْ بِهِنَّ</span></div>
+          <div class="lat"><span class="n">9</span><span class="label">أَنْبِئْهُمْ بِـ</span><span class="ar">أَنْبِئْهُمْ بِأَسْمَائِهِمْ</span></div>
+          <div class="lat"><span class="n">10</span><span class="label">حَكَمْتُمْ بِـ</span><span class="ar">حَكَمْتُمْ بَيْنَ النَّاسِ</span></div>
+          <div class="lat"><span class="n">11</span><span class="label">إِيمَانُكُمْ بِـ</span><span class="ar">يَأْمُرُكُمْ بِهِ إِيمَانُكُمْ</span></div>
+          <div class="lat"><span class="n">12</span><span class="label">بَيْنَهُمْ بِـ</span><span class="ar">فَاحْكُمْ بَيْنَهُمْ بِالْقِسْطِ</span></div>
+          <div class="lat"><span class="n">13</span><span class="label">جَاءَكُمْ بِـ</span><span class="ar">جَاءَكُمْ بِالْبَيِّنَاتِ</span></div>
+          <div class="lat"><span class="n">14</span><span class="label">قُلُوبُهُمْ بِـ</span><span class="ar">أَشْرَبُوا فِي قُلُوبِهِمُ الْعِجْلَ</span></div>
+          <div class="lat"><span class="n">15</span><span class="label">أَمْ بِـ</span><span class="ar">أَمْ بِظَاهِرٍ مِنَ الْقَوْلِ</span></div>
+        </div>
+
+        <h4>2. Idgham Mislain / Mimi (Melebur Sempurna)</h4>
+        <p>Mim mati bertemu huruf <span class="ar-inline">م</span> — dilebur menjadi mim bertasydid disertai dengung 2 harakat:</p>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">لَهُمْ مَا</span><span class="ar">لَهُمْ مَا يَشَاءُونَ</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">أَنْتُمْ مُسْلِمُونَ</span><span class="ar">فَهَلْ أَنْتُمْ مُسْلِمُونَ</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">هُمْ مَهْدِيُّونَ</span><span class="ar">أُولَٰئِكَ هُمُ الْمُهْتَدُونَ</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">فِي قُلُوبِهِمْ مَرَضٌ</span><span class="ar">فِي قُلُوبِهِمْ مَرَضٌ</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">أَطْعَمَهُمْ مِنْ</span><span class="ar">الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">آمَنَهُمْ مِنْ</span><span class="ar">وَآمَنَهُمْ مِنْ خَوْفٍ</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">عَلَيْهِمْ مُؤْصَدَةٌ</span><span class="ar">إِنَّهَا عَلَيْهِمْ مُؤْصَدَةٌ</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">خَلَقَكُمْ مِنْ</span><span class="ar">خَلَقَكُمْ مِنْ نَفْسٍ وَاحِدَةٍ</span></div>
+          <div class="lat"><span class="n">9</span><span class="label">كُنْتُمْ مُؤْمِنِينَ</span><span class="ar">إِنْ كُنْتُمْ مُؤْمِنِينَ</span></div>
+          <div class="lat"><span class="n">10</span><span class="label">جَاءَهُمْ مَا</span><span class="ar">فَلَمَّا جَاءَهُمْ مَا عَرَفُوا</span></div>
+          <div class="lat"><span class="n">11</span><span class="label">لَكُمْ مَا</span><span class="ar">خَلَقَ لَكُمْ مَا فِي الْأَرْضِ</span></div>
+          <div class="lat"><span class="n">12</span><span class="label">أَمْ مَنْ</span><span class="ar">أَمْ مَنْ أَسَّسَ بُنْيَانَهُ</span></div>
+          <div class="lat"><span class="n">13</span><span class="label">مِثْلُهُمْ مَعَهُمْ</span><span class="ar">وَآتَيْنَاهُمْ أَهْلَهُمْ وَمِثْلَهُمْ مَعَهُمْ</span></div>
+          <div class="lat"><span class="n">14</span><span class="label">يَعِظُكُمْ مَغْفِرَةً</span><span class="ar">وَاللَّهُ يَعِدُكُمْ مَغْفِرَةً مِنْهُ</span></div>
+          <div class="lat"><span class="n">15</span><span class="label">إِلَيْهِمْ مَرْجِعُهُمْ</span><span class="ar">ثُمَّ إِلَيْنَا مَرْجِعُهُمْ</span></div>
+        </div>
+
+        <h4>3. Izhar Syafawi (Jelas Tanpa Dengung)</h4>
+        <p>Mim mati bertemu 26 huruf hijaiyah selain huruf <span class="ar-inline">ب</span> dan <span class="ar-inline">م</span> — dibaca jelas, khususnya saat bertemu <span class="ar-inline">و</span> dan <span class="ar-inline">ف</span> agar tidak tertelan menjadi ikhfa:</p>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">مْ + ف (hati-hati)</span><span class="ar">هُمْ فِيهَا خَالِدُونَ</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">مْ + و (hati-hati)</span><span class="ar">عَلَيْهِمْ وَلَا الضَّالِّينَ</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">مْ + ت</span><span class="ar">أَنْعَمْتَ عَلَيْهِمْ</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">مْ + د</span><span class="ar">الْحَمْدُ لِلَّهِ</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">مْ + ء</span><span class="ar">سَوَاءٌ عَلَيْهِمْ أَأَنْذَرْتَهُمْ</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">مْ + ل</span><span class="ar">أَلَمْ تَرَ كَيْفَ</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">مْ + ي</span><span class="ar">أَلَمْ يَجِدْكَ يَتِيمًا</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">مْ + ع</span><span class="ar">هُمْ عَلَيْهَا قُعُودٌ</span></div>
+          <div class="lat"><span class="n">9</span><span class="label">مْ + ن</span><span class="ar">أَمْ نَحْنُ الْخَالِقُونَ</span></div>
+          <div class="lat"><span class="n">10</span><span class="label">مْ + س</span><span class="ar">هُمْ سَالِمُونَ</span></div>
+          <div class="lat"><span class="n">11</span><span class="label">مْ + ك</span><span class="ar">إِنَّ رَبَّهُمْ كَانَ بِهِمْ</span></div>
+          <div class="lat"><span class="n">12</span><span class="label">مْ + ق</span><span class="ar">هُمْ قَوْمٌ بُورًا</span></div>
+          <div class="lat"><span class="n">13</span><span class="label">مْ + هـ</span><span class="ar">أَمْ هُمْ حَاسِدُونَ</span></div>
+          <div class="lat"><span class="n">14</span><span class="label">مْ + ج</span><span class="ar">لَهُمْ جَنَّاتٌ</span></div>
+          <div class="lat"><span class="n">15</span><span class="label">مْ + ذ</span><span class="ar">أَمْ ذَهَبُوا</span></div>
+        </div>
+      </div>
+
+      
+      <!-- MODUL 3.3 -->
+      <div class="mod" id="modul-alif-lam">
+        <h3>Modul 3.3 — Hukum Lam Ta'rif (Alif Lam) &amp; Ragam Lam Sukun</h3>
+        <p>
+          <strong>Hukum Alif Lam (ال)</strong> atau <em>Lam Ta'rif</em> adalah kaidah membaca huruf Lam yang masuk pada awal kata benda (<em>isim</em>).
+          Berdasarkan cara membacanya saat bertemu 28 huruf hijaiyah, hukumnya terbagi menjadi dua: <strong>Idzhar Qamariyyah</strong> dan <strong>Idgham Syamsiyyah</strong>.
+        </p>
+
+        <div class="note">
+          📜 <strong>Rujukan Matan Tuhfatul Athfal:</strong><br>
+          <span class="ar-inline">لِلَامِ أَلْ حَالَانِ قَبْلَ الْأَحْرُفِ * أُولَاهُمَا إِظْهَارُهَا فَلْتَعْرِفِ</span><br>
+          <span class="ar-inline">قَبْلَ ارْبَعٍ مَعْ عَشْرَةٍ خُذْ عِلْمَهُ * مِنْ: (ابْغِ حَجَّكَ وَخَفْ عَقِيمَهُ)</span><br>
+          <em>"Bagi lam ta'rif (al) ada dua keadaan sebelum huruf hijaiyah: pertama dibaca izhar (jelas), ketahuilah sebelum 14 huruf yang terangkum dalam: Ibghi Hajjaka wa Khaf 'Aqīmahu..."</em>
+        </div>
+
+        <h4>1. Alif Lam Qamariyyah (الإظهار القمري — Dibaca Terang &amp; Jelas)</h4>
+        <p>
+          Terjadi apabila Alif Lam (ال) bertemu salah satu dari 14 huruf Qamariyyah yang terangkum dalam bait penghafal:
+          <span class="ar-inline" style="font-weight:bold;">ابْغِ حَجَّكَ وَخَفْ عَقِيمَهُ</span>
+          (<span class="ar-inline">ء ب غ ح ج ك و خ ف ع ق ي م هـ</span>).
+        </p>
+        <p>
+          <strong>Ciri Mushaf Rasm Utsmani:</strong> Huruf Lam memiliki tanda sukun bulat (<span class="ar-inline">لْ</span>) di atasnya, dan huruf setelahnya tidak bertasydid. Cara membacanya adalah bunyi huruf Lam diartikulasikan jelas tanpa dengung.
+        </p>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">ال + ء</span><span class="ar">الْأَرْضُ</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">ال + ب</span><span class="ar">الْبَلَدِ</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">ال + غ</span><span class="ar">الْغَيْبِ</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">ال + ح</span><span class="ar">الْحَمْدُ</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">ال + ج</span><span class="ar">الْجَنَّةِ</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">ال + ك</span><span class="ar">الْكِتَابِ</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">ال + و</span><span class="ar">الْوَاسِعُ</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">ال + خ</span><span class="ar">الْخَبِيرُ</span></div>
+          <div class="lat"><span class="n">9</span><span class="label">ال + ف</span><span class="ar">الْفَلَقِ</span></div>
+          <div class="lat"><span class="n">10</span><span class="label">ال + ع</span><span class="ar">الْعَالَمِينَ</span></div>
+          <div class="lat"><span class="n">11</span><span class="label">ال + ق</span><span class="ar">الْقَمَرُ</span></div>
+          <div class="lat"><span class="n">12</span><span class="label">ال + ي</span><span class="ar">الْيَوْمِ</span></div>
+          <div class="lat"><span class="n">13</span><span class="label">ال + م</span><span class="ar">الْمَلِكُ</span></div>
+          <div class="lat"><span class="n">14</span><span class="label">ال + هـ</span><span class="ar">الْهُدَىٰ</span></div>
+          <div class="lat"><span class="n">15</span><span class="label">Kalimat Utuh</span><span class="ar">إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ</span></div>
+        </div>
+
+        <h4>2. Alif Lam Syamsiyyah (الإدغام الشمسي — Dileburkan ke Huruf Berikutnya)</h4>
+        <p>
+          Terjadi apabila Alif Lam (ال) bertemu salah satu dari 14 huruf Syamsiyyah yang merupakan huruf-huruf awal setiap kata pada bait <em>Tuhfatul Athfal</em>:
+          <span class="ar-inline">طِبْ ثُمَّ صِلْ رَحْمًا تَفُزْ ضِفْ ذَا نِعَمْ * دَعْ سُوءَ ظَنٍّ زُرْ شَرِيفًا لِلْكَرَمْ</span>
+          (<span class="ar-inline">ط ث ص ر ت ض ذ ن د س ظ ز ش ل</span>).
+        </p>
+        <p>
+          <strong>Ciri Mushaf Rasm Utsmani:</strong> Huruf Lam tidak memiliki tanda sukun (gundul), dan huruf setelahnya diberi tanda <strong>tasydid (ّ)</strong>. Cara membacanya adalah bunyi Lam melebur sepenuhnya ke dalam huruf di hadapannya (khusus huruf <span class="ar-inline">ن</span> disertai ghunnah 2 harakat).
+        </p>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">ال + ط</span><span class="ar">الطَّامَّةُ</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">ال + ث</span><span class="ar">الثَّوَابُ</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">ال + ص</span><span class="ar">الصَّلَاةَ</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">ال + ر</span><span class="ar">الرَّحْمَٰنُ</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">ال + ت</span><span class="ar">التَّوَّابُ</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">ال + ض</span><span class="ar">الضُّحَىٰ</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">ال + ذ</span><span class="ar">الذِّكْرُ</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">ال + ن (ghunnah 2h)</span><span class="ar">النَّاسِ</span></div>
+          <div class="lat"><span class="n">9</span><span class="label">ال + د</span><span class="ar">الدِّينِ</span></div>
+          <div class="lat"><span class="n">10</span><span class="label">ال + س</span><span class="ar">السَّمَاءِ</span></div>
+          <div class="lat"><span class="n">11</span><span class="label">ال + ظ</span><span class="ar">الظَّالِمِينَ</span></div>
+          <div class="lat"><span class="n">12</span><span class="label">ال + ز</span><span class="ar">الزَّكَاةَ</span></div>
+          <div class="lat"><span class="n">13</span><span class="label">ال + ش</span><span class="ar">الشَّمْسُ</span></div>
+          <div class="lat"><span class="n">14</span><span class="label">ال + ل</span><span class="ar">اللَّيْلِ</span></div>
+          <div class="lat"><span class="n">15</span><span class="label">Kalimat Utuh</span><span class="ar">وَالشَّمْسِ وَضُحَاهَا</span></div>
+        </div>
+
+        <h4>3. Macam-Macam Lam Sukun Lainnya (Lam Fi'il, Lam Isim, Lam Harf, Lam Amr)</h4>
+        <p>Selain Lam Ta'rif, terdapat hukum Lam Sukun asli pada struktur kata yang wajib dikuasai santri:</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Nama Hukum</th><th>Definisi &amp; Posisi Lam</th><th>Kaidah Pembacaan</th><th>Contoh Lafaz Al-Qur'an</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Lam Fi'il (لَامُ الْفِعْلِ)</strong></td>
+                <td>Lam sukun asli yang terletak pada kata kerja (madhi, mudhari', atau amr).</td>
+                <td>
+                  <strong>Idgham:</strong> Jika bertemu huruf <span class="ar-inline">ل</span> atau <span class="ar-inline">ر</span>.<br>
+                  <strong>Izhar:</strong> Jika bertemu seluruh huruf hijaiyah lainnya.
+                </td>
+                <td>
+                  <strong>Idgham:</strong> <span class="ar-inline">قُلْ رَبِّ</span> | <span class="ar-inline">قُلْ لَا</span><br>
+                  <strong>Izhar:</strong> <span class="ar-inline">قُلْ نَعَمْ</span> | <span class="ar-inline">الْتَقَىٰ</span> | <span class="ar-inline">أَنْزَلْنَا</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Lam Harf (لَامُ الْحَرْفِ)</strong></td>
+                <td>Lam sukun asli yang berada pada huruf <span class="ar-inline">هَلْ</span> dan <span class="ar-inline">بَلْ</span>.</td>
+                <td>
+                  <strong>Idgham:</strong> Jika bertemu huruf <span class="ar-inline">ل</span> atau <span class="ar-inline">ر</span>.<br>
+                  <strong>Izhar:</strong> Jika bertemu seluruh huruf lainnya.<br>
+                  <em>(Catatan Qira'at Hafsh: QS. Al-Muthaffifin: 14 <span class="ar-inline">بَلْ ۜ رَانَ</span> dibaca saktah tanpa idgham)</em>
+                </td>
+                <td>
+                  <strong>Idgham:</strong> <span class="ar-inline">بَلْ رَفَعَهُ</span> | <span class="ar-inline">هَلْ لَكُمْ</span><br>
+                  <strong>Izhar:</strong> <span class="ar-inline">هَلْ تَرَىٰ</span> | <span class="ar-inline">بَلْ هُمْ</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Lam Isim (لَامُ الْاِسْمِ)</strong></td>
+                <td>Lam sukun asli yang terletak di tengah-tengah kata benda murni (bukan Alif Lam Ta'rif).</td>
+                <td><strong>Izhar Mutlaq:</strong> Selalu dibaca jelas tanpa dileburkan sama sekali.</td>
+                <td class="ar-cell">
+                  <span class="ar-inline">أَلْسِنَتِكُمْ</span> | <span class="ar-inline">أَلْوَانِكُمْ</span> | <span class="ar-inline">سَلْسَبِيلًا</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Lam Amr (لَامُ الْأَمْرِ)</strong></td>
+                <td>Lam sukun perintah yang masuk pada fi'il mudhari' dan didahului oleh huruf <span class="ar-inline">وَ</span>, <span class="ar-inline">فَ</span>, atau <span class="ar-inline">ثُمَّ</span>.</td>
+                <td><strong>Izhar:</strong> Wajib dibaca jelas dan tegas.</td>
+                <td class="ar-cell">
+                  <span class="ar-inline">وَلْيَتَلَطَّفْ</span> | <span class="ar-inline">فَلْيَنْظُرِ</span> | <span class="ar-inline">ثُمَّ لْيَقْضُوا</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MODUL 3.4 -->
+      <div class="mod">
+        <h3>Modul 3.4 — Mad Lanjutan</h3>
+
+        <h4>1. Mad Lazim Mutsaqqal Kilmi (Wajib 6 Harakat)</h4>
+        <p>Huruf mad bertemu huruf bertasydid dalam satu kata. Wajib dibaca penuh 6 harakat:</p>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">الضَّالِّينَ</span><span class="ar">وَلَا الضَّالِّينَ</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">الْحَاقَّةُ</span><span class="ar">الْحَاقَّةُ مَا الْحَاقَّةُ</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">الصَّاخَّةُ</span><span class="ar">فَإِذَا جَاءَتِ الصَّاخَّةُ</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">الطَّامَّةُ</span><span class="ar">فَإِذَا جَاءَتِ الطَّامَّةُ الْكُبْرَىٰ</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">دَابَّةٍ</span><span class="ar">وَمَا مِنْ دَابَّةٍ فِي الْأَرْضِ</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">كَافَّةً</span><span class="ar">ادْخُلُوا فِي السِّلْمِ كَافَّةً</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">يُحَاجُّوكَ</span><span class="ar">فَإِنْ حَاجُّوكَ فَقُلْ أَسْلَمْتُ</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">أَتُحَاجُّونِّي</span><span class="ar">قَالَ أَتُحَاجُّونِّي فِي اللَّهِ</span></div>
+          <div class="lat"><span class="n">9</span><span class="label">تَأْمُرُونِّي</span><span class="ar">أَفَغَيْرَ اللَّهِ تَأْمُرُونِّي أَعْبُدُ</span></div>
+          <div class="lat"><span class="n">10</span><span class="label">صَوَافَّ</span><span class="ar">فَاذْكُرُوا اسْمَ اللَّهِ عَلَيْهَا صَوَافَّ</span></div>
+          <div class="lat"><span class="n">11</span><span class="label">مُدْهَامَّتَانِ</span><span class="ar">مُدْهَامَّتَانِ</span></div>
+          <div class="lat"><span class="n">12</span><span class="label">جَانٌّ</span><span class="ar">لَمْ يَطْمِثْهُنَّ إِنْسٌ قَبْلَهُمْ وَلَا جَانٌّ</span></div>
+          <div class="lat"><span class="n">13</span><span class="label">تَشَاقُّونَ</span><span class="ar">الَّذِينَ كُنْتُمْ تُشَاقُّونَ فِيهِمْ</span></div>
+          <div class="lat"><span class="n">14</span><span class="label">حَادَّ</span><span class="ar">مَنْ حَادَّ اللَّهَ وَرَسُولَهُ</span></div>
+          <div class="lat"><span class="n">15</span><span class="label">يُضَارَّ</span><span class="ar">لَا تُضَارَّ وَالِدَةٌ بِوَلَدِهَا</span></div>
+        </div>
+
+        <h4>2. Mad Lazim Mukhaffaf Kilmi (Wajib 6 Harakat)</h4>
+        <p>Huruf mad bertemu huruf bersukun asli tanpa tasydid dalam satu kata. Dalam qira'at riwayat Hafsh 'an 'Ashim thariq Asy-Syathibiyyah, hukum ini <strong>hanya ada pada 1 lafaz</strong> di 2 tempat dalam Al-Qur'an (keduanya di Surah Yunus ayat 51 dan 91):</p>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">QS. Yunus: 51</span><span class="ar">أَثُمَّ إِذَا مَا وَقَعَ آمَنْتُمْ بِهِ ۚ آلْآنَ وَقَدْ كُنْتُمْ بِهِ تَسْتَعْجِلُونَ</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">QS. Yunus: 91</span><span class="ar">آلْآنَ وَقَدْ عَصَيْتَ قَبْلُ وَكُنْتَ مِنَ الْمُفْسِدِينَ</span></div>
+          <div class="lat" style="grid-column: 1 / -1;"><span class="n">3</span><span class="label">Kaidah 2 Wajah Bacaan Sah</span><div style="font-size:0.9rem;color:var(--text-2);margin-top:6px;line-height:1.6;">Dapat dibaca dengan 2 wajah yang sah dan mutawatir: <strong>1. Wajah Ibdal 6 harakat</strong> (didahulukan/utama), atau <strong>2. Wajah Tashil</strong> (meringankan hamzah kedua tanpa mad).</div></div>
+        </div>
+
+        <h4>3. Mad Lazim Harfi (Mutsaqqal &amp; Mukhaffaf — 6 Harakat)</h4>
+        <p>Terjadi pada huruf-huruf pembuka surah (<em>fawatihussuwar</em>) yang dieja dalam 3 huruf bertengah mad: <span class="ar-inline">نَقَصَ عَسَلُكُمْ</span> (ن، ق، ص، ع، س، ل، ك، م):</p>
+        <ul>
+          <li><strong>Mutsaqqal Harfi (Bertasydid / Diidghamkan):</strong> Huruf sukun terakhir diidghamkan ke huruf berikutnya, contoh: huruf <strong>Lam</strong> pada <span class="ar-inline">الم</span> (<em>Lāmmīm</em>), huruf <strong>Sin</strong> pada <span class="ar-inline">طسم</span> (<em>Thōsīmmīm</em>).</li>
+          <li><strong>Mukhaffaf Harfi (Sukun Asli Tanpa Idgham):</strong> Huruf sukun tidak diidghamkan, contoh: huruf <strong>Mim</strong> pada <span class="ar-inline">الم</span>, huruf <span class="ar-inline">ق</span>, <span class="ar-inline">ص</span>, <span class="ar-inline">ن</span>, dan <strong>Kaf</strong> pada <span class="ar-inline">كهيعص</span>.</li>
+        </ul>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">الم</span><span class="ar">الم</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">Lam 6h Mutsaqqal, Mim 6h Mukhaffaf</small></div>
+          <div class="lat"><span class="n">2</span><span class="label">طسم</span><span class="ar">طسم</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">Tha 2h, Sin 6h Mutsaqqal, Mim 6h Mukhaffaf</small></div>
+          <div class="lat"><span class="n">3</span><span class="label">ق</span><span class="ar">ق ۚ وَالْقُرْآنِ الْمَجِيدِ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">Qaf: Mukhaffaf 6 Harakat</small></div>
+          <div class="lat"><span class="n">4</span><span class="label">ن</span><span class="ar">ن ۚ وَالْقَلَمِ وَمَا يَسْطُرُونَ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">Nun: Mukhaffaf 6 Harakat</small></div>
+          <div class="lat"><span class="n">5</span><span class="label">ص</span><span class="ar">ص ۚ وَالْقُرْآنِ ذِي الذِّكْرِ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">Shad: Mukhaffaf 6 Harakat</small></div>
+          <div class="lat"><span class="n">6</span><span class="label">المص</span><span class="ar">المص</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">Lam 6h Mutsaqqal, Mim 6h, Shad 6h Mukhaffaf</small></div>
+          <div class="lat"><span class="n">7</span><span class="label">كهيعص</span><span class="ar">كهيعص</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">Kaf 6h, Ha 2h, Ya 2h, 'Ain 4/6h Lin, Shad 6h</small></div>
+          <div class="lat"><span class="n">8</span><span class="label">حم عسق</span><span class="ar">حم عسق</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">Ha 2h, Mim 6h, 'Ain 4/6h, Sin 6h, Qaf 6h</small></div>
+        </div>
+
+        <h4>4. Mad Thabi'i Harfi (2 Harakat)</h4>
+        <p>Huruf pembuka surah yang dieja dalam 2 huruf: <span class="ar-inline">حَيٌّ طَهُرَ</span> (<span class="ar-inline">ح، ي، ط، هـ، ر</span>). <strong>Wajib dibaca 2 harakat</strong>, tidak boleh dipanjangkan 6 harakat:</p>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">ح pada حم</span><span class="ar">حَا – مِيمْ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">حَا (2 Harakat) — مِيمْ (6 Harakat)</small></div>
+          <div class="lat"><span class="n">2</span><span class="label">ط pada طه</span><span class="ar">طَا – هَا</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">Masing-masing 2 Harakat</small></div>
+          <div class="lat"><span class="n">3</span><span class="label">ي pada يس</span><span class="ar">يَا – سِينْ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">يَا (2 Harakat) — سِينْ (6 Harakat)</small></div>
+          <div class="lat"><span class="n">4</span><span class="label">هـ pada طه</span><span class="ar">طَا – هَا</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">Masing-masing 2 Harakat</small></div>
+          <div class="lat"><span class="n">5</span><span class="label">ر pada الر</span><span class="ar">أَلِفْ – لَامْ – رَا</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">لَامْ (6 Harakat) — رَا (2 Harakat)</small></div>
+        </div>
+
+        <h4>5. Mad Badal (2 Harakat)</h4>
+        <p>Setiap hamzah yang mendahului huruf mad: <span class="ar-inline">ءَ + ا</span>, <span class="ar-inline">أُ + و</span>, <span class="ar-inline">إِ + ي</span>. Dibaca 2 harakat:</p>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">ءَامَنُوا</span><span class="ar">الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">أُوتُوا</span><span class="ar">أُوتُوا الْكِتَابَ مِنْ قَبْلِكُمْ</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">إِيمَانًا</span><span class="ar">فَزَادَهُمْ إِيمَانًا</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">آتَىٰ</span><span class="ar">وَآتَى الْمَالَ عَلَىٰ حُبِّهِ</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">أُوتِيَ</span><span class="ar">فَأَمَّا مَنْ أُوتِيَ كِتَابَهُ</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">إِيتَاءِ</span><span class="ar">وَإِيتَاءِ ذِي الْقُرْبَىٰ</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">آدَمَ</span><span class="ar">يَا بَنِي آدَمَ خُذُوا زِينَتَكُمْ</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">آزَرَ</span><span class="ar">وَإِذْ قَالَ إِبْرَاهِيمُ لِأَبِيهِ آزَرَ</span></div>
+        </div>
+
+        <h4>6. Mad Lin (2, 4, atau 6 Harakat saat Waqaf)</h4>
+        <p>Huruf Wau sukun atau Ya sukun yang didahului huruf berharakat fathah. Saat <em>washal</em> dibaca lunak tanpa panjang mad (1 harakat); saat <em>waqaf</em> menjadi Mad Lin:</p>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">خَوْف</span><span class="ar">وَآمَنَهُمْ مِنْ خَوْفٍ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">(Waqaf: 2, 4, atau 6 harakat)</small></div>
+          <div class="lat"><span class="n">2</span><span class="label">صَيْف</span><span class="ar">رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">(Waqaf: 2, 4, atau 6 harakat)</small></div>
+          <div class="lat"><span class="n">3</span><span class="label">بَيْت</span><span class="ar">فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">(Waqaf: 2, 4, atau 6 harakat)</small></div>
+          <div class="lat"><span class="n">4</span><span class="label">قُرَيْش</span><span class="ar">لِإِيلَافِ قُرَيْشٍ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">(Waqaf: 2, 4, atau 6 harakat)</small></div>
+          <div class="lat"><span class="n">5</span><span class="label">شَيْء</span><span class="ar">عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">(Waqaf pada شَيْء: 2/4/6h)</small></div>
+        </div>
+      </div>
+
+      <!-- MODUL 3.4 -->
+      <div class="mod">
+        <h3>Modul 3.5 — Latihan Integrasi Tajwid</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>No</th><th>Ayat Al-Qur'an</th><th>Hukum Tajwid yang Diterapkan</th></tr></thead>
+            <tbody>
+              <tr><td class="center">1</td><td class="ar-cell">مَنْ يَعْمَلْ سُوءًا يُجْزَ بِهِ</td><td>Idgham Bighunnah (مَنْ يَعْمَلْ), Mad Wajib (سُوءًا), Idgham Bighunnah (سُوءًا يُجْزَ), Qalqalah (يُجْزَ)</td></tr>
+              <tr><td class="center">2</td><td class="ar-cell">إِنَّ الَّذِينَ آمَنُوا وَعَمِلُوا</td><td>Ghunnah Musyaddadah (إِنَّ), Mad Badal (آمَنُوا), Mad Thabi'i (عَمِلُوا)</td></tr>
+              <tr><td class="center">3</td><td class="ar-cell">مِنْ بَعْدِ مَا جَاءَتْهُمُ</td><td>Iqlab (مِنْ بَعْدِ), Mad Thabi'i (مَا), Mad Wajib Muttashil (جَاءَتْهُمُ)</td></tr>
+              <tr><td class="center">4</td><td class="ar-cell">الْحَاقَّةُ مَا الْحَاقَّةُ</td><td>Mad Lazim Mutsaqqal Kilmi 6h (الْحَاقَّةُ), Mad Thabi'i (مَا)</td></tr>
+              <tr><td class="center">5</td><td class="ar-cell">ق ۚ وَالْقُرْآنِ الْمَجِيدِ</td><td>Mad Lazim Mukhaffaf Harfi 6h (ق), Mad 'Aridh Lissukun (الْمَجِيدِ)</td></tr>
+              <tr><td class="center">6</td><td class="ar-cell">وَآمَنَهُمْ مِنْ خَوْفٍ</td><td>Mad Badal (آمَنَهُمْ), Idgham Mimi (آمَنَهُمْ مِنْ), Izhar Halqi (مِنْ خَوْفٍ), Mad Lin saat waqaf (خَوْفٍ)</td></tr>
+              <tr><td class="center">7</td><td class="ar-cell">وَلَا الضَّالِّينَ</td><td>Mad Lazim Mutsaqqal Kilmi 6h (الضَّالِّينَ), Mad 'Aridh saat waqaf</td></tr>
+              <tr><td class="center">8</td><td class="ar-cell">لَهُمْ مَا يَشَاءُونَ</td><td>Idgham Mimi (لَهُمْ مَا), Mad Wajib Muttashil (يَشَاءُونَ)</td></tr>
+              <tr><td class="center">9</td><td class="ar-cell">مِنْ لَدُنْ حَكِيمٍ عَلِيمٍ</td><td>Idgham Bilaghunnah (مِنْ لَدُنْ), Izhar Halqi (لَدُنْ حَكِيمٍ), Izhar Halqi (حَكِيمٍ عَلِيمٍ)</td></tr>
+              <tr><td class="center">10</td><td class="ar-cell">تَرْمِيهِمْ بِحِجَارَةٍ مِنْ سِجِّيلٍ</td><td>Ikhfa Syafawi (تَرْمِيهِمْ بِـ), Idgham Bighunnah (بِحِجَارَةٍ مِنْ), Ikhfa Haqiqi (مِنْ سِجِّيلٍ)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <ul class="targets">
+        <li>Santri menerapkan 5 hukum nun sukun dan tanwin tanpa tertukar</li>
+        <li>Santri menerapkan 3 hukum mim sukun dengan ketepatan dengung sempurna</li>
+        <li>Santri membedakan dan mempraktikkan Alif Lam Qamariyyah, Alif Lam Syamsiyyah, serta ragam Lam Sukun dengan fasih</li>
+        <li>Santri mampu membedakan Mad Lazim Kilmi dan Mad Lazim Harfi secara teoritis dan praktis</li>
+        <li>Santri melafalkan pembuka surah (fawatihussuwar) dengan ukuran harakat yang tepat (2h dan 6h)</li>
+        <li>Santri membaca tilawah Al-Qur'an secara fasih dan bertajwid lengkap</li>
+      </ul>
+
+      <div class="eval">
+        <h4>📋 Evaluasi Kelulusan Level 3</h4>
+        <ol>
+          <li>Membaca 10 lafaz nun mati/tanwin yang mencakup seluruh hukum secara acak.</li>
+          <li>Membaca ayat yang memuat hukum mim mati dengan artikulasi bibir yang tepat.</li>
+          <li>Mengidentifikasi dan membedakan bacaan Alif Lam Qamariyyah dan Syamsiyyah pada potongan ayat mushaf.</li>
+          <li>Melafalkan 5 huruf pembuka surah (fawatihussuwar) dengan panjang harakat yang tepat.</li>
+          <li>Mengidentifikasi hukum tajwid pada 1 halaman mushaf Al-Qur'an.</li>
+        </ol>
+        <div class="krit">
+          <strong>Standar Kelulusan:</strong> Minimal 85% ketepatan tajwid; durasi ghunnah stabil 2 harakat; tidak membaca 6 harakat pada huruf Hayyun Thahir.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== LEVEL 4 ===================== -->
+  <section class="level" id="l4">
+    <div class="level-head">
+      <div class="badge">4</div>
+      <h2>Level 4 — Mahir (Waqaf, Ibtida' &amp; Tartil Maknawi)</h2>
+      <span class="meta">Fokus: Tanda Waqaf, Tempat Berhenti &amp; Makna Ayat • 2–3 Bulan</span>
+    </div>
+    <div class="level-body">
+
+      <div class="callout ok">
+        <strong>🎯 Tujuan Level 4:</strong> Santri menguasai seni berhenti (*Waqaf*) dan memulai bacaan (*Ibtida'*)
+        secara benar, menjaga integritas struktur semantik dan akidah Al-Qur'an,
+        serta tilawah dengan tartil yang menjaga keselarasan tempo dan nafas.
+      </div>
+
+      <!-- MODUL 4.1 -->
+      <div class="mod">
+        <h3>Modul 4.1 — Tanda Waqaf Mushaf &amp; Kaidah Akhir Kata</h3>
+        <p>Mengenali panduan tanda waqaf yang tercantum dalam mushaf Rasm Utsmani standar:</p>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>No</th><th>Jenis Tanda</th><th>Simbol</th><th>Arti Kaidah</th><th>Contoh Ayat Resmi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="center">1</td><td><strong>Waqaf Lazim</strong></td><td class="ar-cell">مـ</td><td>Harus berhenti agar tidak mengubah makna kalimat</td><td class="ar-cell">إِنَّمَا يَسْتَجِيبُ الَّذِينَ يَسْمَعُونَ ۘ<br><small style="font-family:sans-serif;font-size:0.75rem;color:var(--text-3);direction:ltr;display:inline-block;margin-top:2px;">(QS. Al-An'am: 36)</small></td></tr>
+              <tr><td class="center">2</td><td><strong>Waqaf Aula</strong></td><td class="ar-cell">قلى</td><td>Lebih utama berhenti daripada lanjut</td><td class="ar-cell">قُلْ رَبِّي أَعْلَمُ بِعِدَّتِهِمْ ۗ<br><small style="font-family:sans-serif;font-size:0.75rem;color:var(--text-3);direction:ltr;display:inline-block;margin-top:2px;">(QS. Al-Kahfi: 22)</small></td></tr>
+              <tr><td class="center">3</td><td><strong>Waqaf Jaiz</strong></td><td class="ar-cell">ج</td><td>Boleh berhenti dan boleh melanjutkan bacaan</td><td class="ar-cell">نَحْنُ نَقُصُّ عَلَيْكَ نَبَأَهُمْ بِالْحَقِّ ۚ<br><small style="font-family:sans-serif;font-size:0.75rem;color:var(--text-3);direction:ltr;display:inline-block;margin-top:2px;">(QS. Al-Kahfi: 13)</small></td></tr>
+              <tr><td class="center">4</td><td><strong>Washal Aula</strong></td><td class="ar-cell">صلى</td><td>Lebih utama lanjut, namun boleh berhenti jika nafas habis</td><td class="ar-cell">وَإِنْ يَمْسَسْكَ اللَّهُ بِضُرٍّ فَلَا كَاشِفَ لَهُ إِلَّا هُوَ ۖ<br><small style="font-family:sans-serif;font-size:0.75rem;color:var(--text-3);direction:ltr;display:inline-block;margin-top:2px;">(QS. Al-An'am: 17)</small></td></tr>
+              <tr><td class="center">5</td><td><strong>Waqaf Mamnu'</strong></td><td class="ar-cell">لا</td><td>Dilarang berhenti jika memutus makna yang belum selesai</td><td class="ar-cell">الَّذِينَ تَتَوَفَّاهُمُ الْمَلَائِكَةُ طَيِّبِينَ ۙ<br><small style="font-family:sans-serif;font-size:0.75rem;color:var(--text-3);direction:ltr;display:inline-block;margin-top:2px;">(QS. An-Nahl: 32)</small></td></tr>
+              <tr><td class="center">6</td><td><strong>Mu'anaqah</strong></td><td class="ar-cell">∴ ... ∴</td><td>Boleh berhenti di salah satu tanda, tidak boleh pada keduanya</td><td class="ar-cell">لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِلْمُتَّقِينَ<br><small style="font-family:sans-serif;font-size:0.75rem;color:var(--text-3);direction:ltr;display:inline-block;margin-top:2px;">(QS. Al-Baqarah: 2)</small></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Aturan Menghentikan Bacaan pada Akhir Kata</h4>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>No</th><th>Kondisi Akhir Kata</th><th>Cara Berhenti (Waqaf)</th><th>Contoh Washal &rarr; Waqaf</th></tr></thead>
+            <tbody>
+              <tr><td class="center">1</td><td>Huruf berharakat hidup (fathah, kasrah, dhammah)</td><td>Disukunkan huruf terakhirnya</td><td class="center"><span class="ar-inline">الْعَالَمِينَ</span> <span style="color:var(--accent);font-weight:bold;margin:0 8px;font-family:sans-serif;">➔</span> <span class="ar-inline">الْعَالَمِينْ</span></td></tr>
+              <tr><td class="center">2</td><td>Berakhiran tanwin dhammah atau kasrah</td><td>Dibuang tanwinnya dan disukunkan</td><td class="center"><span class="ar-inline">غَفُورٌ رَحِيمٌ</span> <span style="color:var(--accent);font-weight:bold;margin:0 8px;font-family:sans-serif;">➔</span> <span class="ar-inline">رَحِيمْ</span></td></tr>
+              <tr><td class="center">3</td><td>Berakhiran tanwin fathah (Fathatain)</td><td>Diganti menjadi Mad 'Iwadh (2 harakat)</td><td class="center"><span class="ar-inline">عَلِيمًا حَكِيمًا</span> <span style="color:var(--accent);font-weight:bold;margin:0 8px;font-family:sans-serif;">➔</span> <span class="ar-inline">حَكِيمَا</span></td></tr>
+              <tr><td class="center">4</td><td>Berakhiran Ta' Marbuthah (<span class="ar-inline">ة / ـة</span>)</td><td>Berubah menjadi bunyi Ha' sukun (<span class="ar-inline">هْ</span>)</td><td class="center"><span class="ar-inline">جَنَّةٌ</span> <span style="color:var(--accent);font-weight:bold;margin:0 4px;font-family:sans-serif;">➔</span> <span class="ar-inline">جَنَّهْ</span> &nbsp;|&nbsp; <span class="ar-inline">الْقَارِعَةُ</span> <span style="color:var(--accent);font-weight:bold;margin:0 4px;font-family:sans-serif;">➔</span> <span class="ar-inline">الْقَارِعَهْ</span></td></tr>
+              <tr><td class="center">5</td><td>Berakhiran Alif Maqshurah (<span class="ar-inline">ى</span> bertanwin)</td><td>Tetap dibaca panjang 2 harakat</td><td class="center"><span class="ar-inline">هُدًى</span> <span style="color:var(--accent);font-weight:bold;margin:0 4px;font-family:sans-serif;">➔</span> <span class="ar-inline">هُدَى</span> &nbsp;|&nbsp; <span class="ar-inline">مُسَمًّى</span> <span style="color:var(--accent);font-weight:bold;margin:0 4px;font-family:sans-serif;">➔</span> <span class="ar-inline">مُسَمَّى</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ============ KAJIAN KHUSUS WAQAF DAN MAKNA ============ -->
+      <div class="mod" style="border-left-color:#b91c1c">
+        <h3 style="color:#b91c1c">Kajian Khusus: Urgensi Waqaf &amp; Ibtida' terhadap Makna dan Akidah</h3>
+
+        <div class="callout err">
+          <strong>🔴 Prinsip Dasar:</strong> Berhenti (*Waqaf*) dan memulai (*Ibtida'*) bukan sekadar urusan teknis pernafasan,
+          melainkan instrumen semantik yang berimplikasi langsung pada akidah, tafsir, dan hukum syariat.
+          Salah waqaf atau salah memulai dapat merusak susunan kalimat dan membalikkan makna firman Allah.
+        </div>
+
+        <p>Imam Ibn al-Jazari dalam <em>An-Nasyr fi al-Qira'at al-'Asyr</em> menegaskan:</p>
+        <div class="note" style="background:#f0f9ff;border-color:#0369a1;color:#0c4a6e">
+          "Tidak ada di dalam Al-Qur'an waqaf yang berdosa secara zatnya, kecuali jika pembaca sengaja berhenti pada tempat yang merusak makna atau menisbatkan hal yang bathil kepada Allah ta'ala."
+        </div>
+
+        <h4>📖 15 Contoh Konkret Dampak Salah Waqaf &amp; Ibtida'</h4>
+
+        <div style="background:#fff;border:1px solid #fee2e2;border-radius:10px;padding:16px 18px;margin:12px 0">
+          <strong style="color:#b91c1c;font-size:1rem">1. QS. At-Taubah: 30 — Mengubah Kutipan Klaim Menjadi Pernyataan Faktual</strong>
+          <div class="tbl-wrap" style="margin-top:10px">
+            <table>
+              <thead><tr><th>Ayat Lengkap</th><th>Kesalahan Ibtida' / Waqaf</th><th>Dampak Makna</th><th>Cara yang Benar</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="ar-cell">وَقَالَتِ الْيَهُودُ عُزَيْرٌ ابْنُ اللَّهِ</td>
+                  <td>Waqaf di <span class="ar-inline">الْيَهُودُ</span> lalu ibtida' dari <span class="ar-inline">عُزَيْرٌ ابْنُ اللَّهِ</span> ❌</td>
+                  <td>Menjadikan perkataan kufur tersebut seolah-olah pernyataan langsung Al-Qur'an</td>
+                  <td>Dibaca bersambung: <span class="ar-inline">وَقَالَتِ الْيَهُودُ عُزَيْرٌ ابْنُ اللَّهِ</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #fee2e2;border-radius:10px;padding:16px 18px;margin:12px 0">
+          <strong style="color:#b91c1c;font-size:1rem">2. QS. An-Nisa: 43 — Mengubah Larangan Bersyarat Menjadi Larangan Mutlak</strong>
+          <div class="tbl-wrap" style="margin-top:10px">
+            <table>
+              <thead><tr><th>Ayat Lengkap</th><th>Kesalahan Waqaf</th><th>Dampak Makna</th><th>Cara yang Benar</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="ar-cell">لَا تَقْرَبُوا الصَّلَاةَ وَأَنْتُمْ سُكَارَىٰ</td>
+                  <td>Waqaf pada <span class="ar-inline">الصَّلَاةَ</span> ❌</td>
+                  <td>Menjadikan maknanya: "Janganlah kamu shalat" (larangan mutlak terhadap shalat)</td>
+                  <td>Wajib disambung hingga keterangan kondisi: <span class="ar-inline">وَأَنْتُمْ سُكَارَىٰ</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #fee2e2;border-radius:10px;padding:16px 18px;margin:12px 0">
+          <strong style="color:#b91c1c;font-size:1rem">3. QS. Ali 'Imran: 181 — Menisbatkan Kekufuran kepada Pembaca</strong>
+          <div class="tbl-wrap" style="margin-top:10px">
+            <table>
+              <thead><tr><th>Ayat Lengkap</th><th>Kesalahan Ibtida'</th><th>Dampak Makna</th><th>Cara yang Benar</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="ar-cell">لَّقَدْ سَمِعَ اللَّهُ قَوْلَ الَّذِينَ قَالُوا إِنَّ اللَّهَ فَقِيرٌ وَنَحْنُ أَغْنِيَاءُ</td>
+                  <td>Waqaf di <span class="ar-inline">قَالُوا</span> lalu ibtida' dari <span class="ar-inline">إِنَّ اللَّهَ فَقِيرٌ</span> ❌</td>
+                  <td>Mengucapkan perkataan kufur sebagai ikrar pribadi, bukan sebagai kutipan ucapan Yahudi</td>
+                  <td>Menyambungkan kata kerja kutipan dengan isi ucapannya</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #fee2e2;border-radius:10px;padding:16px 18px;margin:12px 0">
+          <strong style="color:#b91c1c;font-size:1rem">4. QS. Al-Baqarah: 26 — Menafikan Kesucian Allah</strong>
+          <div class="tbl-wrap" style="margin-top:10px">
+            <table>
+              <thead><tr><th>Ayat Lengkap</th><th>Kesalahan Waqaf</th><th>Dampak Makna</th><th>Cara yang Benar</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="ar-cell">إِنَّ اللَّهَ لَا يَسْتَحْيِي أَنْ يَضْرِبَ مَثَلًا</td>
+                  <td>Waqaf pada <span class="ar-inline">يَسْتَحْيِي</span> ❌</td>
+                  <td>"Sesungguhnya Allah tidak malu" — memutus kalimat sebelum objek perumpamaan dijelaskan</td>
+                  <td>Lanjut hingga tuntas: <span class="ar-inline">أَنْ يَضْرِبَ مَثَلًا</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #fee2e2;border-radius:10px;padding:16px 18px;margin:12px 0">
+          <strong style="color:#b91c1c;font-size:1rem">5. QS. Saba': 28 — Memutus Pengecualian Risalah</strong>
+          <div class="tbl-wrap" style="margin-top:10px">
+            <table>
+              <thead><tr><th>Ayat Lengkap</th><th>Kesalahan Waqaf</th><th>Dampak Makna</th><th>Cara yang Benar</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="ar-cell">وَمَا أَرْسَلْنَاكَ إِلَّا كَافَّةً لِلنَّاسِ</td>
+                  <td>Waqaf pada <span class="ar-inline">أَرْسَلْنَاكَ</span> ❌</td>
+                  <td>"Dan tidaklah Kami mengutusmu" — penafian risalah Nabi Muhammad ﷺ</td>
+                  <td>Lanjut ke istitsna' (pengecualian): <span class="ar-inline">إِلَّا كَافَّةً لِلنَّاسِ</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #fee2e2;border-radius:10px;padding:16px 18px;margin:12px 0">
+          <strong style="color:#b91c1c;font-size:1rem">6. QS. Al-An'am: 36 — Menyamakan Orang Mukmin dan Orang Mati</strong>
+          <div class="tbl-wrap" style="margin-top:10px">
+            <table>
+              <thead><tr><th>Ayat Lengkap</th><th>Kaidah Waqaf Resmi</th><th>Dampak Makna Jika Digabung</th><th>Cara yang Benar</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="ar-cell">إِنَّمَا يَسْتَجِيبُ الَّذِينَ يَسْمَعُونَ ۘ وَالْمَوْتَىٰ يَبْعَثُهُمُ اللَّهُ</td>
+                  <td>Menyambung <span class="ar-inline">يَسْمَعُونَ</span> dengan <span class="ar-inline">وَالْمَوْتَىٰ</span> ❌</td>
+                  <td>Menjadikan orang mati seolah-olah menyambut seruan bersama orang hidup</td>
+                  <td>Waqaf Lazim pada <span class="ar-inline">يَسْمَعُونَ</span>, lalu ibtida' dari <span class="ar-inline">وَالْمَوْتَىٰ</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #fee2e2;border-radius:10px;padding:16px 18px;margin:12px 0">
+          <strong style="color:#b91c1c;font-size:1rem">7. QS. Yasin: 52 — Menghubungkan Ucapan Orang Kafir dengan Janji Allah</strong>
+          <div class="tbl-wrap" style="margin-top:10px">
+            <table>
+              <thead><tr><th>Ayat Lengkap</th><th>Kesalahan Penggabungan</th><th>Dampak Makna</th><th>Cara yang Benar</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="ar-cell">مَنْ بَعَثَنَا مِنْ مَرْقَدِنَا ۜ هَٰذَا مَا وَعَدَ الرَّحْمَٰنُ</td>
+                  <td>Menyambung kata <span class="ar-inline">مَرْقَدِنَا</span> tanpa saktah/waqaf ❌</td>
+                  <td>Mencampur ucapan orang kafir yang kaget dengan jawaban para malaikat</td>
+                  <td>Saktah atau waqaf pada <span class="ar-inline">مَرْقَدِنَا</span>, lalu mulai <span class="ar-inline">هَٰذَا مَا وَعَدَ الرَّحْمَٰنُ</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #fee2e2;border-radius:10px;padding:16px 18px;margin:12px 0">
+          <strong style="color:#b91c1c;font-size:1rem">8. QS. Al-Ma'idah: 17 — Memutus Sifat dari Nama</strong>
+          <div class="tbl-wrap" style="margin-top:10px">
+            <table>
+              <thead><tr><th>Ayat Lengkap</th><th>Kesalahan Waqaf</th><th>Dampak Makna</th><th>Cara yang Benar</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="ar-cell">أَنْ يُهْلِكَ الْمَسِيحَ ابْنَ مَرْيَمَ</td>
+                  <td>Waqaf pada <span class="ar-inline">الْمَسِيحَ</span> ❌</td>
+                  <td>Memutus sifat dan gelar dari sosok Isa 'alaihissalam</td>
+                  <td>Lanjut menyempurnakan nama utuh: <span class="ar-inline">ابْنَ مَرْيَمَ</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #fee2e2;border-radius:10px;padding:16px 18px;margin:12px 0">
+          <strong style="color:#b91c1c;font-size:1rem">9. QS. Al-Baqarah: 25 — Memisahkan Kata Kerja dari Pelakunya (Fi'il dari Fa'il)</strong>
+          <div class="tbl-wrap" style="margin-top:10px">
+            <table>
+              <thead><tr><th>Ayat Lengkap</th><th>Kesalahan Waqaf</th><th>Dampak Makna</th><th>Cara yang Benar</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="ar-cell">جَنَّاتٍ تَجْرِي مِنْ تَحْتِهَا الْأَنْهَارُ</td>
+                  <td>Waqaf pada <span class="ar-inline">تَجْرِي</span> ❌</td>
+                  <td>Menggantungkan kata kerja "mengalir" tanpa menyebutkan apa yang mengalir</td>
+                  <td>Menyempurnakan kalimat sampai fa'ilnya: <span class="ar-inline">الْأَنْهَارُ</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #fee2e2;border-radius:10px;padding:16px 18px;margin:12px 0">
+          <strong style="color:#b91c1c;font-size:1rem">10. QS. Al-A'raf: 178 — Memutus Kalimat Syarat dari Jawabnya</strong>
+          <div class="tbl-wrap" style="margin-top:10px">
+            <table>
+              <thead><tr><th>Ayat Lengkap</th><th>Kesalahan Waqaf</th><th>Dampak Makna</th><th>Cara yang Benar</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="ar-cell">وَمَنْ يُضْلِلْ فَأُولَٰئِكَ هُمُ الْخَاسِرُونَ</td>
+                  <td>Waqaf pada <span class="ar-inline">يُضْلِلْ</span> ❌</td>
+                  <td>"Dan barangsiapa yang disesatkan-Nya..." menjadi kalimat menggantung tanpa ketetapan</td>
+                  <td>Lanjut hingga jawab syarat: <span class="ar-inline">فَأُولَٰئِكَ هُمُ الْخَاسِرُونَ</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #fee2e2;border-radius:10px;padding:16px 18px;margin:12px 0">
+          <strong style="color:#b91c1c;font-size:1rem">11. QS. Al-Fatihah: 1 — Memutus Mudhaf dari Mudhaf Ilaih</strong>
+          <div class="tbl-wrap" style="margin-top:10px">
+            <table>
+              <thead><tr><th>Ayat Lengkap</th><th>Kesalahan Waqaf</th><th>Dampak Makna</th><th>Cara yang Benar</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="ar-cell">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</td>
+                  <td>Waqaf pada <span class="ar-inline">بِسْمِ</span> ❌</td>
+                  <td>"Dengan nama..." (kata sandang menggantung tanpa kejelasan nama siapa)</td>
+                  <td>Menyempurnakan lafaz jalalah: <span class="ar-inline">بِسْمِ اللَّهِ</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #fee2e2;border-radius:10px;padding:16px 18px;margin:12px 0">
+          <strong style="color:#b91c1c;font-size:1rem">12. QS. Al-Baqarah: 258 — Menggantungkan Subjek Kalimat</strong>
+          <div class="tbl-wrap" style="margin-top:10px">
+            <table>
+              <thead><tr><th>Ayat Lengkap</th><th>Kesalahan Waqaf</th><th>Dampak Makna</th><th>Cara yang Benar</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="ar-cell">وَاللَّهُ لَا يَهْدِي الْقَوْمَ الظَّالِمِينَ</td>
+                  <td>Waqaf pada <span class="ar-inline">وَاللَّهُ</span> ❌</td>
+                  <td>Menyebut mubtada' tanpa menyertakan khabar (berita) kalimat</td>
+                  <td>Lanjut menyempurnakan khabar: <span class="ar-inline">لَا يَهْدِي الْقَوْمَ الظَّالِمِينَ</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #fee2e2;border-radius:10px;padding:16px 18px;margin:12px 0">
+          <strong style="color:#b91c1c;font-size:1rem">13. QS. At-Taubah: 80 — Memutus Penegasan Istighfar</strong>
+          <div class="tbl-wrap" style="margin-top:10px">
+            <table>
+              <thead><tr><th>Ayat Lengkap</th><th>Kesalahan Waqaf</th><th>Dampak Makna</th><th>Cara yang Benar</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="ar-cell">إِنْ تَسْتَغْفِرْ لَهُمْ سَبْعِينَ مَرَّةً فَلَنْ يَغْفِرَ اللَّهُ لَهُمْ</td>
+                  <td>Waqaf di <span class="ar-inline">سَبْعِينَ مَرَّةً</span> tanpa melengkapi jawab ❌</td>
+                  <td>Menggantungkan konsekuensi hukum permohonan ampunan bagi kaum munafiq</td>
+                  <td>Melanjutkan hingga tuntas jawab syarat: <span class="ar-inline">فَلَنْ يَغْفِرَ اللَّهُ لَهُمْ</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #fee2e2;border-radius:10px;padding:16px 18px;margin:12px 0">
+          <strong style="color:#b91c1c;font-size:1rem">14. QS. Al-Munafiqun: 4 — Memutus Peringatan Waspada</strong>
+          <div class="tbl-wrap" style="margin-top:10px">
+            <table>
+              <thead><tr><th>Ayat Lengkap</th><th>Kesalahan Waqaf</th><th>Dampak Makna</th><th>Cara yang Benar</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="ar-cell">هُمُ الْعَدُوُّ فَاحْذَرْهُمْ</td>
+                  <td>Waqaf di <span class="ar-inline">الْعَدُوُّ</span> tanpa peringatan waspada ❌</td>
+                  <td>Menyebut identitas musuh tanpa menyertakan perintah waspada bagi kaum beriman</td>
+                  <td>Menyempurnakan peringatan Ilahi: <span class="ar-inline">فَاحْذَرْهُمْ</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #fee2e2;border-radius:10px;padding:16px 18px;margin:12px 0">
+          <strong style="color:#b91c1c;font-size:1rem">15. QS. Al-Qashash: 68 — Menjaga Kemurnian Kehendak Mutlak Allah</strong>
+          <div class="tbl-wrap" style="margin-top:10px">
+            <table>
+              <thead><tr><th>Ayat Lengkap</th><th>Kaidah Berhenti yang Benar</th><th>Dampak Jika Salah Berhenti</th><th>Cara yang Benar</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="ar-cell">وَرَبُّكَ يَخْلُقُ مَا يَشَاءُ وَيَخْتَارُ ۗ مَا كَانَ لَهُمُ الْخِيَرَةُ</td>
+                  <td>Waqaf pada <span class="ar-inline">وَيَخْتَارُ</span> lalu ibtida' dari <span class="ar-inline">مَا كَانَ لَهُمُ الْخِيَرَةُ</span></td>
+                  <td>Jika kata مَا disambung keliru seolah menjadi kata sambung (isim maushul) yang membatasi hak Allah</td>
+                  <td>Waqaf pada <span class="ar-inline">وَيَخْتَارُ</span>, lalu mulai kalimat penafian: <span class="ar-inline">مَا كَانَ لَهُمُ الْخِيَرَةُ</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h4>Kaidah Larangan Waqaf dalam Struktur Bahasa Arab</h4>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>No</th><th>Hubungan Kata yang Dilarang Diputus</th><th>Penjelasan Kaidah</th></tr></thead>
+            <tbody>
+              <tr><td class="center">1</td><td><strong>Mudhaf dari Mudhaf Ilaih</strong></td><td>Kata majemuk kepemilikan tidak boleh diputus (misal: memutus بِسْمِ dari اللَّهِ)</td></tr>
+              <tr><td class="center">2</td><td><strong>Mubtada' dari Khabar</strong></td><td>Subjek pokok tidak boleh diputus dari predikat pelengkapnya</td></tr>
+              <tr><td class="center">3</td><td><strong>Fi'il dari Fa'il / Maf'ul</strong></td><td>Kata kerja tidak boleh diputus dari subjek pelaku maupun objek penderitanya</td></tr>
+              <tr><td class="center">4</td><td><strong>Man'ut dari Na'at (Sifat)</strong></td><td>Kata yang disifati tidak boleh diputus dari sifat penjelasnya</td></tr>
+              <tr><td class="center">5</td><td><strong>Qasam (Sumpah) dari Jawab Qasam</strong></td><td>Pernyataan sumpah tidak boleh ditinggalkan tanpa jawaban sumpah</td></tr>
+              <tr><td class="center">6</td><td><strong>Nafyu (Penafian) dari Manfiyyu</strong></td><td>Huruf penafi tidak boleh diputus dari perkara yang dinafikan</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MODUL 4.2 -->
+      <div class="mod">
+        <h3>Modul 4.2 — Seni Memulai Bacaan (Ibtida')</h3>
+        <p><strong>Ibtida'</strong> adalah memulai kembali bacaan Al-Qur'an setelah waqaf dengan kalimat yang utuh, sempurna secara nahwu, dan tidak mengaburkan makna:</p>
+
+        <h4>1. Ibtida' pada Alif Lam Syamsiyah (Melebur)</h4>
+        <p>Alif lam melebur ke 14 huruf syamsiyah (<span class="ar-inline">ت ث د ذ ر ز س ش ص ض ط ظ ل ن</span>):</p>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">asy-syamsu</span><span class="ar">الشَّمْسُ</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">an-nāsi</span><span class="ar">النَّاسِ</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">ar-rahmāni</span><span class="ar">الرَّحْمَٰنِ</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">ash-shamadu</span><span class="ar">الصَّمَدُ</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">ad-dīni</span><span class="ar">الدِّينِ</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">ath-thāriqi</span><span class="ar">الطَّارِقِ</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">azh-zhālimīna</span><span class="ar">الظَّالِمِينَ</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">ats-tsamarāti</span><span class="ar">الثَّمَرَاتِ</span></div>
+        </div>
+
+        <h4>2. Ibtida' pada Alif Lam Qamariyah (Jelas)</h4>
+        <p>Alif lam dibaca jelas sukun pada 14 huruf qamariyah (<span class="ar-inline">ء ب ج ح خ ع غ ف ق ك م و هـ ي</span>):</p>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">al-qamaru</span><span class="ar">الْقَمَرُ</span></div>
+          <div class="lat"><span class="n">2</span><span class="label">al-kitābu</span><span class="ar">الْكِتَابُ</span></div>
+          <div class="lat"><span class="n">3</span><span class="label">al-hamdu</span><span class="ar">الْحَمْدُ</span></div>
+          <div class="lat"><span class="n">4</span><span class="label">al-'ālamīna</span><span class="ar">الْعَالَمِينَ</span></div>
+          <div class="lat"><span class="n">5</span><span class="label">al-maliku</span><span class="ar">الْمَلِكُ</span></div>
+          <div class="lat"><span class="n">6</span><span class="label">al-falaqi</span><span class="ar">الْفَلَقِ</span></div>
+          <div class="lat"><span class="n">7</span><span class="label">al-yaumi</span><span class="ar">الْيَوْمِ</span></div>
+          <div class="lat"><span class="n">8</span><span class="label">al-ardhi</span><span class="ar">الْأَرْضِ</span></div>
+        </div>
+
+        <h4>3. Praktik Ibtida' yang Tepat pada Surah Al-Fatihah</h4>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Urutan Ayat</th><th>Waqaf pada Kata</th><th>Ibtida' dari Kata Berikutnya</th><th>Status Hukum</th></tr></thead>
+            <tbody>
+              <tr><td class="center">Ayat 1 ke 2</td><td><span class="ar-inline">الرَّحِيمِ</span> <small style="color:var(--text-3);font-size:0.75rem;font-weight:600;">(Ayat 1)</small></td><td><span class="ar-inline">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</span> <small style="color:var(--text-3);font-size:0.75rem;font-weight:600;">(Ayat 2)</small></td><td>Sangat Baik (Sunnah Nabi ﷺ)</td></tr>
+              <tr><td class="center">Ayat 2 ke 3</td><td><span class="ar-inline">الْعَالَمِينَ</span> <small style="color:var(--text-3);font-size:0.75rem;font-weight:600;">(Ayat 2)</small></td><td><span class="ar-inline">الرَّحْمَٰنِ الرَّحِيمِ</span> <small style="color:var(--text-3);font-size:0.75rem;font-weight:600;">(Ayat 3)</small></td><td>Sangat Baik (Kepala Ayat)</td></tr>
+              <tr><td class="center">Ayat 3 ke 4</td><td><span class="ar-inline">الرَّحِيمِ</span> <small style="color:var(--text-3);font-size:0.75rem;font-weight:600;">(Ayat 3)</small></td><td><span class="ar-inline">مَالِكِ يَوْمِ الدِّينِ</span> <small style="color:var(--text-3);font-size:0.75rem;font-weight:600;">(Ayat 4)</small></td><td>Sangat Baik (Kepala Ayat)</td></tr>
+              <tr><td class="center">Ayat 4 ke 5</td><td><span class="ar-inline">الدِّينِ</span> <small style="color:var(--text-3);font-size:0.75rem;font-weight:600;">(Ayat 4)</small></td><td><span class="ar-inline">إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ</span> <small style="color:var(--text-3);font-size:0.75rem;font-weight:600;">(Ayat 5)</small></td><td>Sangat Baik (Kepala Ayat)</td></tr>
+              <tr><td class="center">Ayat 5 ke 6</td><td><span class="ar-inline">نَسْتَعِينُ</span> <small style="color:var(--text-3);font-size:0.75rem;font-weight:600;">(Ayat 5)</small></td><td><span class="ar-inline">اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ</span> <small style="color:var(--text-3);font-size:0.75rem;font-weight:600;">(Ayat 6)</small></td><td>Sangat Baik (Kepala Ayat)</td></tr>
+              <tr><td class="center">Ayat 6 ke 7</td><td><span class="ar-inline">الْمُسْتَقِيمَ</span> <small style="color:var(--text-3);font-size:0.75rem;font-weight:600;">(Ayat 6)</small></td><td><span class="ar-inline">صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ</span> <small style="color:var(--text-3);font-size:0.75rem;font-weight:600;">(Ayat 7)</small></td><td>Sangat Baik (Kepala Ayat)</td></tr>
+              <tr><td class="center">Di Tengah Ayat 7</td><td class="ar-cell">أَنْعَمْتَ عَلَيْهِمْ</td><td class="ar-cell">غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ</td><td>Boleh dan Utama bagi yang nafasnya terbatas</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MODUL 4.3 -->
+      <div class="mod">
+        <h3>Modul 4.3 — Tartil &amp; Manajemen Tempo Tilawah</h3>
+        <p>Tartil adalah membaca Al-Qur'an dengan membaguskan pelafalan huruf (*tajwidul huruf*) dan mengetahui kaidah waqaf (*ma'rifatul wuquf*):</p>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>No</th><th>Prinsip Tartil</th><th>Penerapan Teknis</th><th>Indikator Kualitas</th></tr></thead>
+            <tbody>
+              <tr><td class="center">1</td><td>Kemurnian Makhraj</td><td>Setiap huruf tuntas dari makhraj aslinya</td><td>Tidak ada percampuran bunyi huruf mirip</td></tr>
+              <tr><td class="center">2</td><td>Keseimbangan Sifat</td><td>Sifat tebal, tipis, desis, dengung tertunaikan</td><td>Gema huruf tebal mantap, huruf tipis tidak menebal</td></tr>
+              <tr><td class="center">3</td><td>Ketepatan Ukuran Harakat</td><td>Panjang mad 2, 4–5, dan 6 harakat konsisten</td><td>Irama teratur tanpa memanjangkan harakat pendek</td></tr>
+              <tr><td class="center">4</td><td>Kejelasan Jeda (Waqaf)</td><td>Berhenti pada tempat yang memuliakan firman Allah</td><td>Makna ayat terdengar utuh dan menggetarkan hati</td></tr>
+              <tr><td class="center">5</td><td>Keindahan Khusyuk</td><td>Membaca dengan tadabbur dan suara bersahaja</td><td>Bukan sekadar mengejar irama lagu yang berlebihan</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <ul class="targets">
+        <li>Santri mampu mempraktikkan seluruh tanda waqaf mushaf standar secara disiplin</li>
+        <li>Santri memahami prinsip semantik tempat waqaf dan bahaya memutus ayat secara sembarangan</li>
+        <li>Santri mampu memulai bacaan (ibtida') pada susunan kalimat yang tepat dan sempurna</li>
+        <li>Santri menguasai kaidah merubah akhir kata saat waqaf (termasuk Mad 'Iwadh dan Ta' Marbuthah)</li>
+        <li>Santri mampu melantunkan bacaan Al-Qur'an 1 juz dengan tartil yang stabil</li>
+      </ul>
+
+      <div class="eval">
+        <h4>📋 Evaluasi Kelulusan Level 4</h4>
+        <ol>
+          <li>Membaca 1 halaman mushaf dengan kepatuhan penuh terhadap tanda waqaf dan ibtida'.</li>
+          <li>Menjelaskan alasan hukum waqaf pada 3 ayat tertentu yang berimplikasi pada makna.</li>
+          <li>Mempraktikkan cara waqaf pada akhir kata berharakat tanwin, ta' marbuthah, dan alif maqshurah.</li>
+          <li>Membaca dengan konsistensi tartil tanpa terburu-buru dan tanpa kehabisan nafas di tengah kalimat.</li>
+        </ol>
+        <div class="krit">
+          <strong>Standar Kelulusan:</strong> Minimal 90% ketepatan waqaf dan ibtida'; tidak melakukan waqaf qabih yang merusak akidah; tartil terjaga dengan adab tilawah yang baik.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== LEVEL 5 ===================== -->
+  <section class="level" id="l5">
+    <div class="level-head">
+      <div class="badge">5</div>
+      <h2>Level 5 — Tingkat Lanjutan (Qira'at &amp; Muraja'ah Mantap)</h2>
+      <span class="meta">Fokus: Wawasan 7 Qira'at, Variasi Tilawah &amp; Muraja'ah Harian • Berkelanjutan</span>
+    </div>
+    <div class="level-body">
+
+      <div class="callout info">
+        <strong>🕌 Pengantar Keilmuan:</strong> Level 5 ditujukan untuk memperluas wawasan keilmuan santri mengenai
+        ragam qira'at mutawatir serta membangun disiplin *muraja'ah* (pengulangan hafalan) seumur hidup.
+        Pembelajaran qira'at selain riwayat Hafsh 'an 'Ashim <strong>wajib ditempuh secara talaqqi langsung</strong>
+        kepada guru yang memiliki sanad muttashil.
+      </div>
+
+      <!-- MODUL 5.1 -->
+      <div class="mod">
+        <h3>Modul 5.1 — Pengenalan Imam Qira'at Sab'ah</h3>
+        <p>Tujuh imam qira'at mutawatir beserta dua perawi masyhur bagi masing-masing imam:</p>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>No</th><th>Imam Qira'at</th><th>Daerah Asal</th><th>Dua Rawi Masyhur</th><th>Keterangan Persebaran</th></tr></thead>
+            <tbody>
+              <tr><td class="center">1</td><td>Imam Nafi'</td><td>Madinah al-Munawwarah</td><td>Qalun &amp; Warsy</td><td>Sangat populer di Afrika Utara dan Barat</td></tr>
+              <tr><td class="center">2</td><td>Imam Ibnu Katsir</td><td>Makkah al-Mukarramah</td><td>Al-Bazzi &amp; Qunbul</td><td>Riwayat tertua dari Makkah</td></tr>
+              <tr><td class="center">3</td><td>Imam Abu 'Amr</td><td>Bashrah</td><td>Ad-Duri &amp; As-Susi</td><td>Tersebar luas di Sudan dan Afrika Timur</td></tr>
+              <tr><td class="center">4</td><td>Imam Ibnu 'Amir</td><td>Syam (Damaskus)</td><td>Hisyam &amp; Ibnu Dzakwan</td><td>Riwayat dari kalangan tabi'in Syam</td></tr>
+              <tr><td class="center">5</td><td>Imam 'Ashim</td><td>Kufah</td><td>Syu'bah &amp; Hafsh</td><td>Riwayat Hafsh adalah bacaan resmi 95% dunia Islam termasuk Indonesia</td></tr>
+              <tr><td class="center">6</td><td>Imam Hamzah</td><td>Kufah</td><td>Khalaf &amp; Khallad</td><td>Dikenal dengan saktah dan hamzah yang teliti</td></tr>
+              <tr><td class="center">7</td><td>Imam Al-Kisa'i</td><td>Kufah</td><td>Abul Harits &amp; Ad-Duri</td><td>Pakar bahasa dan nahwu terkemuka Kufah</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Contoh Karakter Khusus Riwayat Hafsh 'an 'Ashim</h4>
+        <div class="lat-grid">
+          <div class="lat"><span class="n">1</span><span class="label">Al-Fatihah: 4</span><span class="ar">مَالِكِ يَوْمِ الدِّينِ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">Mad 2 Harakat pada Mim</small></div>
+          <div class="lat"><span class="n">2</span><span class="label">Imalah — QS. Hud: 41</span><span class="ar">مَجْرٜاهَا</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">Satu-satunya imalah riwayat Hafsh</small></div>
+          <div class="lat"><span class="n">3</span><span class="label">Tashil — QS. Fushshilat: 44</span><span class="ar">ءَا۬عْجَمِيٌّ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">Meringankan hamzah kedua</small></div>
+          <div class="lat"><span class="n">4</span><span class="label">Isymam — QS. Yusuf: 11</span><span class="ar">لَا تَأْمَ۫نَّا</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">Bibir moncong membulat tanpa suara</small></div>
+          <div class="lat"><span class="n">5</span><span class="label">Saktah 1 — QS. Al-Kahfi: 1–2</span><span class="ar">عِوَجًا ۜ قَيِّمًا</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">Berhenti 2h tanpa ambil nafas</small></div>
+          <div class="lat"><span class="n">6</span><span class="label">Saktah 2 — QS. Yasin: 52</span><span class="ar">مِنْ مَرْقَدِنَا ۜ هَٰذَا</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">Berhenti 2h tanpa ambil nafas</small></div>
+          <div class="lat"><span class="n">7</span><span class="label">Saktah 3 — QS. Al-Qiyamah: 27</span><span class="ar">وَقِيلَ مَنْ ۜ رَاقٍ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">Berhenti 2h tanpa ambil nafas</small></div>
+          <div class="lat"><span class="n">8</span><span class="label">Saktah 4 — QS. Al-Muthaffifin: 14</span><span class="ar">كَلَّا ۖ بَلْ ۜ رَانَ</span><small style="color:var(--text-3);font-size:0.75rem;font-weight:600;display:block;margin-top:2px;">Berhenti 2h tanpa ambil nafas</small></div>
+        </div>
+      </div>
+
+      <!-- MODUL 5.2 -->
+      <div class="mod">
+        <h3>Modul 5.2 — Ragam Tingkatan Tempo Tilawah</h3>
+        <p>Dalam ilmu qira'at, tempo tilawah terbagi menjadi tiga tingkatan resmi yang seluruhnya wajib menjaga kaidah tajwid:</p>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>No</th><th>Tingkatan Tempo</th><th>Kecepatan</th><th>Karakter &amp; Penggunaan</th></tr></thead>
+            <tbody>
+              <tr><td class="center">1</td><td><strong>At-Tahqiq / At-Tartil</strong></td><td>Pelan dan tenang</td><td>Menunaikan seluruh makhraj, sifat, dan mad secara sempurna tanpa tergesa-gesa; tempo utama halaqah pengajaran</td></tr>
+              <tr><td class="center">2</td><td><strong>At-Tadwir</strong></td><td>Sedang</td><td>Pertengahan antara pelan dan cepat; tempo umum shalat jahriyyah dan tilawah harian</td></tr>
+              <tr><td class="center">3</td><td><strong>Al-Hadr</strong></td><td>Cepat</td><td>Membaca dengan cepat namun tetap memelihara hukum tajwid, mad, dan ghunnah; digunakan saat khataman atau muraja'ah pribadi</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MODUL 5.3 -->
+      <div class="mod">
+        <h3>Modul 5.3 — Panduan Manajemen Muraja'ah Harian</h3>
+        <p>Memelihara hafalan dan kefasihan tilawah dengan jadwal pengulangan yang tertata rapi:</p>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Waktu</th><th>Porsi Muraja'ah</th><th>Metode Pembacaan</th><th>Target Hasil</th></tr></thead>
+            <tbody>
+              <tr><td class="center">Ba'da Subuh</td><td>1/2 Juz s/d 1 Juz Baru</td><td>Tartil / Tadwir dengan fokus ketelitian makhraj</td><td>Memperkuat hafalan yang baru disetor</td></tr>
+              <tr><td class="center">Ba'da Ashar / Maghrib</td><td>1 Juz Hafalan Lama</td><td>Tadwir / Hadr menjaga kelancaran</td><td>Mencegah kelupaan pada juz-juz awal</td></tr>
+              <tr><td class="center">Qiyamul Lail</td><td>Halaman pilihan</td><td>Tartil penuh perenungan makna (*tadabbur*)</td><td>Menghidupkan ibadah dengan ayat suci</td></tr>
+              <tr><td class="center">Pekanan (Tasmi')</td><td>5 Juz dalam satu majelis</td><td>Disimak musyrif atau rekan halaqah</td><td>Ujian ketahanan dan mutqin hafalan</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MODUL 5.4 -->
+      <div class="mod">
+        <h3>Modul 5.4 — Teladan Akhlak Pembawa Al-Qur'an</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>No</th><th>Dimensi</th><th>Standar Mutu</th><th>Penerapan Nyata</th></tr></thead>
+            <tbody>
+              <tr><td class="center">1</td><td>Keikhlasan Niat</td><td>Lillahi Ta'ala</td><td>Membaca bukan untuk riya', pujian, atau gelar duniawi</td></tr>
+              <tr><td class="center">2</td><td>Integritas Bacaan</td><td>100% Sesuai Kaidah</td><td>Tidak berkompromi dengan bacaan serampangan di mana pun berada</td></tr>
+              <tr><td class="center">3</td><td>Keteladanan Amal</td><td>Mengamalkan Ayat</td><td>Akhlak Al-Qur'an tercermin dalam muamalah dan budi pekerti sehari-hari</td></tr>
+              <tr><td class="center">4</td><td>Regenerasi Ilmu</td><td>Mengajarkan Kembali</td><td>"Sebaik-baik kalian adalah yang belajar Al-Qur'an dan mengajarkannya"</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <ul class="targets">
+        <li>Santri memiliki pemahaman utuh mengenai sejarah transmisi 7 qira'at mutawatir</li>
+        <li>Santri menguasai bacaan khusus (*gharib*) dalam riwayat Hafsh 'an 'Ashim secara fasih</li>
+        <li>Santri mampu mengatur ritme tilawah sesuai kebutuhan (Tahqiq, Tadwir, Hadr) tanpa merusak tajwid</li>
+        <li>Santri memiliki kedisiplinan muraja'ah harian yang mandiri dan istiqamah</li>
+        <li>Santri siap mengemban amanah sebagai guru atau pembimbing halaqah Al-Qur'an</li>
+      </ul>
+
+      <div class="eval">
+        <h4>📋 Evaluasi Kelulusan Level 5</h4>
+        <ol>
+          <li>Ujian tasmi' tilawah riwayat Hafsh dengan pembacaan ayat-ayat gharib (imalah, tashil, isymam, saktah).</li>
+          <li>Praktik membaca satu surah dengan 3 variasi tempo berurutan (Tahqiq, Tadwir, Hadr).</li>
+          <li>Membimbing santri level dasar dalam perbaikan makhraj dan sifat huruf.</li>
+          <li>Komitmen jadwal muraja'ah mandiri yang terekam dalam jurnal halaqah.</li>
+        </ol>
+        <div class="krit">
+          <strong>Standar Kelulusan:</strong> Mutqin tajwid dan kelancaran bacaan; memahami batasan keilmuan qira'at; memiliki integritas akhlak ahlul Qur'an.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== PENUTUP ===================== -->
+  <div class="div"></div>
+
+  <div class="callout ok" style="margin-bottom:24px">
+    <strong>📚 Rangkuman Matriks Kurikulum Tahsin Terstruktur:</strong>
+    <table style="margin-top:10px;background:transparent">
+      <thead>
+        <tr><th>Level</th><th>Tingkat</th><th>Fokus Utama Kompetensi</th><th>Estimasi Durasi</th><th>Target Kelulusan Santri</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Dasar</td><td>Makharijul Huruf Hijaiyah &amp; Tamyiz Huruf Mirip</td><td>2–3 Bulan</td><td>Artikulasi murni 29 huruf hijaiyah</td></tr>
+        <tr><td>2</td><td>Menengah</td><td>17 Sifat Lazimah &amp; Mad Asli 2 Harakat Konsisten</td><td>2–3 Bulan</td><td>Penerapan sifat tebal/tipis &amp; ritme mad stabil</td></tr>
+        <tr><td>3</td><td>Lanjutan</td><td>Nun Mati, Mim Mati, Mad Lazim &amp; Fawatihussuwar</td><td>3–4 Bulan</td><td>Penguasaan hukum tajwid lengkap &amp; ghunnah presisi</td></tr>
+        <tr><td>4</td><td>Mahir</td><td>Waqaf, Ibtida' &amp; Keselarasan Makna Semantik</td><td>2–3 Bulan</td><td>Berhenti &amp; memulai bacaan sesuai kaidah syar'i</td></tr>
+        <tr><td>5</td><td>Master</td><td>Qira'at Mutawatir, Tempo Tilawah &amp; Muraja'ah</td><td>Berkelanjutan</td><td>Fasihan riwayat Hafsh, gharib &amp; teladan halaqah</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout info">
+    <strong>💡 Rekomendasi Teknis Pelaksanaan Halaqah:</strong>
+    <ul style="margin-top:8px;padding-left:20px">
+      <li><strong>Talaqqi dan Musyafahah:</strong> Setiap materi harus dicontohkan langsung oleh guru dan disimak seksama oleh santri (face to face).</li>
+      <li><strong>Evaluasi Bertahap:</strong> Tidak memindahkan santri ke level berikutnya sebelum menguasai kompetensi dasar secara tuntas.</li>
+      <li><strong>Porsi Praktik Terbanyak:</strong> Minimal 70% waktu halaqah dialokasikan untuk latihan pelafalan lisan santri, bukan sekadar ceramah teori.</li>
+      <li><strong>Pendekatan Sabar &amp; Teliti:</strong> Menghargai proses pembentukan otot artikulasi santri yang membutuhkan repetisi harian.</li>
+    </ul>
+  </div>
+
+  <div class="callout warn">
+    <strong>📖 Sumber Rujukan Kitab Tajwid Mu'tabar:</strong>
+    <ul style="margin-top:8px;padding-left:20px">
+      <li><em>Matan Al-Jazariyyah (Al-Muqaddimah fi 'Ilm at-Tajwid)</em> — Al-Imam Syamsuddin Muhammad Ibnul Jazari</li>
+      <li><em>Matan Tuhfatul Athfal wal-Ghilman</em> — Al-Imam Sulaiman bin Husain al-Jamzuri</li>
+      <li><em>An-Nasyr fi al-Qira'at al-'Asyr</em> — Al-Imam Ibnul Jazari</li>
+      <li><em>Hidayatul Qari ila Tajwidi Kalami al-Bari</em> — Asy-Syaikh Abdul Fattah Sayyid 'Ajami al-Marshafi</li>
+      <li><em>Ghayatul Murid fi 'Ilm at-Tajwid</em> — Asy-Syaikh 'Athiyyah Qabil Nashr</li>
+      <li><em>Al-Waqf wal-Ibtida' fi Kitabillah 'Azza wa Jalla</em> — Al-Imam Abu Bakr bin al-Anbari</li>
+      <li><em>Manaru al-Huda fi Bayani al-Waqfi wal-Ibtida'</em> — Asy-Syaikh Ahmad bin Muhammad al-Asymuni</li>
+    </ul>
+  </div>
+
+</div>
+
+<a id="btn-kembali" href="/materi-tahsin" onclick="if(history.length>1){event.preventDefault();history.back();}">← Kembali</a>
+<style>
+#btn-kembali{
+  position:fixed;top:14px;left:14px;z-index:999;
+  background:rgba(10,42,66,.92);color:#fff;border:1px solid rgba(232,197,71,.5);
+  padding:8px 18px;border-radius:50px;font-size:.85rem;font-weight:600;
+  text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);backdrop-filter:blur(6px);
+  transition:background .2s,transform .2s;
+}
+#btn-kembali:hover{background:rgba(15,61,92,1);transform:translateY(-1px)}
+</style>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="ar">وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</div>
+  <div>"Dan bacalah Al-Qur'an itu dengan perlahan-lahan (tartil)." (QS. Al-Muzzammil: 4)</div>
+  <div class="small">Kurikulum Tahsin Al-Qur'an Terstruktur — Disusun Sesuai Kaidah Tajwid Resmi &amp; Rasm Utsmani</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+═══════════════════════════════════════════════════════════
+  📖 MUSHAF AL-QURAN - IMAGE VERSION
+  Persis seperti screenshot yang Anda kirim!
+═══════════════════════════════════════════════════════════
+
+🎯 APA YANG BARU?
+
+Versi ini menggunakan:
+✅ Gambar halaman mushaf ASLI (bukan render text)
+✅ Overlay highlight per ayat (klik untuk play)
+✅ Audio dari everyayah.com (gratis, tanpa API key)
+✅ Koordinat ayat dari QuranHub (gratis)
+
+═══════════════════════════════════════════════════════════
+🚀 CARA PAKAI
+═══════════════════════════════════════════════════════════
+
+1. Buka file ini di browser:
+   
+   public/alquran/page-image.html?page=1
+
+2. Tunggu gambar halaman mushaf dimuat
+
+3. KLIK AYAT untuk highlight + play audio
+
+4. Navigasi:
+   - Swipe kiri/kanan untuk ganti halaman
+   - Slider di bawah untuk loncat halaman
+   - Dropdown surah untuk loncat ke surah
+
+5. Kontrol audio:
+   - Tombol play/pause di player bar
+   - Prev/Next untuk ayat sebelum/sesudah
+   - Icon user untuk ganti qari
+
+═══════════════════════════════════════════════════════════
+✨ FITUR
+═══════════════════════════════════════════════════════════
+
+✅ Gambar mushaf asli (KFGQPC style)
+✅ Highlight ayat saat diklik (kuning)
+✅ Highlight ayat saat playing (hijau + pulse)
+✅ Auto play ayat berikutnya
+✅ 6 qari tersedia (Alafasy, Abdul Basit, dll)
+✅ Terjemahan per ayat
+✅ Bookmark ayat
+✅ Link ke tafsir (quran.com)
+✅ Responsive (mobile + desktop)
+✅ Swipe navigation
+
+═══════════════════════════════════════════════════════════
+🎨 TAMPILAN
+═══════════════════════════════════════════════════════════
+
+Persis seperti screenshot Anda:
+- Gambar halaman mushaf di tengah
+- Overlay transparan per ayat
+- Klik ayat → highlight kuning + play audio
+- Player bar di bawah dengan kontrol lengkap
+- Panel qari dengan background hitam
+- Smooth animations
+
+═══════════════════════════════════════════════════════════
+📊 PERBANDINGAN
+═══════════════════════════════════════════════════════════
+
+VERSI LAMA (page.html):
+- Render text dari API
+- Tidak persis mushaf asli
+- Perlu API call banyak
+
+VERSI BARU (page-image.html):
+- Gambar mushaf asli
+- Persis seperti mushaf cetak
+- Load cepat dari CDN
+- Bisa offline (cache)
+
+═══════════════════════════════════════════════════════════
+🔧 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════
+
+Jika gambar tidak muncul:
+1. Periksa koneksi internet
+2. Buka Developer Console (F12)
+3. Lihat error di console
+4. Hard refresh (Ctrl+Shift+R)
+
+Jika audio tidak play:
+1. Periksa console untuk error
+2. Coba qari lain
+3. Pastikan everyayah.com accessible
+
+Jika highlight tidak tepat:
+1. Koordinat dari QuranHub mungkin tidak 100% akurat
+2. Bisa di-adjust manual di code jika perlu
+
+═══════════════════════════════════════════════════════════
+📁 FILE
+═══════════════════════════════════════════════════════════
+
+- page-image.html      → HTML utama
+- mushaf-image.css     → Styling
+- page-image.js        → JavaScript logic
+- README_IMAGE_VERSION.md → Dokumentasi lengkap
+
+═══════════════════════════════════════════════════════════
+🌐 DATA SOURCES
+═══════════════════════════════════════════════════════════
+
+Gambar:
+https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@main/kfgqpc/{page}.png
+
+Koordinat:
+https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@main/ayat/{page}.json
+
+Audio:
+https://everyayah.com/data/Alafasy_128kbps/{surah3}{ayah3}.mp3
+
+Semua GRATIS, tanpa API key!
+
+═══════════════════════════════════════════════════════════
+💡 TIPS
+═══════════════════════════════════════════════════════════
+
+1. Gambar di-cache browser, jadi load kedua kali lebih cepat
+2. Bisa tambahkan service worker untuk offline mode
+3. Koordinat responsive, jadi bagus di mobile & desktop
+4. Ganti warna highlight di CSS sesuai selera
+
+═══════════════════════════════════════════════════════════
+
+BUKA SEKARANG:
+public/alquran/page-image.html?page=1
+
+═══════════════════════════════════════════════════════════

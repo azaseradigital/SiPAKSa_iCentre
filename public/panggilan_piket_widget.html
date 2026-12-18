@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Panggilan Piket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ─── KONFIGURASI WARNA — ubah di sini ─── */
+    :root {
+      --brand-dark: #0A5A45;
+      --brand-mid: #0F6E56;
+      --brand-light: #1D9E75;
+      --brand-pale: #E1F5EE;
+      --warn-bg: #FFF4ED;
+      --warn-text: #C04A18;
+      --warn-badge: #FDDECE;
+      --surface: #FFFFFF;
+      --surface-2: #F6F7F9;
+      --border: rgba(0, 0, 0, 0.07);
+      --text-primary: #111827;
+      --text-secondary: #6B7280;
+      --text-muted: #9CA3AF;
+      --radius-card: 24px;
+      --radius-inner: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 8px 32px rgba(15, 110, 86, 0.13), 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #EEF2EF;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── CARD ─── */
+    .card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      animation: slideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ─── HEADER ─── */
+    .header {
+      background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand-mid) 60%, var(--brand-light) 100%);
+      padding: 1.5rem 1.5rem 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 140px;
+      height: 140px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 50%;
+    }
+
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      right: 30px;
+      width: 80px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 50%;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .header-icon-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-icon {
+      width: 34px;
+      height: 34px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .label-sm {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .badge-session {
+      background: rgba(255, 255, 255, 0.18);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .header-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: white;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .header-sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.6);
+      font-weight: 500;
+    }
+
+    /* ─── BODY ─── */
+    .body {
+      padding: 1.25rem 1.5rem 1.5rem;
+    }
+
+    /* Distance card */
+    .dist-card {
+      background: var(--warn-bg);
+      border-radius: var(--radius-inner);
+      padding: 1rem 1.125rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 0.875rem;
+      border: 1px solid rgba(192, 74, 24, 0.12);
+    }
+
+    .dist-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(192, 74, 24, 0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dist-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .dist-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--warn-text);
+      letter-spacing: -0.3px;
+    }
+
+    .badge-jauh {
+      margin-left: auto;
+      background: var(--warn-badge);
+      color: var(--warn-text);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Info grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 1.125rem;
+    }
+
+    .info-cell {
+      background: var(--surface-2);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.875rem;
+    }
+
+    .info-cell-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .info-cell-value {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot-green {
+      width: 7px;
+      height: 7px;
+      background: var(--brand-light);
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 0 2px rgba(29, 158, 117, 0.25);
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 1.125rem;
+    }
+
+    /* CTA Button */
+    .btn-cta {
+      width: 100%;
+      padding: 1rem;
+      background: var(--brand-mid);
+      color: white;
+      border: none;
+      border-radius: var(--radius-inner);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.12s;
+      -webkit-tap-highlight-color: transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-cta:active {
+      transform: scale(0.97);
+      background: var(--brand-dark);
+    }
+
+    .btn-cta::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0);
+      transition: background 0.2s;
+    }
+
+    .btn-cta:hover::after {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .btn-arrow {
+      width: 20px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+    }
+
+    .btn-cta:hover .btn-arrow {
+      transform: translateX(2px);
+    }
+
+    /* Footer note */
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 0.875rem;
+      line-height: 1.5;
+    }
+
+    /* Loading state */
+    .btn-cta.loading {
+      pointer-events: none;
+      background: var(--brand-dark);
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .btn-cta.loading .spinner {
+      display: block;
+    }
+
+    .btn-cta.loading .btn-text {
+      opacity: 0.6;
+    }
+
+    .btn-cta.loading .btn-arrow {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="header-top">
+        <div class="header-icon-wrap">
+          <div class="header-icon">
+            <!-- Location pin icon -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+          <span class="label-sm">Absen Cepat</span>
+        </div>
+        <span class="badge-session">Sesi 1</span>
+      </div>
+      <h1 class="header-title">Panggilan<br>Piket!</h1>
+      <p class="header-sub">Sekolah &middot; Hari ini</p>
+    </div>
+
+    <!-- BODY -->
+    <div class="body">
+
+      <!-- Jarak -->
+      <div class="dist-card">
+        <div class="dist-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C04A18" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+        </div>
+        <div>
+          <div class="dist-label">Jarak dari lokasi</div>
+          <div class="dist-value">12.961 m</div>
+        </div>
+        <span class="badge-jauh">Jauh</span>
+      </div>
+
+      <!-- Info grid -->
+      <div class="info-grid">
+        <div class="info-cell">
+          <div class="info-cell-label">Status</div>
+          <div class="info-cell-value">
+            <span class="dot-green"></span> Aktif
+          </div>
+        </div>
+        <div class="info-cell">
+          <div class="info-cell-label">Lokasi</div>
+          <div class="info-cell-value">Sekolah</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-cell-label">Sesi</div>
+          <div class="info-cell-value">Sesi 1</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-cell-label">Waktu</div>
+          <div class="info-cell-value" id="waktu">--:--</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- CTA Button -->
+      <button class="btn-cta" id="btnMulai" onclick="handleMulai()">
+        <div class="spinner" id="spinner"></div>
+        <span class="btn-text" id="btnText">Mulai Sekarang</span>
+        <div class="btn-arrow">
+          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 6h8M6 2l4 4-4 4" />
+          </svg>
+        </div>
+      </button>
+
+      <p class="footer-note">Pastikan kamu berada di lokasi<br>sebelum melakukan absen</p>
+    </div>
+  </div>
+
+  <script>
+    /* ─── Tampilkan waktu real-time ─── */
+    function updateWaktu() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('waktu').textContent = h + ':' + m;
+    }
+    updateWaktu();
+    setInterval(updateWaktu, 30000);
+
+    /* ─── Aksi tombol ─── */
+    function handleMulai() {
+      const btn = document.getElementById('btnMulai');
+      const text = document.getElementById('btnText');
+      btn.classList.add('loading');
+      text.textContent = 'Memproses...';
+
+      setTimeout(() => {
+        btn.classList.remove('loading');
+        btn.style.background = '#0F6E56';
+        text.textContent = 'Berhasil Absen ✓';
+        btn.querySelector('.btn-arrow').style.display = 'none';
+        btn.style.background = '#1D9E75';
+        btn.style.pointerEvents = 'none';
+      }, 1800);
+    }
+  </script>
+
+</body>
+
+</html>

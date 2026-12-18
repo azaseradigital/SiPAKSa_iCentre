@@ -1,0 +1,36 @@
+{
+  "name": "Frame Emas Elegan",
+  "description": "Frame elegan dengan aksen emas untuk sertifikat formal",
+  "background": {
+    "type": "image",
+    "imagePath": "frame/f-3.png",
+    "opacity": 1
+  },
+  "border": {
+    "width": 0,
+    "color": "#ffffff"
+  },
+  "colors": {
+    "primary": "#D4AF37",
+    "secondary": "#8B7355",
+    "accent": "#FFD700",
+    "text": "#2C1810"
+  },
+  "fonts": {
+    "title": {
+      "family": "times",
+      "size": 28,
+      "style": "bold"
+    },
+    "body": {
+      "family": "helvetica",
+      "size": 12,
+      "style": "normal"
+    }
+  },
+  "layout": {
+    "padding": 20,
+    "titleY": 60,
+    "contentStartY": 90
+  }
+}

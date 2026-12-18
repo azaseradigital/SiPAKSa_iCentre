@@ -1,0 +1,81 @@
+{
+  "authorizedStaff": {
+    "ustadzah_001": {
+      "name": "Ipikasari, M.Pd.",
+      "email": "",
+      "position": "Wali Kelas",
+      "lembaga": "SMPITA",
+      "gender": "Akhwat"
+    },
+    "ustadzah_002": {
+      "name": "Nurul Khairina",
+      "email": "",
+      "position": "Guru Tahfidz",
+      "lembaga": "SMPITA",
+      "gender": "Akhwat"
+    },
+    "ustadzah_003": {
+      "name": "Nada Shofiyah",
+      "email": "",
+      "position": "Wali Kelas",
+      "lembaga": "SMPITA",
+      "gender": "Akhwat"
+    },
+    "ustadzah_004": {
+      "name": "Hevi Ratna Sari, S.Si.",
+      "email": "hevi10092019@gmail.com",
+      "position": "Wali Kelas",
+      "lembaga": "SMPITA",
+      "gender": "Akhwat"
+    },
+    "ustadzah_005": {
+      "name": "Aulia Aprilia",
+      "email": "",
+      "position": "Guru Diniyah",
+      "lembaga": "SMPITA",
+      "gender": "Akhwat"
+    },
+    "ustadzah_006": {
+      "name": "Nurrahma Firmania, S.Pd.",
+      "email": "kaniastuff@gmail.com",
+      "position": "Wali Kelas",
+      "lembaga": "SMPITA",
+      "gender": "Akhwat"
+    },
+    "ustadzah_007": {
+      "name": "Sofura",
+      "email": "",
+      "position": "Guru Tahfidz",
+      "lembaga": "SMPITA",
+      "gender": "Akhwat"
+    },
+    "ustadzah_008": {
+      "name": "Ayu Ratnapury, M.Pd.",
+      "email": "",
+      "position": "Wali Kelas",
+      "lembaga": "SMPITA",
+      "gender": "Akhwat"
+    },
+    "ustadzah_009": {
+      "name": "Naysha",
+      "email": "",
+      "position": "Guru Tahfidz",
+      "lembaga": "SMPITA",
+      "gender": "Akhwat"
+    },
+    "ustadzah_010": {
+      "name": "Desi Maulina, S.Kom.",
+      "email": "",
+      "position": "Guru Tahfidz",
+      "lembaga": "SMPITA",
+      "gender": "Akhwat"
+    },
+    "ustadzah_011": {
+      "name": "Kirana Ramadhanty",
+      "email": "www.kiranadhanty@gmail.com",
+      "position": "Guru Tahfidz",
+      "lembaga": "SMPITA",
+      "gender": "Akhwat"
+    }
+  }
+}

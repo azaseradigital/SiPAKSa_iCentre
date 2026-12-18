@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Panel Qari</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="mushaf-mobile.css">
+    <style>
+        body { padding: 20px; }
+        .test-controls {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background: white;
+            padding: 15px;
+            border: 2px solid #1a6b3c;
+            border-radius: 10px;
+            z-index: 9999;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .test-controls button {
+            display: block;
+            margin: 5px 0;
+            padding: 8px 15px;
+            background: #1a6b3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .test-controls button:hover {
+            background: #145a30;
+        }
+        .log-panel {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            background: #f5f5f5;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            max-height: 150px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 11px;
+            z-index: 9998;
+        }
+        .log-entry {
+            padding: 2px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .log-entry.success { color: #1a6b3c; }
+        .log-entry.error { color: #c0392b; }
+    </style>
+</head>
+<body class="mushaf-app-body">
+
+    <div class="test-controls">
+        <h3 style="margin: 0 0 10px 0; font-size: 14px;">🧪 Test Panel Qari</h3>
+        <button onclick="openPanel()">Buka Panel Qari</button>
+        <button onclick="closePanel()">Tutup Panel (via function)</button>
+        <button onclick="testClickX()">Test Klik X</button>
+        <button onclick="clearLog()">Clear Log</button>
+    </div>
+
+    <!-- ═══ PANEL QARI ═══ -->
+    <div class="mq-sheet mq-sheet-dark" id="mqQariPanel">
+        <div class="mq-sheet-handle"></div>
+        <div class="mq-sheet-header">
+            <span>Pilih Qari</span>
+            <button id="btnCloseQari" onclick="closeQariPanel()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mq-sheet-body" id="mqQariList">
+            <div class="mq-qari-item active">
+                <div class="mq-qari-avatar"><i class="fas fa-user"></i></div>
+                <span>Misyari Rasyid Al-Afasi</span>
+            </div>
+            <div class="mq-qari-item">
+                <div class="mq-qari-avatar"><i class="fas fa-user"></i></div>
+                <span>Abdul Basit Abdus Samad</span>
+            </div>
+            <div class="mq-qari-item">
+                <div class="mq-qari-avatar"><i class="fas fa-user"></i></div>
+                <span>Abdul Rahman Al-Sudais</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="mq-overlay" id="mqOverlay" onclick="closeAllPanels()"></div>
+
+    <div class="log-panel" id="logPanel"></div>
+
+    <script>
+        // Helper function
+        function $(id) { return document.getElementById(id); }
+
+        // Logging
+        function log(msg, type = 'info') {
+            const logPanel = $('logPanel');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry ' + type;
+            const time = new Date().toLocaleTimeString();
+            entry.textContent = `[${time}] ${msg}`;
+            logPanel.appendChild(entry);
+            logPanel.scrollTop = logPanel.scrollHeight;
+            console.log(msg);
+        }
+
+        function clearLog() {
+            $('logPanel').innerHTML = '';
+            log('Log cleared', 'info');
+        }
+
+        // Panel functions
+        function openPanel() {
+            log('Opening panel...', 'info');
+            $('mqQariPanel').classList.add('open');
+            $('mqOverlay').classList.add('open');
+            log('✓ Panel opened', 'success');
+        }
+
+        function closePanel() {
+            log('Closing panel via function...', 'info');
+            $('mqQariPanel').classList.remove('open');
+            $('mqOverlay').classList.remove('open');
+            log('✓ Panel closed', 'success');
+        }
+
+        function closeQariPanel() {
+            log('closeQariPanel() called!', 'success');
+            $('mqQariPanel')?.classList.remove('open');
+            $('mqOverlay')?.classList.remove('open');
+            log('✓ Panel closed via closeQariPanel()', 'success');
+        }
+
+        function closeAllPanels() {
+            log('closeAllPanels() called!', 'info');
+            closeQariPanel();
+        }
+
+        function testClickX() {
+            log('Testing X button click...', 'info');
+            const btn = $('btnCloseQari');
+            if (!btn) {
+                log('✗ Button not found!', 'error');
+                return;
+            }
+            
+            log('Button found: ' + btn.tagName, 'info');
+            log('Button onclick: ' + btn.getAttribute('onclick'), 'info');
+            
+            // Get computed style
+            const style = window.getComputedStyle(btn);
+            log('Button display: ' + style.display, 'info');
+            log('Button visibility: ' + style.visibility, 'info');
+            log('Button pointer-events: ' + style.pointerEvents, 'info');
+            log('Button z-index: ' + style.zIndex, 'info');
+            
+            // Get position
+            const rect = btn.getBoundingClientRect();
+            log(`Button position: top=${rect.top}, left=${rect.left}, width=${rect.width}, height=${rect.height}`, 'info');
+            
+            // Check if clickable
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            const elementAtPoint = document.elementFromPoint(x, y);
+            
+            if (elementAtPoint === btn || btn.contains(elementAtPoint)) {
+                log('✓ Button is clickable at its center point', 'success');
+            } else {
+                log('✗ Button is NOT clickable! Element at point: ' + elementAtPoint?.tagName + '.' + elementAtPoint?.className, 'error');
+            }
+            
+            // Try to click programmatically
+            log('Attempting programmatic click...', 'info');
+            btn.click();
+        }
+
+        // Export to window
+        window.closeQariPanel = closeQariPanel;
+        window.closeAllPanels = closeAllPanels;
+
+        // Initial log
+        window.addEventListener('load', () => {
+            log('═══════════════════════════════════', 'info');
+            log('Test Panel Qari Ready', 'success');
+            log('═══════════════════════════════════', 'info');
+            log('closeQariPanel available: ' + (typeof window.closeQariPanel), 'info');
+            log('Click "Buka Panel Qari" to start', 'info');
+        });
+
+        // Monitor clicks
+        document.addEventListener('click', (e) => {
+            log(`Click detected on: ${e.target.tagName}.${e.target.className}`, 'info');
+        });
+    </script>
+</body>
+</html>

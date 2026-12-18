@@ -1,0 +1,799 @@
+/* ═══════════════════════════════════════════════════════════
+   PAGE-IMAGE.JS — Hybrid Mushaf: Image + alquran.cloud API
+   
+   Data Sources:
+   - Images: local mushaf_per_halaman / CDN QuranHub
+   - Ayah Text: api.alquran.cloud/v1/page/{n}/quran-uthmani
+   - Surah List: api.quran.com/api/v4/chapters
+   - Translation: api.alquran.cloud/v1/page/{n}/id.indonesian
+   - Audio: everyayah.com
+   
+   Mode:
+   - Jika gambar tersedia → tampilkan gambar + panel teks ayat
+   - Jika gambar gagal → tampilkan teks mushaf dari API
+═══════════════════════════════════════════════════════════ */
+
+console.log('%c📖 Mushaf Image-based', 'color: #8b7352; font-size: 16px; font-weight: bold;');
+
+// Image sources configuration
+const IMAGE_SOURCES = [
+    {
+        path: './mushaf_per_halaman',
+        format: 'png',
+        prefix: 'Mushaf Madinah_halaman_',
+        padding: 3,  // 002, 003, etc.
+        startPage: 2  // Files start from page 2
+    },
+    {
+        path: 'https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@main/kfgqpc',
+        format: 'png',
+        prefix: '',
+        padding: 0,  // No padding for CDN
+        startPage: 1
+    }
+];
+
+const COORD_CDN = './data/ayat';
+const AUDIO_BASE = 'https://everyayah.com/data';
+
+// Helper to format page number with leading zeros
+function formatPageNumber(pageNum, padding) {
+    return String(pageNum).padStart(padding, '0');
+}
+
+// Helper to build image URL
+function buildImageUrl(source, pageNum) {
+    // Skip this source if page is before its start page
+    if (source.startPage && pageNum < source.startPage) {
+        return null;
+    }
+    
+    if (source.padding > 0) {
+        const paddedNum = formatPageNumber(pageNum, source.padding);
+        return `${source.path}/${source.prefix}${paddedNum}.${source.format}`;
+    } else {
+        return `${source.path}/${pageNum}.${source.format}`;
+    }
+}
+
+// Qari list
+const QARIS = [
+    { id: 'Alafasy_128kbps', name: 'Misyari Rasyid Al-Afasi' },
+    { id: 'Abdul_Basit_Murattal_128kbps', name: 'Abdul Basit Abdus Samad (Murattal)' },
+    { id: 'Abdurrahmaan_As-Sudais_192kbps', name: 'Abdul Rahman Al-Sudais' },
+    { id: 'Abu_Bakr_Ash-Shaatree_128kbps', name: 'Abu Bakr Al-Shatri' },
+    { id: 'Husary_128kbps', name: 'Mahmoud Khalil Al-Husary' },
+    { id: 'Minshawy_Murattal_128kbps', name: 'Mohamed Siddiq Al-Minshawi' },
+];
+
+const TOTAL_PAGES = 604;
+const API = 'https://api.quran.com/api/v4';
+
+let state = {
+    currentPage: 1,
+    surahs: [],
+    ayahsData: [],
+    currentAyah: null,
+    currentQari: QARIS[0],
+    audio: null,
+    isPlaying: false,
+    bookmarks: JSON.parse(localStorage.getItem('mq_bookmarks') || '[]'),
+};
+
+function $(id) { return document.getElementById(id); }
+
+/* ── Init ── */
+document.addEventListener('DOMContentLoaded', async () => {
+    console.log('Initializing...');
+    
+    // Parse URL
+    const params = new URLSearchParams(location.search);
+    state.currentPage = parseInt(params.get('page')) || 2;  // Start from page 2 (local images start from 002)
+    
+    // Load surah list
+    try {
+        const res = await fetch(`${API}/chapters?language=id`);
+        const data = await res.json();
+        state.surahs = data.chapters;
+        buildSurahSelect();
+        console.log('✓ Surah list loaded');
+    } catch(e) {
+        console.warn('Surah list error:', e);
+    }
+    
+    // Load page
+    await loadPage(state.currentPage);
+    
+    // Setup slider
+    const slider = $('mqPageSlider');
+    slider.max = TOTAL_PAGES;
+    slider.value = state.currentPage;
+    
+    // Setup qari panel
+    buildQariList();
+    
+    // Swipe navigation
+    setupSwipe();
+    
+    // Make sure all panels are closed initially
+    closeAllPanels();
+    
+    console.log('✅ Ready');
+});
+
+/* ── Load Page ── */
+async function loadPage(pageNum) {
+    showLoading(true);
+    console.log(`Loading page ${pageNum}...`);
+    
+    try {
+        // Try to load image from multiple sources
+        const img = $('mqPageImage');
+        let imageLoaded = false;
+        let lastError = null;
+        
+        for (const source of IMAGE_SOURCES) {
+            const imageUrl = buildImageUrl(source, pageNum);
+            
+            // Skip if this source doesn't support this page
+            if (!imageUrl) {
+                console.log(`Skipping source (page ${pageNum} < startPage ${source.startPage})`);
+                continue;
+            }
+            
+            console.log(`Trying image source: ${imageUrl}`);
+            
+            try {
+                await new Promise((resolve, reject) => {
+                    img.onload = () => {
+                        console.log(`✓ Image loaded from: ${imageUrl}`);
+                        imageLoaded = true;
+                        resolve();
+                    };
+                    img.onerror = (e) => {
+                        console.warn(`✗ Failed to load from: ${imageUrl}`);
+                        reject(e);
+                    };
+                    img.src = imageUrl;
+                });
+                
+                if (imageLoaded) break;
+            } catch(e) {
+                lastError = e;
+                continue;
+            }
+        }
+        
+        if (!imageLoaded) {
+            throw new Error('Failed to load image from all sources. Please check your internet connection.');
+        }
+        
+        // Try to load coordinates from local storage (fallback to API)
+        let coordData = null;
+        try {
+            const coordUrl = `${COORD_CDN}/${pageNum}.json`;
+            console.log('Trying to load coordinates from:', coordUrl);
+            
+            const coordRes = await fetch(coordUrl);
+            if (coordRes.ok) {
+                coordData = await coordRes.json();
+                console.log('✓ Coordinates loaded');
+            } else {
+                console.warn('Coordinates unavailable at:', coordUrl);
+            }
+        } catch(e) {
+            console.warn('Coordinates error:', e.message);
+        }
+        
+        // Fallback: Load verse data from Quran.com API
+        if (!coordData) {
+            console.log('Using fallback: Loading verses from Quran.com API...');
+            const apiRes = await fetch(`${API}/verses/by_page/${pageNum}?language=id&fields=verse_key,verse_number,chapter_id&per_page=50`);
+            if (!apiRes.ok) throw new Error('Failed to load verses from API');
+            
+            const apiData = await apiRes.json();
+            
+            // Create simple grid layout for verses (fallback)
+            // Since we don't have exact coordinates, we'll create a simple vertical layout
+            const versesPerPage = apiData.verses.length;
+            const containerHeight = 800; // Approximate mushaf page height
+            const verseHeight = containerHeight / versesPerPage;
+            
+            state.ayahsData = apiData.verses.map((v, idx) => ({
+                surah: v.chapter_id,
+                ayah: v.verse_number,
+                verse_key: v.verse_key,
+                // Simple vertical layout covering full width
+                x: 50,
+                y: 50 + (idx * verseHeight),
+                w: 400,
+                h: verseHeight - 5
+            }));
+            
+            console.log(`⚠ Using fallback layout for ${versesPerPage} verses (coordinates not accurate)`);
+        } else {
+            // Handle different JSON structures from QuranHub
+            if (Array.isArray(coordData)) {
+                state.ayahsData = coordData;
+            } else if (coordData.ayahs) {
+                state.ayahsData = coordData.ayahs;
+            } else if (coordData.verses) {
+                state.ayahsData = coordData.verses;
+            } else {
+                throw new Error('Invalid coordinate data structure');
+            }
+            console.log(`✓ Using local coordinates for ${state.ayahsData.length} verses`);
+        }
+        
+        console.log(`✓ Data loaded: ${state.ayahsData.length} ayahs`);
+        
+        // Render overlay
+        renderAyahOverlay();
+        
+        // Update UI
+        $('mqMushafContainer').style.display = 'block';
+        $('mqPageNum').textContent = pageNum;
+        $('mqPageSlider').value = pageNum;
+        
+        // Update surah name
+        if (state.ayahsData.length > 0) {
+            const firstAyah = state.ayahsData[0];
+            const surahId = firstAyah.surah || firstAyah.chapter_id || firstAyah.sura;
+            const surah = state.surahs.find(s => s.id === surahId);
+            if (surah) {
+                $('mqPageSurahName').textContent = surah.name_arabic || surah.name_simple;
+                $('surahSelect').value = surahId;
+            }
+        }
+        
+        showLoading(false);
+        
+    } catch(e) {
+        console.error('Load page error:', e);
+        showError('Gagal memuat halaman: ' + (e.message || 'Unknown error') + '\n\nSolusi: Download gambar lokal (lihat SETUP_LOCAL_DATA.md)');
+    }
+}
+
+/* ── Render Ayah Overlay ── */
+function renderAyahOverlay() {
+    const overlay = $('mqAyahOverlay');
+    const img = $('mqPageImage');
+    
+    // Clear existing
+    overlay.innerHTML = '';
+    
+    if (!state.ayahsData || state.ayahsData.length === 0) {
+        console.warn('No ayah data to render');
+        return;
+    }
+    
+    // Get image dimensions
+    const imgWidth = img.naturalWidth || img.width;
+    const imgHeight = img.naturalHeight || img.height;
+    
+    if (!imgWidth || !imgHeight) {
+        console.warn('Image dimensions not available yet');
+        return;
+    }
+    
+    console.log(`Image size: ${imgWidth}x${imgHeight}`);
+    console.log(`Creating overlay for ${state.ayahsData.length} verses`);
+    
+    // Check if we have real coordinates or fallback
+    const hasRealCoordinates = state.ayahsData[0].x !== undefined && 
+                                state.ayahsData[0].x > 0 && 
+                                state.ayahsData[0].w > 50;
+    
+    if (!hasRealCoordinates) {
+        // Fallback: Create one big clickable area for the whole page
+        console.log('⚠ No accurate coordinates - creating full-page overlay');
+        
+        const fullPageBox = document.createElement('div');
+        fullPageBox.className = 'mq-ayah-box mq-full-page';
+        fullPageBox.style.left = '0%';
+        fullPageBox.style.top = '0%';
+        fullPageBox.style.width = '100%';
+        fullPageBox.style.height = '100%';
+        fullPageBox.title = `Klik untuk putar halaman ${state.currentPage}`;
+        
+        // Click handler - play first ayah of the page
+        fullPageBox.onclick = () => {
+            if (state.ayahsData.length > 0) {
+                onAyahClick(state.ayahsData[0]);
+            }
+        };
+        
+        overlay.appendChild(fullPageBox);
+        
+        return;
+    }
+    
+    // If we have real coordinates, use them
+    state.ayahsData.forEach((ayah, idx) => {
+        const box = document.createElement('div');
+        box.className = 'mq-ayah-box';
+        box.dataset.surah = ayah.surah || ayah.chapter_id || ayah.sura || 1;
+        box.dataset.ayah = ayah.ayah || ayah.verse_number || ayah.ayat || (idx + 1);
+        
+        // Convert coordinates to percentage
+        const x = ayah.x || 0;
+        const y = ayah.y || 0;
+        const w = ayah.w || ayah.width || 100;
+        const h = ayah.h || ayah.height || 50;
+        
+        const left = (x / imgWidth) * 100;
+        const top = (y / imgHeight) * 100;
+        const width = (w / imgWidth) * 100;
+        const height = (h / imgHeight) * 100;
+        
+        box.style.left = left + '%';
+        box.style.top = top + '%';
+        box.style.width = width + '%';
+        box.style.height = height + '%';
+        
+        // Click handler
+        box.onclick = () => onAyahClick(ayah);
+        
+        overlay.appendChild(box);
+    });
+    
+    console.log(`✓ Rendered ${state.ayahsData.length} ayah boxes`);
+}
+
+/* ── Ayah Click ── */
+function onAyahClick(ayah) {
+    const surahId = ayah.surah || ayah.chapter_id;
+    const ayahNum = ayah.ayah || ayah.verse_number;
+    
+    console.log(`Ayah clicked: ${surahId}:${ayahNum}`);
+    
+    // Update state
+    state.currentAyah = `${surahId}:${ayahNum}`;
+    
+    // Update UI
+    updateVerseLabel(surahId, ayahNum);
+    updateBookmarkBtn();
+    highlightAyah(surahId, ayahNum);
+    
+    // Play audio
+    playAyah(surahId, ayahNum);
+}
+
+/* ── Highlight Ayah ── */
+function highlightAyah(surahId, ayahNum) {
+    // Remove all highlights
+    document.querySelectorAll('.mq-ayah-box').forEach(box => {
+        box.classList.remove('active', 'playing');
+    });
+    
+    // Add highlight to clicked ayah
+    const box = document.querySelector(`.mq-ayah-box[data-surah="${surahId}"][data-ayah="${ayahNum}"]`);
+    if (box) {
+        box.classList.add('active');
+        if (state.isPlaying) {
+            box.classList.add('playing');
+        }
+    }
+}
+
+/* ── Play Ayah ── */
+function playAyah(surahId, ayahNum) {
+    const s = String(surahId).padStart(3, '0');
+    const a = String(ayahNum).padStart(3, '0');
+    const audioUrl = `${AUDIO_BASE}/${state.currentQari.id}/${s}${a}.mp3`;
+    
+    console.log(`Playing: ${audioUrl}`);
+    
+    // Stop current audio
+    if (state.audio) {
+        state.audio.pause();
+        state.audio = null;
+    }
+    
+    // Create new audio
+    state.audio = new Audio(audioUrl);
+    
+    // Event listeners
+    state.audio.addEventListener('loadstart', () => {
+        console.log('Audio loading...');
+    });
+    
+    state.audio.addEventListener('canplay', () => {
+        console.log('Audio ready');
+    });
+    
+    state.audio.addEventListener('play', () => {
+        state.isPlaying = true;
+        openPlayer();
+        updatePlayerUI();
+        highlightAyah(surahId, ayahNum);
+        $('mqBtnPlay').innerHTML = '<i class="fas fa-pause"></i>';
+        $('btnPlay').querySelector('i').className = 'fas fa-pause-circle';
+    });
+    
+    state.audio.addEventListener('pause', () => {
+        state.isPlaying = false;
+        $('mqBtnPlay').innerHTML = '<i class="fas fa-play"></i>';
+        $('btnPlay').querySelector('i').className = 'fas fa-play-circle';
+    });
+    
+    state.audio.addEventListener('ended', () => {
+        state.isPlaying = false;
+        $('mqBtnPlay').innerHTML = '<i class="fas fa-play"></i>';
+        $('btnPlay').querySelector('i').className = 'fas fa-play-circle';
+        
+        // Auto play next ayah
+        playNextAyah();
+    });
+    
+    state.audio.addEventListener('timeupdate', () => {
+        if (state.audio.duration) {
+            const progress = (state.audio.currentTime / state.audio.duration) * 100;
+            $('mqProgressFill').style.width = progress + '%';
+        }
+    });
+    
+    state.audio.addEventListener('error', (e) => {
+        console.error('Audio error:', e);
+        showError('Gagal memutar audio');
+    });
+    
+    // Play
+    state.audio.play().catch(e => {
+        console.error('Play error:', e);
+        showError('Gagal memutar audio: ' + e.message);
+    });
+}
+
+/* ── Play Next Ayah ── */
+function playNextAyah() {
+    if (!state.currentAyah) return;
+    
+    const [surahId, ayahNum] = state.currentAyah.split(':').map(Number);
+    
+    // Find current ayah index
+    const currentIndex = state.ayahsData.findIndex(a => {
+        const s = a.surah || a.chapter_id;
+        const v = a.ayah || a.verse_number;
+        return s === surahId && v === ayahNum;
+    });
+    
+    if (currentIndex < 0) return;
+    
+    // Next ayah
+    if (currentIndex < state.ayahsData.length - 1) {
+        const nextAyah = state.ayahsData[currentIndex + 1];
+        onAyahClick(nextAyah);
+    } else {
+        // Load next page
+        if (state.currentPage < TOTAL_PAGES) {
+            navigate(1);
+        }
+    }
+}
+
+/* ── Player Controls ── */
+function playerTogglePlay() {
+    if (!state.audio) return;
+    
+    if (state.isPlaying) {
+        state.audio.pause();
+    } else {
+        state.audio.play();
+    }
+}
+
+function playerPrev() {
+    if (!state.currentAyah) return;
+    
+    const [surahId, ayahNum] = state.currentAyah.split(':').map(Number);
+    const currentIndex = state.ayahsData.findIndex(a => {
+        const s = a.surah || a.chapter_id;
+        const v = a.ayah || a.verse_number;
+        return s === surahId && v === ayahNum;
+    });
+    
+    if (currentIndex > 0) {
+        const prevAyah = state.ayahsData[currentIndex - 1];
+        onAyahClick(prevAyah);
+    } else if (state.currentPage > 1) {
+        navigate(-1);
+    }
+}
+
+function playerNext() {
+    playNextAyah();
+}
+
+function playerToggleRepeat() {
+    const btn = $('mqBtnRepeat');
+    btn.classList.toggle('on');
+    // TODO: implement repeat logic
+}
+
+function openPlayer() {
+    $('mqPlayerBar').classList.add('open');
+    document.body.classList.add('player-open');
+}
+
+function closePlayer() {
+    $('mqPlayerBar').classList.remove('open');
+    document.body.classList.remove('player-open');
+    if (state.audio) {
+        state.audio.pause();
+    }
+}
+
+function updatePlayerUI() {
+    if (!state.currentAyah) return;
+    
+    const [surahId, ayahNum] = state.currentAyah.split(':');
+    const surah = state.surahs.find(s => s.id === parseInt(surahId));
+    
+    $('mqPlayerVerse').textContent = `${surah?.name_simple || 'Surah ' + surahId}: ${ayahNum}`;
+    $('mqPlayerQari').textContent = state.currentQari.name;
+}
+
+/* ── Update UI ── */
+function updateVerseLabel(surahId, ayahNum) {
+    const surah = state.surahs.find(s => s.id === surahId);
+    $('mqVerseLabel').textContent = `${surah?.name_simple || 'Surah ' + surahId}: ${ayahNum}`;
+}
+
+function updateBookmarkBtn() {
+    const isBookmarked = state.bookmarks.some(b => b.vKey === state.currentAyah);
+    const btn = $('btnBookmark');
+    if (btn) {
+        btn.classList.toggle('active', isBookmarked);
+        btn.querySelector('i').className = isBookmarked ? 'fas fa-bookmark' : 'far fa-bookmark';
+    }
+}
+
+/* ── Navigation ── */
+function navigate(delta) {
+    const nextPage = state.currentPage + delta;
+    if (nextPage < 1 || nextPage > TOTAL_PAGES) return;
+    
+    state.currentPage = nextPage;
+    loadPage(nextPage);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function onSliderInput(val) {
+    $('mqPageNum').textContent = val;
+}
+
+function onSliderChange(val) {
+    state.currentPage = parseInt(val);
+    loadPage(state.currentPage);
+}
+
+/* ── Surah Select ── */
+function buildSurahSelect() {
+    const sel = $('surahSelect');
+    sel.innerHTML = state.surahs.map(s =>
+        `<option value="${s.id}">${s.id}. ${s.name_simple}</option>`
+    ).join('');
+}
+
+async function onSurahSelectChange(surahId) {
+    try {
+        const res = await fetch(`${API}/chapters/${surahId}?language=id`);
+        const data = await res.json();
+        const firstPage = data.chapter?.pages?.[0] || 1;
+        state.currentPage = firstPage;
+        loadPage(firstPage);
+    } catch(e) {
+        console.error('Surah select error:', e);
+    }
+}
+
+/* ── Bookmark ── */
+function toggleBookmarkCurrent() {
+    if (!state.currentAyah) return;
+    
+    const idx = state.bookmarks.findIndex(b => b.vKey === state.currentAyah);
+    if (idx >= 0) {
+        state.bookmarks.splice(idx, 1);
+        toast('Bookmark dihapus');
+    } else {
+        state.bookmarks.push({ vKey: state.currentAyah, ts: Date.now() });
+        toast('Bookmark ditambahkan');
+    }
+    
+    localStorage.setItem('mq_bookmarks', JSON.stringify(state.bookmarks));
+    updateBookmarkBtn();
+}
+
+/* ── Translation ── */
+function toggleTranslation() {
+    if (!state.currentAyah) return;
+    
+    const [surahId, ayahNum] = state.currentAyah.split(':');
+    showTranslation(surahId, ayahNum);
+}
+
+async function showTranslation(surahId, ayahNum) {
+    try {
+        const res = await fetch(`${API}/verses/by_key/${surahId}:${ayahNum}?translations=33`);
+        const data = await res.json();
+        const verse = data.verse;
+        
+        const trans = verse.translations?.[0]?.text || 'Terjemahan tidak tersedia';
+        const surah = state.surahs.find(s => s.id === parseInt(surahId));
+        
+        $('mqTransTitle').textContent = `${surah?.name_simple || 'Surah ' + surahId}: ${ayahNum}`;
+        $('mqTransContent').innerHTML = `
+            <div class="mq-trans-item">
+                <span class="mq-trans-key">${surahId}:${ayahNum}</span>
+                <span class="mq-trans-text">${trans}</span>
+            </div>`;
+        
+        openTransPanel();
+    } catch(e) {
+        console.error('Translation error:', e);
+        showError('Gagal memuat terjemahan');
+    }
+}
+
+function openTransPanel() {
+    $('mqTransPanel').classList.add('open');
+    $('mqOverlay').classList.add('open');
+    $('btnTranslation')?.classList.add('active');
+}
+
+function closeTransPanel() {
+    const panel = $('mqTransPanel');
+    const overlay = $('mqOverlay');
+    const btn = $('btnTranslation');
+    
+    if (panel) panel.classList.remove('open');
+    if (btn) btn.classList.remove('active');
+    
+    // Only close overlay if no other panels are open
+    const qariPanel = $('mqQariPanel');
+    if (!qariPanel || !qariPanel.classList.contains('open')) {
+        if (overlay) overlay.classList.remove('open');
+    }
+}
+
+/* ── Tafsir ── */
+function openTafsir() {
+    if (!state.currentAyah) return;
+    window.open(`https://quran.com/${state.currentAyah.replace(':', '/')}`, '_blank');
+}
+
+/* ── Qari Panel ── */
+function buildQariList() {
+    const list = $('mqQariList');
+    list.innerHTML = QARIS.map(q => `
+        <div class="mq-qari-item${q.id === state.currentQari.id ? ' active' : ''}" onclick="selectQari('${q.id}', '${q.name}')">
+            <div class="mq-qari-avatar"><i class="fas fa-user"></i></div>
+            <span>${q.name}</span>
+        </div>
+    `).join('');
+}
+
+function toggleQariPanel() {
+    const panel = $('mqQariPanel');
+    if (panel.classList.contains('open')) {
+        closeQariPanel();
+    } else {
+        panel.classList.add('open');
+        $('mqOverlay').classList.add('open');
+    }
+}
+
+function closeQariPanel() {
+    const panel = $('mqQariPanel');
+    const overlay = $('mqOverlay');
+    
+    if (panel) panel.classList.remove('open');
+    
+    // Only close overlay if no other panels are open
+    const transPanel = $('mqTransPanel');
+    if (!transPanel || !transPanel.classList.contains('open')) {
+        if (overlay) overlay.classList.remove('open');
+    }
+}
+
+function selectQari(qariId, qariName) {
+    const qari = QARIS.find(q => q.id === qariId);
+    if (qari) {
+        state.currentQari = qari;
+        $('mqPlayerQari').textContent = qariName;
+        buildQariList();
+        closeQariPanel();
+        
+        // Replay current ayah with new qari
+        if (state.currentAyah) {
+            const [surahId, ayahNum] = state.currentAyah.split(':').map(Number);
+            playAyah(surahId, ayahNum);
+        }
+    }
+}
+
+function closeAllPanels() {
+    const qariPanel = $('mqQariPanel');
+    const transPanel = $('mqTransPanel');
+    const overlay = $('mqOverlay');
+    const btn = $('btnTranslation');
+    
+    if (qariPanel) qariPanel.classList.remove('open');
+    if (transPanel) transPanel.classList.remove('open');
+    if (overlay) overlay.classList.remove('open');
+    if (btn) btn.classList.remove('active');
+}
+
+/* ── Close Page ── */
+function closePage() {
+    history.back();
+}
+
+/* ── Swipe ── */
+function setupSwipe() {
+    let sx = 0, sy = 0, st = 0;
+    const el = $('mqMain');
+    
+    el.addEventListener('touchstart', e => {
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+        st = Date.now();
+    }, { passive: true });
+    
+    el.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        const dt = Date.now() - st;
+        
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && dt < 400) {
+            navigate(dx < 0 ? 1 : -1);
+        }
+    }, { passive: true });
+}
+
+/* ── Helpers ── */
+function showLoading(show) {
+    $('mqLoading').style.display = show ? 'flex' : 'none';
+}
+
+function showError(msg) {
+    const el = $('mqError');
+    el.textContent = msg;
+    el.style.display = msg ? 'block' : 'none';
+    showLoading(false);
+}
+
+function toast(msg) {
+    const d = document.createElement('div');
+    d.className = 'mq-toast';
+    d.textContent = msg;
+    document.body.appendChild(d);
+    setTimeout(() => {
+        d.style.opacity = '0';
+        d.style.transition = 'opacity 0.3s';
+        setTimeout(() => d.remove(), 300);
+    }, 2200);
+}
+
+/* ── Export to window ── */
+window.closePage = closePage;
+window.closeQariPanel = closeQariPanel;
+window.closeTransPanel = closeTransPanel;
+window.closeAllPanels = closeAllPanels;
+window.onSurahSelectChange = onSurahSelectChange;
+window.onSliderInput = onSliderInput;
+window.onSliderChange = onSliderChange;
+window.toggleBookmarkCurrent = toggleBookmarkCurrent;
+window.toggleTranslation = toggleTranslation;
+window.togglePlayCurrent = () => playerTogglePlay();
+window.openTafsir = openTafsir;
+window.playerTogglePlay = playerTogglePlay;
+window.playerPrev = playerPrev;
+window.playerNext = playerNext;
+window.playerToggleRepeat = playerToggleRepeat;
+window.toggleQariPanel = toggleQariPanel;
+window.selectQari = selectQari;
+window.closePlayer = closePlayer;
+
+console.log('✅ All functions exported');

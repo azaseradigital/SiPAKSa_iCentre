@@ -1,0 +1,23 @@
+{
+    "name": "Frame Klasik Gelap",
+    "description": "Frame klasik dengan warna gelap elegan dan aksen merah untuk sertifikat bergengsi",
+    "background": {
+        "type": "image",
+        "imagePath": "frame/f-1.png",
+        "opacity": 1
+    },
+    "border": {
+        "width": 0,
+        "color": "#ffffff"
+    },
+    "colors": {
+        "primary": "#2c3e50",
+        "secondary": "#34495e",
+        "accent": "#e74c3c"
+    },
+    "layout": {
+        "titleY": 80,
+        "contentY": 110,
+        "signatureY": 150
+    }
+}

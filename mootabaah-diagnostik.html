@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnostik API Mootabaah — iCentre Attauhid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    window.__firebaseModules = { initializeApp, getDatabase, ref, get };
+  </script>
+  <style>
+    :root {
+      --bg-primary: #0a0e1a;
+      --bg-secondary: #0f1629;
+      --bg-card: #131d35;
+      --bg-card-hover: #1a2647;
+      --accent-blue: #4f8ef7;
+      --accent-purple: #8b5cf6;
+      --accent-cyan: #06b6d4;
+      --accent-green: #10b981;
+      --accent-yellow: #f59e0b;
+      --accent-red: #ef4444;
+      --accent-orange: #f97316;
+      --text-primary: #e2e8f0;
+      --text-secondary: #94a3b8;
+      --text-muted: #475569;
+      --border: rgba(79, 142, 247, 0.15);
+      --border-hover: rgba(79, 142, 247, 0.35);
+      --glow-blue: 0 0 20px rgba(79, 142, 247, 0.3);
+      --glow-green: 0 0 20px rgba(16, 185, 129, 0.3);
+      --glow-red: 0 0 20px rgba(239, 68, 68, 0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: 
+        radial-gradient(ellipse at 10% 10%, rgba(79, 142, 247, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 80%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(6, 182, 212, 0.04) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    /* Header */
+    .header {
+      padding: 40px 0 32px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 36px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: var(--glow-blue);
+    }
+
+    .header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 30%, var(--accent-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header-subtitle {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .meta-tag {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(79, 142, 247, 0.1);
+      border: 1px solid rgba(79, 142, 247, 0.2);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 12px;
+      color: var(--accent-blue);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Status overview */
+    .status-overview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .stat-card .stat-value {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-card .stat-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-ok .stat-value { color: var(--accent-green); }
+    .stat-warn .stat-value { color: var(--accent-yellow); }
+    .stat-err .stat-value { color: var(--accent-red); }
+    .stat-pending .stat-value { color: var(--text-muted); }
+
+    /* Control bar */
+    .control-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+      color: white;
+      box-shadow: 0 4px 15px rgba(79, 142, 247, 0.35);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(79, 142, 247, 0.5);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    /* Test cards */
+    .tests-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .test-section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      padding: 4px 0;
+      margin-top: 8px;
+    }
+
+    .test-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .test-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--text-muted);
+      border-radius: 3px 0 0 3px;
+      transition: background 0.3s;
+    }
+
+    .test-card.status-ok::before { background: var(--accent-green); box-shadow: var(--glow-green); }
+    .test-card.status-warn::before { background: var(--accent-yellow); }
+    .test-card.status-error::before { background: var(--accent-red); box-shadow: var(--glow-red); }
+    .test-card.status-running::before { 
+      background: linear-gradient(180deg, var(--accent-blue), var(--accent-cyan));
+      animation: pulse-bar 1s ease-in-out infinite;
+    }
+
+    @keyframes pulse-bar {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .test-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .test-card-left {
+      flex: 1;
+    }
+
+    .test-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .test-url {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-idle { background: rgba(71,85,105,0.3); color: var(--text-muted); }
+    .badge-running { background: rgba(79,142,247,0.2); color: var(--accent-blue); }
+    .badge-ok { background: rgba(16,185,129,0.2); color: var(--accent-green); }
+    .badge-warn { background: rgba(245,158,11,0.2); color: var(--accent-yellow); }
+    .badge-error { background: rgba(239,68,68,0.2); color: var(--accent-red); }
+
+    .spinner {
+      width: 10px;
+      height: 10px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .test-result {
+      margin-top: 14px;
+      padding: 14px;
+      background: rgba(0,0,0,0.25);
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      line-height: 1.8;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s ease, opacity 0.3s ease, margin-top 0.3s ease;
+    }
+
+    .test-result.visible {
+      max-height: 400px;
+      opacity: 1;
+    }
+
+    .result-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .result-key {
+      color: var(--text-muted);
+      min-width: 110px;
+      flex-shrink: 0;
+    }
+
+    .result-val { color: var(--text-secondary); word-break: break-all; }
+    .result-val.green { color: var(--accent-green); }
+    .result-val.red { color: var(--accent-red); }
+    .result-val.yellow { color: var(--accent-yellow); }
+    .result-val.blue { color: var(--accent-blue); }
+    .result-val.cyan { color: var(--accent-cyan); }
+
+    /* RTDB node explorer */
+    .rtdb-nodes {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .rtdb-nodes.visible { display: block; }
+
+    .rtdb-nodes-title {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .nodes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 8px;
+    }
+
+    .node-chip {
+      background: rgba(79, 142, 247, 0.1);
+      border: 1px solid rgba(79, 142, 247, 0.2);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
+
+    .node-name { color: var(--accent-blue); font-weight: 500; }
+    .node-sub { color: var(--text-muted); font-size: 10px; margin-top: 2px; }
+    .node-chip.node-ok { border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.08); }
+    .node-chip.node-ok .node-name { color: var(--accent-green); }
+    .node-chip.node-err { border-color: rgba(239,68,68,0.3); background: rgba(239,68,68,0.08); }
+    .node-chip.node-err .node-name { color: var(--accent-red); }
+
+    /* Summary panel */
+    .summary-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      margin-top: 32px;
+      display: none;
+    }
+
+    .summary-panel.visible { display: block; }
+
+    .summary-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .diagnosis-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .diagnosis-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.2);
+      border: 1px solid transparent;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .diagnosis-item.diag-ok { border-color: rgba(16,185,129,0.2); }
+    .diagnosis-item.diag-warn { border-color: rgba(245,158,11,0.2); }
+    .diagnosis-item.diag-err { border-color: rgba(239,68,68,0.2); }
+
+    .diag-icon { font-size: 16px; flex-shrink: 0; line-height: 1.4; }
+    .diag-text { flex: 1; }
+    .diag-text strong { display: block; margin-bottom: 2px; color: var(--text-primary); }
+    .diag-text span { color: var(--text-secondary); font-size: 12px; }
+
+    /* Timestamp */
+    .timestamp {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 24px;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .header h1 { font-size: 22px; }
+      .status-overview { grid-template-columns: repeat(2, 1fr); }
+      .test-card-header { flex-direction: column; }
+    }
+
+    /* Pulse animation for running */
+    .test-card.status-running {
+      animation: card-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes card-pulse {
+      0%, 100% { border-color: var(--border); }
+      50% { border-color: rgba(79, 142, 247, 0.4); }
+    }
+
+    .progress-track {
+      height: 3px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 2px;
+      margin-top: 20px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .progress-track.visible { display: block; }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan), var(--accent-purple));
+      border-radius: 2px;
+      transition: width 0.5s ease;
+      background-size: 200% 100%;
+      animation: gradient-move 1.5s linear infinite;
+    }
+
+    @keyframes gradient-move {
+      0% { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-top">
+        <div class="logo-badge">🔍</div>
+        <div>
+          <h1>Diagnostik API Mootabaah</h1>
+          <p class="header-subtitle">iCentre Attauhid — Pemeriksaan koneksi real-time ke sistem Mootabaah</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <div class="meta-tag">🗄️ mootabaah-default-rtdb.asia-southeast1</div>
+        <div class="meta-tag">⚡ api-mu5lraorua-as.a.run.app</div>
+        <div class="meta-tag">☁️ asia-southeast1-mootabaah.cloudfunctions.net</div>
+      </div>
+    </div>
+
+    <!-- Stats Overview -->
+    <div class="status-overview">
+      <div class="stat-card stat-pending" id="stat-ok">
+        <div class="stat-value" id="count-ok">–</div>
+        <div class="stat-label">✅ Berhasil</div>
+      </div>
+      <div class="stat-card stat-pending" id="stat-warn">
+        <div class="stat-value" id="count-warn">–</div>
+        <div class="stat-label">⚠️ Peringatan</div>
+      </div>
+      <div class="stat-card stat-pending" id="stat-err">
+        <div class="stat-value" id="count-err">–</div>
+        <div class="stat-label">❌ Gagal</div>
+      </div>
+      <div class="stat-card stat-pending" id="stat-time">
+        <div class="stat-value" id="count-time">–</div>
+        <div class="stat-label">⏱️ Durasi (ms)</div>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-track" id="progress-track">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+
+    <!-- Controls -->
+    <div class="control-bar" style="margin-top: 24px;">
+      <div class="section-title">🧪 Daftar Pengujian</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-secondary" onclick="clearResults()">🗑️ Bersihkan</button>
+        <button class="btn btn-primary" id="run-btn" onclick="runAllTests()">▶ Jalankan Semua Tes</button>
+      </div>
+    </div>
+
+    <!-- Tests Grid -->
+    <div class="tests-grid" id="tests-grid">
+
+      <!-- Firebase RTDB Section -->
+      <div class="test-section-label">🔥 Firebase Realtime Database (RTDB)</div>
+
+      <div class="test-card" id="card-rtdb-root" data-test="rtdb-root">
+        <div class="test-card-header">
+          <div class="test-card-left">
+            <div class="test-name">RTDB Root — Shallow Read</div>
+            <div class="test-url">mootabaah-default-rtdb.asia-southeast1.firebasedatabase.app/.json?shallow=true</div>
+          </div>
+          <div class="status-badge badge-idle" id="badge-rtdb-root">⬜ Menunggu</div>
+        </div>
+        <div class="test-result" id="result-rtdb-root"></div>
+        <div class="rtdb-nodes" id="nodes-rtdb-root">
+          <div class="rtdb-nodes-title">🌳 Node-node yang ditemukan:</div>
+          <div class="nodes-grid" id="nodes-grid-rtdb-root"></div>
+        </div>
+      </div>
+
+      <div class="test-card" id="card-rtdb-nodes" data-test="rtdb-nodes">
+        <div class="test-card-header">
+          <div class="test-card-left">
+            <div class="test-name">RTDB Node Spesifik — Profil &amp; Setoran</div>
+            <div class="test-url">Memeriksa: sdSiswaProfil, smpSiswaProfil, smaSiswaProfil, setoran, totalHafalan</div>
+          </div>
+          <div class="status-badge badge-idle" id="badge-rtdb-nodes">⬜ Menunggu</div>
+        </div>
+        <div class="test-result" id="result-rtdb-nodes"></div>
+        <div class="rtdb-nodes" id="nodes-rtdb-nodes">
+          <div class="rtdb-nodes-title">📦 Status node:</div>
+          <div class="nodes-grid" id="nodes-grid-rtdb-nodes"></div>
+        </div>
+      </div>
+
+      <div class="test-card" id="card-rtdb-firebase-sdk" data-test="rtdb-firebase-sdk">
+        <div class="test-card-header">
+          <div class="test-card-left">
+            <div class="test-name">RTDB via Firebase SDK — Auth Anonymous</div>
+            <div class="test-url">Menggunakan Firebase SDK dengan Anonymous Auth</div>
+          </div>
+          <div class="status-badge badge-idle" id="badge-rtdb-firebase-sdk">⬜ Menunggu</div>
+        </div>
+        <div class="test-result" id="result-rtdb-firebase-sdk"></div>
+      </div>
+
+      <!-- Cloud Run Section -->
+      <div class="test-section-label">⚡ Cloud Run API</div>
+
+      <div class="test-card" id="card-cloudrun-sd" data-test="cloudrun-sd">
+        <div class="test-card-header">
+          <div class="test-card-left">
+            <div class="test-name">Cloud Run — Profil SD</div>
+            <div class="test-url">api-mu5lraorua-as.a.run.app/sdSiswaProfil</div>
+          </div>
+          <div class="status-badge badge-idle" id="badge-cloudrun-sd">⬜ Menunggu</div>
+        </div>
+        <div class="test-result" id="result-cloudrun-sd"></div>
+      </div>
+
+      <div class="test-card" id="card-cloudrun-smp" data-test="cloudrun-smp">
+        <div class="test-card-header">
+          <div class="test-card-left">
+            <div class="test-name">Cloud Run — Profil SMP</div>
+            <div class="test-url">api-mu5lraorua-as.a.run.app/smpSiswaProfil</div>
+          </div>
+          <div class="status-badge badge-idle" id="badge-cloudrun-smp">⬜ Menunggu</div>
+        </div>
+        <div class="test-result" id="result-cloudrun-smp"></div>
+      </div>
+
+      <div class="test-card" id="card-cloudrun-sma" data-test="cloudrun-sma">
+        <div class="test-card-header">
+          <div class="test-card-left">
+            <div class="test-name">Cloud Run — Profil SMA</div>
+            <div class="test-url">api-mu5lraorua-as.a.run.app/smaSiswaProfil</div>
+          </div>
+          <div class="status-badge badge-idle" id="badge-cloudrun-sma">⬜ Menunggu</div>
+        </div>
+        <div class="test-result" id="result-cloudrun-sma"></div>
+      </div>
+
+      <!-- Cloud Functions Section -->
+      <div class="test-section-label">☁️ Cloud Functions API</div>
+
+      <div class="test-card" id="card-cf-root" data-test="cf-root">
+        <div class="test-card-header">
+          <div class="test-card-left">
+            <div class="test-name">Cloud Functions — Root</div>
+            <div class="test-url">asia-southeast1-mootabaah.cloudfunctions.net/api</div>
+          </div>
+          <div class="status-badge badge-idle" id="badge-cf-root">⬜ Menunggu</div>
+        </div>
+        <div class="test-result" id="result-cf-root"></div>
+      </div>
+
+      <div class="test-card" id="card-cf-hafalan-sd" data-test="cf-hafalan-sd">
+        <div class="test-card-header">
+          <div class="test-card-left">
+            <div class="test-name">Cloud Functions — Total Hafalan SD</div>
+            <div class="test-url">asia-southeast1-mootabaah.cloudfunctions.net/api/totalHafalan2025/sd</div>
+          </div>
+          <div class="status-badge badge-idle" id="badge-cf-hafalan-sd">⬜ Menunggu</div>
+        </div>
+        <div class="test-result" id="result-cf-hafalan-sd"></div>
+      </div>
+
+      <div class="test-card" id="card-cf-setoran-sd" data-test="cf-setoran-sd">
+        <div class="test-card-header">
+          <div class="test-card-left">
+            <div class="test-name">Cloud Functions — Setoran SD</div>
+            <div class="test-url">asia-southeast1-mootabaah.cloudfunctions.net/api/setoran/sd</div>
+          </div>
+          <div class="status-badge badge-idle" id="badge-cf-setoran-sd">⬜ Menunggu</div>
+        </div>
+        <div class="test-result" id="result-cf-setoran-sd"></div>
+      </div>
+
+      <!-- Proxy Section -->
+      <div class="test-section-label">🔄 Proxy CORS</div>
+
+      <div class="test-card" id="card-proxy-allorigins" data-test="proxy-allorigins">
+        <div class="test-card-header">
+          <div class="test-card-left">
+            <div class="test-name">AllOrigins Proxy → RTDB Root</div>
+            <div class="test-url">api.allorigins.win → mootabaah-default-rtdb.asia-southeast1.firebasedatabase.app</div>
+          </div>
+          <div class="status-badge badge-idle" id="badge-proxy-allorigins">⬜ Menunggu</div>
+        </div>
+        <div class="test-result" id="result-proxy-allorigins"></div>
+      </div>
+
+      <div class="test-card" id="card-proxy-corsproxy" data-test="proxy-corsproxy">
+        <div class="test-card-header">
+          <div class="test-card-left">
+            <div class="test-name">CorsProxy.io → Cloud Run SD</div>
+            <div class="test-url">corsproxy.io → api-mu5lraorua-as.a.run.app/sdSiswaProfil</div>
+          </div>
+          <div class="status-badge badge-idle" id="badge-proxy-corsproxy">⬜ Menunggu</div>
+        </div>
+        <div class="test-result" id="result-proxy-corsproxy"></div>
+      </div>
+
+    </div>
+
+    <!-- Summary Panel -->
+    <div class="summary-panel" id="summary-panel">
+      <div class="summary-title">📋 Kesimpulan Diagnosa</div>
+      <ul class="diagnosis-list" id="diagnosis-list"></ul>
+    </div>
+
+    <div class="timestamp" id="run-timestamp"></div>
+  </div>
+
+  <script>
+    const RTDB_URL = 'https://mootabaah-default-rtdb.asia-southeast1.firebasedatabase.app';
+    const CLOUD_RUN = 'https://api-mu5lraorua-as.a.run.app';
+    const CLOUD_FN  = 'https://asia-southeast1-mootabaah.cloudfunctions.net/api';
+    const MOOTABAAH_CONFIG = {
+      apiKey: "AIzaSyCDepw9fSoG508nSijgI4LZjLXgsuC1kmw",
+      authDomain: "mootabaah.firebaseapp.com",
+      databaseURL: "https://mootabaah-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "mootabaah",
+      storageBucket: "mootabaah.firebasestorage.app",
+      messagingSenderId: "778536201695",
+      appId: "1:778536201695:web:a816d331418572534b286a"
+    };
+
+    let results = { ok: 0, warn: 0, err: 0 };
+    let totalTests = 0;
+    let doneTests = 0;
+    let startTime = 0;
+
+    // --- helpers ---
+    function setCard(id, status) {
+      const card = document.getElementById('card-' + id);
+      if (!card) return;
+      card.className = 'test-card status-' + status;
+    }
+
+    function setBadge(id, status, label) {
+      const badge = document.getElementById('badge-' + id);
+      if (!badge) return;
+      badge.className = 'status-badge badge-' + status;
+      badge.innerHTML = label;
+    }
+
+    function showResult(id, rows) {
+      const el = document.getElementById('result-' + id);
+      if (!el) return;
+      el.innerHTML = rows.map(r =>
+        `<div class="result-row"><span class="result-key">${r.key}</span><span class="result-val ${r.cls||''}">${r.val}</span></div>`
+      ).join('');
+      el.classList.add('visible');
+    }
+
+    function showNodes(id, nodes) {
+      const container = document.getElementById('nodes-' + id);
+      const grid = document.getElementById('nodes-grid-' + id);
+      if (!container || !grid) return;
+      grid.innerHTML = nodes.map(n => `
+        <div class="node-chip ${n.cls}">
+          <div class="node-name">${n.name}</div>
+          <div class="node-sub">${n.sub}</div>
+        </div>
+      `).join('');
+      container.classList.add('visible');
+    }
+
+    function markDone(status) {
+      doneTests++;
+      results[status]++;
+      updateStats();
+      updateProgress();
+    }
+
+    function updateStats() {
+      document.getElementById('count-ok').textContent = results.ok;
+      document.getElementById('count-warn').textContent = results.warn;
+      document.getElementById('count-err').textContent = results.err;
+      document.getElementById('count-time').textContent = Date.now() - startTime;
+    }
+
+    function updateProgress() {
+      const pct = Math.round((doneTests / totalTests) * 100);
+      document.getElementById('progress-fill').style.width = pct + '%';
+      if (doneTests >= totalTests) {
+        setTimeout(() => {
+          document.getElementById('progress-track').classList.remove('visible');
+          document.getElementById('run-btn').disabled = false;
+          document.getElementById('run-btn').innerHTML = '▶ Jalankan Ulang';
+          showSummary();
+        }, 500);
+      }
+    }
+
+    function fetchWithTimeout(url, timeout = 12000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeout);
+      return fetch(url, { signal: controller.signal })
+        .finally(() => clearTimeout(timer));
+    }
+
+    // --- Test Functions ---
+
+    async function testRtdbRoot() {
+      const id = 'rtdb-root';
+      setBadge(id, 'running', '<span class="spinner"></span> Testing...');
+      setCard(id, 'running');
+      const t0 = Date.now();
+      try {
+        const url = `${RTDB_URL}/.json?shallow=true`;
+        const res = await fetchWithTimeout(url);
+        const ms = Date.now() - t0;
+        const text = await res.text();
+
+        if (res.ok) {
+          const data = JSON.parse(text);
+          const keys = Object.keys(data || {});
+          setCard(id, 'ok');
+          setBadge(id, 'ok', '✅ HTTP ' + res.status);
+          showResult(id, [
+            { key: 'Status', val: 'HTTP ' + res.status + ' OK', cls: 'green' },
+            { key: 'Latency', val: ms + 'ms', cls: 'cyan' },
+            { key: 'Root nodes', val: keys.length + ' node', cls: 'blue' },
+            { key: 'Nodes', val: keys.join(', ') || '(kosong)' },
+          ]);
+          if (keys.length > 0) {
+            showNodes(id, keys.map(k => ({
+              name: k, sub: typeof data[k] === 'object' ? 'object' : String(data[k]).substring(0, 20),
+              cls: 'node-ok'
+            })));
+          }
+          markDone('ok');
+        } else {
+          const errData = (() => { try { return JSON.parse(text); } catch(e) { return {}; } })();
+          setCard(id, 'error');
+          setBadge(id, 'error', '❌ HTTP ' + res.status);
+          showResult(id, [
+            { key: 'Status', val: 'HTTP ' + res.status, cls: 'red' },
+            { key: 'Error', val: errData.error || text.substring(0, 120), cls: 'red' },
+            { key: 'Latency', val: ms + 'ms', cls: 'cyan' },
+            { key: 'Analisis', val: res.status === 401 ? 'Security Rules diperketat — akses publik diblokir' : 'Server error', cls: 'yellow' },
+          ]);
+          markDone('err');
+        }
+      } catch (err) {
+        const ms = Date.now() - t0;
+        setCard(id, 'error');
+        setBadge(id, 'error', '❌ Gagal');
+        showResult(id, [
+          { key: 'Status', val: 'GAGAL / Timeout', cls: 'red' },
+          { key: 'Error', val: err.message, cls: 'red' },
+          { key: 'Durasi', val: ms + 'ms', cls: 'cyan' },
+        ]);
+        markDone('err');
+      }
+    }
+
+    async function testRtdbNodes() {
+      const id = 'rtdb-nodes';
+      setBadge(id, 'running', '<span class="spinner"></span> Testing...');
+      setCard(id, 'running');
+
+      const nodes = ['sdSiswaProfil', 'smpSiswaProfil', 'smaSiswaProfil', 'setoran', 'totalHafalan', 'listNamaSD', 'listNamaSMP'];
+      const nodeResults = [];
+      let anyOk = false, allFail = true;
+
+      await Promise.all(nodes.map(async (node) => {
+        const t0 = Date.now();
+        try {
+          const res = await fetchWithTimeout(`${RTDB_URL}/${node}.json?shallow=true`);
+          const ms = Date.now() - t0;
+          const text = await res.text();
+          if (res.ok && text !== 'null') {
+            nodeResults.push({ name: node, sub: `✓ ${ms}ms`, cls: 'node-ok', ok: true, status: res.status });
+            anyOk = true; allFail = false;
+          } else if (res.ok && text === 'null') {
+            nodeResults.push({ name: node, sub: `null ${ms}ms`, cls: '', ok: false, status: res.status });
+            allFail = false;
+          } else {
+            nodeResults.push({ name: node, sub: `✗ HTTP ${res.status}`, cls: 'node-err', ok: false, status: res.status });
+          }
+        } catch (e) {
+          nodeResults.push({ name: node, sub: `✗ Timeout`, cls: 'node-err', ok: false, status: 0 });
+        }
+      }));
+
+      const okNodes = nodeResults.filter(n => n.ok);
+      const status401 = nodeResults.some(n => n.status === 401 || n.status === 403);
+
+      if (anyOk) {
+        setCard(id, 'ok');
+        setBadge(id, 'ok', `✅ ${okNodes.length}/${nodes.length} node OK`);
+        markDone('ok');
+      } else if (status401) {
+        setCard(id, 'error');
+        setBadge(id, 'error', '❌ Permission Denied');
+        markDone('err');
+      } else {
+        setCard(id, 'error');
+        setBadge(id, 'error', '❌ Semua gagal');
+        markDone('err');
+      }
+
+      showResult(id, [
+        { key: 'Node OK', val: okNodes.length + '/' + nodes.length, cls: okNodes.length > 0 ? 'green' : 'red' },
+        { key: 'Error utama', val: status401 ? 'Permission Denied (401/403) — Rules diblokir' : allFail ? 'Semua node gagal' : 'Sebagian gagal', cls: status401 ? 'red' : 'yellow' },
+        { key: 'Node berhasil', val: okNodes.map(n => n.name).join(', ') || '(tidak ada)', cls: 'green' },
+      ]);
+      showNodes(id, nodeResults);
+    }
+
+    async function testRtdbSdk() {
+      const id = 'rtdb-firebase-sdk';
+      setBadge(id, 'running', '<span class="spinner"></span> SDK Loading...');
+      setCard(id, 'running');
+
+      // Tunggu Firebase SDK dimuat
+      let attempts = 0;
+      while (!window.__firebaseModules && attempts < 20) {
+        await new Promise(r => setTimeout(r, 300));
+        attempts++;
+      }
+
+      if (!window.__firebaseModules) {
+        setCard(id, 'error');
+        setBadge(id, 'error', '❌ SDK Error');
+        showResult(id, [{ key: 'Error', val: 'Firebase SDK gagal dimuat', cls: 'red' }]);
+        markDone('err');
+        return;
+      }
+
+      const { initializeApp, getDatabase, ref, get } = window.__firebaseModules;
+
+      const t0 = Date.now();
+      try {
+        let app;
+        try {
+          const { getApps } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+          const existing = getApps().find(a => a.name === 'mootabaah-diag');
+          app = existing || initializeApp(MOOTABAAH_CONFIG, 'mootabaah-diag');
+        } catch(e) {
+          app = initializeApp(MOOTABAAH_CONFIG, 'mootabaah-diag-' + Date.now());
+        }
+
+        const db = getDatabase(app);
+        const snap = await get(ref(db, '/'));
+        const ms = Date.now() - t0;
+
+        if (snap.exists()) {
+          const data = snap.val();
+          const keys = Object.keys(data || {});
+          setCard(id, 'ok');
+          setBadge(id, 'ok', '✅ SDK OK');
+          showResult(id, [
+            { key: 'Status', val: 'Berhasil terhubung via SDK', cls: 'green' },
+            { key: 'Latency', val: ms + 'ms', cls: 'cyan' },
+            { key: 'Root nodes', val: keys.join(', ') || '(kosong)', cls: 'blue' },
+          ]);
+          markDone('ok');
+        } else {
+          setCard(id, 'warn');
+          setBadge(id, 'warn', '⚠️ Null/Empty');
+          showResult(id, [
+            { key: 'Status', val: 'Terhubung tapi data kosong/null', cls: 'yellow' },
+            { key: 'Latency', val: ms + 'ms', cls: 'cyan' },
+          ]);
+          markDone('warn');
+        }
+      } catch (err) {
+        const ms = Date.now() - t0;
+        const isPermission = err.message.includes('PERMISSION_DENIED') || err.code === 'PERMISSION_DENIED';
+        setCard(id, 'error');
+        setBadge(id, 'error', isPermission ? '❌ Permission Denied' : '❌ SDK Error');
+        showResult(id, [
+          { key: 'Status', val: 'GAGAL', cls: 'red' },
+          { key: 'Error Code', val: err.code || 'N/A', cls: 'red' },
+          { key: 'Pesan', val: err.message, cls: 'red' },
+          { key: 'Durasi', val: ms + 'ms', cls: 'cyan' },
+          { key: 'Analisis', val: isPermission ? 'Database Rules tidak mengizinkan read tanpa auth' : 'Koneksi gagal', cls: 'yellow' },
+        ]);
+        markDone('err');
+      }
+    }
+
+    async function testEndpoint(id, url, label) {
+      setBadge(id, 'running', '<span class="spinner"></span> Testing...');
+      setCard(id, 'running');
+      const t0 = Date.now();
+      try {
+        const res = await fetchWithTimeout(url);
+        const ms = Date.now() - t0;
+        let preview = '';
+        try {
+          const text = await res.text();
+          const parsed = JSON.parse(text);
+          const keys = Array.isArray(parsed) ? `Array[${parsed.length}]` : Object.keys(parsed).slice(0, 5).join(', ');
+          preview = keys;
+        } catch(e) {}
+
+        if (res.ok) {
+          setCard(id, 'ok');
+          setBadge(id, 'ok', '✅ HTTP ' + res.status);
+          showResult(id, [
+            { key: 'Status', val: 'HTTP ' + res.status + ' OK', cls: 'green' },
+            { key: 'Latency', val: ms + 'ms', cls: 'cyan' },
+            { key: 'Data preview', val: preview || '(ada data)', cls: 'blue' },
+          ]);
+          markDone('ok');
+        } else {
+          const cls = res.status === 429 ? 'yellow' : 'red';
+          const analisis = res.status === 429 ? 'Rate Limited — terlalu banyak request' :
+                           res.status === 503 ? 'Service Unavailable — server down/billing habis' :
+                           res.status === 403 ? 'Forbidden — akses ditolak' : 'Server error';
+          setCard(id, res.status >= 500 ? 'error' : 'warn');
+          setBadge(id, res.status >= 500 ? 'error' : 'warn', (res.status >= 500 ? '❌' : '⚠️') + ' HTTP ' + res.status);
+          showResult(id, [
+            { key: 'Status', val: 'HTTP ' + res.status, cls },
+            { key: 'Analisis', val: analisis, cls: 'yellow' },
+            { key: 'Latency', val: ms + 'ms', cls: 'cyan' },
+          ]);
+          markDone(res.status >= 500 ? 'err' : 'warn');
+        }
+      } catch(err) {
+        const ms = Date.now() - t0;
+        const isTimeout = err.name === 'AbortError';
+        setCard(id, 'error');
+        setBadge(id, 'error', isTimeout ? '⏱️ Timeout' : '❌ Gagal');
+        showResult(id, [
+          { key: 'Status', val: isTimeout ? 'TIMEOUT (>12 detik)' : 'GAGAL', cls: 'red' },
+          { key: 'Error', val: err.message, cls: 'red' },
+          { key: 'Durasi', val: ms + 'ms', cls: 'cyan' },
+          { key: 'Analisis', val: isTimeout ? 'Server tidak merespons sama sekali' : 'Koneksi ditolak', cls: 'yellow' },
+        ]);
+        markDone('err');
+      }
+    }
+
+    async function testProxyAllOrigins() {
+      const id = 'proxy-allorigins';
+      setBadge(id, 'running', '<span class="spinner"></span> Testing...');
+      setCard(id, 'running');
+      const target = `${RTDB_URL}/.json?shallow=true`;
+      const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(target)}`;
+      const t0 = Date.now();
+      try {
+        const res = await fetchWithTimeout(proxyUrl, 15000);
+        const ms = Date.now() - t0;
+        if (res.ok) {
+          const data = await res.json();
+          const httpCode = data?.status?.http_code;
+          if (httpCode === 200) {
+            setCard(id, 'ok');
+            setBadge(id, 'ok', '✅ Proxy OK');
+            showResult(id, [
+              { key: 'Proxy status', val: 'HTTP 200 OK', cls: 'green' },
+              { key: 'Target HTTP', val: httpCode, cls: 'green' },
+              { key: 'Content size', val: (data.contents?.length || 0) + ' chars', cls: 'cyan' },
+              { key: 'Latency', val: ms + 'ms', cls: 'cyan' },
+            ]);
+            markDone('ok');
+          } else {
+            setCard(id, 'warn');
+            setBadge(id, 'warn', '⚠️ Target ' + httpCode);
+            showResult(id, [
+              { key: 'Proxy status', val: 'Proxy OK tapi target gagal', cls: 'yellow' },
+              { key: 'Target HTTP', val: httpCode || 'N/A', cls: 'red' },
+              { key: 'Latency', val: ms + 'ms', cls: 'cyan' },
+            ]);
+            markDone('warn');
+          }
+        } else {
+          setCard(id, 'error');
+          setBadge(id, 'error', '❌ HTTP ' + res.status);
+          showResult(id, [
+            { key: 'Status', val: 'HTTP ' + res.status, cls: 'red' },
+            { key: 'Latency', val: ms + 'ms', cls: 'cyan' },
+          ]);
+          markDone('err');
+        }
+      } catch(err) {
+        const ms = Date.now() - t0;
+        const isTimeout = err.name === 'AbortError';
+        setCard(id, 'error');
+        setBadge(id, 'error', isTimeout ? '⏱️ Timeout' : '❌ Gagal');
+        showResult(id, [
+          { key: 'Status', val: isTimeout ? 'TIMEOUT' : 'GAGAL', cls: 'red' },
+          { key: 'Error', val: err.message, cls: 'red' },
+          { key: 'Durasi', val: ms + 'ms', cls: 'cyan' },
+        ]);
+        markDone('err');
+      }
+    }
+
+    async function testProxyCorsProxy() {
+      const id = 'proxy-corsproxy';
+      setBadge(id, 'running', '<span class="spinner"></span> Testing...');
+      setCard(id, 'running');
+      const target = `${CLOUD_RUN}/sdSiswaProfil`;
+      const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(target)}`;
+      const t0 = Date.now();
+      try {
+        const res = await fetchWithTimeout(proxyUrl, 15000);
+        const ms = Date.now() - t0;
+        if (res.ok) {
+          let preview = '';
+          try { const t = await res.text(); const d = JSON.parse(t); preview = Array.isArray(d) ? `Array[${d.length}]` : Object.keys(d).slice(0,4).join(', '); } catch(e) {}
+          setCard(id, 'ok');
+          setBadge(id, 'ok', '✅ Proxy OK');
+          showResult(id, [
+            { key: 'Status', val: 'HTTP ' + res.status + ' OK via proxy', cls: 'green' },
+            { key: 'Data', val: preview || 'ada data', cls: 'blue' },
+            { key: 'Latency', val: ms + 'ms', cls: 'cyan' },
+          ]);
+          markDone('ok');
+        } else {
+          setCard(id, res.status >= 500 ? 'error' : 'warn');
+          setBadge(id, res.status >= 500 ? 'error' : 'warn', (res.status >= 500 ? '❌' : '⚠️') + ' HTTP ' + res.status);
+          showResult(id, [
+            { key: 'Status', val: 'HTTP ' + res.status, cls: 'red' },
+            { key: 'Latency', val: ms + 'ms', cls: 'cyan' },
+          ]);
+          markDone(res.status >= 500 ? 'err' : 'warn');
+        }
+      } catch(err) {
+        const ms = Date.now() - t0;
+        setCard(id, 'error');
+        setBadge(id, 'error', err.name === 'AbortError' ? '⏱️ Timeout' : '❌ Gagal');
+        showResult(id, [
+          { key: 'Status', val: err.name === 'AbortError' ? 'TIMEOUT' : 'GAGAL', cls: 'red' },
+          { key: 'Error', val: err.message, cls: 'red' },
+          { key: 'Durasi', val: ms + 'ms', cls: 'cyan' },
+        ]);
+        markDone('err');
+      }
+    }
+
+    function showSummary() {
+      const panel = document.getElementById('summary-panel');
+      const list = document.getElementById('diagnosis-list');
+      panel.classList.add('visible');
+
+      const items = [];
+
+      // RTDB analysis
+      const rtdbRootBadge = document.getElementById('badge-rtdb-root').className;
+      if (rtdbRootBadge.includes('error')) {
+        items.push({ icon: '🚫', type: 'diag-err', title: 'Firebase RTDB — Akses Publik Diblokir', desc: 'Security Rules RTDB Mootabaah tidak mengizinkan read tanpa autentikasi. Admin Mootabaah perlu mengubah rules atau menambahkan iCentre sebagai pengguna terotorisasi.' });
+      } else if (rtdbRootBadge.includes('ok')) {
+        items.push({ icon: '✅', type: 'diag-ok', title: 'Firebase RTDB — Terhubung Normal', desc: 'RTDB dapat diakses dan data tersedia. Sinkronisasi data seharusnya berfungsi.' });
+      }
+
+      // Cloud Run analysis
+      const crSd = document.getElementById('badge-cloudrun-sd').className;
+      if (crSd.includes('error') || crSd.includes('warn')) {
+        items.push({ icon: '⚡', type: 'diag-err', title: 'Cloud Run API — Service Tidak Tersedia', desc: 'HTTP 503 atau 429 menandakan Cloud Run sedang down, billing habis, atau rate limit terlampaui. Perlu dicek di Google Cloud Console Mootabaah.' });
+      }
+
+      // Cloud Functions analysis
+      const cfRoot = document.getElementById('badge-cf-root').className;
+      if (cfRoot.includes('error')) {
+        items.push({ icon: '☁️', type: 'diag-err', title: 'Cloud Functions — 503 Service Unavailable', desc: 'Cloud Functions tidak merespons. Kemungkinan: (1) Billing GCP Mootabaah bermasalah, (2) Fungsi dihapus/disabled, (3) Cold start timeout. Periksa GCP Console → Cloud Functions.' });
+      }
+
+      // Proxy analysis
+      const proxyAll = document.getElementById('badge-proxy-allorigins').className;
+      const proxyCors = document.getElementById('badge-proxy-corsproxy').className;
+      const proxyOk = proxyAll.includes('ok') || proxyCors.includes('ok');
+      if (proxyOk) {
+        items.push({ icon: '🔄', type: 'diag-warn', title: 'Alternatif via Proxy — Sebagian Berfungsi', desc: 'Beberapa proxy dapat menembus endpoint. Ini bisa jadi solusi sementara jika CORS adalah masalahnya.' });
+      }
+
+      // SDK analysis
+      const sdkBadge = document.getElementById('badge-rtdb-firebase-sdk').className;
+      if (sdkBadge.includes('error') && sdkBadge.includes('ok') === false) {
+        items.push({ icon: '🔑', type: 'diag-err', title: 'Firebase SDK — Permission Denied', desc: 'Akses via Firebase SDK juga ditolak. Ini mengkonfirmasi bahwa Realtime Database Rules Mootabaah tidak mengizinkan akses tanpa autentikasi khusus.' });
+      }
+
+      // Recommendations
+      items.push({
+        icon: '📋', type: 'diag-warn',
+        title: 'Tindakan yang Disarankan',
+        desc: '1) Hubungi admin Mootabaah untuk konfirmasi perubahan konfigurasi. 2) Minta agar iCentre ditambahkan sebagai allowed origin atau user. 3) Cek Google Cloud Console Mootabaah untuk status billing dan quota. 4) Pertimbangkan menggunakan Firebase SDK dengan service account.'
+      });
+
+      list.innerHTML = items.map(item => `
+        <li class="diagnosis-item ${item.type}">
+          <span class="diag-icon">${item.icon}</span>
+          <div class="diag-text">
+            <strong>${item.title}</strong>
+            <span>${item.desc}</span>
+          </div>
+        </li>
+      `).join('');
+
+      const now = new Date();
+      document.getElementById('run-timestamp').textContent =
+        `Terakhir dijalankan: ${now.toLocaleDateString('id-ID')} ${now.toLocaleTimeString('id-ID')} — ${doneTests} test selesai dalam ${Date.now() - startTime}ms`;
+    }
+
+    function clearResults() {
+      results = { ok: 0, warn: 0, err: 0 };
+      doneTests = 0;
+      ['count-ok','count-warn','count-err','count-time'].forEach(id => document.getElementById(id).textContent = '–');
+
+      const cards = document.querySelectorAll('.test-card');
+      cards.forEach(c => {
+        c.className = 'test-card';
+        const badge = c.querySelector('.status-badge');
+        if (badge) { badge.className = 'status-badge badge-idle'; badge.innerHTML = '⬜ Menunggu'; }
+        const result = c.querySelector('.test-result');
+        if (result) { result.innerHTML = ''; result.classList.remove('visible'); }
+        const nodes = c.querySelectorAll('.rtdb-nodes');
+        nodes.forEach(n => n.classList.remove('visible'));
+      });
+
+      document.getElementById('summary-panel').classList.remove('visible');
+      document.getElementById('progress-track').classList.remove('visible');
+      document.getElementById('run-timestamp').textContent = '';
+    }
+
+    async function runAllTests() {
+      clearResults();
+      results = { ok: 0, warn: 0, err: 0 };
+      doneTests = 0;
+      startTime = Date.now();
+
+      const allTests = [
+        'rtdb-root', 'rtdb-nodes', 'rtdb-firebase-sdk',
+        'cloudrun-sd', 'cloudrun-smp', 'cloudrun-sma',
+        'cf-root', 'cf-hafalan-sd', 'cf-setoran-sd',
+        'proxy-allorigins', 'proxy-corsproxy'
+      ];
+      totalTests = allTests.length;
+
+      document.getElementById('run-btn').disabled = true;
+      document.getElementById('run-btn').innerHTML = '<span class="spinner"></span> Menguji...';
+      document.getElementById('progress-track').classList.add('visible');
+
+      // Run in parallel groups
+      const group1 = Promise.all([
+        testRtdbRoot(),
+        testRtdbNodes(),
+        testRtdbSdk(),
+      ]);
+
+      const group2 = Promise.all([
+        testEndpoint('cloudrun-sd', `${CLOUD_RUN}/sdSiswaProfil`, 'Cloud Run SD'),
+        testEndpoint('cloudrun-smp', `${CLOUD_RUN}/smpSiswaProfil`, 'Cloud Run SMP'),
+        testEndpoint('cloudrun-sma', `${CLOUD_RUN}/smaSiswaProfil`, 'Cloud Run SMA'),
+      ]);
+
+      const group3 = Promise.all([
+        testEndpoint('cf-root', CLOUD_FN, 'CF Root'),
+        testEndpoint('cf-hafalan-sd', `${CLOUD_FN}/totalHafalan2025/sd`, 'CF Hafalan SD'),
+        testEndpoint('cf-setoran-sd', `${CLOUD_FN}/setoran/sd`, 'CF Setoran SD'),
+      ]);
+
+      const group4 = Promise.all([
+        testProxyAllOrigins(),
+        testProxyCorsProxy(),
+      ]);
+
+      await Promise.all([group1, group2, group3, group4]);
+    }
+
+    // Auto-run on load after a short delay
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        runAllTests();
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

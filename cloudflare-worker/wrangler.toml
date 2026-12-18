@@ -1,0 +1,73 @@
+name = "sipaksa"
+main = "src/index.ts"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+account_id = "fb14e93dd39ba35fe345987b0e03cc38"
+workers_dev = true
+
+# Custom domain route
+[[routes]]
+pattern = "app.icentresmart.my.id/*"
+zone_name = "icentresmart.my.id"
+
+# D1 Database binding
+[[d1_databases]]
+binding = "DB"
+database_name = "sipaksa"
+database_id = "2e2ab826-fc59-4486-b3b7-b4a6f6386e09"
+
+# ── Bucket berkas (arsip surat PDF) ──────────────────────────────────────────
+# R2 belum diaktifkan pada akun ini (wrangler menolak dengan code 10042), jadi
+# blok ini sengaja dikomentari: tanpa binding, routes/surat.ts otomatis memakai
+# Cloudinary resource `raw` sebagai penyimpanan berkas.
+#
+# Setelah R2 dinyalakan di Dashboard + bucket dibuat:
+#   npx wrangler r2 bucket create sipaksa-files
+# lalu hapus tanda komentar di bawah dan `npx wrangler deploy`. Berkas lama di
+# Cloudinary tetap terbaca karena backend dicatat per versi (surat_versi.storage_backend).
+#
+# [[r2_buckets]]
+# binding = "FILES"
+# bucket_name = "sipaksa-files"
+
+# Environment variables (non-secret)
+[vars]
+ENVIRONMENT = "production"
+ALLOWED_ORIGINS = "https://icentresmart.my.id,https://app.icentresmart.my.id,https://www.icentresmart.my.id,https://icentre-attauhid.web.app,https://icentre-attauhid.firebaseapp.com,http://localhost:5173,http://localhost:8080,http://localhost:8788"
+# Cloudinary — cloud name & api key aman dipublikasikan (api_key memang
+# bukan rahasia), TAPI api_secret tidak boleh masuk ke sini. Lihat catatan secret.
+CLOUDINARY_CLOUD_NAME = "bqd9a4h4"
+CLOUDINARY_API_KEY = ""
+
+# Secrets (set via: wrangler secret put SECRET_NAME)
+# FIREBASE_SERVICE_ACCOUNT_KEY  — untuk verify Firebase JWT
+# API_SECRET_KEY                 — optional internal key
+# CLOUDINARY_API_SECRET          — WAJIB diisi agar upload signed berfungsi.
+#                                  Kalau kosong, /api/cloudinary/sign membalas 503
+#                                  dan upload tidak bisa memakai signed mode.
+#                                  Diisi lewat: `wrangler secret put CLOUDINARY_API_SECRET`
+# MOOTABAAH_FIREBASE_SERVICE_ACCOUNT_KEY — WAJIB untuk SSO Mootaba'ah. JSON service
+#                                  account Firebase project `mootabaah` (bukan project
+#                                  SiPAKSa), role `Service Account Token Creator` +
+#                                  hak baca Firebase Authentication Admin supaya
+#                                  /api/sso/mootabaah bisa memetakan email ke uid lama
+#                                  dan mencetak custom token. Selama secret ini kosong,
+#                                  endpoint membalas 503 dan Mootaba'ah tetap login biasa.
+#                                  Diisi lewat: `wrangler secret put MOOTABAAH_FIREBASE_SERVICE_ACCOUNT_KEY`
+# RUSTBASE_URL                   — URL API RustBase, mis. https://rustbase.hijrah-attauhid.or.id
+#                                  (boleh ditaruh di [vars]; dipakai mirror D1 → RustBase)
+# RUSTBASE_SERVICE_KEY           — service role key project SiPAKSa (ref sougdonarews)
+#                                  Diisi lewat: `wrangler secret put RUSTBASE_SERVICE_KEY`
+
+# Cron Triggers (Otomatis sync Hijrah & mirror santri RustBase setiap hari jam 03:00 WIB / 20:00 UTC)
+[triggers]
+crons = ["0 20 * * *"]
+
+# ── Pembatas percobaan login wali ─────────────────────────────────────────────
+# /api/wali-login-links harus bisa dipanggil tanpa sesi (wali belum login), jadi
+# kunci rahasianya cuma ID Santri/no. HP + tanggal lahir anak. Percobaan dibatasi
+# per IP dan per kunci lewat tabel D1 `wali_login_attempts` (migrasi 068).
+# Binding [[ratelimits]] milik wrangler SENGAJA tidak dipakai: wrangler v3 yang
+# terpasang di proyek ini menolak field itu ("Unexpected field: ratelimits").
+# Kalau nanti pindah ke wrangler v4, blok itu bisa dipasang sebagai lapis kedua.
+

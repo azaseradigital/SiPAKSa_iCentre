@@ -1,0 +1,2636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Input Nilai Diniyah — iCentre Smart</title>
+<meta name="description" content="Aplikasi input nilai diniyah santri iCentre At-Tauhid">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<!-- SheetJS untuk export Excel yang benar -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+/* ─────────────────────────────────────────────
+   DESIGN TOKENS
+───────────────────────────────────────────── */
+:root {
+  --bg-page      : #f0f2f5;
+  --bg-primary   : #ffffff;
+  --bg-secondary : #f5f7fa;
+  --bg-tertiary  : #eef1f5;
+  --border-light : #e2e6ea;
+  --border-mid   : #d0d5dd;
+  --text-1       : #1a2332;
+  --text-2       : #4a5568;
+  --text-3       : #8a96a3;
+  --blue         : #185FA5;
+  --blue-dk      : #0C447C;
+  --blue-lt      : #E6F1FB;
+  --blue-mid     : #2B7AC8;
+  --green        : #27500A;
+  --green-lt     : #EAF3DE;
+  --red          : #791F1F;
+  --red-lt       : #FCEBEB;
+  --orange       : #633806;
+  --orange-lt    : #FAEEDA;
+  --r-lg: 10px;
+  --r-md: 6px;
+  --r-sm: 4px;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.10);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg-page);
+  min-height: 100vh;
+  font-size: 13px;
+  color: var(--text-1);
+}
+
+/* ─────────────────────────────────────────────
+   LAYOUT
+───────────────────────────────────────────── */
+.app {
+  background: var(--bg-primary);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  max-width: 1380px;
+  margin: 16px auto;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 32px);
+}
+
+/* TOPBAR */
+.topbar {
+  background: var(--blue-dk);
+  color: #fff;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.topbar-logo {
+  width: 30px; height: 30px;
+  border-radius: 7px;
+  background: rgba(255,255,255,.18);
+  display: flex; align-items: center; justify-content: center;
+}
+.topbar-logo i { font-size: 17px; }
+.topbar-title { font-size: 14px; font-weight: 600; }
+.topbar-sub { font-size: 12px; opacity: .7; margin-left: 4px; }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.topbar-ta { font-size: 12px; opacity: .8; }
+.topbar-avatar {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 600;
+}
+
+/* MAIN WRAP */
+.main-wrap { display: flex; flex: 1; min-height: 0; }
+
+/* SIDEBAR */
+.sidebar {
+  background: var(--bg-primary);
+  border-right: 1px solid var(--border-light);
+  padding: 10px 0 16px;
+  width: 200px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nav-section {
+  padding: 10px 14px 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  color: var(--text-2);
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  border-radius: 0;
+  transition: background .12s;
+}
+.nav-item:hover { background: var(--bg-secondary); color: var(--text-1); }
+.nav-item.active { background: var(--blue-lt); color: var(--blue-dk); font-weight: 500; }
+.nav-item i { font-size: 15px; flex-shrink: 0; }
+.nav-divider { height: 1px; background: var(--border-light); margin: 6px 14px; }
+
+/* Progres sidebar */
+.prog-wrap { padding: 4px 14px 8px; }
+.prog-label { font-size: 11.5px; color: var(--text-2); margin-bottom: 4px; font-weight: 500; }
+.prog-sub   { font-size: 11px; color: var(--text-3); margin-top: 3px; }
+.prog-bg    { height: 5px; background: var(--bg-tertiary); border-radius: 3px; overflow: hidden; }
+.prog-fill  { height: 5px; background: var(--blue); border-radius: 3px; transition: width .35s ease; }
+
+/* Draft info */
+.draft-info { padding: 0 14px; }
+.draft-chip {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--text-3);
+  padding: 5px 8px;
+  background: var(--bg-secondary);
+  border-radius: var(--r-sm);
+}
+.draft-chip i { font-size: 11px; }
+
+/* CONTENT */
+.content {
+  flex: 1;
+  padding: 14px 16px;
+  min-width: 0;
+  background: var(--bg-secondary);
+  overflow-x: auto;
+}
+
+/* ─────────────────────────────────────────────
+   CARDS
+───────────────────────────────────────────── */
+.card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-lg);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sec-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+/* ─────────────────────────────────────────────
+   FILTER / CONTROLS
+───────────────────────────────────────────── */
+.filter-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.filter-row select,
+.filter-row input[type=text] {
+  font-family: inherit;
+  font-size: 12.5px;
+  padding: 6px 8px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-mid);
+  background: var(--bg-primary);
+  color: var(--text-1);
+  cursor: pointer;
+  transition: border-color .15s, box-shadow .15s;
+}
+.filter-row select:focus,
+.filter-row input:focus {
+  outline: none;
+  border-color: var(--blue-mid);
+  box-shadow: 0 0 0 3px rgba(40,120,210,.12);
+}
+select:disabled { background: var(--bg-secondary); color: var(--text-3); cursor: not-allowed; }
+
+/* ─────────────────────────────────────────────
+   RUMUS BOX
+───────────────────────────────────────────── */
+.rumus-box {
+  background: var(--blue-lt);
+  border: 1px solid #c3daf4;
+  border-radius: var(--r-md);
+  padding: 8px 14px;
+  font-size: 12px;
+  color: var(--blue-dk);
+  display: flex; align-items: center; gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.rumus-box i { font-size: 15px; flex-shrink: 0; }
+
+/* ─────────────────────────────────────────────
+   STAT MINI
+───────────────────────────────────────────── */
+.stat-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.stat-mini {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-md);
+  padding: 7px 12px;
+  text-align: center;
+  min-width: 60px;
+}
+.stat-mini .val { font-size: 17px; font-weight: 600; color: var(--text-1); line-height: 1.2; }
+.stat-mini .lbl { font-size: 10.5px; color: var(--text-2); margin-top: 1px; }
+
+/* ─────────────────────────────────────────────
+   BADGES
+───────────────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; padding: 2px 8px;
+  border-radius: 20px; font-weight: 500;
+}
+.b-draft { background: var(--orange-lt); color: var(--orange); }
+.b-ok    { background: var(--green-lt);  color: var(--green); }
+.b-err   { background: var(--red-lt);    color: var(--red); }
+.b-warn  { background: #FFF3CD;          color: #856404; }
+.b-blue  { background: var(--blue-lt);   color: var(--blue-dk); }
+
+/* ─────────────────────────────────────────────
+   SEARCH BAR
+───────────────────────────────────────────── */
+.search-wrap {
+  position: relative;
+  flex: 1; min-width: 160px;
+}
+.search-wrap i.search-icon {
+  position: absolute; left: 8px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px; color: var(--text-3);
+  pointer-events: none;
+}
+.search-wrap input {
+  width: 100%;
+  padding: 6px 28px 6px 28px;
+  font-size: 12.5px;
+  border: 1px solid var(--border-mid);
+  border-radius: var(--r-md);
+  background: var(--bg-primary);
+  color: var(--text-1);
+  font-family: inherit;
+}
+.search-wrap input:focus {
+  outline: none;
+  border-color: var(--blue-mid);
+  box-shadow: 0 0 0 3px rgba(40,120,210,.12);
+}
+.btn-clear-search {
+  position: absolute; right: 6px; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none; cursor: pointer;
+  color: var(--text-3); font-size: 14px; line-height: 1;
+  padding: 2px;
+  display: none;
+}
+.btn-clear-search:hover { color: var(--text-1); }
+
+/* ─────────────────────────────────────────────
+   TABLE
+───────────────────────────────────────────── */
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  table-layout: fixed;
+}
+.tbl th {
+  font-size: 10.5px; font-weight: 600;
+  color: var(--text-2);
+  padding: 7px 4px;
+  border-bottom: 1px solid var(--border-light);
+  text-align: center;
+  background: var(--bg-secondary);
+  white-space: nowrap;
+  position: sticky; top: 0; z-index: 2;
+}
+.tbl th.left { text-align: left; }
+.tbl td {
+  padding: 4px 3px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-1);
+  vertical-align: middle;
+  text-align: center;
+}
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tbody tr:hover td { background: #f7f9fc; }
+.tbl .empty-row td {
+  text-align: center; color: var(--text-3);
+  font-size: 13px; padding: 40px 0;
+}
+
+/* ─────────────────────────────────────────────
+   INPUTS DALAM TABEL
+───────────────────────────────────────────── */
+.ni {
+  width: 100%; padding: 3px 4px;
+  font-size: 12px; font-family: inherit;
+  border: 1px solid var(--border-mid);
+  border-radius: var(--r-sm);
+  background: var(--bg-primary);
+  color: var(--text-1);
+  text-align: center;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.ni:focus {
+  outline: none;
+  border-color: var(--blue-mid);
+  box-shadow: 0 0 0 2px rgba(40,120,210,.12);
+}
+.ni.warn { border-color: #E24B4A; background: #FEF2F2; color: var(--red); }
+.ni.good { border-color: #639922; background: #F4FAE8; color: var(--green); }
+
+/* NR / Predikat display */
+.nr-val { font-weight: 600; font-size: 13px; }
+.nr-lulus { color: var(--green); }
+.nr-gagal { color: var(--red); }
+.na-chip  { font-size: 11px; color: var(--text-3); }
+
+/* ─────────────────────────────────────────────
+   BUTTONS
+───────────────────────────────────────────── */
+.btn-p {
+  background: var(--blue); color: #fff;
+  border: none; border-radius: var(--r-md);
+  padding: 7px 14px; font-size: 12.5px; font-family: inherit;
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px;
+  transition: background .15s, transform .1s;
+  font-weight: 500;
+}
+.btn-p:hover { background: var(--blue-dk); }
+.btn-p:active { transform: scale(.97); }
+
+.btn-g {
+  background: var(--bg-primary); color: var(--text-2);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--r-md);
+  padding: 7px 12px; font-size: 12.5px; font-family: inherit;
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px;
+  transition: background .15s, transform .1s;
+}
+.btn-g:hover { background: var(--bg-secondary); color: var(--text-1); }
+.btn-g:active { transform: scale(.97); }
+
+.btn-danger {
+  background: var(--red-lt); color: var(--red);
+  border: 1px solid #f2c0c0;
+  border-radius: var(--r-md);
+  padding: 7px 12px; font-size: 12.5px; font-family: inherit;
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px;
+  transition: background .15s;
+}
+.btn-danger:hover { background: #f8d7d7; }
+
+.btn-p:disabled, .btn-g:disabled {
+  opacity: 0.45; cursor: not-allowed; transform: none !important;
+}
+
+/* ─────────────────────────────────────────────
+   ACTION BAR
+───────────────────────────────────────────── */
+#action-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 0 2px;
+}
+.action-left, .action-right { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ─────────────────────────────────────────────
+   AUTO-SAVE INDICATOR
+───────────────────────────────────────────── */
+.autosave-ind {
+  display: none; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--text-3);
+}
+.autosave-ind.show { display: flex; }
+.autosave-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--blue);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .4; transform: scale(.7); }
+}
+
+/* ─────────────────────────────────────────────
+   TOAST
+───────────────────────────────────────────── */
+#toast-wrap {
+  position: fixed; bottom: 20px; right: 20px;
+  z-index: 9999;
+  display: flex; flex-direction: column; gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  padding: 10px 16px; border-radius: 8px;
+  font-size: 12.5px; color: #fff;
+  display: flex; align-items: center; gap: 8px;
+  animation: slide-in .2s ease;
+  pointer-events: auto;
+  box-shadow: 0 4px 16px rgba(0,0,0,.18);
+  max-width: 320px;
+}
+.toast.t-ok  { background: #2d7d2d; }
+.toast.t-err { background: #a32d2d; }
+.toast.t-inf { background: #1a5fa0; }
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─────────────────────────────────────────────
+   MODAL
+───────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.4);
+  z-index: 9000;
+  display: flex; align-items: center; justify-content: center;
+  animation: fade-in .15s ease;
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.modal-box {
+  background: #fff; border-radius: 12px;
+  padding: 24px; min-width: 320px; max-width: 440px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.18);
+  animation: pop-in .15s ease;
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.modal-box h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.modal-box p  { font-size: 12.5px; color: var(--text-2); margin-bottom: 18px; line-height: 1.6; }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+/* ─────────────────────────────────────────────
+   REKAP PAGE
+───────────────────────────────────────────── */
+.rekap-stat-row {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
+}
+.rekap-stat {
+  flex: 1; min-width: 90px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-md);
+  padding: 10px 14px; text-align: center;
+}
+.rekap-stat .val { font-size: 22px; font-weight: 700; line-height: 1.2; }
+.rekap-stat .lbl { font-size: 11px; color: var(--text-2); margin-top: 2px; }
+
+/* Distribusi bar */
+.dist-bar {
+  display: flex; gap: 3px; margin: 12px 0 4px;
+  height: 8px; border-radius: 4px; overflow: hidden;
+}
+.dist-seg { height: 100%; transition: width .3s; }
+.dist-A   { background: #2d7d2d; }
+.dist-B   { background: #5a9e1e; }
+.dist-C   { background: #d9a20b; }
+.dist-D   { background: #d9620b; }
+.dist-E   { background: #a32d2d; }
+.dist-legend {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  font-size: 11px; color: var(--text-2);
+}
+.dist-legend-item {
+  display: flex; align-items: center; gap: 4px;
+}
+.dist-dot { width: 8px; height: 8px; border-radius: 2px; }
+
+/* ─────────────────────────────────────────────
+   DRAFT MANAGER
+───────────────────────────────────────────── */
+.draft-list { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.draft-item {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 8px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-sm);
+  font-size: 11px; color: var(--text-2);
+}
+.draft-item-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.draft-item-del {
+  background: none; border: none; cursor: pointer;
+  color: var(--text-3); font-size: 12px; padding: 1px 2px;
+  line-height: 1;
+}
+.draft-item-del:hover { color: var(--red); }
+
+/* ─────────────────────────────────────────────
+   PRINT STYLES
+───────────────────────────────────────────── */
+@media print {
+  body { background: white; font-size: 11px; }
+  .app { border: none; max-width: none; margin: 0; box-shadow: none; min-height: auto; }
+  .topbar { display: block !important; background: none !important; color: #000 !important; padding: 0 0 8px; border-bottom: 2px solid #000; margin-bottom: 10px; }
+  .topbar-brand { justify-content: center; }
+  .topbar-title { font-size: 16px; color: #000 !important; }
+  .topbar-logo, .topbar-right, .topbar-ta { display: none !important; }
+  .sidebar, #action-bar, .stat-group, .rumus-box, .search-wrap,
+  label[for="chk-belum"], #chk-belum, .nav-section, .nav-item,
+  #filter-card, .btn-p, .btn-g, .autosave-ind { display: none !important; }
+  .main-wrap { display: block !important; }
+  .content { padding: 0; background: white; }
+  .card { border: none; box-shadow: none; padding: 6px 0; margin-bottom: 6px; }
+  .card-header { margin-bottom: 6px; }
+  .ni { border: none; background: transparent !important; box-shadow: none; }
+  .tbl th, .tbl td { font-size: 10px; padding: 3px 2px; }
+  .tbl th { background: #eee !important; -webkit-print-color-adjust: exact; position: static; }
+  /* Print header dinamis */
+  #print-header { display: block !important; font-size: 12px; margin-bottom: 8px; }
+}
+#print-header { display: none; }
+
+/* ─────────────────────────────────────────────
+   SCROLLBAR CUSTOM
+───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .sidebar { display: none; }
+  .content { padding: 10px; }
+  .stat-group { gap: 4px; }
+}
+</style>
+</head>
+<body>
+
+<div id="toast-wrap"></div>
+
+<!-- ── PRINT HEADER (hanya tampil saat print) ── -->
+<div id="print-header"></div>
+
+<div class="app">
+  <!-- ══ TOPBAR ══ -->
+  <div class="topbar">
+    <div class="topbar-brand">
+      <div class="topbar-logo">
+        <i class="ti ti-school" aria-hidden="true"></i>
+      </div>
+      <span class="topbar-title">iCentre Smart</span>
+      <span class="topbar-sub">/ Nilai Diniyah</span>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-ta" id="topbar-ta">TA 2024/2025</span>
+      <div class="autosave-ind" id="autosave-ind">
+        <div class="autosave-dot"></div>
+        <span>Menyimpan...</span>
+      </div>
+      <div class="topbar-avatar" title="Administrator">AG</div>
+    </div>
+  </div>
+
+  <div class="main-wrap">
+    <!-- ══ SIDEBAR ══ -->
+    <nav class="sidebar" aria-label="Menu navigasi">
+      <button class="nav-item" onclick="goBackToPortal()" style="color:#185FA5;font-weight:600;margin-bottom:8px">
+        <i class="ti ti-arrow-left" aria-hidden="true"></i>Kembali ke Portal
+      </button>
+      <div class="nav-divider"></div>
+
+      <div class="nav-section">Menu</div>
+      <button class="nav-item active" id="nav-input" onclick="switchPage('input')">
+        <i class="ti ti-pencil" aria-hidden="true"></i>Input Nilai
+      </button>
+      <button class="nav-item" id="nav-rekap" onclick="switchPage('rekap')">
+        <i class="ti ti-chart-bar" aria-hidden="true"></i>Rekap Kelas
+      </button>
+      <div class="nav-divider"></div>
+      <button class="nav-item" onclick="doPrint()">
+        <i class="ti ti-printer" aria-hidden="true"></i>Cetak Nilai
+      </button>
+      <button class="nav-item" onclick="exportExcel()">
+        <i class="ti ti-table-export" aria-hidden="true"></i>Export Excel
+      </button>
+      <button class="nav-item" onclick="document.getElementById('import-excel-input').click()">
+        <i class="ti ti-table-import" aria-hidden="true"></i>Import Excel
+      </button>
+      <input type="file" id="import-excel-input" accept=".xlsx, .xls" style="display:none" onchange="importExcel(event)">
+      <button class="nav-item" onclick="exportCSV()">
+        <i class="ti ti-file-text" aria-hidden="true"></i>Export CSV
+      </button>
+
+      <div class="nav-section" style="margin-top:8px">Progres Input</div>
+      <div class="prog-wrap" id="sidebar-prog">
+        <div class="prog-label">—</div>
+        <div class="prog-bg"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+        <div class="prog-sub" id="prog-sub">0/0 santri (0%)</div>
+      </div>
+
+      <div class="nav-section" style="margin-top:8px">Draft Tersimpan</div>
+      <div class="draft-info" id="sidebar-draft-info">
+        <div class="draft-chip">
+          <i class="ti ti-inbox" aria-hidden="true"></i>
+          <span>Belum ada draft</span>
+        </div>
+      </div>
+      <div style="padding:6px 14px 0">
+        <button class="btn-danger" style="width:100%;font-size:11px;justify-content:center" onclick="showDraftManager()">
+          <i class="ti ti-database" aria-hidden="true"></i>Kelola Draft
+        </button>
+      </div>
+    </nav>
+
+    <!-- ══ CONTENT ══ -->
+    <div class="content">
+
+      <!-- ═══════════════ PAGE: Input Nilai ═══════════════ -->
+      <div id="page-input">
+
+        <!-- Identitas -->
+        <div class="card" id="filter-card">
+          <div class="sec-label" style="margin-bottom:10px">Identitas Daftar Nilai</div>
+          <div class="filter-row" style="margin-bottom:10px">
+            <select id="sel-tingkat" onchange="onTingkatChange()" aria-label="Pilih tingkat">
+              <option value="">— Pilih Tingkat —</option>
+              <option value="SDITA">SDITA</option>
+              <option value="SMPITA">SMPITA</option>
+              <option value="SMAITA">SMAITA</option>
+              <option value="MTA">MTA</option>
+            </select>
+            <select id="sel-kelas" onchange="onKelasChange()" disabled aria-label="Pilih kelas">
+              <option value="">— Pilih Kelas —</option>
+            </select>
+            <div style="display:flex; gap:4px; align-items:center;">
+              <select id="sel-mapel" onchange="onMapelChange()" aria-label="Pilih mata pelajaran">
+                <!-- Pilihan mata pelajaran diisi otomatis oleh JavaScript -->
+              </select>
+              <button class="btn-g" style="padding:0 8px; height:34px; border-radius:var(--r-sm)" title="Pengaturan Mapel" onclick="openMapelSetting()">
+                <i class="ti ti-settings" style="margin:0"></i>
+              </button>
+            </div>
+            <select id="sel-sem" aria-label="Pilih semester" onchange="onSemTA_Change()">
+              <option value="ganjil">Semester Ganjil</option>
+              <option value="genap">Semester Genap</option>
+            </select>
+            <select id="sel-ta" aria-label="Pilih tahun ajaran" onchange="onSemTA_Change()">
+              <option value="2023/2024">2023/2024</option>
+              <option value="2024/2025" selected>2024/2025</option>
+              <option value="2025/2026">2025/2026</option>
+              <option value="2026/2027">2026/2027</option>
+            </select>
+            <span class="badge b-draft" id="badge-status">
+              <i class="ti ti-pencil" style="font-size:10px" aria-hidden="true"></i>Draft
+            </span>
+          </div>
+          <div class="rumus-box">
+            <i class="ti ti-math-function" aria-hidden="true"></i>
+            <span>
+              <strong>NR</strong> = (2×NRTH + 2×NRUH + PTS + 2×PAS + 3×NRSKK) ÷ 10
+              &nbsp;|&nbsp;
+              KKM: <strong id="kkm-disp">70</strong>
+            </span>
+          </div>
+        </div>
+
+        <!-- Tabel Nilai -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="sec-label">Komponen Nilai —
+                <span id="lbl-mapel" style="color:var(--text-1)">—</span>
+                <span id="lbl-kelas" style="color:var(--text-2);font-weight:400"> </span>
+              </div>
+            </div>
+            <div class="stat-group">
+              <div class="stat-mini">
+                <div class="val" id="cnt-isi">0</div>
+                <div class="lbl">Terisi</div>
+              </div>
+              <div class="stat-mini">
+                <div class="val" id="cnt-tot">0</div>
+                <div class="lbl">Total</div>
+              </div>
+              <div class="stat-mini">
+                <div class="val" id="cnt-bwh" style="color:var(--red)">0</div>
+                <div class="lbl">&lt; KKM</div>
+              </div>
+              <div class="stat-mini">
+                <div class="val" id="cnt-rata">—</div>
+                <div class="lbl">Rata-rata</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Search & Filter -->
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+            <div class="search-wrap">
+              <i class="ti ti-search search-icon" aria-hidden="true"></i>
+              <input type="text" id="search-santri"
+                placeholder="Cari nama santri..."
+                oninput="onSearchInput(this)"
+                autocomplete="off">
+              <button class="btn-clear-search" id="btn-clear-search"
+                onclick="clearSearch()" title="Hapus pencarian" aria-label="Hapus pencarian">
+                <i class="ti ti-x" aria-hidden="true"></i>
+              </button>
+            </div>
+            <label style="font-size:12px;color:var(--text-2);display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap">
+              <input type="checkbox" id="chk-belum" onchange="renderTable()" style="cursor:pointer">
+              Belum lengkap saja
+            </label>
+          </div>
+
+          <div style="overflow-x:auto">
+            <table class="tbl" aria-label="Tabel input nilai santri">
+              <thead>
+                <tr>
+                  <th class="left" style="width:28px">No</th>
+                  <th class="left" style="width:110px">NISN</th>
+                  <th class="left" style="min-width:140px">Nama Santri</th>
+                  <th style="width:58px">NRTH<br><span style="font-weight:400;font-size:9.5px;color:var(--text-3)">Tgs Harian</span></th>
+                  <th style="width:58px">NRUH<br><span style="font-weight:400;font-size:9.5px;color:var(--text-3)">Ulg Harian</span></th>
+                  <th style="width:52px">PTS<br><span style="font-weight:400;font-size:9.5px;color:var(--text-3)">Tgh Smstr</span></th>
+                  <th style="width:52px">PAS<br><span style="font-weight:400;font-size:9.5px;color:var(--text-3)">Akhir Smstr</span></th>
+                  <th style="width:62px">NRSKK<br><span style="font-weight:400;font-size:9.5px;color:var(--text-3)">Sikap/Akhlak</span></th>
+                  <th style="width:58px">NR<br><span style="font-weight:400;font-size:9.5px;color:var(--text-3)">Nilai Raport</span></th>
+                  <th style="width:44px">Pred.</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-body">
+                <tr class="empty-row">
+                  <td colspan="10">Pilih tingkat dan kelas untuk memuat data santri</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div id="action-bar">
+          <div class="action-left">
+            <button class="btn-g" onclick="isiOtomatis()" title="Isi NRSKK kosong dengan nilai default 75">
+              <i class="ti ti-wand" aria-hidden="true"></i>Isi NRSKK Default (75)
+            </button>
+            <button class="btn-g" onclick="clearAll()">
+              <i class="ti ti-eraser" aria-hidden="true"></i>Bersihkan Semua
+            </button>
+          </div>
+          <div class="action-right">
+            <button class="btn-g" id="btn-draft" onclick="saveDraft(this)">
+              <i class="ti ti-device-floppy" aria-hidden="true"></i>Simpan Draft
+            </button>
+            <button class="btn-p" id="btn-sub" onclick="doSubmit()">
+              <i class="ti ti-send" aria-hidden="true"></i>Submit Nilai
+            </button>
+          </div>
+        </div>
+
+      </div><!-- /page-input -->
+
+      <!-- ═══════════════ PAGE: Rekap Kelas ═══════════════ -->
+      <div id="page-rekap" style="display:none">
+        <div class="card">
+          <div class="card-header">
+            <div class="sec-label">Rekap Nilai Per Kelas</div>
+            <span id="rekap-badge-status"></span>
+          </div>
+          <div id="rekap-content" style="color:var(--text-3);font-size:13px">
+            Pilih kelas pada halaman Input Nilai untuk melihat rekap.
+          </div>
+        </div>
+      </div><!-- /page-rekap -->
+
+    </div><!-- /content -->
+  </div><!-- /main-wrap -->
+</div><!-- /app -->
+
+
+<!-- ══ FIREBASE SDK ══ -->
+<script type="module">
+  import { initializeApp }    from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+  import { getDatabase, ref, set, get, remove }
+    from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+  import { getAuth, onAuthStateChanged }
+    from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+
+  const app = initializeApp({
+    apiKey:            'AIzaSyAlJ-om8j_KBErCvfk5sS8dnD5YyJCKUxs',
+    authDomain:        'icentresmart.my.id',
+    databaseURL:       'https://icentre-attauhid-default-rtdb.asia-southeast1.firebasedatabase.app',
+    projectId:         'sipaksa-icentre-874ee',
+    storageBucket:     'sipaksa-icentre-874ee.firebasestorage.app',
+    messagingSenderId: '675389195919',
+    appId:             '1:675389195919:web:696a27e4c85bd8ef0d12fa'
+  });
+  const db   = getDatabase(app);
+  const auth = getAuth(app);
+
+  const API_BASE = 'https://sipaksa.azaseradigital.workers.dev';
+
+  let isDatabaseLoaded = false;
+
+  // Cek session login
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      const avatarEl = document.querySelector('.topbar-avatar');
+      if (avatarEl && (user.displayName || user.email)) {
+        const name = user.displayName || user.email;
+        const initials = name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2);
+        avatarEl.textContent = initials;
+        avatarEl.title = name;
+      }
+      console.log('✓ Login sebagai:', user.email);
+    } else {
+      console.log('Mode mandiri / sesi lokal aktif');
+    }
+
+    if (!isDatabaseLoaded && typeof loadDatabase === 'function') {
+      isDatabaseLoaded = true;
+      loadDatabase();
+    }
+  });
+
+  // Safety trigger jika onAuthStateChanged lambat
+  setTimeout(() => {
+    if (!isDatabaseLoaded && typeof loadDatabase === 'function') {
+      isDatabaseLoaded = true;
+      loadDatabase();
+    }
+  }, 500);
+
+  function safe(s) {
+    return String(s || '').replace(/\./g,'_').replace(/\//g,'-')
+      .replace(/\s/g,'_').replace(/[#$\[\]]/g,'_');
+  }
+
+  function fbPath(meta, type) {
+    return `nilai_diniyah/${safe(meta.ta)}/${meta.sem}/${meta.tingkat}/${safe(meta.kelas)}/${meta.mapel}/${type}`;
+  }
+
+  window._fb = {
+    // ── Ambil data santri aktif dari Cloudflare D1 (Primary) & Fallback RTDB ──
+    async loadStudents() {
+      // 1. Primary: Cloudflare D1 SiPAKSa API
+      try {
+        const res = await fetch(`${API_BASE}/api/students?status=Aktif&limit=5000`, {
+          signal: AbortSignal.timeout(8000)
+        });
+        if (res.ok) {
+          const json = await res.json();
+          if (json.ok && Array.isArray(json.data) && json.data.length > 0) {
+            console.log(`✓ Dimuat ${json.data.length} santri dari Cloudflare D1`);
+            return json.data
+              .filter(v => v && (!v.status || v.status.toLowerCase() === 'aktif'))
+              .map(v => ({
+                id_santri: v.id || v.id_santri,
+                nisn:      (v.nisn && String(v.nisn).trim()) || (v.nis && String(v.nis).trim()) || '',
+                nama:      (v.nama || '').trim(),
+                kelas:     String(v.kelas || '').trim().toUpperCase().replace(/^KELAS\s+/i,'').trim(),
+                tingkat:   String(v.tingkat || '').trim().toUpperCase(),
+                gender:    v.jenisKelamin === 'Perempuan' || v.jenisKelamin === 'P' ? 'P' :
+                           (v.jenisKelamin === 'Laki-laki' || v.jenisKelamin === 'L' ? 'L' : (v.jenisKelamin || ''))
+              }))
+              .filter(s => s.nama && s.kelas && s.tingkat)
+              .sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
+          }
+        }
+      } catch (err) {
+        console.warn('Gagal memuat santri dari SiPAKSa API D1, beralih ke RTDB:', err);
+      }
+
+      // 2. Fallback: Firebase RTDB
+      try {
+        const snap = await Promise.race([
+          get(ref(db, 'students')),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('RTDB timeout')), 3000))
+        ]);
+        if (snap && snap.exists()) {
+          const raw = snap.val();
+          return Object.entries(raw)
+            .filter(([, v]) => v && typeof v === 'object' && (!v.status || v.status.toLowerCase() === 'aktif'))
+            .map(([id, v]) => ({
+              id_santri: id,
+              nisn:      (v.nisn && String(v.nisn).trim()) || (v.nis && String(v.nis).trim()) || '',
+              nama:      v.nama || '',
+              kelas:     String(v.kelas || '').trim().toUpperCase().replace(/^KELAS\s+/i,'').trim(),
+              tingkat:   v.tingkat || '',
+              gender:    v.jenisKelamin === 'Perempuan' ? 'P' :
+                         (v.jenisKelamin === 'Laki-laki' ? 'L' : (v.jenisKelamin || ''))
+            }))
+            .filter(s => s.nama && s.kelas && s.tingkat)
+            .sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
+        }
+      } catch (e) {
+        console.warn('Fallback RTDB students gagal:', e);
+      }
+
+      // 3. Fallback: Embedded Santri
+      if (window.EMBEDDED_SANTRI && Array.isArray(window.EMBEDDED_SANTRI)) {
+        return window.EMBEDDED_SANTRI;
+      }
+      return [];
+    },
+
+    async loadMapelList() {
+      // 1. D1
+      try {
+        const res = await fetch(`${API_BASE}/api/diniyah/settings?key=diniyah_mapel_list`, { signal: AbortSignal.timeout(3000) });
+        if (res.ok) {
+          const json = await res.json();
+          if (json.ok && json.data) return json.data;
+        }
+      } catch (_) {}
+
+      // 2. RTDB
+      try {
+        const snap = await get(ref(db, 'settings/diniyah_mapel_list'));
+        return snap.exists() ? snap.val() : null;
+      } catch(e) { console.error('FB loadMapel:', e); return null; }
+    },
+
+    async saveMapelList(mapelObj) {
+      // 1. D1
+      try {
+        await fetch(`${API_BASE}/api/diniyah/settings`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ key: 'diniyah_mapel_list', value: mapelObj })
+        });
+      } catch (_) {}
+
+      // 2. RTDB
+      try {
+        await set(ref(db, 'settings/diniyah_mapel_list'), mapelObj);
+        return true;
+      } catch(e) { console.error('FB saveMapel:', e); return false; }
+    },
+
+    async saveDraft(meta, stateObj, ts) {
+      let ok = false;
+      // 1. D1
+      try {
+        const res = await fetch(`${API_BASE}/api/diniyah/nilai`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ meta, state: stateObj, type: 'draft', submitted: false, ts })
+        });
+        if (res.ok) ok = true;
+      } catch (e) { console.warn('D1 saveDraft err:', e); }
+
+      // 2. RTDB
+      try {
+        await set(ref(db, fbPath(meta,'draft')), { state:stateObj, ts, submitted:false, meta });
+        ok = true;
+      } catch(e) {}
+
+      // 3. LocalStorage
+      try {
+        localStorage.setItem('draft_' + fbPath(meta,'draft'), JSON.stringify({ state:stateObj, ts, submitted:false, meta }));
+      } catch(e) {}
+
+      return ok;
+    },
+
+    async loadDraft(meta) {
+      // 1. D1
+      try {
+        const url = `${API_BASE}/api/diniyah/nilai?tahun_ajaran=${encodeURIComponent(meta.ta)}&semester=${meta.sem}&tingkat=${encodeURIComponent(meta.tingkat)}&kelas=${encodeURIComponent(meta.kelas)}&mapel=${encodeURIComponent(meta.mapel)}&type=draft`;
+        const res = await fetch(url, { signal: AbortSignal.timeout(4000) });
+        if (res.ok) {
+          const json = await res.json();
+          if (json.ok && Array.isArray(json.data) && json.data.length > 0) {
+            const row = json.data[0];
+            return {
+              state: row.data || {},
+              ts: row.updated_at,
+              submitted: row.submitted,
+              meta: row.meta || meta
+            };
+          }
+        }
+      } catch (e) { console.warn('D1 loadDraft err:', e); }
+
+      // 2. RTDB
+      try {
+        const snap = await Promise.race([
+          get(ref(db, fbPath(meta,'draft'))),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 3000))
+        ]);
+        if (snap && snap.exists()) return snap.val();
+      } catch(e) {}
+
+      // 3. LocalStorage
+      try {
+        const local = localStorage.getItem('draft_' + fbPath(meta,'draft'));
+        if (local) return JSON.parse(local);
+      } catch(e) {}
+
+      return null;
+    },
+
+    async submitNilai(meta, kelasSantri, stateObj) {
+      const ts = new Date().toISOString();
+      const nilaiData = {};
+      kelasSantri.forEach((s, i) => {
+        const r    = stateObj[i] || {};
+        const key  = safe(s.nisn || s.id_santri || `idx_${i}`);
+        const nrth = parseFloat(r.nrth)||0, nruh = parseFloat(r.nruh)||0,
+              pts  = parseFloat(r.pts) ||0, pas  = parseFloat(r.pas) ||0,
+              nrskk= parseFloat(r.nrskk)||0;
+        const allFilled = ['nrth','nruh','pts','pas','nrskk'].every(k => r[k]!=='' && r[k]!=null);
+        const nr = allFilled ? Math.round(((2*nrth+2*nruh+pts+2*pas+3*nrskk)/10)*10)/10 : null;
+        const pred = nr===null?'': nr>=90?'A': nr>=80?'B': nr>=70?'C': nr>=60?'D':'E';
+        nilaiData[key] = {
+          student_id: s.id_santri,
+          nisn: s.nisn ? s.nisn : '—',
+          nama: s.nama,
+          kelas: s.kelas,
+          tingkat: s.tingkat,
+          nrth, nruh, pts, pas, nrskk, nr:nr??0, predikat:pred,
+          tuntas: nr!==null ? nr>=70 : false, updatedAt:ts
+        };
+      });
+
+      let ok = false;
+      // 1. D1
+      try {
+        await fetch(`${API_BASE}/api/diniyah/nilai`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ meta, data: nilaiData, type: 'nilai', submitted: true, ts })
+        });
+        await fetch(`${API_BASE}/api/diniyah/nilai`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ meta, state: stateObj, type: 'draft', submitted: true, ts })
+        });
+        ok = true;
+      } catch (e) { console.warn('D1 submitNilai err:', e); }
+
+      // 2. RTDB
+      try {
+        await set(ref(db, fbPath(meta,'nilai')), nilaiData);
+        await set(ref(db, fbPath(meta,'draft')), { state:stateObj, ts, submitted:true, meta });
+        ok = true;
+      } catch(e) {}
+
+      // 3. LocalStorage
+      try {
+        localStorage.setItem('nilai_' + fbPath(meta,'nilai'), JSON.stringify(nilaiData));
+      } catch(e) {}
+
+      return ok;
+    },
+
+    async listDrafts() {
+      // 1. D1
+      try {
+        const res = await fetch(`${API_BASE}/api/diniyah/drafts`, { signal: AbortSignal.timeout(4000) });
+        if (res.ok) {
+          const json = await res.json();
+          if (json.ok && Array.isArray(json.data) && json.data.length > 0) {
+            return json.data;
+          }
+        }
+      } catch(e) {}
+
+      // 2. RTDB
+      try {
+        const snap = await Promise.race([
+          get(ref(db, 'nilai_diniyah')),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 3000))
+        ]);
+        if (snap && snap.exists()) {
+          const results = [];
+          const root = snap.val();
+          for (const [ta,taV] of Object.entries(root))
+            for (const [sem,semV] of Object.entries(taV))
+              for (const [tkt,tktV] of Object.entries(semV))
+                for (const [kls,klsV] of Object.entries(tktV))
+                  for (const [mapel,mapelV] of Object.entries(klsV))
+                    if (mapelV.draft)
+                      results.push({ fbKey:`${ta}|${sem}|${tkt}|${kls}|${mapel}`, data:mapelV.draft });
+          return results;
+        }
+      } catch(e) { console.error('FB listDrafts:', e); }
+
+      return [];
+    },
+
+    async deleteDraft(meta) {
+      try {
+        await fetch(`${API_BASE}/api/diniyah/draft?ta=${encodeURIComponent(meta.ta)}&sem=${meta.sem}&tingkat=${encodeURIComponent(meta.tingkat)}&kelas=${encodeURIComponent(meta.kelas)}&mapel=${encodeURIComponent(meta.mapel)}`, {
+          method: 'DELETE'
+        });
+      } catch (_) {}
+
+      try { await remove(ref(db, fbPath(meta,'draft'))); } catch(e) {}
+      try { localStorage.removeItem('draft_' + fbPath(meta,'draft')); } catch(e) {}
+      return true;
+    },
+
+    async deleteAllDrafts() {
+      try { await remove(ref(db, 'nilai_diniyah')); return true; }
+      catch(e) { return false; }
+    }
+  };
+  console.log('✓ Cloudflare D1 & Realtime Database siap');
+</script>
+
+<script>
+
+/* ============================================================
+   KONFIGURASI MATA PELAJARAN (MAPEL)
+   ============================================================
+   Untuk MENAMBAH, MENGHAPUS, atau MENGUBAH nama mata pelajaran (Mapel):
+   Cukup edit daftar MAPEL_LIST di bawah ini.
+   Format:
+     key: 'Nama Tampilan Mapel'
+   Pilihan dropdown di halaman akan di-generate otomatis dari list ini.
+   ============================================================ */
+const KKM = 70;
+const MAPEL_LIST = {
+  fiqih:  'Fiqih',
+  akidah: 'Akidah Akhlak',
+  nahwu:  'Nahwu',
+  shorof: 'Shorof',
+  imla:   'Imla',
+  tauhid: 'Tauhid'
+};
+
+
+
+function getCustomMapel() {
+  try {
+    const saved = localStorage.getItem('diniyah_mapel_list');
+    if (saved) return JSON.parse(saved);
+  } catch (e) {}
+  return { ...MAPEL_LIST };
+}
+
+function saveCustomMapel(mapelObj) {
+  localStorage.setItem('diniyah_mapel_list', JSON.stringify(mapelObj));
+  if (window._fb && window._fb.saveMapelList) {
+    window._fb.saveMapelList(mapelObj);
+  }
+  initMapelDropdown(); // re-render dropdown
+}
+
+function initMapelDropdown() {
+  const selMapel = document.getElementById('sel-mapel');
+  if (!selMapel) return;
+  
+  const currentVal = selMapel.value; // Simpan pilihan yang sedang aktif
+  selMapel.innerHTML = '';
+  const currentMapel = getCustomMapel();
+  for (const [key, label] of Object.entries(currentMapel)) {
+    const opt = document.createElement('option');
+    opt.value = key;
+    opt.textContent = label;
+    selMapel.appendChild(opt);
+  }
+  
+  // Kembalikan ke pilihan sebelumnya jika masih ada di daftar
+  if (currentVal && currentMapel[currentVal]) {
+    selMapel.value = currentVal;
+  }
+}
+
+function openMapelSetting() {
+  document.querySelector('.modal-overlay')?.remove();
+
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  
+  let currentMapel = getCustomMapel();
+
+  function renderList() {
+    const listHtml = Object.entries(currentMapel).map(([k, v]) => `
+      <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-secondary); padding:8px 12px; margin-bottom:6px; border-radius:var(--r-sm); border:1px solid var(--border-light)">
+        <span>${escHtml(v)}</span>
+        <div style="display:flex; gap:4px;">
+          <button class="btn-g" style="padding:4px 8px; font-size:11px; color:var(--text-2)" onclick="editMapelSetting('${k}')" title="Edit Mapel">
+            <i class="ti ti-pencil"></i>
+          </button>
+          <button class="btn-g" style="padding:4px 8px; font-size:11px; color:var(--red)" onclick="deleteMapelSetting('${k}')" title="Hapus Mapel">
+            <i class="ti ti-trash"></i>
+          </button>
+        </div>
+      </div>
+    `).join('');
+    return listHtml || '<div style="color:var(--text-3);font-size:12px;text-align:center;padding:10px">Kosong</div>';
+  }
+
+  window.deleteMapelSetting = (key) => {
+    delete currentMapel[key];
+    document.getElementById('mapel-setting-list').innerHTML = renderList();
+    saveCustomMapel(currentMapel);
+  };
+  
+  window.editMapelSetting = (key) => {
+    const newVal = prompt('Edit nama mata pelajaran:', currentMapel[key]);
+    if (newVal !== null && newVal.trim() !== '') {
+      currentMapel[key] = newVal.trim();
+      document.getElementById('mapel-setting-list').innerHTML = renderList();
+      saveCustomMapel(currentMapel);
+    }
+  };
+  
+  window.addMapelSetting = () => {
+    const input = document.getElementById('new-mapel-input');
+    const val = input.value.trim();
+    if (!val) return;
+    const key = val.toLowerCase().replace(/[^a-z0-9]/g, '_');
+    currentMapel[key] = val;
+    input.value = '';
+    document.getElementById('mapel-setting-list').innerHTML = renderList();
+    saveCustomMapel(currentMapel);
+  };
+
+  overlay.innerHTML = `
+    <div class="modal-box" style="width:360px">
+      <h3 style="margin-bottom:15px; border-bottom:1px solid var(--border-light); padding-bottom:10px">Pengaturan Mata Pelajaran</h3>
+      
+      <div style="max-height:200px; overflow-y:auto; margin-bottom:15px;" id="mapel-setting-list">
+        ${renderList()}
+      </div>
+
+      <div style="display:flex; gap:8px; margin-bottom:20px;">
+        <input type="text" id="new-mapel-input" class="form-control" placeholder="Nama mapel baru..." style="flex:1" onkeydown="if(event.key==='Enter') window.addMapelSetting()">
+        <button class="btn-p" onclick="window.addMapelSetting()"><i class="ti ti-plus"></i></button>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-p" id="modal-mapel-close">Tutup & Selesai</button>
+      </div>
+    </div>`;
+
+  document.body.appendChild(overlay);
+
+  const close = () => {
+    overlay.remove();
+    delete window.deleteMapelSetting;
+    delete window.editMapelSetting;
+    delete window.addMapelSetting;
+  };
+
+  document.getElementById('modal-mapel-close').onclick = close;
+  
+  overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+}
+
+
+const KOMPONEN = ['nrth', 'nruh', 'pts', 'pas', 'nrskk'];
+const KOMPONEN_LABEL = {
+  nrth: 'NRTH', nruh: 'NRUH', pts: 'PTS', pas: 'PAS', nrskk: 'NRSKK'
+};
+
+/* ============================================================
+   STATE APLIKASI
+   ============================================================ */
+let dbSantri    = [];   // semua santri dari DB
+let kelasSantri = [];   // santri untuk kelas aktif
+let state       = {};   // { idx: {nrth,nruh,pts,pas,nrskk} }
+let isSubmitted = false; // apakah data sudah disubmit
+let autoSaveTimer = null;
+let currentPage = 'input';
+
+/* ============================================================
+   INIT — LOAD DATABASE (dari Firebase RTDB students/)
+   ============================================================ */
+async function loadDatabase() {
+  showToast('Memuat data santri...', 'inf');
+  try {
+    // Tunggu _fb siap (module loading async)
+    let retries = 0;
+    while (!window._fb && retries++ < 20) {
+      await new Promise(r => setTimeout(r, 100));
+    }
+    if (!window._fb) throw new Error('Firebase belum siap');
+
+    if (window._fb.loadMapelList) {
+      const cloudMapel = await window._fb.loadMapelList();
+      if (cloudMapel) {
+        localStorage.setItem('diniyah_mapel_list', JSON.stringify(cloudMapel));
+        initMapelDropdown();
+      }
+    }
+
+    const students = await window._fb.loadStudents();
+    if (students.length > 0) {
+      dbSantri = students;
+      showToast(`${dbSantri.length} santri dimuat dari Firebase`, 'ok');
+      return;
+    }
+    showToast('Data santri kosong di Firebase', 'err');
+  } catch(e) {
+    console.error('loadDatabase error:', e);
+    showToast('Gagal memuat data santri: ' + (e.message || e), 'err');
+  }
+  dbSantri = [];
+}
+
+/* ============================================================
+   DROPDOWN TINGKAT & KELAS
+   ============================================================ */
+function onTingkatChange() {
+  const tingkat = document.getElementById('sel-tingkat').value;
+  const selKelas = document.getElementById('sel-kelas');
+
+  // Jika ada data terisi, konfirmasi dulu
+  if (kelasSantri.length > 0 && hasAnyData()) {
+    showConfirm(
+      'Ganti Tingkat?',
+      'Data yang sudah diinput akan direset. Pastikan sudah menyimpan draft terlebih dahulu.',
+      () => { doChangeTingkat(tingkat, selKelas); },
+      () => {
+        // Kembalikan pilihan tingkat sebelumnya
+        document.getElementById('sel-tingkat').value = kelasSantri[0]?.tingkat || '';
+      }
+    );
+    return;
+  }
+  doChangeTingkat(tingkat, selKelas);
+}
+
+function doChangeTingkat(tingkat, selKelas) {
+  selKelas.innerHTML = '<option value="">— Pilih Kelas —</option>';
+  kelasSantri = [];
+  state = {};
+  isSubmitted = false;
+  renderTable();
+  updateLabel();
+
+  if (!tingkat) {
+    selKelas.disabled = true;
+    return;
+  }
+
+  const kelasList = [...new Set(
+    dbSantri.filter(s => s.tingkat === tingkat).map(s => s.kelas)
+  )].filter(Boolean).sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
+
+  if (kelasList.length === 0) {
+    showToast('Tidak ada data santri untuk tingkat ' + tingkat, 'err');
+    selKelas.disabled = true;
+    return;
+  }
+
+  kelasList.forEach(k => {
+    const opt = document.createElement('option');
+    opt.value = k; opt.textContent = k;
+    selKelas.appendChild(opt);
+  });
+  selKelas.disabled = false;
+}
+
+function onKelasChange() {
+  const tingkat = document.getElementById('sel-tingkat').value;
+  const kelas   = document.getElementById('sel-kelas').value;
+
+  if (!kelas) {
+    kelasSantri = [];
+    state = {};
+    isSubmitted = false;
+    renderTable();
+    updateLabel();
+    return;
+  }
+
+  // Jika ada data terisi di kelas lain, konfirmasi
+  if (kelasSantri.length > 0 && hasAnyData()) {
+    const prevKelas = kelasSantri[0]?.kelas;
+    if (prevKelas !== kelas) {
+      showConfirm(
+        'Ganti Kelas?',
+        'Data yang sedang diinput akan direset. Pastikan sudah menyimpan draft.',
+        () => { doChangeKelas(tingkat, kelas); },
+        () => {
+          // Kembalikan nilai dropdown ke kelas sebelumnya
+          document.getElementById('sel-kelas').value = prevKelas || '';
+        }
+      );
+      return;
+    }
+  }
+  doChangeKelas(tingkat, kelas);
+}
+
+function doChangeKelas(tingkat, kelas) {
+  kelasSantri = dbSantri
+    .filter(s => s.tingkat === tingkat && s.kelas === kelas)
+    .sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
+
+  isSubmitted = false;
+  updateLabel();
+  loadDraftIfAvailable(); // async — render dipanggil di dalamnya
+}
+
+function onMapelChange() {
+  if (kelasSantri.length === 0) { updateLabel(); return; }
+
+  if (hasAnyData()) {
+    showConfirm(
+      'Ganti Mata Pelajaran?',
+      'Mengganti mata pelajaran akan mereset nilai yang diinput. Draft lama tidak dihapus.',
+      () => {
+        isSubmitted = false;
+        updateLabel();
+        setBadge('draft');
+        loadDraftIfAvailable(); // async
+      },
+      () => {}
+    );
+  } else {
+    isSubmitted = false;
+    updateLabel();
+    loadDraftIfAvailable(); // async
+  }
+}
+
+function onSemTA_Change() {
+  document.getElementById('topbar-ta').textContent = 'TA ' + document.getElementById('sel-ta').value;
+  if (kelasSantri.length > 0) {
+    loadDraftIfAvailable(); // async
+  }
+}
+
+/* ============================================================
+   DRAFT LOADING (Firebase + fallback localStorage)
+   ============================================================ */
+function getMetaObj() {
+  return {
+    tingkat: document.getElementById('sel-tingkat').value,
+    kelas:   document.getElementById('sel-kelas').value,
+    mapel:   document.getElementById('sel-mapel').value,
+    sem:     document.getElementById('sel-sem').value,
+    ta:      document.getElementById('sel-ta').value,
+  };
+}
+
+async function loadDraftIfAvailable() {
+  const meta = getMetaObj();
+  if (window._fb) {
+    try {
+      const parsed = await window._fb.loadDraft(meta);
+      if (parsed && parsed.state) {
+        state = parsed.state;
+        kelasSantri.forEach((_, i) => { if (!state[i]) state[i] = emptyRow(); });
+        isSubmitted = parsed.submitted || false;
+        setBadge(isSubmitted ? 'sub' : 'saved');
+        updateDraftInfo(parsed.ts);
+        showToast('Draft dari Firebase dimuat otomatis', 'ok');
+        renderTable();
+        return;
+      }
+    } catch(e) { /* fallback */ }
+  }
+  // Fallback localStorage
+  const raw = localStorage.getItem(getDraftKey());
+  if (raw) {
+    const parsed = tryParseJSON(raw);
+    if (parsed && parsed.state) {
+      state = parsed.state;
+      kelasSantri.forEach((_, i) => { if (!state[i]) state[i] = emptyRow(); });
+      isSubmitted = parsed.submitted || false;
+      setBadge(isSubmitted ? 'sub' : 'saved');
+      updateDraftInfo(parsed.ts);
+      showToast('Draft lokal dimuat', 'ok');
+      renderTable();
+      return;
+    }
+  }
+  initState();
+  setBadge('draft');
+  updateDraftInfo(null);
+  renderTable();
+}
+
+/* ============================================================
+   STATE HELPERS
+   ============================================================ */
+function emptyRow() { return { nrth: '', nruh: '', pts: '', pas: '', nrskk: '' }; }
+
+function initState() {
+  state = {};
+  kelasSantri.forEach((_, i) => { state[i] = emptyRow(); });
+}
+
+function hasAnyData() {
+  return Object.values(state).some(r => KOMPONEN.some(k => r[k] !== ''));
+}
+
+function getDraftKey() {
+  const t  = document.getElementById('sel-tingkat').value;
+  const k  = document.getElementById('sel-kelas').value;
+  const m  = document.getElementById('sel-mapel').value;
+  const s  = document.getElementById('sel-sem').value;
+  const ta = document.getElementById('sel-ta').value;
+  return `nilai_draft_${t}_${k}_${m}_${s}_${ta}`
+    .replace(/\//g, '-').replace(/\s/g, '_');
+}
+
+/* ============================================================
+   KALKULASI NILAI
+   ============================================================ */
+function calcNR(r) {
+  // Semua komponen harus terisi
+  if (KOMPONEN.some(k => r[k] === '' || r[k] === null || r[k] === undefined)) return null;
+  const vals = KOMPONEN.map(k => {
+    const v = parseFloat(r[k]);
+    return isNaN(v) ? null : v;
+  });
+  if (vals.some(v => v === null)) return null;
+  const [nrth, nruh, pts, pas, nrskk] = vals;
+  // NR = (2×NRTH + 2×NRUH + PTS + 2×PAS + 3×NRSKK) / 10
+  const nr = (2 * nrth + 2 * nruh + pts + 2 * pas + 3 * nrskk) / 10;
+  return Math.round(nr * 10) / 10;
+}
+
+function predikat(nr) {
+  if (nr === null) return '';
+  if (nr >= 90) return 'A';
+  if (nr >= 80) return 'B';
+  if (nr >= 70) return 'C';
+  if (nr >= 60) return 'D';
+  return 'E';
+}
+
+function predikatBadgeClass(pred) {
+  if (pred === 'A' || pred === 'B') return 'b-ok';
+  if (pred === 'C') return 'b-draft';
+  return 'b-err';
+}
+
+function inputClass(val) {
+  if (val === '' || val === null) return '';
+  const fv = parseFloat(val);
+  if (isNaN(fv)) return '';
+  return fv < KKM ? ' warn' : ' good';
+}
+
+/* ============================================================
+   RENDER TABLE
+   ============================================================ */
+function renderTable() {
+  const tbody   = document.getElementById('tbl-body');
+  const searchQ = (document.getElementById('search-santri')?.value || '').toLowerCase().trim();
+  const onlyBelum = document.getElementById('chk-belum')?.checked;
+
+  if (kelasSantri.length === 0) {
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="10"><i class="ti ti-users" style="font-size:24px;display:block;margin:0 auto 8px;opacity:.3"></i>Pilih tingkat dan kelas untuk memuat data santri</td></tr>';
+    updateStats(0, 0, 0, null);
+    renderSidebarProg(0, 0);
+    return;
+  }
+
+  let cntIsi = 0, cntBwh = 0, totalNR = 0, cntNR = 0;
+  const rows = [];
+
+  kelasSantri.forEach((s, i) => {
+    const r = state[i] || emptyRow();
+    const nr = calcNR(r);
+    const pred = predikat(nr);
+    const allFilled = KOMPONEN.every(k => r[k] !== '' && r[k] !== null);
+    if (allFilled) cntIsi++;
+    if (nr !== null && nr < KKM) cntBwh++;
+    if (nr !== null) { totalNR += nr; cntNR++; }
+
+    // Filter pencarian
+    if (searchQ && !s.nama.toLowerCase().includes(searchQ) &&
+        !(s.nisn || '').includes(searchQ)) return;
+    // Filter belum lengkap
+    if (onlyBelum && allFilled) return;
+
+    const displayNo = i + 1;
+    const displayId = s.nisn ? s.nisn : '—';
+
+    const tr = document.createElement('tr');
+    tr.dataset.idx = i;
+    tr.innerHTML = `
+      <td style="color:var(--text-3);font-size:10.5px">${displayNo}</td>
+      <td style="font-size:11px;color:var(--text-2)">${escHtml(displayId)}</td>
+      <td style="text-align:left;font-weight:500;padding-left:6px">${escHtml(s.nama)}</td>
+      ${KOMPONEN.map(k => `
+        <td>
+          <input class="ni${inputClass(r[k])}" type="number" min="0" max="100" step="0.5"
+            value="${escAttr(r[k])}" placeholder="—"
+            aria-label="${KOMPONEN_LABEL[k]} untuk ${escHtml(s.nama)}"
+            data-idx="${i}" data-key="${k}"
+            oninput="handleInput(this)"
+            onkeydown="handleKey(event,${i},'${k}')">
+        </td>
+      `).join('')}
+      <td>
+        ${nr !== null
+          ? `<span class="nr-val ${nr < KKM ? 'nr-gagal' : 'nr-lulus'}">${nr.toFixed(1)}</span>`
+          : '<span class="na-chip">—</span>'}
+      </td>
+      <td>
+        ${pred ? `<span class="badge ${predikatBadgeClass(pred)}">${pred}</span>` : ''}
+      </td>
+    `;
+    rows.push(tr);
+  });
+
+  tbody.innerHTML = '';
+  if (rows.length === 0) {
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="10">Tidak ada data yang cocok dengan filter</td></tr>';
+  } else {
+    rows.forEach(r => tbody.appendChild(r));
+  }
+
+  const rata = cntNR > 0 ? (totalNR / cntNR).toFixed(1) : '—';
+  updateStats(cntIsi, kelasSantri.length, cntBwh, rata);
+  renderSidebarProg(cntIsi, kelasSantri.length);
+
+  // Update rekap jika sedang tampil
+  if (currentPage === 'rekap') renderRekap();
+}
+
+function updateStats(isi, tot, bwh, rata) {
+  document.getElementById('cnt-isi').textContent  = isi;
+  document.getElementById('cnt-tot').textContent  = tot;
+  document.getElementById('cnt-bwh').textContent  = bwh;
+  document.getElementById('cnt-rata').textContent = rata ?? '—';
+}
+
+function renderSidebarProg(isi, tot) {
+  const pct     = tot > 0 ? Math.round(isi / tot * 100) : 0;
+  const mapelKey = document.getElementById('sel-mapel').value;
+  const mapelNm = getCustomMapel()[mapelKey] || mapelKey || '—';
+  const kelasNm = document.getElementById('sel-kelas').value || '—';
+  document.getElementById('sidebar-prog').querySelector('.prog-label').textContent =
+    mapelNm + ' — ' + kelasNm;
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-sub').textContent  = `${isi}/${tot} santri (${pct}%)`;
+}
+
+function updateLabel() {
+  const mapelKey = document.getElementById('sel-mapel').value;
+  const kelas = document.getElementById('sel-kelas').value;
+  document.getElementById('lbl-mapel').textContent = getCustomMapel()[mapelKey] || mapelKey || '—';
+  document.getElementById('lbl-kelas').textContent = kelas ? '/ ' + kelas : '';
+  // Update topbar TA
+  document.getElementById('topbar-ta').textContent = 'TA ' + document.getElementById('sel-ta').value;
+}
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
+function onSearchInput(el) {
+  const btnClear = document.getElementById('btn-clear-search');
+  btnClear.style.display = el.value ? 'flex' : 'none';
+  renderTable();
+}
+
+function clearSearch() {
+  const inp = document.getElementById('search-santri');
+  inp.value = '';
+  document.getElementById('btn-clear-search').style.display = 'none';
+  inp.focus();
+  renderTable();
+}
+
+/* ============================================================
+   INPUT HANDLER
+   ============================================================ */
+function handleInput(el) {
+  let v  = el.value.trim();
+  const fv = parseFloat(v);
+
+  // Validasi range
+  if (v !== '' && (isNaN(fv) || fv < 0 || fv > 100)) {
+    el.value = '';
+    v = '';
+    showToast('Nilai harus antara 0–100', 'err');
+  }
+
+  const idx = +el.dataset.idx;
+  const key = el.dataset.key;
+  if (!state[idx]) state[idx] = emptyRow();
+  state[idx][key] = v;
+
+  // Update warna input tanpa re-render tabel
+  el.className = 'ni' + inputClass(v);
+
+  // Update sel NR & Predikat di baris ini
+  updateRowNR(idx);
+
+  // Update statistik ringkas
+  recalcStats();
+
+  setBadge('draft');
+  isSubmitted = false;
+  autoSaveDraft();
+}
+
+function updateRowNR(idx) {
+  const tbody = document.getElementById('tbl-body');
+  for (const row of tbody.querySelectorAll('tr[data-idx]')) {
+    if (+row.dataset.idx === idx) {
+      const r    = state[idx] || emptyRow();
+      const nr   = calcNR(r);
+      const pred = predikat(nr);
+      const cells = row.querySelectorAll('td');
+      // Cell 8 = NR, cell 9 = Pred (0-based)
+      cells[8].innerHTML = nr !== null
+        ? `<span class="nr-val ${nr < KKM ? 'nr-gagal' : 'nr-lulus'}">${nr.toFixed(1)}</span>`
+        : '<span class="na-chip">—</span>';
+      cells[9].innerHTML = pred
+        ? `<span class="badge ${predikatBadgeClass(pred)}">${pred}</span>`
+        : '';
+      break;
+    }
+  }
+}
+
+function recalcStats() {
+  const tot = kelasSantri.length;
+  let cntIsi = 0, cntBwh = 0, totalNR = 0, cntNR = 0;
+  kelasSantri.forEach((_, i) => {
+    const r  = state[i] || emptyRow();
+    const nr = calcNR(r);
+    if (KOMPONEN.every(k => r[k] !== '' && r[k] !== null)) cntIsi++;
+    if (nr !== null && nr < KKM) cntBwh++;
+    if (nr !== null) { totalNR += nr; cntNR++; }
+  });
+  const rata = cntNR > 0 ? (totalNR / cntNR).toFixed(1) : '—';
+  updateStats(cntIsi, tot, cntBwh, rata);
+  renderSidebarProg(cntIsi, tot);
+}
+
+/* ============================================================
+   KEYBOARD NAVIGATION
+   ============================================================ */
+function handleKey(e, idx, key) {
+  const ki = KOMPONEN.indexOf(key);
+  if (e.key !== 'Enter' && e.key !== 'Tab') return;
+  e.preventDefault();
+
+  let nextIdx = idx;
+  let nextKey;
+
+  if (e.shiftKey && e.key === 'Tab') {
+    // Mundur
+    if (ki > 0) {
+      nextKey = KOMPONEN[ki - 1];
+    } else {
+      nextKey = KOMPONEN[KOMPONEN.length - 1];
+      nextIdx = idx - 1;
+    }
+  } else {
+    // Maju
+    if (ki < KOMPONEN.length - 1) {
+      nextKey = KOMPONEN[ki + 1];
+    } else {
+      nextKey = KOMPONEN[0];
+      nextIdx = idx + 1;
+    }
+  }
+
+  // Cari input aktual (bisa difilter oleh search)
+  const nextEl = document.querySelector(`input[data-idx="${nextIdx}"][data-key="${nextKey}"]`);
+  if (nextEl) {
+    nextEl.focus();
+    nextEl.select();
+  }
+}
+
+/* ============================================================
+   DRAFT — AUTO-SAVE (Firebase)
+   ============================================================ */
+function autoSaveDraft() {
+  clearTimeout(autoSaveTimer);
+  showAutosaveInd(true);
+  autoSaveTimer = setTimeout(async () => {
+    await _writeDraft();
+    showAutosaveInd(false);
+  }, 1500);
+}
+
+async function _writeDraft() {
+  if (kelasSantri.length === 0) return;
+  const meta = getMetaObj();
+  const ts   = new Date().toISOString();
+  if (window._fb) {
+    const ok = await window._fb.saveDraft(meta, state, ts);
+    if (ok) { updateDraftInfo(ts); return; }
+  }
+  // Fallback localStorage
+  localStorage.setItem(getDraftKey(), JSON.stringify({ state, ts, submitted:isSubmitted, santri:kelasSantri.length, meta }));
+  updateDraftInfo(ts);
+}
+
+function saveDraft(btn) {
+  if (kelasSantri.length === 0) { showToast('Pilih kelas terlebih dahulu', 'err'); return; }
+  btn.disabled = true;
+  btn.innerHTML = '<i class="ti ti-loader-2" aria-hidden="true"></i>Menyimpan...';
+  _writeDraft().then(() => {
+    setBadge('saved');
+    btn.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i>Tersimpan';
+    showToast('Draft tersimpan ke Firebase', 'ok');
+    setTimeout(() => {
+      btn.innerHTML = '<i class="ti ti-device-floppy" aria-hidden="true"></i>Simpan Draft';
+      btn.disabled = false;
+    }, 1800);
+  });
+}
+
+function updateDraftInfo(isoTs) {
+  const el = document.getElementById('sidebar-draft-info');
+  if (!isoTs) {
+    el.innerHTML = '<div class="draft-chip"><i class="ti ti-inbox" aria-hidden="true"></i><span>Belum ada draft</span></div>';
+    return;
+  }
+  const d   = new Date(isoTs);
+  const fmt = d.toLocaleString('id-ID', {
+    day:'2-digit', month:'short', year:'numeric',
+    hour:'2-digit', minute:'2-digit'
+  });
+  el.innerHTML = `<div class="draft-chip"><i class="ti ti-clock" aria-hidden="true"></i><span>${fmt}</span></div>`;
+}
+
+function showAutosaveInd(show) {
+  const el = document.getElementById('autosave-ind');
+  el.classList.toggle('show', show);
+}
+
+/* ============================================================
+   DRAFT MANAGER MODAL
+   ============================================================ */
+async function showDraftManager() {
+  const drafts = [];
+  
+  // 1. Fetch from Firebase
+  if (window._fb) {
+    try {
+      const fbDrafts = await window._fb.listDrafts();
+      fbDrafts.forEach(d => drafts.push({ key: d.fbKey, source: 'firebase', parsed: d.data }));
+    } catch (e) { console.error('Error fetching FB drafts', e); }
+  }
+  
+  // 2. Fetch from localStorage
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith('nilai_draft_') && !k.endsWith('_submitted')) {
+      const raw = localStorage.getItem(k);
+      const parsed = tryParseJSON(raw);
+      if (parsed) {
+        drafts.push({ key: k, source: 'local', parsed: parsed });
+      }
+    }
+  }
+
+  if (drafts.length === 0) {
+    showToast('Tidak ada draft tersimpan', 'inf');
+    return;
+  }
+
+  let listHtml = drafts.map(d => {
+    const parsed = d.parsed;
+    const label  = parsed?.meta
+      ? `${parsed.meta.tingkat} · ${parsed.meta.kelas} · ${getCustomMapel()[parsed.meta.mapel]||parsed.meta.mapel} · ${parsed.meta.sem} · ${parsed.meta.ta}`
+      : d.key.replace('nilai_draft_', '').replace(/_/g,' ');
+    const ts = parsed?.ts ? new Date(parsed.ts).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}) : '—';
+    const sourceIcon = d.source === 'firebase' ? '<i class="ti ti-cloud" title="Firebase"></i>' : '<i class="ti ti-device-floppy" title="Lokal"></i>';
+    return `
+      <div class="draft-item" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--border-light)">
+        <div class="draft-item-label" onclick="loadDraftByKey('${escAttr(d.key)}', '${d.source}')" title="Klik untuk memuat & edit draft ini" style="cursor:pointer;flex:1;color:#185FA5;font-weight:600;text-decoration:underline;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+          ${sourceIcon} ${escHtml(label)}
+        </div>
+        <span style="font-size:10px;color:var(--text-3);white-space:nowrap">${ts}</span>
+        <button class="draft-item-del" onclick="deleteDraft('${escAttr(d.key)}', '${d.source}', this)" title="Hapus draft ini" style="background:none;border:none;color:var(--red);cursor:pointer;padding:4px">
+          <i class="ti ti-trash" aria-hidden="true" style="font-size:14px"></i>
+        </button>
+      </div>`;
+  }).join('');
+
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-label', 'Kelola Draft');
+  overlay.innerHTML = `
+    <div class="modal-box" style="min-width:360px;max-width:540px">
+      <h3><i class="ti ti-database" style="margin-right:6px"></i>Kelola Draft Tersimpan</h3>
+      <p style="margin-bottom:12px;color:var(--text-2)">Klik nama draft di bawah ini untuk memuat dan mulai mengedit nilainya.</p>
+      <div class="draft-list" id="dm-list" style="max-height:240px;overflow-y:auto;margin-bottom:16px;border:1px solid var(--border-light);border-radius:var(--r-md)">
+        ${listHtml}
+      </div>
+      <div class="modal-actions">
+        <button class="btn-danger" onclick="deleteAllDrafts(this)">
+          <i class="ti ti-trash" aria-hidden="true"></i>Hapus Semua
+        </button>
+        <button class="btn-g" onclick="this.closest('.modal-overlay').remove()">Tutup</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
+}
+
+async function loadDraftByKey(key, source) {
+  let parsed = null;
+  if (source === 'firebase' && window._fb) {
+    const [ta, sem, tingkat, kelas, mapel] = key.split('|');
+    parsed = await window._fb.loadDraft({ ta, sem, tingkat, kelas, mapel });
+  } else {
+    const raw = localStorage.getItem(key);
+    parsed = raw ? tryParseJSON(raw) : null;
+  }
+  
+  if (!parsed || !parsed.meta) {
+    showToast('Draft tidak valid atau sudah dihapus', 'err');
+    return;
+  }
+
+  const meta = parsed.meta;
+  
+  // Set values to DOM elements
+  document.getElementById('sel-tingkat').value = meta.tingkat;
+  
+  // Update kelas list
+  const selKelas = document.getElementById('sel-kelas');
+  doChangeTingkat(meta.tingkat, selKelas);
+  selKelas.value = meta.kelas;
+  
+  // Set other filters
+  
+  // Jika mapel custom tidak ada di list, tambahkan sementara agar bisa dipilih
+  const mapelList = getCustomMapel();
+  if (!mapelList[meta.mapel]) {
+    mapelList[meta.mapel] = meta.mapel; 
+    saveCustomMapel(mapelList);
+  }
+
+  document.getElementById('sel-mapel').value = meta.mapel;
+  document.getElementById('sel-sem').value = meta.sem;
+  document.getElementById('sel-ta').value = meta.ta;
+  
+  // Set TA display text
+  document.getElementById('topbar-ta').textContent = 'TA ' + meta.ta;
+
+  // Load the data
+  kelasSantri = dbSantri
+    .filter(s => s.tingkat === meta.tingkat && s.kelas === meta.kelas)
+    .sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
+    
+  state = parsed.state || {};
+  kelasSantri.forEach((_, i) => { if (!state[i]) state[i] = emptyRow(); });
+  isSubmitted = parsed.submitted || false;
+  
+  // Update UI
+  setBadge(isSubmitted ? 'sub' : 'saved');
+  updateDraftInfo(parsed.ts);
+  renderTable();
+  
+  // Close the modal
+  const overlay = document.querySelector('.modal-overlay');
+  if (overlay) overlay.remove();
+  
+  showToast('Draft berhasil dimuat!', 'ok');
+}
+
+function deleteDraft(key, source, btn) {
+  showConfirm('Hapus Draft?', 'Draft ini akan dihapus permanen.', async () => {
+    if (source === 'firebase' && window._fb) {
+      const [ta, sem, tingkat, kelas, mapel] = key.split('|');
+      await window._fb.deleteDraft({ ta, sem, tingkat, kelas, mapel });
+    } else {
+      localStorage.removeItem(key);
+    }
+    const item = btn.closest('.draft-item');
+    item?.remove();
+    // Jika list kosong, tutup modal
+    const dm = document.getElementById('dm-list');
+    if (dm && dm.querySelectorAll('.draft-item').length === 0) {
+      dm.innerHTML = '<div style="text-align:center;color:var(--text-3);padding:16px">Semua draft telah dihapus</div>';
+    }
+    // Jika draft aktif yang dihapus
+    if ((source === 'local' && key === getDraftKey()) || (source === 'firebase')) {
+       // Optional: we can just clear current state if it matches exactly
+       const meta = getMetaObj();
+       const currentKey = `${meta.ta}|${meta.sem}|${meta.tingkat}|${meta.kelas}|${meta.mapel}`;
+       if (key === currentKey || key === getDraftKey()) {
+         initState();
+         setBadge('draft');
+         updateDraftInfo(null);
+         renderTable();
+       }
+    }
+    showToast('Draft dihapus', 'ok');
+  }, null);
+}
+
+function deleteAllDrafts(btn) {
+  showConfirm(
+    'Hapus Semua Draft?',
+    'Semua draft nilai akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.',
+    async () => {
+      if (window._fb) {
+        await window._fb.deleteAllDrafts();
+      }
+      const toDelete = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('nilai_draft_')) toDelete.push(k);
+      }
+      toDelete.forEach(k => localStorage.removeItem(k));
+      btn.closest('.modal-overlay').remove();
+      initState();
+      setBadge('draft');
+      updateDraftInfo(null);
+      renderTable();
+      showToast('Semua draft dihapus', 'ok');
+    },
+    null
+  );
+}
+
+/* ============================================================
+   SUBMIT (Firebase)
+   ============================================================ */
+function doSubmit() {
+  if (kelasSantri.length === 0) { showToast('Pilih kelas terlebih dahulu', 'err'); return; }
+
+  const kosong = kelasSantri.filter((_, i) =>
+    !KOMPONEN.every(k => state[i]?.[k] !== '' && state[i]?.[k] !== null)
+  );
+  if (kosong.length > 0) {
+    showToast(`${kosong.length} santri masih ada nilai kosong`, 'err');
+    document.getElementById('chk-belum').checked = true;
+    renderTable();
+    return;
+  }
+
+  const mapelNm = (getCustomMapel())[document.getElementById('sel-mapel').value]
+    || document.getElementById('sel-mapel').value;
+  const kelas = document.getElementById('sel-kelas').value;
+
+  showConfirm(
+    'Submit Nilai?',
+    `Nilai ${mapelNm} untuk ${kelasSantri.length} santri kelas ${kelas} akan disimpan ke Firebase. Pastikan semua nilai sudah benar.`,
+    async () => {
+      const btn = document.getElementById('btn-sub');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="ti ti-loader-2" aria-hidden="true"></i>Menyimpan...';
+
+      const meta = getMetaObj();
+      let ok = false;
+      if (window._fb) {
+        ok = await window._fb.submitNilai(meta, kelasSantri, state);
+      }
+      if (!ok) {
+        // Fallback: tandai submitted di localStorage
+        isSubmitted = true;
+        await _writeDraft();
+      } else {
+        isSubmitted = true;
+      }
+
+      setBadge('sub');
+      btn.style.background = '#2d7d2d';
+      btn.innerHTML = '<i class="ti ti-check" aria-hidden="true"></i>Berhasil Disubmit';
+      btn.disabled = false;
+      setTimeout(() => {
+        btn.style.background = '';
+        btn.innerHTML = '<i class="ti ti-send" aria-hidden="true"></i>Submit Nilai';
+      }, 2500);
+      showToast(ok ? 'Nilai berhasil disimpan ke Firebase!' : 'Submit lokal (Firebase tidak tersedia)', ok ? 'ok' : 'inf');
+      if (currentPage === 'rekap') renderRekap();
+    },
+    null
+  );
+}
+
+/* ============================================================
+   UTILITAS INPUT
+   ============================================================ */
+function isiOtomatis() {
+  if (kelasSantri.length === 0) { showToast('Pilih kelas terlebih dahulu', 'err'); return; }
+  let filled = 0;
+  kelasSantri.forEach((_, i) => {
+    if (!state[i]) state[i] = emptyRow();
+    if (state[i].nrskk === '') { state[i].nrskk = '75'; filled++; }
+  });
+  renderTable();
+  autoSaveDraft();
+  if (filled > 0) showToast(`NRSKK default (75) diisi untuk ${filled} santri`, 'ok');
+  else showToast('Semua NRSKK sudah terisi', 'inf');
+}
+
+function clearAll() {
+  if (kelasSantri.length === 0) { showToast('Pilih kelas terlebih dahulu', 'err'); return; }
+  showConfirm(
+    'Bersihkan Semua Nilai?',
+    'Semua nilai yang sudah diinput akan dihapus. Draft yang tersimpan tidak ikut terhapus.',
+    () => {
+      initState();
+      isSubmitted = false;
+      renderTable();
+      setBadge('draft');
+      showToast('Semua nilai dibersihkan', 'inf');
+    },
+    null
+  );
+}
+
+/* ============================================================
+   EXPORT EXCEL (SheetJS)
+   ============================================================ */
+function exportExcel() {
+  if (kelasSantri.length === 0) { showToast('Pilih kelas terlebih dahulu', 'err'); return; }
+  if (typeof XLSX === 'undefined') { showToast('Library Excel belum dimuat, coba export CSV', 'err'); return; }
+
+  const mapelKey = document.getElementById('sel-mapel').value;
+  const mapel  = getCustomMapel()[mapelKey] || mapelKey || 'Mapel';
+  const kelas  = document.getElementById('sel-kelas').value || 'Kelas';
+  const tingkat = document.getElementById('sel-tingkat').value || 'Tingkat';
+  const sem    = document.getElementById('sel-sem').value === 'ganjil' ? 'Semester Ganjil' : 'Semester Genap';
+  const ta     = document.getElementById('sel-ta').value || '2024/2025';
+
+  // Header info
+  const headerRows = [
+    ['DAFTAR NILAI DINIYAH'],
+    [`Mata Pelajaran: ${mapel}`],
+    [`Tingkat/Kelas: ${tingkat} — ${kelas}`],
+    [`${sem} | Tahun Ajaran ${ta}`],
+    [],
+    ['No', 'NISN', 'Nama Santri', 'NRTH', 'NRUH', 'PTS', 'PAS', 'NRSKK', 'NR', 'Predikat', 'Ket']
+  ];
+
+  const dataRows = kelasSantri.map((s, i) => {
+    const r    = state[i] || emptyRow();
+    const nr   = calcNR(r);
+    const pred = predikat(nr);
+    return [
+      i + 1,
+      s.nisn ? s.nisn : '—',
+      s.nama,
+      r.nrth !== '' ? parseFloat(r.nrth) : '',
+      r.nruh !== '' ? parseFloat(r.nruh) : '',
+      r.pts  !== '' ? parseFloat(r.pts)  : '',
+      r.pas  !== '' ? parseFloat(r.pas)  : '',
+      r.nrskk !== '' ? parseFloat(r.nrskk) : '',
+      nr !== null ? nr : '',
+      pred,
+      nr !== null ? (nr >= KKM ? 'Tuntas' : 'Tidak Tuntas') : ''
+    ];
+  });
+
+  const allRows = [...headerRows, ...dataRows];
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.aoa_to_sheet(allRows);
+
+  // Style kolom lebar
+  ws['!cols'] = [
+    {wch:4}, {wch:14}, {wch:28}, {wch:7}, {wch:7},
+    {wch:7}, {wch:7}, {wch:8}, {wch:8}, {wch:7}, {wch:12}
+  ];
+
+  XLSX.utils.book_append_sheet(wb, ws, 'Nilai');
+  const fname = `Nilai_${(mapel || '').replace(/\s/g,'_')}_${kelas}_${sem.replace(/\s/g,'_')}_${(ta || '').replace('/','-')}.xlsx`;
+  XLSX.writeFile(wb, fname);
+  showToast('File Excel diunduh: ' + fname, 'ok');
+}
+
+/* ============================================================
+   IMPORT EXCEL (SheetJS)
+   ============================================================ */
+function importExcel(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (typeof XLSX === 'undefined') {
+    showToast('Library Excel belum dimuat. Periksa koneksi internet Anda.', 'err');
+    event.target.value = '';
+    return;
+  }
+  
+  if (kelasSantri.length === 0) {
+    showToast('Pilih kelas terlebih dahulu', 'err');
+    event.target.value = '';
+    return;
+  }
+
+  showToast('Memproses file Excel...', 'inf');
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = new Uint8Array(e.target.result);
+      const workbook = XLSX.read(data, {type: 'array'});
+      const firstSheet = workbook.SheetNames[0];
+      const worksheet = workbook.Sheets[firstSheet];
+      const json = XLSX.utils.sheet_to_json(worksheet, {header: 1}); // Array of arrays
+      
+      let headerRowIndex = -1;
+      let headerCols = [];
+      
+      // Cari baris header yang mengandung 'Nama Santri'
+      for (let i = 0; i < json.length; i++) {
+        const row = json[i];
+        if (Array.isArray(row) && row.includes('Nama Santri')) {
+          headerRowIndex = i;
+          headerCols = row;
+          break;
+        }
+      }
+      
+      if (headerRowIndex === -1) {
+        showToast('Format Excel tidak valid. Kolom "Nama Santri" tidak ditemukan.', 'err');
+        event.target.value = '';
+        return;
+      }
+      
+      const colIdx = {
+        nama: headerCols.indexOf('Nama Santri'),
+        nrth: headerCols.indexOf('NRTH'),
+        nruh: headerCols.indexOf('NRUH'),
+        pts:  headerCols.indexOf('PTS'),
+        pas:  headerCols.indexOf('PAS'),
+        nrskk: headerCols.indexOf('NRSKK')
+      };
+      
+      let importCount = 0;
+      
+      for (let i = headerRowIndex + 1; i < json.length; i++) {
+        const row = json[i];
+        if (!Array.isArray(row) || row.length === 0) continue;
+        
+        const nama = row[colIdx.nama];
+        if (!nama) continue;
+        
+        // Cari santri yang cocok di kelasSantri berdasarkan nama
+        const sIdx = kelasSantri.findIndex(s => s.nama === nama);
+        if (sIdx !== -1) {
+          if (!state[sIdx]) state[sIdx] = emptyRow();
+          const r = state[sIdx];
+          
+          if (colIdx.nrth !== -1 && row[colIdx.nrth] != null && row[colIdx.nrth] !== '' && String(row[colIdx.nrth]).trim() !== '—') r.nrth = String(row[colIdx.nrth]).trim();
+          if (colIdx.nruh !== -1 && row[colIdx.nruh] != null && row[colIdx.nruh] !== '' && String(row[colIdx.nruh]).trim() !== '—') r.nruh = String(row[colIdx.nruh]).trim();
+          if (colIdx.pts !== -1 && row[colIdx.pts] != null && row[colIdx.pts] !== '' && String(row[colIdx.pts]).trim() !== '—') r.pts = String(row[colIdx.pts]).trim();
+          if (colIdx.pas !== -1 && row[colIdx.pas] != null && row[colIdx.pas] !== '' && String(row[colIdx.pas]).trim() !== '—') r.pas = String(row[colIdx.pas]).trim();
+          if (colIdx.nrskk !== -1 && row[colIdx.nrskk] != null && row[colIdx.nrskk] !== '' && String(row[colIdx.nrskk]).trim() !== '—') r.nrskk = String(row[colIdx.nrskk]).trim();
+          
+          importCount++;
+        }
+      }
+      
+      if (importCount > 0) {
+        renderTable();
+        autoSaveDraft();
+        showToast(`Berhasil mengimpor nilai untuk ${importCount} santri`, 'ok');
+      } else {
+        showToast('Tidak ada data nilai yang cocok dengan santri di kelas ini.', 'err');
+      }
+      
+    } catch(err) {
+      console.error('Excel Import Error:', err);
+      showToast('Gagal memproses file Excel', 'err');
+    }
+    // reset input
+    event.target.value = '';
+  };
+  reader.onerror = function() {
+    showToast('Terjadi kesalahan saat membaca file', 'err');
+    event.target.value = '';
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+/* ============================================================
+   EXPORT CSV
+   ============================================================ */
+function escCsvField(v) {
+  const s = String(v ?? '');
+  if (s.includes(',') || s.includes('"') || s.includes('\n')) {
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  return s;
+}
+
+function exportCSV() {
+  if (kelasSantri.length === 0) { showToast('Pilih kelas terlebih dahulu', 'err'); return; }
+
+  const mapelKey = document.getElementById('sel-mapel').value;
+  const mapel  = getCustomMapel()[mapelKey] || mapelKey || 'Mapel';
+  const kelas  = document.getElementById('sel-kelas').value || 'Kelas';
+  const sem    = document.getElementById('sel-sem').value || 'ganjil';
+  const ta     = document.getElementById('sel-ta').value || '2024/2025';
+
+  const lines = [
+    ['No','NISN','Nama Santri','NRTH','NRUH','PTS','PAS','NRSKK','NR','Predikat','Ket'].map(escCsvField).join(',')
+  ];
+
+  kelasSantri.forEach((s, i) => {
+    const r    = state[i] || emptyRow();
+    const nr   = calcNR(r);
+    const pred = predikat(nr);
+    lines.push([
+      i + 1,
+      s.nisn ? s.nisn : '—',
+      s.nama,
+      r.nrth, r.nruh, r.pts, r.pas, r.nrskk,
+      nr ?? '',
+      pred,
+      nr !== null ? (nr >= KKM ? 'Tuntas' : 'Tidak Tuntas') : ''
+    ].map(escCsvField).join(','));
+  });
+
+  const csv  = '\uFEFF' + lines.join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url;
+  a.download = `Nilai_${(mapel || '').replace(/\s/g,'_')}_${kelas}_${sem}_${(ta || '').replace('/','-')}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('File CSV diunduh', 'ok');
+}
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+function doPrint() {
+  if (kelasSantri.length === 0) { showToast('Pilih kelas terlebih dahulu', 'err'); return; }
+
+  const mapelKey = document.getElementById('sel-mapel').value;
+  const mapel   = getCustomMapel()[mapelKey] || mapelKey || 'Mapel';
+  const kelas   = document.getElementById('sel-kelas').value || 'Kelas';
+  const tingkat = document.getElementById('sel-tingkat').value || 'Tingkat';
+  const sem     = document.getElementById('sel-sem').value === 'ganjil' ? 'Semester Ganjil' : 'Semester Genap';
+  const ta      = document.getElementById('sel-ta').value || '2024/2025';
+
+  const ph = document.getElementById('print-header');
+  ph.innerHTML = `
+    <div style="text-align:center;margin-bottom:10px">
+      <div style="font-size:15px;font-weight:700">DAFTAR NILAI DINIYAH</div>
+      <div style="font-size:12px">Mata Pelajaran: <strong>${escHtml(mapel)}</strong> &nbsp;|&nbsp; ${escHtml(tingkat)} — ${escHtml(kelas)}</div>
+      <div style="font-size:11px">${escHtml(sem)} | Tahun Ajaran ${escHtml(ta)}</div>
+    </div>`;
+
+  // Sembunyikan filter, perlihatkan halaman input
+  switchPage('input');
+  setTimeout(() => window.print(), 100);
+}
+
+/* ============================================================
+   REKAP KELAS
+   ============================================================ */
+function renderRekap() {
+  const el = document.getElementById('rekap-content');
+
+  if (kelasSantri.length === 0) {
+    el.innerHTML = '<div style="color:var(--text-3);font-size:13px;padding:20px 0;text-align:center"><i class="ti ti-chart-bar" style="font-size:32px;display:block;margin:0 auto 8px;opacity:.3"></i>Pilih kelas pada halaman Input Nilai terlebih dahulu.</div>';
+    document.getElementById('rekap-badge-status').innerHTML = '';
+    return;
+  }
+
+  const mapelKey = document.getElementById('sel-mapel').value;
+  const mapel   = getCustomMapel()[mapelKey] || mapelKey || 'Mapel';
+  const kelas   = document.getElementById('sel-kelas').value || 'Kelas';
+  const tingkat = document.getElementById('sel-tingkat').value || 'Tingkat';
+  const sem     = document.getElementById('sel-sem').value === 'ganjil' ? 'Semester Ganjil' : 'Semester Genap';
+  const ta      = document.getElementById('sel-ta').value || '2024/2025';
+
+  let totalNR  = 0, cntNR = 0, cntLulus = 0;
+  const predCount = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+  let cntFilled = 0;
+
+  const tableRows = kelasSantri.map((s, i) => {
+    const r    = state[i] || emptyRow();
+    const nr   = calcNR(r);
+    const pred = predikat(nr);
+    const filled = KOMPONEN.every(k => r[k] !== '' && r[k] !== null);
+    if (filled) cntFilled++;
+    if (nr !== null) {
+      totalNR += nr; cntNR++;
+      if (nr >= KKM) cntLulus++;
+      predCount[pred] = (predCount[pred] || 0) + 1;
+    }
+    return `
+      <tr>
+        <td style="text-align:left;padding-left:6px;font-weight:500">${i + 1}. ${escHtml(s.nama)}</td>
+        <td style="font-size:11px;color:var(--text-2)">${escHtml(s.nisn ? s.nisn : '—')}</td>
+        ${KOMPONEN.map(k => `<td>${r[k] !== '' && r[k] !== null ? r[k] : '<span style="color:var(--text-3)">—</span>'}</td>`).join('')}
+        <td>${nr !== null
+          ? `<span class="nr-val ${nr < KKM ? 'nr-gagal' : 'nr-lulus'}">${nr.toFixed(1)}</span>`
+          : '<span class="na-chip">—</span>'}</td>
+        <td>${pred ? `<span class="badge ${predikatBadgeClass(pred)}">${pred}</span>` : ''}</td>
+        <td style="font-size:11px">${nr !== null ? (nr >= KKM ? '<span style="color:var(--green)">Tuntas</span>' : '<span style="color:var(--red)">Belum Tuntas</span>') : ''}</td>
+      </tr>`;
+  }).join('');
+
+  const rata    = cntNR > 0 ? (totalNR / cntNR).toFixed(1) : '—';
+  const pctLulus = cntNR > 0 ? Math.round(cntLulus / cntNR * 100) : 0;
+
+  // Distribusi bar
+  const predColors = { A:'#2d7d2d', B:'#5a9e1e', C:'#d9a20b', D:'#d9620b', E:'#a32d2d' };
+  const distSegs = Object.entries(predCount).filter(([,v]) => v > 0).map(([p, v]) => {
+    const pct = cntNR > 0 ? Math.round(v / cntNR * 100) : 0;
+    return `<div class="dist-seg" style="width:${pct}%;background:${predColors[p]}" title="Predikat ${p}: ${v} santri (${pct}%)"></div>`;
+  }).join('');
+
+  const legendItems = Object.entries(predCount).filter(([,v]) => v > 0).map(([p, v]) =>
+    `<span class="dist-legend-item"><span class="dist-dot" style="background:${predColors[p]}"></span>${p}: ${v} santri</span>`
+  ).join('');
+
+  // Badge status
+  document.getElementById('rekap-badge-status').innerHTML = isSubmitted
+    ? '<span class="badge b-ok"><i class="ti ti-check" style="font-size:10px"></i>Submitted</span>'
+    : `<span class="badge b-draft"><i class="ti ti-pencil" style="font-size:10px"></i>Draft (${cntFilled}/${kelasSantri.length} terisi)</span>`;
+
+  el.innerHTML = `
+    <div style="font-size:12.5px;font-weight:600;color:var(--text-1);margin-bottom:12px">
+      ${escHtml(mapel)} — ${escHtml(tingkat)} ${escHtml(kelas)} &nbsp;·&nbsp; ${escHtml(sem)} ${escHtml(ta)}
+    </div>
+
+    <div class="rekap-stat-row">
+      <div class="rekap-stat">
+        <div class="val">${rata}</div>
+        <div class="lbl">Rata-rata NR</div>
+      </div>
+      <div class="rekap-stat">
+        <div class="val" style="color:var(--green)">${pctLulus}%</div>
+        <div class="lbl">Lulus KKM</div>
+      </div>
+      <div class="rekap-stat">
+        <div class="val" style="color:var(--green)">${cntLulus}</div>
+        <div class="lbl">Tuntas</div>
+      </div>
+      <div class="rekap-stat">
+        <div class="val" style="color:var(--red)">${cntNR - cntLulus}</div>
+        <div class="lbl">Belum Tuntas</div>
+      </div>
+      <div class="rekap-stat">
+        <div class="val">${kelasSantri.length}</div>
+        <div class="lbl">Total Santri</div>
+      </div>
+    </div>
+
+    ${cntNR > 0 ? `
+    <div style="margin-bottom:10px">
+      <div style="font-size:11px;font-weight:600;color:var(--text-2);margin-bottom:6px">Distribusi Predikat</div>
+      <div class="dist-bar">${distSegs || '<div style="width:100%;background:var(--bg-secondary)"></div>'}</div>
+      <div class="dist-legend" style="margin-top:6px">${legendItems}</div>
+    </div>` : ''}
+
+    <div style="overflow-x:auto">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th class="left" style="min-width:140px">Nama Santri</th>
+            <th style="width:110px">NISN</th>
+            <th>NRTH</th><th>NRUH</th><th>PTS</th><th>PAS</th><th>NRSKK</th>
+            <th>NR</th><th>Pred.</th><th>Ket</th>
+          </tr>
+        </thead>
+        <tbody>${tableRows}</tbody>
+      </table>
+    </div>`;
+}
+
+/* ============================================================
+   SWITCH PAGE
+   ============================================================ */
+function switchPage(page) {
+  currentPage = page;
+  document.getElementById('nav-input').classList.toggle('active', page === 'input');
+  document.getElementById('nav-rekap').classList.toggle('active', page === 'rekap');
+  document.getElementById('page-input').style.display = page === 'input' ? '' : 'none';
+  document.getElementById('page-rekap').style.display = page === 'rekap' ? '' : 'none';
+  if (page === 'rekap') renderRekap();
+}
+
+/* ============================================================
+   BADGE STATUS
+   ============================================================ */
+function setBadge(s) {
+  const b   = document.getElementById('badge-status');
+  const map = {
+    draft:  ['b-draft', '<i class="ti ti-pencil" style="font-size:10px" aria-hidden="true"></i>Draft'],
+    saved:  ['b-ok',    '<i class="ti ti-device-floppy" style="font-size:10px" aria-hidden="true"></i>Tersimpan'],
+    sub:    ['b-ok',    '<i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i>Submitted'],
+  };
+  if (!map[s]) return;
+  b.className = 'badge ' + map[s][0];
+  b.innerHTML = map[s][1];
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function showToast(msg, type = 'ok') {
+  const wrap = document.getElementById('toast-wrap');
+  const t    = document.createElement('div');
+  const cls  = { ok: 't-ok', err: 't-err', info: 't-inf', inf: 't-inf' }[type] || 't-inf';
+  const icon = { ok: 'ti-circle-check', err: 'ti-alert-triangle', info: 'ti-info-circle', inf: 'ti-info-circle' }[type] || 'ti-info-circle';
+  t.className = `toast ${cls}`;
+  t.innerHTML = `<i class="ti ${icon}" aria-hidden="true"></i>${escHtml(msg)}`;
+  wrap.appendChild(t);
+  setTimeout(() => {
+    t.style.animation = 'none';
+    t.style.opacity = '0';
+    t.style.transform = 'translateY(10px)';
+    t.style.transition = 'opacity .2s, transform .2s';
+    setTimeout(() => t.remove(), 200);
+  }, 3500);
+}
+
+/* ============================================================
+   MODAL KONFIRMASI
+   ============================================================ */
+function showConfirm(title, msg, onOk, onCancel) {
+  // Hapus modal sebelumnya jika ada
+  document.querySelector('.modal-overlay')?.remove();
+
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-labelledby', 'modal-title');
+  overlay.innerHTML = `
+    <div class="modal-box">
+      <h3 id="modal-title">${escHtml(title)}</h3>
+      <p>${escHtml(msg)}</p>
+      <div class="modal-actions">
+        <button class="btn-g" id="modal-cancel">Batal</button>
+        <button class="btn-p" id="modal-ok">Ya, Lanjutkan</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+
+  const btnOk     = document.getElementById('modal-ok');
+  const btnCancel = document.getElementById('modal-cancel');
+  const close = () => overlay.remove();
+
+  btnOk.onclick     = () => { close(); onOk && onOk(); };
+  btnCancel.onclick = () => { close(); onCancel && onCancel(); };
+  overlay.addEventListener('click', e => { if (e.target === overlay) { close(); onCancel && onCancel(); } });
+  btnOk.focus();
+}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function escHtml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+function escAttr(s) {
+  return String(s ?? '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+}
+function tryParseJSON(str) {
+  try { return JSON.parse(str); } catch { return null; }
+}
+
+function goBackToPortal() {
+  if (window.opener && !window.opener.closed) {
+    try {
+      window.opener.focus();
+      window.close();
+      return;
+    } catch (e) {
+      // ignore cross-origin error if any
+    }
+  }
+  window.location.href = '/home';
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  initMapelDropdown(); // render awal dari localStorage
+  
+  // Set TA display
+  document.getElementById('topbar-ta').textContent = 'TA ' + document.getElementById('sel-ta').value;
+});
+</script>
+</body>
+</html>

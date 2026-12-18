@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Induk Siswa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #2196F3 0%, #21CBF3 100%);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+            padding: 1.5rem;
+        }
+        
+        .table-responsive {
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border: none;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+            border: none;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            border: none;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 0;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 25px;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        
+        .modal-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+        
+        .modal-content form {
+            padding: 25px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- Header -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h4 class="mb-0"><i class="fas fa-users me-2"></i>Data Induk Siswa</h4>
+                        <p class="mb-0 mt-2" style="font-size: 14px; opacity: 0.9;">
+                            Master data siswa - Single source of truth
+                        </p>
+                    </div>
+                    <a href="admin.html" class="btn btn-light">
+                        <i class="fas fa-arrow-left me-2"></i>Kembali
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters & Actions -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Lembaga</label>
+                        <select id="filterLembaga" class="form-select">
+                            <option value="">Semua Lembaga</option>
+                            <option value="SDITA">SDITA</option>
+                            <option value="SMPITA">SMPITA</option>
+                            <option value="SMAITA">SMAITA</option>
+                            <option value="MTA">MTA</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Kelas</label>
+                        <select id="filterKelas" class="form-select">
+                            <option value="">Semua Kelas</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Status</label>
+                        <select id="filterStatus" class="form-select">
+                            <option value="">Semua Status</option>
+                            <option value="Aktif" selected>Aktif</option>
+                            <option value="Lulus">Lulus</option>
+                            <option value="Pindah">Pindah</option>
+                            <option value="Keluar">Keluar</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Cari</label>
+                        <input type="text" id="searchInput" class="form-control" placeholder="Nama / NISN / NIK">
+                    </div>
+                </div>
+                
+                <div class="d-flex gap-2">
+                    <button class="btn btn-primary" onclick="loadStudents()">
+                        <i class="fas fa-search me-2"></i>Tampilkan Data
+                    </button>
+                    <button class="btn btn-success" onclick="showAddModal()">
+                        <i class="fas fa-plus me-2"></i>Tambah Siswa
+                    </button>
+                    <button class="btn btn-warning" onclick="showImportModal()">
+                        <i class="fas fa-file-import me-2"></i>Import CSV
+                    </button>
+                    <button class="btn btn-info text-white" onclick="exportToCSV()">
+                        <i class="fas fa-file-export me-2"></i>Export CSV
+                    </button>
+                    <a href="students.html" class="btn btn-secondary">
+                        <i class="fas fa-book-quran me-2"></i>Data Ujian
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Students Table -->
+        <div class="card">
+            <div class="card-body">
+                <div id="loadingIndicator" class="text-center py-5" style="display: none;">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2">Memuat data siswa...</p>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead class="table-dark sticky-top">
+                            <tr>
+                                <th>No</th>
+                                <th>NIS</th>
+                                <th>NISN</th>
+                                <th>NIK</th>
+                                <th>Nama Santri</th>
+                                <th>Kelas</th>
+                                <th>Lembaga</th>
+                                <th>JK</th>
+                                <th>TTL</th>
+                                <th>HP Ortu</th>
+                                <th>Nama Ayah</th>
+                                <th>Nama Ibu</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <tr>
+                                <td colspan="14" class="text-center py-5">
+                                    <i class="fas fa-info-circle fa-3x text-muted mb-3"></i>
+                                    <p>Klik "Tampilkan Data" untuk memuat data siswa</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Import CSV -->
+    <div id="importModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>Import Data Siswa dari CSV</h3>
+                <button class="modal-close" onclick="closeImportModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div style="padding: 25px;">
+                <div class="alert alert-info mb-3">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Format CSV:</strong> NIS, NISN, NIK, Nama Santri, Kelas, Lembaga, Jenis Kelamin, Tempat Lahir, Tanggal Lahir (DD-MM-YYYY), Alamat, Nama Ayah, Nama Ibu, HP Ortu, Sekolah Asal, Status
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Pilih File CSV</label>
+                    <input type="file" id="csvFileInput" class="form-control" accept=".csv" onchange="handleFileSelect(event)">
+                    <small class="text-muted">File harus berformat CSV dengan header sesuai template</small>
+                </div>
+                
+                <div class="mb-3">
+                    <a href="template_import_siswa.csv" class="btn btn-sm btn-outline-primary" download>
+                        <i class="fas fa-download me-2"></i>Download Template CSV
+                    </a>
+                </div>
+                
+                <div id="importPreview" style="display: none;">
+                    <h6>Preview Data (5 baris pertama):</h6>
+                    <div class="table-responsive" style="max-height: 200px;">
+                        <table class="table table-sm table-bordered">
+                            <thead id="previewHeader"></thead>
+                            <tbody id="previewBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="mt-2">
+                        <strong>Total baris:</strong> <span id="totalRows">0</span>
+                    </p>
+                </div>
+                
+                <div class="d-flex gap-2 justify-content-end mt-4">
+                    <button type="button" class="btn btn-secondary" onclick="closeImportModal()">
+                        <i class="fas fa-times me-2"></i>Batal
+                    </button>
+                    <button type="button" id="importButton" class="btn btn-success" onclick="processImport()" disabled>
+                        <i class="fas fa-upload me-2"></i>Import Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Form Add/Edit Student -->
+    <div id="studentModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3 id="modalTitle">Tambah Siswa Baru</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="studentForm" onsubmit="saveStudent(event)">
+                <input type="hidden" id="studentId">
+                
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label class="form-label">NIS</label>
+                        <input type="text" id="nis" class="form-control" maxlength="20" placeholder="Nomor Induk Siswa">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">NISN</label>
+                        <input type="text" id="nisn" class="form-control" maxlength="10" placeholder="Nomor Induk Siswa Nasional">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">NIK</label>
+                        <input type="text" id="nik" class="form-control" maxlength="16" placeholder="Nomor Induk Kependudukan">
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Nama Santri <span class="text-danger">*</span></label>
+                    <input type="text" id="nama" class="form-control" required>
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Kelas <span class="text-danger">*</span></label>
+                        <input type="text" id="kelas" class="form-control" required placeholder="Contoh: 4A, 7B, 10A, MTA 1">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Lembaga <span class="text-danger">*</span></label>
+                        <select id="lembaga" class="form-select" required>
+                            <option value="">Pilih Lembaga</option>
+                            <option value="SDITA">SDITA</option>
+                            <option value="SMPITA">SMPITA</option>
+                            <option value="SMAITA">SMAITA</option>
+                            <option value="MTA">MTA</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Jenis Kelamin</label>
+                        <select id="jenis_kelamin" class="form-select">
+                            <option value="">Pilih</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Tempat Lahir</label>
+                        <input type="text" id="tempat_lahir" class="form-control">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Tanggal Lahir</label>
+                        <input type="date" id="tanggal_lahir" class="form-control">
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Alamat</label>
+                    <textarea id="alamat" class="form-control" rows="2"></textarea>
+                </div>
+                
+                <!-- HP Siswa dihapus: gunakan HP Orang Tua saja -->
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Nama Ayah</label>
+                        <input type="text" id="nama_ayah" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Nama Ibu</label>
+                        <input type="text" id="nama_ibu" class="form-control">
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">HP Orang Tua</label>
+                    <input type="text" id="hp_ortu" class="form-control" maxlength="20">
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Sekolah Asal</label>
+                    <input type="text" id="sekolah_asal" class="form-control">
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Status</label>
+                    <select id="status" class="form-select">
+                        <option value="Aktif">Aktif</option>
+                        <option value="Lulus">Lulus</option>
+                        <option value="Pindah">Pindah</option>
+                        <option value="Keluar">Keluar</option>
+                    </select>
+                </div>
+                
+                <div class="d-flex gap-2 justify-content-end">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">
+                        <i class="fas fa-times me-2"></i>Batal
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i>Simpan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js?v=17"></script>
+    <script src="students-master.js?v=17"></script>
+</body>
+</html>

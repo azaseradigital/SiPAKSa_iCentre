@@ -1,0 +1,90 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Kunci service account Firebase — rahasia. Jangan pernah ter-commit.
+# Dipakai hanya untuk `wrangler secret put MOOTABAAH_FIREBASE_SERVICE_ACCOUNT_KEY`.
+"service account mootabaah.json"
+*service account*.json
+
+# Konfigurasi lokal berisi kunci — contoh nilainya ada di .env.example
+.env
+!.env.example
+firebase-backup/serviceAccountKey.json
+
+# Hasil build skrip pemeriksaan scratch/ (dibuat ulang lewat npm run check:rubrik-pdf)
+scratch/rubrik-bundle.cjs
+scratch/rubrik-pdf-preview/
+scratch/piket-generator.check.cjs
+
+# Salinan kunci yang sama dengan firebase-backup/serviceAccountKey.json
+service-account.json
+
+# Kunci hasil unduh dari Console (namanya selalu …-firebase-adminsdk-…).
+# Dua-duanya ada di Backup/ dan belum pernah ter-commit — pola ini menjaga
+# supaya `git add .` tidak ikut menyeret kunci yang masih hidup.
+*firebase-adminsdk*.json
+
+# Hasil build skrip pemeriksaan scratch/ (dibuat ulang lewat npm run check:piket-akses)
+scratch/piket-akses.check.cjs
+
+# Hasil build skrip pemeriksaan scratch/ (dibuat ulang lewat npm run check:piket-autofill-status)
+scratch/piket-autofill-status.check.cjs
+
+# Hasil build skrip pemeriksaan scratch/ (dibuat ulang lewat esbuild, 1,8 MB)
+scratch/menu-multi-role.check.cjs
+
+# ── Artefak kerja sementara (ditambah 2026-10-21) ────────────────────────────
+# Folder hasil audit/probe sekali jalan: salinan bundel produksi, JSON dump,
+# skrip sementara. Tidak ada gunanya di repo dan cepat sekali jadi puluhan MB.
+.audit-tmp/
+.kilo/
+.wrangler/
+
+# Salinan bundel/halaman live yang diunduh saat membandingkan produksi (~24 MB).
+scratch/live.js
+scratch/live-*.js
+scratch/live-*.html
+
+# Dump D1/Firebase berisi data pribadi santri & pegawai (email, NIY, kontak).
+# Berkas-berkas lama di Backup/ yang SUDAH ter-track tidak ikut tersembunyi oleh
+# aturan ini — lihat catatan di MEMORY proyek sebelum repo ini dipublikasikan.
+Backup/auth-users-export.json
+Backup/d1-data-*.sql
+Backup/d1-skema-*.sql
+
+# Dump RTDB lama yang sudah TIDAK dilacak lagi sejak 2026-10-21 (berkasnya tetap
+# ada di disk). Aturan ini menjaga `git add .` tidak menyeretnya kembali.
+Backup/*default-rtdb*.json
+Backup/files.zip
+
+
+# ── Berkas Backup, Data Santri & Artefak Lokal ──────────────────────────────
+backup-*.sql
+Bank soal spmb/
+data santri/
+scratch/
+ijazah-preview-*.png
+dist.zip
+prensensi/

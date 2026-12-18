@@ -1,0 +1,164 @@
+Kelas	Nama Siswa
+Kelas VII A	Abdur Razzaq Abrisam
+Kelas VII A	Abercio Nabil Arazzak
+Kelas VII A	Afroz Darussalam Arafsar
+Kelas VII A	Alfarabi Muhammad Abrisam
+Kelas VII A	Alif Rifqi Ramadhan
+Kelas VII A	Alif Wingki Gitara Prasaja
+Kelas VII A	Andy Rifqi Andrias
+Kelas VII A	Asyraf Khairul Akbar
+Kelas VII A	Aufar Rezky Ramadhan
+Kelas VII A	Danish Atha Pratama
+Kelas VII A	Denhar Ramadhan
+Kelas VII A	Erlangga Desta Suifadis
+Kelas VII A	Fatan Abdillah
+Kelas VII A	Ibrahim Amirullah
+Kelas VII A	Ihsan Badrussalam
+Kelas VII A	M. Fahwan Alzham - Zam
+Kelas VII A	Muhamad Kenzo
+Kelas VII A	Muhammad Abyan 
+Kelas VII A	Muhammad Al Fatih
+Kelas VII A	Muhammad Arkhan Riskullah
+Kelas VII A	Muhammad Enzi Barseka
+Kelas VII A	Muhammad Fadhlan Al Farizi
+Kelas VII A	Muhammad Fathant
+Kelas VII A	Muhammad Zhafran Kamil
+Kelas VII A	Naufal Farras Kurnia Alfatih
+Kelas VII A	Pasha Dwi Ardika
+Kelas VII A	Rayyan Yusuf Rahmatullah
+Kelas VII A	Rian Alfarizi
+Kelas VII A	Riffat Al Naufal
+Kelas VII A	Rizieq Muhammad Alnivri
+Kelas VII A	Royan Arkhan Alfarizi
+Kelas VII A	Shyahdan Al Adha
+Kelas VII A	To Bagus Farhan
+Kelas VII A	Zelo Ahsan Al Fariz
+Kelas VII A	Zikry Nurfadilla
+Kelas VII B	Adzka Raffasya Ramadhan
+Kelas VII B	Affiq Arlan Perwira
+Kelas VII B	Ajib Rafif
+Kelas VII B	Al Akhtar Revalino Habibi
+Kelas VII B	Alkhalifi Zikri
+Kelas VII B	Arif Qalbim Azizi
+Kelas VII B	Arrafi Sanjaya
+Kelas VII B	Daren Dajendra
+Kelas VII B	Faeyza Atharizz Rheyan
+Kelas VII B	Fairuz Arkan Shahzada
+Kelas VII B	Ghaida Athaya
+Kelas VII B	Ghaisan Pratama
+Kelas VII B	Hafidz Alkheir Azzamani
+Kelas VII B	Muhammad Aufar Al Azzam
+Kelas VII B	Muhammad Azky Kareem Mabruk
+Kelas VII B	Muhammad Dzaka Kholidi Hammam
+Kelas VII B	Muhammad Fairuz
+Kelas VII B	Muhammad Ghalib Mubarok
+Kelas VII B	Muhammad Hafizh Al Ayubi
+Kelas VII B	Muhammad Haqqi Ash Shiddiq
+Kelas VII B	Muhammad Rafa Al Fadhil Ertanto
+Kelas VII B	Muhammad Ridho Buana
+Kelas VII B	Muhammad Syahiid Bintang Ramadhan
+Kelas VII B	Muhammad Uwais Alqarni
+Kelas VII B	Nabil Oziel Ramadhan
+Kelas VII B	Najwan Azhim Khalqillah
+Kelas VII B	Narendra Bumi Arrahman
+Kelas VII B	Nur Muhammad Hisyam
+Kelas VII B	Rafiq Zuhdi Facruillah
+Kelas VII B	Rizqi Akbar Mulyawan
+Kelas VII B	Sultan Alfatih
+Kelas VII B	Yusuf El Zain
+Kelas VII B	Zahran Hafidz
+Kelas VIII A	Abdillah
+Kelas VIII A	Abian Nandana Respati
+Kelas VIII A	Abyakta Andes Prabaswara
+Kelas VIII A	Ahnaf Muhammad Ghalib
+Kelas VIII A	Aldenta Regan Abimayu
+Kelas VIII A	Alvaro Dzakwan Azzam Aqilla
+Kelas VIII A	Badzil Syathir
+Kelas VIII A	Dzaky Abdul Latif
+Kelas VIII A	Fabrian Rooney Maulana
+Kelas VIII A	Ilham Dzikra Sanju
+Kelas VIII A	Irsyad Rafi Ghassani
+Kelas VIII A	Kamil Askarillah Ramadhan
+Kelas VIII A	Khairan Alzam
+Kelas VIII A	Khairan Dzaid
+Kelas VIII A	M. Adira Maulana Putra
+Kelas VIII A	Muhammad Azka Faiz
+Kelas VIII A	Muhammad Azka Rasyidin
+Kelas VIII A	Muhammad Ihzatul Ilham
+Kelas VIII A	Muhammad Raihan Alfarizi
+Kelas VIII A	Muhammad Rizqi Kurniawan
+Kelas VIII A	Muhammad Zhaky Al Ghifari
+Kelas VIII A	Rakha Athaya Pradipta
+Kelas VIII A	Syafiq Ramadhan
+Kelas VIII B	Achmad Ghaizan Alfaro
+Kelas VIII B	Alfarezel Galih Bagaspati
+Kelas VIII B	Alfath Rafif Ubaidillah
+Kelas VIII B	Alfi Hanif
+Kelas VIII B	Alghazali Irfan Dinatha
+Kelas VIII B	Arsen Abrisam Ihsanul Haqq
+Kelas VIII B	Edwin Medina
+Kelas VIII B	Fahar Rasyid
+Kelas VIII B	Faris Romadhon
+Kelas VIII B	Fawwaz Hilmi Al Azzam
+Kelas VIII B	Fernando Alantino
+Kelas VIII B	Galih Al Khawarizmi
+Kelas VIII B	Habibie Dzakwan Amirudin
+Kelas VIII B	Ibnu Athaillah Al Iskandari
+Kelas VIII B	Ibrahim Lee Bardin
+Kelas VIII B	Kaifaturaihan Dzakwan Al Gapur
+Kelas VIII B	Muhammad Abiy Al Fatih Hidayat
+Kelas VIII B	Muhammad Almair Athayansyah
+Kelas VIII B	Muhammad Wangga Wibisono
+Kelas VIII B	Nazar Azohri
+Kelas VIII B	Rafif Al Muzakki
+Kelas VIII B	Rafiza Anugrah
+Kelas VIII B	Ukasyah Abdurahman Basyir
+Kelas IXA	Abdul Azhim
+Kelas IXA	Ahdan Mahirza
+Kelas IXA	Ahmad Arifin Ilham
+Kelas IXA	Al Iftikhar Muhammad Abqary
+Kelas IXA	Alifsdhilsh Irhab Hauzan
+Kelas IXA	Alvino Eghautama
+Kelas IXA	Keyfin Atha Ramadhan
+Kelas IXA	Luthfi Sakhi Ramadhan
+Kelas IXA	Muhammad Aziz Al Ghandi
+Kelas IXA	Muhammad Fakhrie El Faith
+Kelas IXA	Muhammad Harith Hafiq
+Kelas IXA	Muhammad Raffa
+Kelas IXA	Muhammad Rafly
+Kelas IXA	Azka Danish
+Kelas IXA	Muhammad Rifqi Hidayatullah
+Kelas IXA	Muhammad Zaki
+Kelas IXA	Rafa Yuri
+Kelas IXA	Reyzika Repi Arisdania
+Kelas IXA	Rhevan Asyraf Alghifari
+Kelas IXB	Abdul Hanif Ash Shiddiqi
+Kelas IXB	Aldo Alpian
+Kelas IXB	Aryasatya Rezky Ibrahim
+Kelas IXB	Azka Hanif Wazif
+Kelas IXB	Difo Anggara
+Kelas IXB	Andro Rizqullah Firta
+Kelas IXB	Fadhilah Al Fitrah
+Kelas IXB	Fikri Khaidir Syahdan
+Kelas IXB	Hanan Aliarby
+Kelas IXB	Hizfar Fahlavi
+Kelas IXB	Husnul Rasfir
+Kelas IXB	Kinza Zabran Hafiz
+Kelas IXB	Muhammad Arsy
+Kelas IXB	Muhammad Az Zuhri
+Kelas IXB	Muhammad Bhayu Sabiil Albirr
+Kelas IXB	Muhammad Hilal
+Kelas IXB	Muhammad Rizky Buana
+Kelas IXB	Muhammad Syabil Kautsar
+Kelas IXB	Parsa Naufal
+Kelas IXB	Raka Rizky Saputra
+Kelas IXB	Rizki Panggih Wibowo
+Kelas IXB	M.Shina Cleon Nugroho
+Kelas IXB	Majis Al Faiz
+Kelas IXB	Muhammad Al Fathih
+Kelas IXB	Yoanza Alkhaziem
+Kelas IXB	Zahid Azzam Ramadhan
+Kelas IXB	Zefa Aransya Syazani
+Kelas IXB	Zenas Ryucho Elfredo
+Kelas IXB	Jian Herdian
+Kelas IXB	Varrel

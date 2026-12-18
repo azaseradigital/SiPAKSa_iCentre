@@ -1,0 +1,22 @@
+{
+    "name": "Tanpa Frame (Kertas Pre-printed)",
+    "description": "Tanpa bingkai atau latar belakang gambar untuk dicetak langsung pada kertas sertifikat fisikal/pre-printed",
+    "background": {
+        "type": "solid",
+        "color": "#ffffff"
+    },
+    "border": {
+        "width": 0,
+        "color": "#ffffff"
+    },
+    "colors": {
+        "primary": "#d4af37",
+        "secondary": "#333333",
+        "accent": "#d4af37"
+    },
+    "layout": {
+        "titleY": 55,
+        "contentY": 85,
+        "signatureY": 150
+    }
+}

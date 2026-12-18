@@ -1,0 +1,47 @@
+(async function restoreDraft7B() {
+  console.log('═══════════════════════════');
+  console.log('  RESTORE DRAFT - SMPITA 7B');
+  console.log('═══════════════════════════\n');
+
+  const draftData = {
+    meta: { kelas: '7B', mapel: 'adab_akhlaq_penuntut_ilmu', sem: 'ganjil', ta: '2026/2027', tingkat: 'SMPITA' },
+    state: [
+      {"nrskk":"","nrth":"95","nruh":"96","pas":"","pts":""},
+      {"nrskk":"","nrth":"","nruh":"","pas":"","pts":""},
+      {"nrskk":"","nrth":"","nruh":"","pas":"","pts":""},
+      {"nrskk":"","nrth":"","nruh":"","pas":"","pts":""},
+      {"nrskk":"","nrth":"90","nruh":"","pas":"","pts":""},
+      {"nrskk":"","nrth":"","nruh":"","pas":"","pts":""},
+      {"nrskk":"","nrth":"","nruh":"","pas":"","pts":""},
+      {"nrskk":"","nrth":"","nruh":"","pas":"","pts":""},
+      {"nrskk":"","nrth":"95","nruh":"92","pas":"","pts":""},
+      {"nrskk":"","nrth":"95","nruh":"","pas":"","pts":""},
+      {"nrskk":"","nrth":"94","nruh":"96","pas":"","pts":""},
+      {"nrskk":"","nrth":"90","nruh":"96","pas":"","pts":""},
+      {"nrskk":"","nrth":"93","nruh":"96","pas":"","pts":""}
+    ],
+    submitted: false,
+    ts: new Date().toISOString()
+  };
+
+  console.log(' Draft prepared:', draftData.meta);
+  console.log('   Santri count:', draftData.state.length);
+
+  if (!window._fb) { console.error('❌ window._fb not ready'); return; }
+
+  try {
+    const success = await window._fb.saveDraft(draftData.meta, draftData.state, draftData.ts);
+    if (success) {
+      console.log('✅ Upload success!');
+      const verify = await window._fb.loadDraft(draftData.meta);
+      if (verify) {
+        console.log('✅ Verified at:', verify.ts);
+        alert('✅ Draft 7B berhasil!\n\nRefresh dan pilih:\nSMPITA / 7B / Adab Akhlak / Ganjil / 2026/2027');
+      }
+    } else {
+      console.error('❌ Failed:', window._fb.lastErrorMessage);
+    }
+  } catch (e) {
+    console.error('❌ Error:', e);
+  }
+})();

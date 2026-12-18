@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+dist/
+*.local
+.dev.vars
+.dev.vars.*
+scripts/insert-students.sql
+scripts/insert-sesi-ujian.sql

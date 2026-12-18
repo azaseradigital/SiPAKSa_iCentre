@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Button Test</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { padding: 20px; font-family: sans-serif; background: #f5f5f5; }
+        .test-section { background: white; padding: 20px; margin: 20px 0; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        button { padding: 10px 20px; margin: 5px; font-size: 14px; cursor: pointer; border: 1px solid #ddd; background: white; border-radius: 5px; }
+        button:hover { background: #f0f0f0; }
+        .log { background: #f9f9f9; padding: 15px; margin: 10px 0; border-radius: 5px; border-left: 4px solid #4CAF50; font-family: monospace; font-size: 12px; max-height: 300px; overflow-y: auto; }
+        .error { border-left-color: #f44336; }
+        .success { color: #4CAF50; }
+        .fail { color: #f44336; }
+        
+        /* Simulate topbar button */
+        .mq-tb-btn {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            background: #f5f0e8;
+            border: none;
+            color: #444;
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center;
+            font-size: 0.88rem;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .mq-tb-btn:hover { background: #ede5d5; }
+        
+        /* Simulate panel */
+        .mq-sheet {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: #1c1c1e;
+            border-radius: 18px 18px 0 0;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+            max-height: 50vh;
+            padding: 20px;
+            color: white;
+        }
+        .mq-sheet.open { transform: translateY(0); }
+        
+        .mq-overlay {
+            display: none;
+            position: fixed; 
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 400;
+        }
+        .mq-overlay.open { display: block; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Simple Button Test</h1>
+    <p>Test apakah onclick handler berfungsi dengan benar</p>
+
+    <div class="test-section">
+        <h2>Test 1: Inline onclick</h2>
+        <button class="mq-tb-btn" onclick="testFunction1()">
+            <i class="fas fa-times"></i>
+        </button>
+        <span>← Klik tombol X ini (inline onclick)</span>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 2: Function dari window object</h2>
+        <button class="mq-tb-btn" onclick="window.testFunction2()">
+            <i class="fas fa-times"></i>
+        </button>
+        <span>← Klik tombol X ini (window.testFunction2)</span>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 3: Simulate Panel Close</h2>
+        <button onclick="openTestPanel()">Buka Panel</button>
+        <button onclick="closeTestPanel()">Tutup Panel (via function)</button>
+        <button class="mq-tb-btn" onclick="closeTestPanel()">
+            <i class="fas fa-times"></i>
+        </button>
+        <span>← Tutup Panel (via X button)</span>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 4: History.back()</h2>
+        <button onclick="testHistoryBack()">Test history.back()</button>
+        <p style="font-size: 12px; color: #666;">Note: Ini akan kembali ke halaman sebelumnya jika ada</p>
+    </div>
+
+    <div class="log" id="log">
+        <strong>📋 Console Log:</strong><br>
+        <div id="logContent"></div>
+    </div>
+
+    <!-- Simulated panel -->
+    <div class="mq-sheet" id="testPanel">
+        <h3>Test Panel</h3>
+        <p>Panel ini untuk test close function</p>
+        <button onclick="closeTestPanel()">
+            <i class="fas fa-times"></i> Close
+        </button>
+    </div>
+    <div class="mq-overlay" id="testOverlay" onclick="closeTestPanel()"></div>
+
+    <script>
+        // Override console.log to show in page
+        const originalLog = console.log;
+        const originalError = console.error;
+        const logContent = document.getElementById('logContent');
+        
+        function addLog(msg, type = 'log') {
+            const time = new Date().toLocaleTimeString();
+            const color = type === 'error' ? 'fail' : type === 'success' ? 'success' : '';
+            logContent.innerHTML += `<div class="${color}">[${time}] ${msg}</div>`;
+            logContent.scrollTop = logContent.scrollHeight;
+        }
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addLog(args.join(' '), 'log');
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addLog('ERROR: ' + args.join(' '), 'error');
+        };
+
+        // Test functions
+        function testFunction1() {
+            console.log('✓ testFunction1 called - inline onclick works!');
+        }
+
+        function testFunction2() {
+            console.log('✓ testFunction2 called - window.function works!');
+        }
+
+        function openTestPanel() {
+            console.log('Opening test panel...');
+            document.getElementById('testPanel').classList.add('open');
+            document.getElementById('testOverlay').classList.add('open');
+        }
+
+        function closeTestPanel() {
+            console.log('✓ closeTestPanel called - closing panel...');
+            document.getElementById('testPanel').classList.remove('open');
+            document.getElementById('testOverlay').classList.remove('open');
+        }
+
+        function testHistoryBack() {
+            console.log('Calling history.back()...');
+            if (window.history.length > 1) {
+                console.log('History available, going back...');
+                history.back();
+            } else {
+                console.log('⚠ No history to go back to');
+            }
+        }
+
+        // Export to window
+        window.testFunction1 = testFunction1;
+        window.testFunction2 = testFunction2;
+        window.openTestPanel = openTestPanel;
+        window.closeTestPanel = closeTestPanel;
+        window.testHistoryBack = testHistoryBack;
+
+        // Auto-run on load
+        window.addEventListener('load', () => {
+            console.log('=== PAGE LOADED ===');
+            console.log('testFunction1 available:', typeof window.testFunction1);
+            console.log('testFunction2 available:', typeof window.testFunction2);
+            console.log('closeTestPanel available:', typeof window.closeTestPanel);
+            console.log('===================');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Laporan Koordinator Musyrif",
+  "description": "Aplikasi Laporan Koordinator Musyrif Pesantren dengan dropdown santri dari database, daftar staf dan musyrif, pencatatan pelanggaran, evaluasi, dan ekspor laporan siap kirim.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

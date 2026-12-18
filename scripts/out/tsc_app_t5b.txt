@@ -1,0 +1,843 @@
+src/components/AbsenPtkFilters.tsx(252,25): error TS2322: Type '{ mode: "single"; selected: Date; onFilterChange: (date: any) => void; initialFocus: true; }' is not assignable to type 'IntrinsicAttributes & (DayPickerDefaultProps | DayPickerSingleProps | DayPickerMultipleProps | DayPickerRangeProps)'.
+  Property 'onFilterChange' does not exist on type 'IntrinsicAttributes & DayPickerSingleProps'.
+src/components/admin/CardTemplateManager.tsx(645,24): error TS2345: Argument of type '(prev: CardTemplateConfig) => { layout: { back: { accentColor: string; accentLightColor: string; primaryTextColor: string; secondaryTextColor: string; header: { colorInstitution: string; ... 28 more ...; useBorder?: boolean; }; ... 7 more ...; backgroundUrl?: string; }; ... 6 more ...; ornament?: IslamicOrnamentConf...' is not assignable to parameter of type 'SetStateAction<CardTemplateConfig>'.
+  Type '(prev: CardTemplateConfig) => { layout: { back: { accentColor: string; accentLightColor: string; primaryTextColor: string; secondaryTextColor: string; header: { colorInstitution: string; ... 28 more ...; useBorder?: boolean; }; ... 7 more ...; backgroundUrl?: string; }; ... 6 more ...; ornament?: IslamicOrnamentConf...' is not assignable to type '(prevState: CardTemplateConfig) => CardTemplateConfig'.
+    Type '{ layout: { back: { accentColor: string; accentLightColor: string; primaryTextColor: string; secondaryTextColor: string; header: { colorInstitution: string; colorSubtitle: string; blockBgColor: string; ... 26 more ...; useBorder?: boolean; }; ... 7 more ...; backgroundUrl?: string; }; ... 6 more ...; ornament?: Isla...' is not assignable to type 'CardTemplateConfig'.
+      Type '{ layout: { back: { accentColor: string; accentLightColor: string; primaryTextColor: string; secondaryTextColor: string; header: { colorInstitution: string; colorSubtitle: string; blockBgColor: string; ... 26 more ...; useBorder?: boolean; }; ... 7 more ...; backgroundUrl?: string; }; ... 6 more ...; ornament?: Isla...' is not assignable to type 'CardTemplateConfig'.
+        The types of 'layout.back.header' are incompatible between these types.
+          Type '{ colorInstitution: string; colorSubtitle: string; blockBgColor: string; blockBorderColor: string; fontFamily?: string; institutionFontSize?: number; subtitleFontSize?: number; locationFontSize?: number; ... 21 more ...; useBorder?: boolean; }' is not assignable to type 'HeaderLayoutConfig'.
+            Property 'x' is optional in type '{ colorInstitution: string; colorSubtitle: string; blockBgColor: string; blockBorderColor: string; fontFamily?: string; institutionFontSize?: number; subtitleFontSize?: number; locationFontSize?: number; ... 21 more ...; useBorder?: boolean; }' but required in type 'HeaderLayoutConfig'.
+src/components/admin/CardTemplateManager.tsx(1142,44): error TS2345: Argument of type '(prev: CardTemplateConfig) => { layout: { back: { accentColor?: string; accentLightColor?: string; primaryTextColor?: string; secondaryTextColor?: string; ornament?: IslamicOrnamentConfig; ... 7 more ...; backgroundUrl?: string; }; ... 6 more ...; ornament?: IslamicOrnamentConfig; }; ... 10 more ...; updatedAt?: any...' is not assignable to parameter of type 'SetStateAction<CardTemplateConfig>'.
+  Type '(prev: CardTemplateConfig) => { layout: { back: { accentColor?: string; accentLightColor?: string; primaryTextColor?: string; secondaryTextColor?: string; ornament?: IslamicOrnamentConfig; ... 7 more ...; backgroundUrl?: string; }; ... 6 more ...; ornament?: IslamicOrnamentConfig; }; ... 10 more ...; updatedAt?: any...' is not assignable to type '(prevState: CardTemplateConfig) => CardTemplateConfig'.
+    Call signature return types '{ layout: { back: { accentColor?: string; accentLightColor?: string; primaryTextColor?: string; secondaryTextColor?: string; ornament?: IslamicOrnamentConfig; syncWithFront: boolean; ... 6 more ...; backgroundUrl?: string; }; ... 6 more ...; ornament?: IslamicOrnamentConfig; }; ... 10 more ...; updatedAt?: any; }' and 'CardTemplateConfig' are incompatible.
+      The types of 'layout.back' are incompatible between these types.
+        Type '{ accentColor?: string; accentLightColor?: string; primaryTextColor?: string; secondaryTextColor?: string; ornament?: IslamicOrnamentConfig; ... 7 more ...; backgroundUrl?: string; }' is not assignable to type 'BackCardLayout'.
+          Property 'rules' is optional in type '{ accentColor?: string; accentLightColor?: string; primaryTextColor?: string; secondaryTextColor?: string; ornament?: IslamicOrnamentConfig; syncWithFront: boolean; ... 6 more ...; backgroundUrl?: string; }' but required in type 'BackCardLayout'.
+src/components/admin/CardTemplateManager.tsx(1224,38): error TS2345: Argument of type '(prev: CardTemplateConfig) => { layout: { back: { ornament: any; logo?: CardElementPosition; header?: HeaderLayoutConfig; ... 9 more ...; backgroundUrl?: string; }; ... 6 more ...; ornament?: IslamicOrnamentConfig; }; ... 10 more ...; updatedAt?: any; } | { ...; }' is not assignable to parameter of type 'SetStateAction<CardTemplateConfig>'.
+  Type '(prev: CardTemplateConfig) => { layout: { back: { ornament: any; logo?: CardElementPosition; header?: HeaderLayoutConfig; ... 9 more ...; backgroundUrl?: string; }; ... 6 more ...; ornament?: IslamicOrnamentConfig; }; ... 10 more ...; updatedAt?: any; } | { ...; }' is not assignable to type '(prevState: CardTemplateConfig) => CardTemplateConfig'.
+    Type '{ layout: { back: { ornament: any; logo?: CardElementPosition; header?: HeaderLayoutConfig; rules?: { x: number; y: number; right?: number; fontSize?: number; lineSpacing?: number; textColor?: string; iconColor?: string; }; ... 8 more ...; backgroundUrl?: string; }; ... 6 more ...; ornament?: IslamicOrnamentConfig; ...' is not assignable to type 'CardTemplateConfig'.
+      Type '{ layout: { back: { ornament: any; logo?: CardElementPosition; header?: HeaderLayoutConfig; rules?: { x: number; y: number; right?: number; fontSize?: number; lineSpacing?: number; textColor?: string; iconColor?: string; }; ... 8 more ...; backgroundUrl?: string; }; ... 6 more ...; ornament?: IslamicOrnamentConfig; ...' is not assignable to type 'CardTemplateConfig'.
+        The types of 'layout.back' are incompatible between these types.
+          Type '{ ornament: any; logo?: CardElementPosition; header?: HeaderLayoutConfig; rules?: { x: number; y: number; right?: number; fontSize?: number; lineSpacing?: number; textColor?: string; iconColor?: string; }; ... 8 more ...; backgroundUrl?: string; }' is not assignable to type 'BackCardLayout'.
+            Property 'rules' is optional in type '{ ornament: any; logo?: CardElementPosition; header?: HeaderLayoutConfig; rules?: { x: number; y: number; right?: number; fontSize?: number; lineSpacing?: number; textColor?: string; iconColor?: string; }; ... 8 more ...; backgroundUrl?: string; }' but required in type 'BackCardLayout'.
+src/components/admin/CardTemplateManager.tsx(1263,38): error TS2345: Argument of type '(prev: CardTemplateConfig) => { layout: { back?: BackCardLayout | { header: any; logo?: CardElementPosition; rules?: { x: number; ... 5 more ...; iconColor?: string; }; ... 9 more ...; ornament?: IslamicOrnamentConfig; }; ... 6 more ...; ornament?: IslamicOrnamentConfig; }; ... 10 more ...; updatedAt?: any; }' is not assignable to parameter of type 'SetStateAction<CardTemplateConfig>'.
+  Type '(prev: CardTemplateConfig) => { layout: { back?: BackCardLayout | { header: any; logo?: CardElementPosition; rules?: { x: number; ... 5 more ...; iconColor?: string; }; ... 9 more ...; ornament?: IslamicOrnamentConfig; }; ... 6 more ...; ornament?: IslamicOrnamentConfig; }; ... 10 more ...; updatedAt?: any; }' is not assignable to type '(prevState: CardTemplateConfig) => CardTemplateConfig'.
+    Call signature return types '{ layout: { back?: BackCardLayout | { header: any; logo?: CardElementPosition; rules?: { x: number; y: number; right?: number; fontSize?: number; lineSpacing?: number; textColor?: string; iconColor?: string; }; ... 9 more ...; ornament?: IslamicOrnamentConfig; }; ... 6 more ...; ornament?: IslamicOrnamentConfig; }; ...' and 'CardTemplateConfig' are incompatible.
+      The types of 'layout.back' are incompatible between these types.
+        Type 'BackCardLayout | { header: any; logo?: CardElementPosition; rules?: { x: number; y: number; right?: number; fontSize?: number; lineSpacing?: number; textColor?: string; iconColor?: string; }; ... 9 more ...; ornament?: IslamicOrnamentConfig; }' is not assignable to type 'BackCardLayout'.
+          Type '{ header: any; logo?: CardElementPosition; rules?: { x: number; y: number; right?: number; fontSize?: number; lineSpacing?: number; textColor?: string; iconColor?: string; }; ... 9 more ...; ornament?: IslamicOrnamentConfig; }' is not assignable to type 'BackCardLayout'.
+            Property 'rules' is optional in type '{ header: any; logo?: CardElementPosition; rules?: { x: number; y: number; right?: number; fontSize?: number; lineSpacing?: number; textColor?: string; iconColor?: string; }; verifyBadge?: { ...; }; ... 8 more ...; ornament?: IslamicOrnamentConfig; }' but required in type 'BackCardLayout'.
+src/components/admin/CardTemplateManager.tsx(1301,57): error TS2339: Property 'blockShape' does not exist on type '{}'.
+src/components/admin/CardTemplateManager.tsx(1418,58): error TS2339: Property 'blockBgColor' does not exist on type '{}'.
+src/components/admin/CardTemplateManager.tsx(1423,58): error TS2339: Property 'blockBgColor' does not exist on type '{}'.
+src/components/admin/CardTemplateManager.tsx(1435,58): error TS2339: Property 'blockBgColor2' does not exist on type '{}'.
+src/components/admin/CardTemplateManager.tsx(1435,89): error TS2339: Property 'blockBgColor' does not exist on type '{}'.
+src/components/admin/CardTemplateManager.tsx(1440,58): error TS2339: Property 'blockBgColor2' does not exist on type '{}'.
+src/components/admin/CardTemplateManager.tsx(1440,89): error TS2339: Property 'blockBgColor' does not exist on type '{}'.
+src/components/admin/CardTemplateManager.tsx(1452,58): error TS2339: Property 'blockBorderColor' does not exist on type '{}'.
+src/components/admin/CardTemplateManager.tsx(1457,58): error TS2339: Property 'blockBorderColor' does not exist on type '{}'.
+src/components/admin/CardTemplateManager.tsx(1470,110): error TS2339: Property 'blockHeight' does not exist on type '{}'.
+src/components/admin/CardTemplateManager.tsx(1477,56): error TS2339: Property 'blockHeight' does not exist on type '{}'.
+src/components/admin/CardTemplateManager.tsx(1486,110): error TS2339: Property 'blockBorderSize' does not exist on type '{}'.
+src/components/admin/CardTemplateManager.tsx(1486,156): error TS2339: Property 'blockBorderSize' does not exist on type '{}'.
+src/components/admin/CardTemplateManager.tsx(1493,56): error TS2339: Property 'blockBorderSize' does not exist on type '{}'.
+src/components/admin/CardTemplateManager.tsx(1493,102): error TS2339: Property 'blockBorderSize' does not exist on type '{}'.
+src/components/admin/CardTemplateManager.tsx(1502,122): error TS2339: Property 'blockOpacity' does not exist on type '{}'.
+src/components/admin/CardTemplateManager.tsx(1502,165): error TS2339: Property 'blockOpacity' does not exist on type '{}'.
+src/components/admin/CardTemplateManager.tsx(1509,56): error TS2339: Property 'blockOpacity' does not exist on type '{}'.
+src/components/admin/CardTemplateManager.tsx(1509,99): error TS2339: Property 'blockOpacity' does not exist on type '{}'.
+src/components/admin/ManualScheduleForm.tsx(16,3): error TS2305: Module '"@/utils/monicaShared"' has no exported member 'B'.
+src/components/admin/MenuAccessManager.tsx(456,7): error TS2322: Type '{ route: string; label: string; permission: "all"; }[]' is not assignable to type 'SidebarMenuItem[]'.
+  Property 'icon' is missing in type '{ route: string; label: string; permission: "all"; }' but required in type 'SidebarMenuItem'.
+src/components/admin/StaffEmailMappingModal.tsx(210,43): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+src/components/admin/StaffEmailMappingModal.tsx(266,41): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+src/components/admin/StatsDashboard.tsx(29,8): error TS2307: Cannot find module './adminTheme' or its corresponding type declarations.
+src/components/AttendanceGuard.tsx(12,40): error TS2339: Property 'dutyLocation' does not exist on type 'AuthContextType'.
+src/components/DuplicateWarning.tsx(78,70): error TS2339: Property 'toLowerCase' does not exist on type 'string | number'.
+  Property 'toLowerCase' does not exist on type 'number'.
+src/components/DynamicCardRenderer.tsx(587,12): error TS2304: Cannot find name 'HeaderLayoutConfig'.
+src/components/DynamicCardRenderer.tsx(588,12): error TS2304: Cannot find name 'HeaderLayoutConfig'.
+src/components/DynamicCardRenderer.tsx(698,11): error TS2304: Cannot find name 'HeaderLayoutConfig'.
+src/components/DynamicCardRenderer.tsx(1068,46): error TS2339: Property 'fontFamily' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1069,42): error TS2339: Property 'fontFamily' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1071,38): error TS2339: Property 'institutionFontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1072,35): error TS2339: Property 'subtitleFontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1073,35): error TS2339: Property 'locationFontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1074,36): error TS2339: Property 'lineSpacing' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1074,71): error TS2339: Property 'lineSpacing' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1076,32): error TS2339: Property 'colorSubtitle' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1077,35): error TS2339: Property 'colorInstitution' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1078,32): error TS2339: Property 'colorLocation' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1080,50): error TS2339: Property 'strokeWidth' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1080,70): error TS2339: Property 'strokeColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1081,46): error TS2339: Property 'nameStrokeWidth' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1081,68): error TS2339: Property 'nameStrokeColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1084,30): error TS2339: Property 'showNameLabel' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1085,30): error TS2339: Property 'nameLabelText' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1086,34): error TS2339: Property 'nameLabelFontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1087,39): error TS2339: Property 'nameLabelLetterSpacing' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1087,83): error TS2339: Property 'nameLabelLetterSpacing' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1088,31): error TS2339: Property 'colorNameLabel' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1088,54): error TS2339: Property 'colorLabel' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1089,35): error TS2339: Property 'nameLabelGapBottom' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1089,75): error TS2339: Property 'nameLabelGapBottom' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1091,29): error TS2339: Property 'nameFontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1092,34): error TS2339: Property 'nameLetterSpacing' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1092,73): error TS2339: Property 'nameLetterSpacing' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1093,31): error TS2339: Property 'nameLineHeight' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1093,67): error TS2339: Property 'nameLineHeight' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1094,27): error TS2339: Property 'nameGapTop' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1094,59): error TS2339: Property 'nameGapTop' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1095,30): error TS2339: Property 'nameGapBottom' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1095,65): error TS2339: Property 'nameGapBottom' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1095,87): error TS2339: Property 'dividerSpacing' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1095,123): error TS2339: Property 'dividerSpacing' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1096,26): error TS2339: Property 'colorName' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1097,28): error TS2339: Property 'nameUppercase' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1099,29): error TS2339: Property 'dividerStyle' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1100,33): error TS2339: Property 'dividerWidthMode' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1101,33): error TS2339: Property 'dividerThickness' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1101,71): error TS2339: Property 'dividerThickness' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1102,33): error TS2339: Property 'dividerGapBottom' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1102,71): error TS2339: Property 'dividerGapBottom' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1103,29): error TS2339: Property 'colorDivider' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1106,30): error TS2339: Property 'labelFontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1107,30): error TS2339: Property 'valueFontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1108,30): error TS2339: Property 'labelColWidth' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1108,65): error TS2339: Property 'labelColWidth' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1109,25): error TS2339: Property 'colonGap' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1109,55): error TS2339: Property 'colonGap' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1110,27): error TS2339: Property 'rowSpacing' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1110,59): error TS2339: Property 'rowSpacing' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1111,26): error TS2339: Property 'rowHeight' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1111,57): error TS2339: Property 'rowHeight' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1112,27): error TS2339: Property 'colorLabel' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1113,27): error TS2339: Property 'colorValue' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1114,27): error TS2339: Property 'colorColon' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1115,32): error TS2339: Property 'valueFontFamily' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1196,27): error TS2339: Property 'x' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1197,26): error TS2339: Property 'y' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1198,25): error TS2339: Property 'right' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1198,57): error TS2339: Property 'right' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1199,29): error TS2339: Property 'textAlign' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1322,25): error TS2339: Property 'x' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1323,24): error TS2339: Property 'y' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1324,23): error TS2339: Property 'right' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1324,53): error TS2339: Property 'right' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1325,27): error TS2339: Property 'textAlign' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1464,35): error TS2339: Property 'positionMode' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1466,34): error TS2339: Property 'text' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1466,62): error TS2339: Property 'text' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1467,35): error TS2339: Property 'rightText' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1467,68): error TS2339: Property 'rightText' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1469,37): error TS2339: Property 'showLeftText' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1470,38): error TS2339: Property 'showRightText' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1471,33): error TS2339: Property 'showIcon' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1473,34): error TS2339: Property 'leftTextColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1473,58): error TS2339: Property 'textColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1473,79): error TS2339: Property 'useBgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1474,35): error TS2339: Property 'rightTextColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1474,60): error TS2339: Property 'textColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1474,81): error TS2339: Property 'useBgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1475,34): error TS2339: Property 'iconColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1475,54): error TS2339: Property 'leftTextColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1475,78): error TS2339: Property 'textColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1475,99): error TS2339: Property 'useBgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1477,37): error TS2339: Property 'leftFontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1477,60): error TS2339: Property 'fontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1478,38): error TS2339: Property 'rightFontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1478,63): error TS2339: Property 'fontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1478,81): error TS2339: Property 'fontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1479,33): error TS2339: Property 'iconSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1481,36): error TS2339: Property 'leftTextX' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1481,69): error TS2339: Property 'leftTextX' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1481,89): error TS2339: Property 'useBgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1482,36): error TS2339: Property 'leftTextY' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1483,41): error TS2339: Property 'rightTextRight' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1483,79): error TS2339: Property 'rightTextRight' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1483,104): error TS2339: Property 'useBgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1484,37): error TS2339: Property 'rightTextY' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1486,32): error TS2339: Property 'useBgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1487,21): error TS2339: Property 'bgColor2' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1487,40): error TS2339: Property 'bgColor2' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1487,60): error TS2339: Property 'bgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1488,53): error TS2339: Property 'bgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1488,94): error TS2339: Property 'bgColor2' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1489,25): error TS2339: Property 'bgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1492,39): error TS2339: Property 'borderTopWidth' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1492,64): error TS2339: Property 'borderTopWidth' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1493,23): error TS2339: Property 'borderTopWidth' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1493,56): error TS2339: Property 'borderTopColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1496,34): error TS2339: Property 'bottom' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1496,64): error TS2339: Property 'bottom' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1496,81): error TS2339: Property 'useBgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1497,32): error TS2339: Property 'left' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1497,60): error TS2339: Property 'left' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1497,75): error TS2339: Property 'useBgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1498,33): error TS2339: Property 'right' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1498,62): error TS2339: Property 'right' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1498,78): error TS2339: Property 'useBgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1499,29): error TS2339: Property 'h' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1517,39): error TS2339: Property 'leftTextAlign' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1533,61): error TS2339: Property 'iconType' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1542,32): error TS2339: Property 'rightTextX' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1543,43): error TS2339: Property 'rightTextX' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1546,39): error TS2339: Property 'rightTextAlign' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1621,39): error TS2339: Property 'leftTextAlign' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1623,61): error TS2339: Property 'iconType' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1645,39): error TS2339: Property 'rightTextAlign' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(1667,40): error TS2304: Cannot find name 'DynamicCardProps'.
+src/components/DynamicCardRenderer.tsx(2021,46): error TS2339: Property 'fontFamily' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2022,42): error TS2339: Property 'fontFamily' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2024,38): error TS2339: Property 'institutionFontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2025,35): error TS2339: Property 'subtitleFontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2026,35): error TS2339: Property 'locationFontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2027,36): error TS2339: Property 'lineSpacing' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2027,71): error TS2339: Property 'lineSpacing' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2029,32): error TS2339: Property 'colorSubtitle' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2030,35): error TS2339: Property 'colorInstitution' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2031,32): error TS2339: Property 'colorLocation' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2033,51): error TS2339: Property 'strokeWidth' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2033,71): error TS2339: Property 'strokeColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2034,47): error TS2339: Property 'nameStrokeWidth' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2034,69): error TS2339: Property 'nameStrokeColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2037,30): error TS2339: Property 'showNameLabel' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2038,30): error TS2339: Property 'nameLabelText' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2039,34): error TS2339: Property 'nameLabelFontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2040,39): error TS2339: Property 'nameLabelLetterSpacing' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2040,83): error TS2339: Property 'nameLabelLetterSpacing' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2041,31): error TS2339: Property 'colorNameLabel' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2041,54): error TS2339: Property 'colorLabel' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2042,35): error TS2339: Property 'nameLabelGapBottom' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2042,75): error TS2339: Property 'nameLabelGapBottom' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2044,29): error TS2339: Property 'nameFontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2045,34): error TS2339: Property 'nameLetterSpacing' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2045,73): error TS2339: Property 'nameLetterSpacing' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2046,31): error TS2339: Property 'nameLineHeight' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2046,67): error TS2339: Property 'nameLineHeight' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2047,27): error TS2339: Property 'nameGapTop' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2047,59): error TS2339: Property 'nameGapTop' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2048,30): error TS2339: Property 'nameGapBottom' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2048,65): error TS2339: Property 'nameGapBottom' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2048,87): error TS2339: Property 'dividerSpacing' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2048,123): error TS2339: Property 'dividerSpacing' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2049,26): error TS2339: Property 'colorName' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2050,28): error TS2339: Property 'nameUppercase' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2052,29): error TS2339: Property 'dividerStyle' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2053,33): error TS2339: Property 'dividerWidthMode' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2054,33): error TS2339: Property 'dividerThickness' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2054,71): error TS2339: Property 'dividerThickness' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2055,33): error TS2339: Property 'dividerGapBottom' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2055,71): error TS2339: Property 'dividerGapBottom' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2056,29): error TS2339: Property 'colorDivider' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2059,30): error TS2339: Property 'labelFontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2060,30): error TS2339: Property 'valueFontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2061,30): error TS2339: Property 'labelColWidth' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2061,65): error TS2339: Property 'labelColWidth' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2062,25): error TS2339: Property 'colonGap' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2062,55): error TS2339: Property 'colonGap' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2063,27): error TS2339: Property 'rowSpacing' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2063,59): error TS2339: Property 'rowSpacing' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2064,26): error TS2339: Property 'rowHeight' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2064,57): error TS2339: Property 'rowHeight' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2065,27): error TS2339: Property 'colorLabel' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2066,27): error TS2339: Property 'colorValue' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2067,27): error TS2339: Property 'colorColon' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2068,32): error TS2339: Property 'valueFontFamily' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2084,54): error TS2339: Property 'x' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2084,74): error TS2339: Property 'y' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2084,96): error TS2339: Property 'right' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2084,125): error TS2339: Property 'right' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2084,161): error TS2339: Property 'textAlign' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2114,52): error TS2339: Property 'x' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2114,70): error TS2339: Property 'y' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2114,90): error TS2339: Property 'right' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2114,117): error TS2339: Property 'right' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2114,151): error TS2339: Property 'textAlign' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2180,35): error TS2339: Property 'positionMode' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2182,34): error TS2339: Property 'text' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2182,62): error TS2339: Property 'text' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2183,35): error TS2339: Property 'rightText' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2183,68): error TS2339: Property 'rightText' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2185,37): error TS2339: Property 'showLeftText' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2186,38): error TS2339: Property 'showRightText' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2187,33): error TS2339: Property 'showIcon' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2189,34): error TS2339: Property 'leftTextColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2189,58): error TS2339: Property 'textColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2189,79): error TS2339: Property 'useBgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2190,35): error TS2339: Property 'rightTextColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2190,60): error TS2339: Property 'textColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2190,81): error TS2339: Property 'useBgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2191,34): error TS2339: Property 'iconColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2191,54): error TS2339: Property 'leftTextColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2191,78): error TS2339: Property 'textColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2191,99): error TS2339: Property 'useBgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2193,37): error TS2339: Property 'leftFontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2193,60): error TS2339: Property 'fontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2194,38): error TS2339: Property 'rightFontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2194,63): error TS2339: Property 'fontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2194,81): error TS2339: Property 'fontSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2195,33): error TS2339: Property 'iconSize' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2197,36): error TS2339: Property 'leftTextX' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2197,69): error TS2339: Property 'leftTextX' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2197,89): error TS2339: Property 'useBgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2198,36): error TS2339: Property 'leftTextY' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2199,41): error TS2339: Property 'rightTextRight' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2199,79): error TS2339: Property 'rightTextRight' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2199,104): error TS2339: Property 'useBgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2200,37): error TS2339: Property 'rightTextY' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2202,30): error TS2339: Property 'useBgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2203,21): error TS2339: Property 'bgColor2' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2203,40): error TS2339: Property 'bgColor2' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2203,60): error TS2339: Property 'bgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2204,65): error TS2339: Property 'bgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2204,106): error TS2339: Property 'bgColor2' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2205,45): error TS2339: Property 'bgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2208,37): error TS2339: Property 'borderTopWidth' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2208,62): error TS2339: Property 'borderTopWidth' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2209,35): error TS2339: Property 'borderTopWidth' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2209,68): error TS2339: Property 'borderTopColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2212,34): error TS2339: Property 'bottom' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2212,64): error TS2339: Property 'bottom' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2212,81): error TS2339: Property 'useBgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2213,32): error TS2339: Property 'left' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2213,60): error TS2339: Property 'left' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2213,75): error TS2339: Property 'useBgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2214,33): error TS2339: Property 'right' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2214,62): error TS2339: Property 'right' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2214,78): error TS2339: Property 'useBgColor' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2215,29): error TS2339: Property 'h' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2222,136): error TS2339: Property 'leftTextAlign' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2224,60): error TS2339: Property 'iconType' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2230,56): error TS2339: Property 'rightTextX' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2230,99): error TS2339: Property 'rightTextX' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2230,216): error TS2339: Property 'rightTextAlign' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2246,234): error TS2339: Property 'leftTextAlign' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2247,60): error TS2339: Property 'iconType' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2254,228): error TS2339: Property 'rightTextAlign' does not exist on type '{}'.
+src/components/DynamicCardRenderer.tsx(2318,40): error TS2339: Property 'colorLabel' does not exist on type 'BackFooterConfig | { y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; ... 26 more ...; blockOpacity?: number; }'.
+  Property 'colorLabel' does not exist on type '{ y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; textColor?: string; leftTextColor?: string; ... 24 more ...; blockOpacity?: number; }'.
+src/components/DynamicCardRenderer.tsx(2319,40): error TS2339: Property 'colorValue' does not exist on type 'BackFooterConfig | { y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; ... 26 more ...; blockOpacity?: number; }'.
+  Property 'colorValue' does not exist on type '{ y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; textColor?: string; leftTextColor?: string; ... 24 more ...; blockOpacity?: number; }'.
+src/components/DynamicCardRenderer.tsx(2320,39): error TS2339: Property 'colorIcon' does not exist on type 'BackFooterConfig | { y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; ... 26 more ...; blockOpacity?: number; }'.
+  Property 'colorIcon' does not exist on type '{ y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; textColor?: string; leftTextColor?: string; ... 24 more ...; blockOpacity?: number; }'.
+src/components/DynamicCardRenderer.tsx(2321,35): error TS2339: Property 'colorDivider' does not exist on type 'BackFooterConfig | { y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; ... 26 more ...; blockOpacity?: number; }'.
+  Property 'colorDivider' does not exist on type '{ y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; textColor?: string; leftTextColor?: string; ... 24 more ...; blockOpacity?: number; }'.
+src/components/DynamicCardRenderer.tsx(2324,36): error TS2339: Property 'colorWebLabel' does not exist on type 'BackFooterConfig | { y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; ... 26 more ...; blockOpacity?: number; }'.
+  Property 'colorWebLabel' does not exist on type '{ y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; textColor?: string; leftTextColor?: string; ... 24 more ...; blockOpacity?: number; }'.
+src/components/DynamicCardRenderer.tsx(2325,36): error TS2339: Property 'colorWebValue' does not exist on type 'BackFooterConfig | { y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; ... 26 more ...; blockOpacity?: number; }'.
+  Property 'colorWebValue' does not exist on type '{ y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; textColor?: string; leftTextColor?: string; ... 24 more ...; blockOpacity?: number; }'.
+src/components/DynamicCardRenderer.tsx(2326,35): error TS2339: Property 'colorWebIcon' does not exist on type 'BackFooterConfig | { y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; ... 26 more ...; blockOpacity?: number; }'.
+  Property 'colorWebIcon' does not exist on type '{ y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; textColor?: string; leftTextColor?: string; ... 24 more ...; blockOpacity?: number; }'.
+src/components/DynamicCardRenderer.tsx(2328,35): error TS2339: Property 'colorWaLabel' does not exist on type 'BackFooterConfig | { y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; ... 26 more ...; blockOpacity?: number; }'.
+  Property 'colorWaLabel' does not exist on type '{ y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; textColor?: string; leftTextColor?: string; ... 24 more ...; blockOpacity?: number; }'.
+src/components/DynamicCardRenderer.tsx(2329,35): error TS2339: Property 'colorWaValue' does not exist on type 'BackFooterConfig | { y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; ... 26 more ...; blockOpacity?: number; }'.
+  Property 'colorWaValue' does not exist on type '{ y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; textColor?: string; leftTextColor?: string; ... 24 more ...; blockOpacity?: number; }'.
+src/components/DynamicCardRenderer.tsx(2330,34): error TS2339: Property 'colorWaIcon' does not exist on type 'BackFooterConfig | { y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; ... 26 more ...; blockOpacity?: number; }'.
+  Property 'colorWaIcon' does not exist on type '{ y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; textColor?: string; leftTextColor?: string; ... 24 more ...; blockOpacity?: number; }'.
+src/components/DynamicCardRenderer.tsx(2332,35): error TS2339: Property 'colorIdLabel' does not exist on type 'BackFooterConfig | { y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; ... 26 more ...; blockOpacity?: number; }'.
+  Property 'colorIdLabel' does not exist on type '{ y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; textColor?: string; leftTextColor?: string; ... 24 more ...; blockOpacity?: number; }'.
+src/components/DynamicCardRenderer.tsx(2333,35): error TS2339: Property 'colorIdValue' does not exist on type 'BackFooterConfig | { y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; ... 26 more ...; blockOpacity?: number; }'.
+  Property 'colorIdValue' does not exist on type '{ y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; textColor?: string; leftTextColor?: string; ... 24 more ...; blockOpacity?: number; }'.
+src/components/DynamicCardRenderer.tsx(2334,34): error TS2339: Property 'colorIdIcon' does not exist on type 'BackFooterConfig | { y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; ... 26 more ...; blockOpacity?: number; }'.
+  Property 'colorIdIcon' does not exist on type '{ y?: number; h?: number; bottom?: number; left?: number; right?: number; fontSize?: number; show?: boolean; useBgColor: boolean; bgColor?: string; bgColor2?: string; textColor?: string; leftTextColor?: string; ... 24 more ...; blockOpacity?: number; }'.
+src/components/HolidayTaskOverallReport.tsx(363,93): error TS2551: Property 'nisn' does not exist on type '{ sholatCount: number; sholatPercent: number; tilawahJuzs: Set<number>; murojaahJuzs: Set<number>; ziyadahJuzs: Set<number>; totalPagesTilawah: number; totalPagesMurojaah: number; ... 12 more ...; guruHalaqah?: string; }'. Did you mean 'nis'?
+src/components/HolidayTaskOverallReport.tsx(389,49): error TS2551: Property 'nisn' does not exist on type '{ sholatCount: number; sholatPercent: number; tilawahJuzs: Set<number>; murojaahJuzs: Set<number>; ziyadahJuzs: Set<number>; totalPagesTilawah: number; totalPagesMurojaah: number; ... 12 more ...; guruHalaqah?: string; }'. Did you mean 'nis'?
+src/components/HolidayTaskOverallReport.tsx(420,7): error TS2304: Cannot find name 'toast'.
+src/components/HolidayTaskOverallReport.tsx(429,7): error TS2304: Cannot find name 'toast'.
+src/components/HolidayTaskOverallReport.tsx(692,178): error TS2551: Property 'nisn' does not exist on type '{ sholatCount: number; sholatPercent: number; tilawahJuzs: Set<number>; murojaahJuzs: Set<number>; ziyadahJuzs: Set<number>; totalPagesTilawah: number; totalPagesMurojaah: number; ... 12 more ...; guruHalaqah?: string; }'. Did you mean 'nis'?
+src/components/reports/DailyReportTab.tsx(550,9): error TS2322: Type 'string[]' is not assignable to type 'StudentOption[]'.
+  Type 'string' is not assignable to type 'StudentOption'.
+src/components/schedule/ExcelImportModal.tsx(10,10): error TS2724: '"@/lib/scheduler/types"' has no exported member named 'KATEGORI_MAP'. Did you mean 'KategoriMapel'?
+src/components/schedule/ExcelImportModal.tsx(197,15): error TS2353: Object literal may only specify known properties, and 'jabatan' does not exist in type 'JadwalGuru'.
+src/components/schedule/GenerateWizard.tsx(252,96): error TS2551: Property 'unfilledSlots' does not exist on type 'ScheduleStats'. Did you mean 'filledSlots'?
+src/components/schedule/GenerateWizard.tsx(256,95): error TS2339: Property 'fillRate' does not exist on type 'ScheduleStats'.
+src/components/schedule/MasterDataPanel.tsx(55,32): error TS2339: Property 'pengaturan' does not exist on type 'MasterDataPanelProps'.
+src/components/schedule/MasterDataPanel.tsx(384,52): error TS2339: Property 'jabatan' does not exist on type 'Partial<JadwalGuru>'.
+src/components/spmb/SpmbJadwalTab.tsx(682,9): error TS2367: This comparison appears to be unintentional because the types '"config" | "jadwal"' and '"biaya"' have no overlap.
+src/components/student-profile/StudentDetailsCard.tsx(203,49): error TS2339: Property 'lembaga' does not exist on type 'StudentDetails'.
+src/hooks/useNfcScanner.ts(30,14): error TS2304: Cannot find name 'HIDDevice'.
+src/hooks/useNfcScanner.ts(60,46): error TS2304: Cannot find name 'HIDDevice'.
+src/laporan-koordinator-musyrif/App.tsx(628,22): error TS2339: Property 'category' does not exist on type 'VioTypeParsed'.
+src/laporan-koordinator-musyrif/App.tsx(649,61): error TS2339: Property 'category' does not exist on type 'VioTypeParsed'.
+src/laporan-koordinator-musyrif/App.tsx(1588,84): error TS2339: Property 'category' does not exist on type 'VioTypeParsed'.
+src/laporan-koordinator-musyrif/components/PelanggaranSantriSection.tsx(150,11): error TS2353: Object literal may only specify known properties, and 'kategori' does not exist in type 'PelanggaranSantriItem'.
+src/pages/AbsenPage.tsx(446,65): error TS2339: Property 'lembaga' does not exist on type 'CachedStudent | { id: string; nama: string; id_santri: string; nis: string; nisn: string; nik: string; kelas: string; tingkat: string; namaHalaqah: string; guruHalaqah: string; dormitory: string; points: number; }'.
+  Property 'lembaga' does not exist on type '{ id: string; nama: string; id_santri: string; nis: string; nisn: string; nik: string; kelas: string; tingkat: string; namaHalaqah: string; guruHalaqah: string; dormitory: string; points: number; }'.
+src/pages/AbsenPage.tsx(451,9): error TS2561: Object literal may only specify known properties, but 'student_id' does not exist in type 'Partial<AbsensiRecord> & { namaSantri: string; aktivitas: string; status: string; }'. Did you mean to write 'studentId'?
+src/pages/AbsenPage.tsx(492,13): error TS2353: Object literal may only specify known properties, and 'tingkat' does not exist in type 'Omit<PelanggaranRecord, "id">'.
+src/pages/AbsenPtkPage.tsx(835,13): error TS2322: Type '{ onScanSuccess: (qrData: string) => Promise<void>; onScanFailure: (errorMessage: string) => void; isProcessing: boolean; isScannerPaused: boolean; lastScannedStudent: { name: string; status: "success" | ... 1 more ... | "error"; }; }' is not assignable to type 'IntrinsicAttributes & QrScannerCardProps'.
+  Property 'lastScannedStudent' does not exist on type 'IntrinsicAttributes & QrScannerCardProps'.
+src/pages/AddStudentPage.tsx(134,9): error TS2304: Cannot find name 'spmbStudents'.
+src/pages/AddStudentPage.tsx(134,25): error TS2304: Cannot find name 'spmbStudents'.
+src/pages/AddStudentPage.tsx(135,28): error TS2304: Cannot find name 'spmbStudents'.
+src/pages/AddStudentPage.tsx(138,7): error TS2304: Cannot find name 'setSelectedSpmbIds'.
+src/pages/AddStudentPage.tsx(140,7): error TS2304: Cannot find name 'setSelectedSpmbIds'.
+src/pages/AddStudentPage.tsx(142,7): error TS2304: Cannot find name 'spmbStudents'.
+src/pages/AddStudentPage.tsx(145,5): error TS2304: Cannot find name 'setFetchingSpmb'.
+src/pages/AddStudentPage.tsx(150,7): error TS2304: Cannot find name 'setSpmbStudents'.
+src/pages/AddStudentPage.tsx(152,7): error TS2304: Cannot find name 'setSpmbDialogOpen'.
+src/pages/AddStudentPage.tsx(164,7): error TS2304: Cannot find name 'setFetchingSpmb'.
+src/pages/AddStudentPage.tsx(169,26): error TS2304: Cannot find name 'spmbStudents'.
+src/pages/AddStudentPage.tsx(169,51): error TS2304: Cannot find name 'selectedSpmbIds'.
+src/pages/AddStudentPage.tsx(206,5): error TS2304: Cannot find name 'setSpmbDialogOpen'.
+src/pages/AddStudentPage.tsx(338,12): error TS2304: Cannot find name 'spmbStudents'.
+src/pages/AddStudentPage.tsx(342,21): error TS2304: Cannot find name 'spmbSearchQuery'.
+src/pages/AddStudentPage.tsx(350,7): error TS2304: Cannot find name 'spmbStudents'.
+src/pages/AddStudentPage.tsx(350,21): error TS2304: Cannot find name 'spmbSearchQuery'.
+src/pages/AddStudentPage.tsx(1124,21): error TS2322: Type '"success" | "error" | "idle"' is not assignable to type '"error" | "idle" | "valid"'.
+  Type '"success"' is not assignable to type '"error" | "idle" | "valid"'.
+src/pages/AddStudentPage.tsx(1142,21): error TS2322: Type '"success" | "error" | "idle"' is not assignable to type '"error" | "idle" | "valid"'.
+  Type '"success"' is not assignable to type '"error" | "idle" | "valid"'.
+src/pages/AddStudentPage.tsx(1153,21): error TS2322: Type '"success" | "error" | "idle"' is not assignable to type '"error" | "idle" | "valid"'.
+  Type '"success"' is not assignable to type '"error" | "idle" | "valid"'.
+src/pages/AddStudentPage.tsx(1220,23): error TS2322: Type '"success" | "error" | "idle"' is not assignable to type '"error" | "idle" | "valid"'.
+  Type '"success"' is not assignable to type '"error" | "idle" | "valid"'.
+src/pages/AddStudentPage.tsx(1231,23): error TS2322: Type '"success" | "error" | "idle"' is not assignable to type '"error" | "idle" | "valid"'.
+  Type '"success"' is not assignable to type '"error" | "idle" | "valid"'.
+src/pages/AddStudentPage.tsx(1244,21): error TS2322: Type '"success" | "error" | "idle"' is not assignable to type '"error" | "idle" | "valid"'.
+  Type '"success"' is not assignable to type '"error" | "idle" | "valid"'.
+src/pages/AddStudentPage.tsx(1362,27): error TS2304: Cannot find name 'fetchingSpmb'.
+src/pages/AddStudentPage.tsx(1366,18): error TS2304: Cannot find name 'fetchingSpmb'.
+src/pages/AddStudentPage.tsx(1508,21): error TS2304: Cannot find name 'spmbDialogOpen'.
+src/pages/AddStudentPage.tsx(1508,51): error TS2304: Cannot find name 'setSpmbDialogOpen'.
+src/pages/AddStudentPage.tsx(1524,24): error TS2304: Cannot find name 'spmbSearchQuery'.
+src/pages/AddStudentPage.tsx(1525,32): error TS2304: Cannot find name 'setSpmbSearchQuery'.
+src/pages/AddStudentPage.tsx(1564,101): error TS2304: Cannot find name 'selectedSpmbIds'.
+src/pages/AddStudentPage.tsx(1566,48): error TS2304: Cannot find name 'selectedSpmbIds'.
+src/pages/AddStudentPage.tsx(1572,27): error TS2304: Cannot find name 'setSelectedSpmbIds'.
+src/pages/AddStudentPage.tsx(1589,39): error TS2304: Cannot find name 'selectedSpmbIds'.
+src/pages/AddStudentPage.tsx(1597,54): error TS2304: Cannot find name 'selectedSpmbIds'.
+src/pages/AddStudentPage.tsx(1603,33): error TS2304: Cannot find name 'setSelectedSpmbIds'.
+src/pages/AddStudentPage.tsx(1643,34): error TS2304: Cannot find name 'selectedSpmbIds'.
+src/pages/AddStudentPage.tsx(1653,27): error TS2304: Cannot find name 'selectedSpmbIds'.
+src/pages/AddStudentPage.tsx(1656,41): error TS2304: Cannot find name 'selectedSpmbIds'.
+src/pages/BankSoalPage.tsx(2755,180): error TS2339: Property 'progress_timer' does not exist on type 'SesiUjian'.
+src/pages/BankSoalPage.tsx(2755,213): error TS2339: Property 'progress_timer' does not exist on type 'SesiUjian'.
+src/pages/BankSoalPage.tsx(2755,276): error TS2339: Property 'progress_timer' does not exist on type 'SesiUjian'.
+src/pages/BankSoalPage.tsx(3219,11): error TS2322: Type '"dibatalkan"' is not assignable to type '"aktif" | "selesai"'.
+src/pages/BankSoalPage.tsx(3415,7): error TS2353: Object literal may only specify known properties, and 'guru_halaqah' does not exist in type 'Omit<SesiUjian, "id">'.
+src/pages/BankSoalPage.tsx(3415,98): error TS2339: Property 'pembimbing' does not exist on type 'Student'.
+src/pages/BankSoalPage.tsx(3416,69): error TS2339: Property 'guruTahfidz' does not exist on type 'Student'.
+src/pages/BankSoalPage.tsx(3416,101): error TS2339: Property 'pembimbing' does not exist on type 'Student'.
+src/pages/BankSoalPage.tsx(3687,11): error TS2322: Type '"dibatalkan"' is not assignable to type '"aktif" | "selesai"'.
+src/pages/BankSoalPage.tsx(6749,73): error TS2339: Property 'totalVerses' does not exist on type 'JuzSurahRange'.
+src/pages/CertificatePage.tsx(312,32): error TS2339: Property 'marhalah' does not exist on type 'SesiUjian'.
+src/pages/CertificatePage.tsx(314,40): error TS2345: Argument of type 'SesiUjian' is not assignable to parameter of type 'SesiUjian'.
+  Type 'SesiUjian' is missing the following properties from type 'SesiUjian': locked_at, soal
+src/pages/CertificatePage.tsx(379,82): error TS2345: Argument of type 'SesiUjian' is not assignable to parameter of type 'SesiUjian'.
+  Type 'SesiUjian' is missing the following properties from type 'SesiUjian': locked_at, soal
+src/pages/CertificatePage.tsx(396,37): error TS2345: Argument of type 'SesiUjian' is not assignable to parameter of type 'SesiUjian'.
+  Type 'SesiUjian' is missing the following properties from type 'SesiUjian': locked_at, soal
+src/pages/CertificatePage.tsx(407,40): error TS2345: Argument of type 'SesiUjian' is not assignable to parameter of type 'SesiUjian'.
+  Type 'SesiUjian' is missing the following properties from type 'SesiUjian': locked_at, soal
+src/pages/CertificatePage.tsx(408,40): error TS2345: Argument of type 'SesiUjian' is not assignable to parameter of type 'SesiUjian'.
+  Type 'SesiUjian' is missing the following properties from type 'SesiUjian': locked_at, soal
+src/pages/CertificatePage.tsx(410,32): error TS2339: Property 'marhalah' does not exist on type 'SesiUjian'.
+src/pages/CertificatePage.tsx(411,34): error TS2339: Property 'marhalah' does not exist on type 'SesiUjian'.
+src/pages/CertificatePage.tsx(424,23): error TS2339: Property 'marhalah' does not exist on type 'SesiUjian'.
+src/pages/CertificatePage.tsx(427,45): error TS2339: Property 'marhalah' does not exist on type 'SesiUjian'.
+src/pages/CertificatePage.tsx(492,78): error TS2345: Argument of type 'SesiUjian' is not assignable to parameter of type 'SesiUjian'.
+  Type 'SesiUjian' is missing the following properties from type 'SesiUjian': locked_at, soal
+src/pages/CertificatePage.tsx(503,93): error TS2345: Argument of type 'SesiUjian' is not assignable to parameter of type 'SesiUjian'.
+  Type 'SesiUjian' is missing the following properties from type 'SesiUjian': locked_at, soal
+src/pages/CertificatePage.tsx(516,38): error TS2339: Property 'totalHafalan' does not exist on type 'Student'.
+src/pages/CertificatePage.tsx(1167,54): error TS2339: Property 'totalHafalan' does not exist on type 'Student'.
+src/pages/CertificatePage.tsx(1171,115): error TS2339: Property 'totalHafalan' does not exist on type 'Student'.
+src/pages/DashboardPage.tsx(139,28): error TS2304: Cannot find name 'get'.
+src/pages/HalaqahSayaPage.tsx(87,24): error TS2551: Property 'guruHalaqahSore' does not exist on type 'CachedStudent'. Did you mean 'guruHalaqah'?
+src/pages/HalaqahSayaPage.tsx(132,74): error TS2551: Property 'guruHalaqahSore' does not exist on type 'CachedStudent'. Did you mean 'guruHalaqah'?
+src/pages/HasilUjianPage.tsx(105,69): error TS2339: Property 'pengujiNama' does not exist on type 'SesiUjian'.
+src/pages/HasilUjianPage.tsx(145,11): error TS2339: Property 'user' does not exist on type 'AuthContextType'.
+src/pages/HasilUjianPage.tsx(1005,21): error TS2339: Property 'selesai_at' does not exist on type 'SesiUjian'.
+src/pages/HasilUjianPage.tsx(1014,38): error TS2339: Property 'totalHafalan' does not exist on type 'Student'.
+src/pages/HasilUjianPage.tsx(1019,41): error TS2339: Property 'totalHafalan' does not exist on type 'Student'.
+src/pages/HasilUjianPage.tsx(1527,30): error TS2339: Property 'durasi_detik' does not exist on type 'SesiUjian'.
+src/pages/HasilUjianPage.tsx(1527,58): error TS2339: Property 'durasi_detik' does not exist on type 'SesiUjian'.
+src/pages/HasilUjianPage.tsx(1527,116): error TS2339: Property 'durasi_detik' does not exist on type 'SesiUjian'.
+src/pages/HasilUjianPage.tsx(2447,30): error TS2339: Property 'isBacaFull' does not exist on type 'SesiUjian'.
+src/pages/HasilUjianPage.tsx(4145,58): error TS2345: Argument of type 'SesiUjian | { locked_at: string; generated_at: string; examiner_name: string; tipe_ujian: string; }' is not assignable to parameter of type 'SesiUjian'.
+  Type '{ locked_at: string; generated_at: string; examiner_name: string; tipe_ujian: string; }' is missing the following properties from type 'SesiUjian': id, juz, santri_id, santri_name, and 2 more.
+src/pages/HasilUjianPage.tsx(4147,55): error TS2345: Argument of type 'SesiUjian | { locked_at: string; generated_at: string; examiner_name: string; tipe_ujian: string; }' is not assignable to parameter of type 'SesiUjian'.
+  Type '{ locked_at: string; generated_at: string; examiner_name: string; tipe_ujian: string; }' is missing the following properties from type 'SesiUjian': id, juz, santri_id, santri_name, and 2 more.
+src/pages/HasilUjianPage.tsx(4177,70): error TS2339: Property 'marhalah' does not exist on type 'SesiUjian | { locked_at: string; generated_at: string; examiner_name: string; tipe_ujian: string; }'.
+  Property 'marhalah' does not exist on type '{ locked_at: string; generated_at: string; examiner_name: string; tipe_ujian: string; }'.
+src/pages/HasilUjianPage.tsx(4233,77): error TS2339: Property 'marhalah' does not exist on type 'SesiUjian | { locked_at: string; generated_at: string; examiner_name: string; tipe_ujian: string; }'.
+  Property 'marhalah' does not exist on type '{ locked_at: string; generated_at: string; examiner_name: string; tipe_ujian: string; }'.
+src/pages/HasilUjianPage.tsx(4233,154): error TS2339: Property 'marhalah' does not exist on type 'SesiUjian | { locked_at: string; generated_at: string; examiner_name: string; tipe_ujian: string; }'.
+  Property 'marhalah' does not exist on type '{ locked_at: string; generated_at: string; examiner_name: string; tipe_ujian: string; }'.
+src/pages/HasilUjianPage.tsx(4267,82): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(predicate: (value: SesiUjian, index: number, array: SesiUjian[]) => value is SesiUjian, thisArg?: any): SesiUjian[]', gave the following error.
+    Argument of type '(session?: SesiUjian | null, studentObj?: Student | null) => boolean' is not assignable to parameter of type '(value: SesiUjian, index: number, array: SesiUjian[]) => value is SesiUjian'.
+      Types of parameters 'studentObj' and 'index' are incompatible.
+        Type 'number' is not assignable to type 'Student'.
+  Overload 2 of 2, '(predicate: (value: SesiUjian, index: number, array: SesiUjian[]) => unknown, thisArg?: any): SesiUjian[]', gave the following error.
+    Argument of type '(session?: SesiUjian | null, studentObj?: Student | null) => boolean' is not assignable to parameter of type '(value: SesiUjian, index: number, array: SesiUjian[]) => unknown'.
+      Types of parameters 'studentObj' and 'index' are incompatible.
+        Type 'number' is not assignable to type 'Student'.
+src/pages/HasilUjianPage.tsx(4696,73): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(predicate: (value: SesiUjian, index: number, array: SesiUjian[]) => value is SesiUjian, thisArg?: any): SesiUjian[]', gave the following error.
+    Argument of type '(session?: SesiUjian | null, studentObj?: Student | null) => boolean' is not assignable to parameter of type '(value: SesiUjian, index: number, array: SesiUjian[]) => value is SesiUjian'.
+      Types of parameters 'studentObj' and 'index' are incompatible.
+        Type 'number' is not assignable to type 'Student'.
+  Overload 2 of 2, '(predicate: (value: SesiUjian, index: number, array: SesiUjian[]) => unknown, thisArg?: any): SesiUjian[]', gave the following error.
+    Argument of type '(session?: SesiUjian | null, studentObj?: Student | null) => boolean' is not assignable to parameter of type '(value: SesiUjian, index: number, array: SesiUjian[]) => unknown'.
+      Types of parameters 'studentObj' and 'index' are incompatible.
+        Type 'number' is not assignable to type 'Student'.
+src/pages/HasilUjianPage.tsx(4832,39): error TS2551: Property 'cardBg' does not exist on type '{ bg: string; card: string; cardB: string; gold: string; goldD: string; goldL: string; text: string; muted: string; dim: string; ok: string; warn: string; err: string; primary: string; secondary: string; }'. Did you mean 'cardB'?
+src/pages/HasilUjianPage.tsx(4842,84): error TS2551: Property 'txt' does not exist on type '{ bg: string; card: string; cardB: string; gold: string; goldD: string; goldL: string; text: string; muted: string; dim: string; ok: string; warn: string; err: string; primary: string; secondary: string; }'. Did you mean 'text'?
+src/pages/HasilUjianPage.tsx(4928,104): error TS2551: Property 'txt' does not exist on type '{ bg: string; card: string; cardB: string; gold: string; goldD: string; goldL: string; text: string; muted: string; dim: string; ok: string; warn: string; err: string; primary: string; secondary: string; }'. Did you mean 'text'?
+src/pages/JadwalPelajaranPage.tsx(477,17): error TS2322: Type '{ guru: JadwalGuru[]; mapel: JadwalMapel[]; kelas: JadwalKelas[]; alokasi: AlokasiMapel[]; pengaturan: PengaturanJadwal; selectedInstitusi: Institusi; tahunAjaran: string; semester: Semester; onRefresh: () => Promise<...>; }' is not assignable to type 'IntrinsicAttributes & MasterDataPanelProps'.
+  Property 'pengaturan' does not exist on type 'IntrinsicAttributes & MasterDataPanelProps'.
+src/pages/JadwalPelajaranPage.tsx(638,87): error TS2339: Property 'nama' does not exist on type 'string'.
+src/pages/JadwalPelajaranPage.tsx(758,90): error TS2339: Property 'namaKelas' does not exist on type 'string'.
+src/pages/JadwalUjianTahfidzPage.tsx(922,32): error TS2339: Property 'removed' does not exist on type '{ deleted: number; }'.
+src/pages/JadwalUjianTahfidzPage.tsx(922,68): error TS2339: Property 'kept' does not exist on type '{ deleted: number; }'.
+src/pages/JadwalUjianTahfidzPage.tsx(937,32): error TS2339: Property 'removed' does not exist on type '{ deleted: number; }'.
+src/pages/JadwalUjianTahfidzPage.tsx(937,68): error TS2339: Property 'kept' does not exist on type '{ deleted: number; }'.
+src/pages/kalenderAcademicUtils.test.ts(27,36): error TS2345: Argument of type '{ title: string; startDate: string; endDate: string; cat: string; tp: string; }' is not assignable to parameter of type 'Partial<AcademicEventLike>'.
+  Types of property 'cat' are incompatible.
+    Type 'string' is not assignable to type '"akademik" | "libur" | "ujian" | "kegiatan"'.
+src/pages/kalenderAcademicUtils.test.ts(28,36): error TS2345: Argument of type '{ title: string; startDate: string; endDate: string; cat: string; tp: string; }' is not assignable to parameter of type 'Partial<AcademicEventLike>'.
+  Types of property 'cat' are incompatible.
+    Type 'string' is not assignable to type '"akademik" | "libur" | "ujian" | "kegiatan"'.
+src/pages/KalenderPage.tsx(2569,78): error TS2345: Argument of type 'string' is not assignable to parameter of type 'SetStateAction<"admin" | "akademik" | "ibadah" | "evaluasi">'.
+src/pages/KasSantriPage.tsx(144,11): error TS2339: Property 'user' does not exist on type 'AuthContextType'.
+src/pages/KasSantriPage.tsx(435,39): error TS2339: Property 'institution' does not exist on type 'CachedStudent'.
+src/pages/KelolaKelasPage.tsx(880,68): error TS2339: Property 'institutionId' does not exist on type 'CachedStudent'.
+src/pages/KelolaKelasPage.tsx(967,81): error TS2322: Type '"info"' is not assignable to type '"default" | "destructive" | "success" | "warning"'.
+src/pages/LandingPage.tsx(12,34): error TS2322: Type 'ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>' is not assignable to type 'ComponentType<{ size?: number; }>'.
+  Type 'ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>' is not assignable to type 'FunctionComponent<{ size?: number; }>'.
+    The types of 'propTypes.size' are incompatible between these types.
+      Type 'Validator<string | number>' is not assignable to type 'Validator<number>'.
+        Type 'string | number' is not assignable to type 'number'.
+          Type 'string' is not assignable to type 'number'.
+src/pages/LandingPage.tsx(12,85): error TS2322: Type 'ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>' is not assignable to type 'ComponentType<{ size?: number; }>'.
+  Type 'ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>' is not assignable to type 'FunctionComponent<{ size?: number; }>'.
+    The types of 'propTypes.size' are incompatible between these types.
+      Type 'Validator<string | number>' is not assignable to type 'Validator<number>'.
+        Type 'string | number' is not assignable to type 'number'.
+          Type 'string' is not assignable to type 'number'.
+src/pages/LandingPage.tsx(13,33): error TS2322: Type 'ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>' is not assignable to type 'ComponentType<{ size?: number; }>'.
+  Type 'ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>' is not assignable to type 'FunctionComponent<{ size?: number; }>'.
+    The types of 'propTypes.size' are incompatible between these types.
+      Type 'Validator<string | number>' is not assignable to type 'Validator<number>'.
+        Type 'string | number' is not assignable to type 'number'.
+          Type 'string' is not assignable to type 'number'.
+src/pages/LandingPage.tsx(13,87): error TS2322: Type 'ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>' is not assignable to type 'ComponentType<{ size?: number; }>'.
+  Type 'ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>' is not assignable to type 'FunctionComponent<{ size?: number; }>'.
+    The types of 'propTypes.size' are incompatible between these types.
+      Type 'Validator<string | number>' is not assignable to type 'Validator<number>'.
+        Type 'string | number' is not assignable to type 'number'.
+          Type 'string' is not assignable to type 'number'.
+src/pages/LandingPage.tsx(13,135): error TS2322: Type 'ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>' is not assignable to type 'ComponentType<{ size?: number; }>'.
+  Type 'ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>' is not assignable to type 'FunctionComponent<{ size?: number; }>'.
+    The types of 'propTypes.size' are incompatible between these types.
+      Type 'Validator<string | number>' is not assignable to type 'Validator<number>'.
+        Type 'string | number' is not assignable to type 'number'.
+          Type 'string' is not assignable to type 'number'.
+src/pages/MonitoringTahfidzPage.tsx(275,30): error TS2339: Property 'status' does not exist on type 'StudentRecord'.
+src/pages/MonitoringTahfidzPage.tsx(345,30): error TS2339: Property 'status' does not exist on type 'StudentRecord'.
+src/pages/NotaPembayaranPage.tsx(269,83): error TS2554: Expected 1-3 arguments, but got 4.
+src/pages/NotaPembayaranPage.tsx(716,13): error TS2349: This expression is not callable.
+  Not all constituents of type 'Html2PdfStatic | typeof import("html2pdf.js")' are callable.
+    Type 'typeof import("html2pdf.js")' has no call signatures.
+src/pages/OrtuDashboardPage.tsx(308,26): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'SetStateAction<{ targetDate: string; label: string; active: boolean; mode?: "countdown" | "announcement"; announcementTitle?: string; announcementText?: string; theme?: "crimson" | "indigo" | "emerald" | "sunset" | "ocean"; runningTextActive?: boolean; runningText?: string; }>'.
+src/pages/OrtuDashboardPage.tsx(2176,55): error TS2339: Property 'iconType' does not exist on type '{ targetDate: string; label: string; active: boolean; mode?: "countdown" | "announcement"; announcementTitle?: string; announcementText?: string; theme?: "crimson" | "indigo" | "emerald" | "sunset" | "ocean"; runningTextActive?: boolean; runningText?: string; }'.
+src/pages/OrtuDashboardPage.tsx(2222,55): error TS2339: Property 'textAlign' does not exist on type '{ targetDate: string; label: string; active: boolean; mode?: "countdown" | "announcement"; announcementTitle?: string; announcementText?: string; theme?: "crimson" | "indigo" | "emerald" | "sunset" | "ocean"; runningTextActive?: boolean; runningText?: string; }'.
+src/pages/OrtuDashboardPage.tsx(2232,55): error TS2339: Property 'fontSize' does not exist on type '{ targetDate: string; label: string; active: boolean; mode?: "countdown" | "announcement"; announcementTitle?: string; announcementText?: string; theme?: "crimson" | "indigo" | "emerald" | "sunset" | "ocean"; runningTextActive?: boolean; runningText?: string; }'.
+src/pages/OrtuDashboardPage.tsx(2241,55): error TS2339: Property 'fontStyle' does not exist on type '{ targetDate: string; label: string; active: boolean; mode?: "countdown" | "announcement"; announcementTitle?: string; announcementText?: string; theme?: "crimson" | "indigo" | "emerald" | "sunset" | "ocean"; runningTextActive?: boolean; runningText?: string; }'.
+src/pages/OrtuDashboardPage.tsx(2250,57): error TS2339: Property 'fontStyle' does not exist on type '{ targetDate: string; label: string; active: boolean; mode?: "countdown" | "announcement"; announcementTitle?: string; announcementText?: string; theme?: "crimson" | "indigo" | "emerald" | "sunset" | "ocean"; runningTextActive?: boolean; runningText?: string; }'.
+src/pages/OrtuDashboardPage.tsx(2250,108): error TS2339: Property 'fontStyle' does not exist on type '{ targetDate: string; label: string; active: boolean; mode?: "countdown" | "announcement"; announcementTitle?: string; announcementText?: string; theme?: "crimson" | "indigo" | "emerald" | "sunset" | "ocean"; runningTextActive?: boolean; runningText?: string; }'.
+src/pages/OrtuDashboardPage.tsx(2257,42): error TS2551: Property 'btnActive' does not exist on type '{ targetDate: string; label: string; active: boolean; mode?: "countdown" | "announcement"; announcementTitle?: string; announcementText?: string; theme?: "crimson" | "indigo" | "emerald" | "sunset" | "ocean"; runningTextActive?: boolean; runningText?: string; }'. Did you mean 'active'?
+src/pages/OrtuDashboardPage.tsx(2257,71): error TS2339: Property 'btnLabel' does not exist on type '{ targetDate: string; label: string; active: boolean; mode?: "countdown" | "announcement"; announcementTitle?: string; announcementText?: string; theme?: "crimson" | "indigo" | "emerald" | "sunset" | "ocean"; runningTextActive?: boolean; runningText?: string; }'.
+src/pages/OrtuDashboardPage.tsx(2259,45): error TS2339: Property 'textAlign' does not exist on type '{ targetDate: string; label: string; active: boolean; mode?: "countdown" | "announcement"; announcementTitle?: string; announcementText?: string; theme?: "crimson" | "indigo" | "emerald" | "sunset" | "ocean"; runningTextActive?: boolean; runningText?: string; }'.
+src/pages/OrtuDashboardPage.tsx(2260,45): error TS2339: Property 'textAlign' does not exist on type '{ targetDate: string; label: string; active: boolean; mode?: "countdown" | "announcement"; announcementTitle?: string; announcementText?: string; theme?: "crimson" | "indigo" | "emerald" | "sunset" | "ocean"; runningTextActive?: boolean; runningText?: string; }'.
+src/pages/OrtuDashboardPage.tsx(2264,62): error TS2339: Property 'btnLink' does not exist on type '{ targetDate: string; label: string; active: boolean; mode?: "countdown" | "announcement"; announcementTitle?: string; announcementText?: string; theme?: "crimson" | "indigo" | "emerald" | "sunset" | "ocean"; runningTextActive?: boolean; runningText?: string; }'.
+src/pages/OrtuDashboardPage.tsx(2275,59): error TS2339: Property 'btnTheme' does not exist on type '{ targetDate: string; label: string; active: boolean; mode?: "countdown" | "announcement"; announcementTitle?: string; announcementText?: string; theme?: "crimson" | "indigo" | "emerald" | "sunset" | "ocean"; runningTextActive?: boolean; runningText?: string; }'.
+src/pages/OrtuDashboardPage.tsx(2284,48): error TS2339: Property 'btnLabel' does not exist on type '{ targetDate: string; label: string; active: boolean; mode?: "countdown" | "announcement"; announcementTitle?: string; announcementText?: string; theme?: "crimson" | "indigo" | "emerald" | "sunset" | "ocean"; runningTextActive?: boolean; runningText?: string; }'.
+src/pages/PedomanPage.tsx(431,49): error TS2339: Property 'isDraft' does not exist on type 'ViolationType'.
+src/pages/PedomanPage.tsx(431,62): error TS2339: Property 'status' does not exist on type 'ViolationType'.
+src/pages/PiketUmumPage.tsx(1338,23): error TS2322: Type '{ id: string; nama: string; id_santri: string; nis: string; nisn: string; nik: string; kelas: string; tingkat: string; namaHalaqah: string; guruHalaqah: string; dormitory: string; points: number; }[]' is not assignable to type 'CachedStudent[]'.
+  Property 'lembaga' is missing in type '{ id: string; nama: string; id_santri: string; nis: string; nisn: string; nik: string; kelas: string; tingkat: string; namaHalaqah: string; guruHalaqah: string; dormitory: string; points: number; }' but required in type 'CachedStudent'.
+src/pages/PpakPage.tsx(212,3): error TS2741: Property 'gender' is missing in type '{ id: string; nama: string; wa: string; anak: string; jenjang: string; status: string; tglLahir: string; alamat: string; pekerjaan: string; kemampuan: string; komitmen: true; }' but required in type 'Peserta'.
+src/pages/PpakPage.tsx(213,3): error TS2741: Property 'gender' is missing in type '{ id: string; nama: string; wa: string; anak: string; jenjang: string; status: string; tglLahir: string; alamat: string; pekerjaan: string; kemampuan: string; komitmen: true; }' but required in type 'Peserta'.
+src/pages/PpakPage.tsx(214,3): error TS2741: Property 'gender' is missing in type '{ id: string; nama: string; wa: string; anak: string; jenjang: string; status: string; tglLahir: string; alamat: string; pekerjaan: string; kemampuan: string; komitmen: true; }' but required in type 'Peserta'.
+src/pages/PpakPage.tsx(215,3): error TS2741: Property 'gender' is missing in type '{ id: string; nama: string; wa: string; anak: string; jenjang: string; status: string; tglLahir: string; alamat: string; pekerjaan: string; kemampuan: string; komitmen: true; }' but required in type 'Peserta'.
+src/pages/PpakPage.tsx(237,70): error TS2322: Type 'string' is not assignable to type 'boolean'.
+src/pages/PpakPage.tsx(238,71): error TS2322: Type 'string' is not assignable to type 'boolean'.
+src/pages/PpakPage.tsx(1843,84): error TS2367: This comparison appears to be unintentional because the types 'boolean' and 'string' have no overlap.
+src/pages/PpakPage.tsx(2099,13): error TS2322: Type 'string' is not assignable to type 'boolean'.
+src/pages/PpakPage.tsx(2103,11): error TS2322: Type 'string' is not assignable to type 'boolean'.
+src/pages/PpakPage.tsx(2113,11): error TS2322: Type 'string' is not assignable to type 'boolean'.
+src/pages/PpakPage.tsx(3864,46): error TS2367: This comparison appears to be unintentional because the types 'boolean' and 'string' have no overlap.
+src/pages/PpakPage.tsx(4650,25): error TS2322: Type '(selectedGroup?: HalaqahGroup) => Promise<void>' is not assignable to type 'MouseEventHandler<HTMLButtonElement>'.
+  Types of parameters 'selectedGroup' and 'event' are incompatible.
+    Type 'MouseEvent<HTMLButtonElement, MouseEvent>' is missing the following properties from type 'HalaqahGroup': id, nama, marhalah, gurus, pesertaIds
+src/pages/PpakPage.tsx(5111,92): error TS2367: This comparison appears to be unintentional because the types 'boolean' and 'string' have no overlap.
+src/pages/PpakPage.tsx(5117,30): error TS2367: This comparison appears to be unintentional because the types 'boolean' and 'string' have no overlap.
+src/pages/PpakPage.tsx(6567,97): error TS2339: Property 'jenjang' does not exist on type 'Peserta | { id: string; nama: string; anak: string; gender: string; tglLahir: string; wa: string; pekerjaan: string; alamat: string; kemampuan: string; komitmen: boolean; kelas: string; halaqah: string; guru: string; }'.
+  Property 'jenjang' does not exist on type '{ id: string; nama: string; anak: string; gender: string; tglLahir: string; wa: string; pekerjaan: string; alamat: string; kemampuan: string; komitmen: boolean; kelas: string; halaqah: string; guru: string; }'.
+src/pages/PromosiJenjangPage.tsx(255,29): error TS2339: Property 'totalHafalan' does not exist on type 'Student'.
+src/pages/QrGeneratorPage.tsx(87,27): error TS2345: Argument of type '{ nama: string; kategori: string; aktif: boolean; }' is not assignable to parameter of type 'Omit<KegiatanData, "id" | "createdAt">'.
+  Types of property 'kategori' are incompatible.
+    Type 'string' is not assignable to type '"tahsin" | "ptk"'.
+src/pages/QrPresensiPage.tsx(56,16): error TS2339: Property 'classList' does not exist on type 'Node'.
+src/pages/QrPresensiPage.tsx(57,18): error TS2339: Property 'classList' does not exist on type 'Node'.
+src/pages/QrPresensiPage.tsx(57,55): error TS2339: Property 'classList' does not exist on type 'Node'.
+src/pages/RaportPage.tsx(853,38): error TS2339: Property 'total_juz' does not exist on type 'CustomRaportData'.
+src/pages/RaportPage.tsx(1526,40): error TS2339: Property 'id_santri' does not exist on type 'Student'.
+src/pages/RaportPage.tsx(1555,30): error TS2339: Property 'locked_at' does not exist on type 'SesiUjian'.
+src/pages/RaportPage.tsx(1577,38): error TS2339: Property 'lembaga' does not exist on type 'Student'.
+src/pages/RaportPage.tsx(1751,25): error TS2339: Property 'materi_display' does not exist on type 'SesiUjian'.
+src/pages/RaportPage.tsx(1751,91): error TS2339: Property 'catatan' does not exist on type 'SesiUjian'.
+src/pages/RaportPage.tsx(1757,25): error TS2339: Property 'materi_display' does not exist on type 'SesiUjian'.
+src/pages/RaportPage.tsx(1757,91): error TS2339: Property 'catatan' does not exist on type 'SesiUjian'.
+src/pages/RaportPage.tsx(1766,45): error TS2339: Property 'nilai_hafalan' does not exist on type 'SesiUjian'.
+src/pages/RaportPage.tsx(1770,43): error TS2339: Property 'nilai_hafalan' does not exist on type 'SesiUjian'.
+src/pages/RaportPage.tsx(1779,57): error TS2339: Property 'penguji' does not exist on type 'SesiUjian'.
+src/pages/RaportPage.tsx(1788,55): error TS2339: Property 'penguji' does not exist on type 'SesiUjian'.
+src/pages/RaportPage.tsx(1798,41): error TS2339: Property 'locked_at' does not exist on type 'SesiUjian'.
+src/pages/RaportPage.tsx(1799,41): error TS2339: Property 'locked_at' does not exist on type 'SesiUjian'.
+src/pages/RaportPage.tsx(1809,61): error TS2339: Property 'penguji' does not exist on type 'SesiUjian'.
+src/pages/RaportPage.tsx(1809,84): error TS2339: Property 'pengujiNama' does not exist on type 'SesiUjian'.
+src/pages/RaportPage.tsx(1990,101): error TS2339: Property 'assessments' does not exist on type '{ makhraj?: number; sifat?: number; ghunnah?: number; mad?: number; }'.
+src/pages/RaportPage.tsx(1991,96): error TS2339: Property 'catatan' does not exist on type 'SesiUjian'.
+src/pages/RaportPage.tsx(2009,103): error TS2339: Property 'assessments' does not exist on type '{ makhraj?: number; sifat?: number; ghunnah?: number; mad?: number; }'.
+src/pages/RaportPage.tsx(2069,105): error TS2339: Property 'assessments' does not exist on type '{ makhraj?: number; sifat?: number; ghunnah?: number; mad?: number; }'.
+src/pages/RaportPage.tsx(2070,113): error TS2339: Property 'assessments' does not exist on type '{ makhraj?: number; sifat?: number; ghunnah?: number; mad?: number; }'.
+src/pages/RaportPage.tsx(2070,185): error TS2339: Property 'assessments' does not exist on type '{ makhraj?: number; sifat?: number; ghunnah?: number; mad?: number; }'.
+src/pages/RaportPage.tsx(2071,109): error TS2339: Property 'assessments' does not exist on type '{ makhraj?: number; sifat?: number; ghunnah?: number; mad?: number; }'.
+src/pages/RaportPage.tsx(2098,175): error TS2339: Property 'catatan' does not exist on type 'SesiUjian'.
+src/pages/RaportPage.tsx(2160,11): error TS2367: This comparison appears to be unintentional because the types 'number' and 'string' have no overlap.
+src/pages/RaportPage.tsx(2161,11): error TS2367: This comparison appears to be unintentional because the types 'number' and 'string' have no overlap.
+src/pages/RaportPage.tsx(2162,11): error TS2367: This comparison appears to be unintentional because the types 'number' and 'string' have no overlap.
+src/pages/RaportPage.tsx(2163,11): error TS2367: This comparison appears to be unintentional because the types 'number' and 'string' have no overlap.
+src/pages/RaportPage.tsx(2164,11): error TS2367: This comparison appears to be unintentional because the types 'number' and 'string' have no overlap.
+src/pages/RaportPage.tsx(2385,71): error TS2339: Property 'assessments' does not exist on type '{ makhraj?: number; sifat?: number; ghunnah?: number; mad?: number; }'.
+src/pages/RaportPage.tsx(2386,64): error TS2339: Property 'catatan' does not exist on type 'SesiUjian'.
+src/pages/RaportPage.tsx(2387,57): error TS2339: Property 'assessments' does not exist on type '{ makhraj?: number; sifat?: number; ghunnah?: number; mad?: number; }'.
+src/pages/RaportPage.tsx(2395,72): error TS2339: Property 'assessments' does not exist on type '{ makhraj?: number; sifat?: number; ghunnah?: number; mad?: number; }'.
+src/pages/RaportPage.tsx(2397,57): error TS2339: Property 'assessments' does not exist on type '{ makhraj?: number; sifat?: number; ghunnah?: number; mad?: number; }'.
+src/pages/RaportPage.tsx(2411,69): error TS2339: Property 'assessments' does not exist on type '{ makhraj?: number; sifat?: number; ghunnah?: number; mad?: number; }'.
+src/pages/RaportPage.tsx(2412,73): error TS2339: Property 'assessments' does not exist on type '{ makhraj?: number; sifat?: number; ghunnah?: number; mad?: number; }'.
+src/pages/RaportPage.tsx(2412,145): error TS2339: Property 'assessments' does not exist on type '{ makhraj?: number; sifat?: number; ghunnah?: number; mad?: number; }'.
+src/pages/RaportPage.tsx(2413,71): error TS2339: Property 'assessments' does not exist on type '{ makhraj?: number; sifat?: number; ghunnah?: number; mad?: number; }'.
+src/pages/RaportPage.tsx(2431,133): error TS2339: Property 'catatan' does not exist on type 'SesiUjian'.
+src/pages/RaportPage.tsx(2458,11): error TS2322: Type '"info"' is not assignable to type '"default" | "destructive" | "success" | "warning"'.
+src/pages/RaportPage.tsx(2567,36): error TS2339: Property 'lembaga' does not exist on type 'Student'.
+src/pages/RaportPage.tsx(2865,48): error TS2339: Property 'total_juz' does not exist on type 'CustomRaportData'.
+src/pages/RaportPage.tsx(2966,71): error TS2339: Property 'assessments' does not exist on type '{ makhraj?: number; sifat?: number; ghunnah?: number; mad?: number; }'.
+src/pages/RaportPage.tsx(2987,157): error TS2339: Property 'catatan' does not exist on type 'SesiUjian'.
+src/pages/RaportPage.tsx(4249,96): error TS2367: This comparison appears to be unintentional because the types 'number' and 'string' have no overlap.
+src/pages/RaportPage.tsx(4256,29): error TS2367: This comparison appears to be unintentional because the types 'number' and 'string' have no overlap.
+src/pages/RaportPage.tsx(4270,41): error TS2345: Argument of type '(prev: CustomRaportData & { attendanceLoading?: boolean; }) => { capaian_target_pts: string | number; keterangan_pts: string; student_id?: string; exam_type?: string; ... 33 more ...; attendanceLoading?: boolean; }' is not assignable to parameter of type 'SetStateAction<CustomRaportData & { attendanceLoading?: boolean; }>'.
+  Type '(prev: CustomRaportData & { attendanceLoading?: boolean; }) => { capaian_target_pts: string | number; keterangan_pts: string; student_id?: string; exam_type?: string; ... 33 more ...; attendanceLoading?: boolean; }' is not assignable to type '(prevState: CustomRaportData & { attendanceLoading?: boolean; }) => CustomRaportData & { attendanceLoading?: boolean; }'.
+    Type '{ capaian_target_pts: string | number; keterangan_pts: string; student_id?: string; exam_type?: string; semester?: string; tahun_ajaran?: string; capaian_target_sekolah_pts?: number; ... 30 more ...; attendanceLoading?: boolean; }' is not assignable to type 'CustomRaportData & { attendanceLoading?: boolean; }'.
+      Type '{ capaian_target_pts: string | number; keterangan_pts: string; student_id?: string; exam_type?: string; semester?: string; tahun_ajaran?: string; capaian_target_sekolah_pts?: number; ... 30 more ...; attendanceLoading?: boolean; }' is not assignable to type 'CustomRaportData'.
+        Types of property 'capaian_target_pts' are incompatible.
+          Type 'string | number' is not assignable to type 'number'.
+            Type 'string' is not assignable to type 'number'.
+src/pages/RaportPage.tsx(4313,108): error TS2367: This comparison appears to be unintentional because the types 'number' and 'string' have no overlap.
+src/pages/RaportPage.tsx(4320,29): error TS2367: This comparison appears to be unintentional because the types 'number' and 'string' have no overlap.
+src/pages/RaportPage.tsx(4342,41): error TS2345: Argument of type '(prev: CustomRaportData & { attendanceLoading?: boolean; }) => { capaian_target_sekolah_pts: string | number; keterangan_sekolah_pts: string; kesungguhan: string; ... 34 more ...; attendanceLoading?: boolean; }' is not assignable to parameter of type 'SetStateAction<CustomRaportData & { attendanceLoading?: boolean; }>'.
+  Type '(prev: CustomRaportData & { attendanceLoading?: boolean; }) => { capaian_target_sekolah_pts: string | number; keterangan_sekolah_pts: string; kesungguhan: string; ... 34 more ...; attendanceLoading?: boolean; }' is not assignable to type '(prevState: CustomRaportData & { attendanceLoading?: boolean; }) => CustomRaportData & { attendanceLoading?: boolean; }'.
+    Type '{ capaian_target_sekolah_pts: string | number; keterangan_sekolah_pts: string; kesungguhan: string; student_id?: string; exam_type?: string; semester?: string; tahun_ajaran?: string; ... 30 more ...; attendanceLoading?: boolean; }' is not assignable to type 'CustomRaportData & { attendanceLoading?: boolean; }'.
+      Type '{ capaian_target_sekolah_pts: string | number; keterangan_sekolah_pts: string; kesungguhan: string; student_id?: string; exam_type?: string; semester?: string; tahun_ajaran?: string; ... 30 more ...; attendanceLoading?: boolean; }' is not assignable to type 'CustomRaportData'.
+        Types of property 'capaian_target_sekolah_pts' are incompatible.
+          Type 'string | number' is not assignable to type 'number'.
+            Type 'string' is not assignable to type 'number'.
+src/pages/RaportPage.tsx(4425,74): error TS2367: This comparison appears to be unintentional because the types 'number' and 'string' have no overlap.
+src/pages/RaportPage.tsx(4432,25): error TS2367: This comparison appears to be unintentional because the types 'number' and 'string' have no overlap.
+src/pages/RaportPage.tsx(4438,37): error TS2345: Argument of type '(prev: CustomRaportData & { attendanceLoading?: boolean; }) => { sakit: string | number; student_id?: string; exam_type?: string; semester?: string; tahun_ajaran?: string; ... 32 more ...; attendanceLoading?: boolean; }' is not assignable to parameter of type 'SetStateAction<CustomRaportData & { attendanceLoading?: boolean; }>'.
+  Type '(prev: CustomRaportData & { attendanceLoading?: boolean; }) => { sakit: string | number; student_id?: string; exam_type?: string; semester?: string; tahun_ajaran?: string; ... 32 more ...; attendanceLoading?: boolean; }' is not assignable to type '(prevState: CustomRaportData & { attendanceLoading?: boolean; }) => CustomRaportData & { attendanceLoading?: boolean; }'.
+    Type '{ sakit: string | number; student_id?: string; exam_type?: string; semester?: string; tahun_ajaran?: string; capaian_target_pts?: number; capaian_target_sekolah_pts?: number; keterangan_pts?: string; ... 29 more ...; attendanceLoading?: boolean; }' is not assignable to type 'CustomRaportData & { attendanceLoading?: boolean; }'.
+      Type '{ sakit: string | number; student_id?: string; exam_type?: string; semester?: string; tahun_ajaran?: string; capaian_target_pts?: number; capaian_target_sekolah_pts?: number; keterangan_pts?: string; ... 29 more ...; attendanceLoading?: boolean; }' is not assignable to type 'CustomRaportData'.
+        Types of property 'sakit' are incompatible.
+          Type 'string | number' is not assignable to type 'number'.
+            Type 'string' is not assignable to type 'number'.
+src/pages/RaportPage.tsx(4447,72): error TS2367: This comparison appears to be unintentional because the types 'number' and 'string' have no overlap.
+src/pages/RaportPage.tsx(4454,25): error TS2367: This comparison appears to be unintentional because the types 'number' and 'string' have no overlap.
+src/pages/RaportPage.tsx(4460,37): error TS2345: Argument of type '(prev: CustomRaportData & { attendanceLoading?: boolean; }) => { izin: string | number; student_id?: string; exam_type?: string; semester?: string; tahun_ajaran?: string; ... 32 more ...; attendanceLoading?: boolean; }' is not assignable to parameter of type 'SetStateAction<CustomRaportData & { attendanceLoading?: boolean; }>'.
+  Type '(prev: CustomRaportData & { attendanceLoading?: boolean; }) => { izin: string | number; student_id?: string; exam_type?: string; semester?: string; tahun_ajaran?: string; ... 32 more ...; attendanceLoading?: boolean; }' is not assignable to type '(prevState: CustomRaportData & { attendanceLoading?: boolean; }) => CustomRaportData & { attendanceLoading?: boolean; }'.
+    Type '{ izin: string | number; student_id?: string; exam_type?: string; semester?: string; tahun_ajaran?: string; capaian_target_pts?: number; capaian_target_sekolah_pts?: number; keterangan_pts?: string; ... 29 more ...; attendanceLoading?: boolean; }' is not assignable to type 'CustomRaportData & { attendanceLoading?: boolean; }'.
+      Type '{ izin: string | number; student_id?: string; exam_type?: string; semester?: string; tahun_ajaran?: string; capaian_target_pts?: number; capaian_target_sekolah_pts?: number; keterangan_pts?: string; ... 29 more ...; attendanceLoading?: boolean; }' is not assignable to type 'CustomRaportData'.
+        Types of property 'izin' are incompatible.
+          Type 'string | number' is not assignable to type 'number'.
+            Type 'string' is not assignable to type 'number'.
+src/pages/RaportPage.tsx(4469,72): error TS2367: This comparison appears to be unintentional because the types 'number' and 'string' have no overlap.
+src/pages/RaportPage.tsx(4476,25): error TS2367: This comparison appears to be unintentional because the types 'number' and 'string' have no overlap.
+src/pages/RaportPage.tsx(4482,37): error TS2345: Argument of type '(prev: CustomRaportData & { attendanceLoading?: boolean; }) => { alpa: string | number; student_id?: string; exam_type?: string; semester?: string; tahun_ajaran?: string; ... 32 more ...; attendanceLoading?: boolean; }' is not assignable to parameter of type 'SetStateAction<CustomRaportData & { attendanceLoading?: boolean; }>'.
+  Type '(prev: CustomRaportData & { attendanceLoading?: boolean; }) => { alpa: string | number; student_id?: string; exam_type?: string; semester?: string; tahun_ajaran?: string; ... 32 more ...; attendanceLoading?: boolean; }' is not assignable to type '(prevState: CustomRaportData & { attendanceLoading?: boolean; }) => CustomRaportData & { attendanceLoading?: boolean; }'.
+    Type '{ alpa: string | number; student_id?: string; exam_type?: string; semester?: string; tahun_ajaran?: string; capaian_target_pts?: number; capaian_target_sekolah_pts?: number; keterangan_pts?: string; ... 29 more ...; attendanceLoading?: boolean; }' is not assignable to type 'CustomRaportData & { attendanceLoading?: boolean; }'.
+      Type '{ alpa: string | number; student_id?: string; exam_type?: string; semester?: string; tahun_ajaran?: string; capaian_target_pts?: number; capaian_target_sekolah_pts?: number; keterangan_pts?: string; ... 29 more ...; attendanceLoading?: boolean; }' is not assignable to type 'CustomRaportData'.
+        Types of property 'alpa' are incompatible.
+          Type 'string | number' is not assignable to type 'number'.
+            Type 'string' is not assignable to type 'number'.
+src/pages/RegisterPage.tsx(40,32): error TS2345: Argument of type 'string' is not assignable to parameter of type '"Super Admin" | "Admin" | "Admin Asrama" | "Kepala Sekolah" | "Kesiswaan" | "Kurikulum" | "Keuangan" | "Wali Kelas" | "Guru Tahfizh" | "Guru" | "Musyrif" | "TU" | "Petugas Monitor" | "Penguji" | "Pengurus Yayasan" | "Lainnya"'.
+src/pages/ReportsPage.tsx(16,43): error TS2305: Module '"../types/report"' has no exported member 'getStatusColor'.
+src/pages/SelectLembagaPage.tsx(37,30): error TS2339: Property 'logout' does not exist on type 'AuthContextType'.
+src/pages/SpmbManagementPage.tsx(154,55): error TS2339: Property 'kategori' does not exist on type 'BiayaRow'.
+src/pages/SpmbManagementPage.tsx(155,54): error TS2339: Property 'kategori' does not exist on type 'BiayaRow'.
+src/pages/SpmbManagementPage.tsx(431,35): error TS2339: Property 'namaSiswa' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(433,34): error TS2339: Property 'nik' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(473,29): error TS2339: Property 'unitId' does not exist on type '{ namaSiswa: string; jenisKelamin?: string; tempatLahir?: string; tanggalLahir?: string; nik?: string; namaOrangTua?: string; kontakOrtu?: string; asrama?: string; alumni?: string; sekolahAsal?: string; ... 4 more ...; hijrahMilestone?: string; }'.
+src/pages/SpmbManagementPage.tsx(474,38): error TS2339: Property 'unitName' does not exist on type '{ namaSiswa: string; jenisKelamin?: string; tempatLahir?: string; tanggalLahir?: string; nik?: string; namaOrangTua?: string; kontakOrtu?: string; asrama?: string; alumni?: string; sekolahAsal?: string; ... 4 more ...; hijrahMilestone?: string; }'.
+src/pages/SpmbManagementPage.tsx(546,37): error TS2339: Property 'petugas' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(546,56): error TS2339: Property 'petugas' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(546,98): error TS2339: Property 'petugas' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(546,132): error TS2339: Property 'petugas' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(547,38): error TS2339: Property 'namaOrangTua' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(547,62): error TS2339: Property 'namaOrangTua' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(548,37): error TS2339: Property 'namaOrangTua' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(836,47): error TS2339: Property 'namaSiswa' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(837,50): error TS2339: Property 'tempatLahir' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(837,81): error TS2339: Property 'tanggalLahir' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(837,112): error TS2339: Property 'tanggalLahir' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(838,47): error TS2339: Property 'jenisKelamin' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(839,47): error TS2339: Property 'nik' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(840,47): error TS2339: Property 'namaOrangTua' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(841,47): error TS2339: Property 'kontakOrtu' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(843,47): error TS2339: Property 'tanggalTes' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(843,76): error TS2339: Property 'tanggalTes' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(844,48): error TS2339: Property 'jamTes' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(947,49): error TS2339: Property 'namaSiswa' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(995,42): error TS2559: Type '{ namaSiswa: string; jenisKelamin?: string; tempatLahir?: string; tanggalLahir?: string; nik?: string; namaOrangTua?: string; kontakOrtu?: string; asrama?: string; alumni?: string; sekolahAsal?: string; ... 4 more ...; hijrahMilestone?: string; }' has no properties in common with type '{ unitId?: string; unitName?: string; }'.
+src/pages/SpmbManagementPage.tsx(1360,29): error TS2339: Property 'tanggalTes' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1361,29): error TS2339: Property 'tanggalLahir' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1391,31): error TS2339: Property 'namaSiswa' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1392,36): error TS2339: Property 'tempatLahir' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1393,31): error TS2339: Property 'jenisKelamin' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1394,31): error TS2339: Property 'nik' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1395,31): error TS2339: Property 'namaOrangTua' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1396,31): error TS2339: Property 'kontakOrtu' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1398,31): error TS2339: Property 'asrama' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1419,32): error TS2339: Property 'jamTes' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1419,43): error TS2339: Property 'jamTes' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1880,38): error TS2339: Property 'tanggalTes' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1881,36): error TS2339: Property 'tanggalTes' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1885,41): error TS2339: Property 'namaSiswa' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1912,38): error TS2339: Property 'namaSiswa' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1916,38): error TS2339: Property 'namaOrangTua' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1945,39): error TS2339: Property 'unitName' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1945,75): error TS2339: Property 'unitName' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1952,44): error TS2339: Property 'jamTes' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1952,67): error TS2339: Property 'jamTes' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1956,32): error TS2339: Property 'asrama' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1959,37): error TS2339: Property 'asrama' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1964,33): error TS2339: Property 'alumni' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1969,34): error TS2339: Property 'alumni' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1972,32): error TS2339: Property 'petugas' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1975,36): error TS2339: Property 'petugas' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1975,77): error TS2339: Property 'petugas' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1975,122): error TS2339: Property 'petugas' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1979,32): error TS2339: Property 'hijrahSyncedAt' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1980,44): error TS2339: Property 'hijrahMilestone' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(1993,41): error TS2339: Property 'hijrahMilestone' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(2237,38): error TS2339: Property 'namaSiswa' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(2243,38): error TS2339: Property 'jenisKelamin' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(2243,78): error TS2339: Property 'jenisKelamin' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(2246,102): error TS2339: Property 'namaOrangTua' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(2247,89): error TS2339: Property 'kontakOrtu' does not exist on type '{}'.
+src/pages/SpmbManagementPage.tsx(2250,38): error TS2339: Property 'asrama' does not exist on type '{}'.
+src/pages/StaffAttendancePage.tsx(50,40): error TS2339: Property 'dutyLocation' does not exist on type 'AuthContextType'.
+src/pages/StaffAttendancePage.tsx(169,11): error TS2353: Object literal may only specify known properties, and 'useBarCodeDetectorIfSupported' does not exist in type 'Html5QrcodeCameraScanConfig'.
+src/pages/StaffAttendancePage.tsx(242,60): error TS2304: Cannot find name 'JENIS_ABSEN'.
+src/pages/StaffAttendancePage.tsx(442,33): error TS2339: Property 'locationName' does not exist on type 'AttendanceRecord'.
+src/pages/StaffAttendancePage.tsx(509,55): error TS2551: Property 'jenisAbsenLabel' does not exist on type 'AttendanceRecord'. Did you mean 'jenisAbsen'?
+src/pages/StaffAttendancePage.tsx(511,91): error TS2551: Property 'jenisAbsenLabel' does not exist on type 'AttendanceRecord'. Did you mean 'jenisAbsen'?
+src/pages/StaffListPage.tsx(59,53): error TS2367: This comparison appears to be unintentional because the types '"SMPITA" | "SMAITA" | "SDITA" | "MTA"' and '"SEMUA"' have no overlap.
+src/pages/StaffManagementPage.tsx(634,49): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+src/pages/StandarPenilaianPage.tsx(252,44): error TS2339: Property 'primary' does not exist on type '{ bg: string; card: string; cardB: string; gold: string; goldD: string; goldL: string; text: string; muted: string; dim: string; ok: string; warn: string; err: string; }'.
+src/pages/StandarPenilaianPage.tsx(252,80): error TS2339: Property 'primary' does not exist on type '{ bg: string; card: string; cardB: string; gold: string; goldD: string; goldL: string; text: string; muted: string; dim: string; ok: string; warn: string; err: string; }'.
+src/pages/StandarPenilaianPage.tsx(254,69): error TS2339: Property 'primary' does not exist on type '{ bg: string; card: string; cardB: string; gold: string; goldD: string; goldL: string; text: string; muted: string; dim: string; ok: string; warn: string; err: string; }'.
+src/pages/StandarPenilaianPage.tsx(280,94): error TS2339: Property 'primary' does not exist on type '{ bg: string; card: string; cardB: string; gold: string; goldD: string; goldL: string; text: string; muted: string; dim: string; ok: string; warn: string; err: string; }'.
+src/pages/StudentDatabasePage.tsx(778,47): error TS2339: Property 'institution' does not exist on type 'CachedStudent'.
+src/pages/StudentDatabasePage.tsx(808,50): error TS2339: Property 'institution' does not exist on type 'CachedStudent'.
+src/pages/StudentDatabasePage.tsx(844,47): error TS2339: Property 'JK' does not exist on type 'CachedStudent'.
+src/pages/StudentDatabasePage.tsx(844,55): error TS2339: Property 'jk' does not exist on type 'CachedStudent'.
+src/pages/StudentDatabasePage.tsx(854,12): error TS2339: Property 'noTes' does not exist on type 'CachedStudent'.
+src/pages/StudentDatabasePage.tsx(854,30): error TS2339: Property 'noTes' does not exist on type 'CachedStudent'.
+src/pages/StudentDatabasePage.tsx(984,74): error TS2339: Property 'institution' does not exist on type 'CachedStudent'.
+src/pages/StudentDatabasePage.tsx(1170,42): error TS2339: Property 'getNumberOfPages' does not exist on type '{ events: PubSub; scaleFactor: number; pageSize: { width: number; getWidth: () => number; height: number; getHeight: () => number; }; pages: number[]; getEncryptor(objectId: number): (data: string) => string; }'.
+src/pages/StudentDatabasePage.tsx(1288,39): error TS2339: Property 'getNumberOfPages' does not exist on type '{ events: PubSub; scaleFactor: number; pageSize: { width: number; getWidth: () => number; height: number; getHeight: () => number; }; pages: number[]; getEncryptor(objectId: number): (data: string) => string; }'.
+src/pages/StudentProfilePage.tsx(204,48): error TS2339: Property 'tahfidz' does not exist on type 'CachedStudent'.
+src/pages/StudentProfilePage.tsx(222,77): error TS2339: Property 'key' does not exist on type 'CachedStudent'.
+src/pages/StudentProfilePage.tsx(223,72): error TS2551: Property 'NIK' does not exist on type 'CachedStudent'. Did you mean 'nik'?
+src/pages/StudentProfilePage.tsx(224,74): error TS2551: Property 'NISN' does not exist on type 'CachedStudent'. Did you mean 'nisn'?
+src/pages/StudentProfilePage.tsx(275,32): error TS2339: Property 'noTes' does not exist on type 'StudentDataForEdit'.
+src/pages/StudentProfilePage.tsx(473,26): error TS2304: Cannot find name 'violationSnapshot'.
+src/pages/StudentProfilePage.tsx(474,39): error TS2304: Cannot find name 'violationSnapshot'.
+src/pages/StudentProfilePage.tsx(475,41): error TS2304: Cannot find name 'violationSnapshot'.
+src/pages/TahfidzSupervisionFormPage.tsx(283,40): error TS2345: Argument of type '{ supervisor_id: string; teacher_name: string; institution: string; supervision_date: string; period: string; year: string; total_score: number; max_score: number; percentage: number; category: "Mumtaz" | ... 3 more ... | "Dha'if"; ... 15 more ...; items: TahfidzSupervisionItem[]; }' is not assignable to parameter of type 'Omit<TahfidzSupervision, "id">'.
+  Type '{ supervisor_id: string; teacher_name: string; institution: string; supervision_date: string; period: string; year: string; total_score: number; max_score: number; percentage: number; category: "Mumtaz" | ... 3 more ... | "Dha'if"; ... 15 more ...; items: TahfidzSupervisionItem[]; }' is missing the following properties from type 'Omit<TahfidzSupervision, "id">': created_at, updated_at, user_id
+src/pages/TugasLiburanPage.tsx(1738,56): error TS2339: Property 'isMootabaah' does not exist on type 'ZiyadahData'.
+src/pages/TugasLiburanPage.tsx(2738,53): error TS2339: Property 'isMootabaah' does not exist on type 'ZiyadahData'.
+src/pages/TugasLiburanPage.tsx(2742,53): error TS2339: Property 'isMootabaah' does not exist on type 'ZiyadahData'.
+src/pages/UserManagementPage.tsx(222,37): error TS2339: Property 'id' does not exist on type 'User'.
+src/pages/UserManagementPage.tsx(922,47): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+src/pages/UserManagementPage.tsx(1021,49): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+src/pages/UserManagementPage.tsx(2071,51): error TS2339: Property 'id' does not exist on type 'User'.
+src/services/absensiService.ts(193,5): error TS2561: Object literal may only specify known properties, but 'student_id' does not exist in type 'Partial<AbsensiRecord> & { namaSantri: string; aktivitas: string; status: string; }'. Did you mean to write 'studentId'?
+src/services/faceRecognitionService.ts(60,30): error TS2339: Property 'setBackend' does not exist on type 'typeof tf'.
+src/services/faceRecognitionService.ts(60,73): error TS2339: Property 'setBackend' does not exist on type 'typeof tf'.
+src/services/faceRecognitionService.ts(61,30): error TS2339: Property 'ready' does not exist on type 'typeof tf'.
+src/services/faceRecognitionService.ts(65,27): error TS2339: Property 'ready' does not exist on type 'typeof tf'.
+src/services/faceRecognitionService.ts(65,51): error TS2339: Property 'ready' does not exist on type 'typeof tf'.
+src/services/faceRecognitionServiceV2.ts(169,28): error TS2339: Property 'setBackend' does not exist on type 'typeof tf'.
+src/services/faceRecognitionServiceV2.ts(169,71): error TS2339: Property 'setBackend' does not exist on type 'typeof tf'.
+src/services/faceRecognitionServiceV2.ts(170,28): error TS2339: Property 'ready' does not exist on type 'typeof tf'.
+src/services/googleAuthService.ts(206,42): error TS2339: Property 'santriIds' does not exist on type '{}'.
+src/services/googleAuthService.ts(207,46): error TS2339: Property 'santriIds' does not exist on type '{}'.
+src/services/googleAuthService.ts(208,35): error TS2339: Property 'santriId' does not exist on type '{}'.
+src/services/googleAuthService.ts(209,47): error TS2339: Property 'santriId' does not exist on type '{}'.
+src/services/jadwalService.ts(284,9): error TS2353: Object literal may only specify known properties, and 'jabatan' does not exist in type 'JadwalGuru'.
+src/services/nfcService.ts(45,17): error TS2304: Cannot find name 'NDEFReader'.
+src/services/nfcService.ts(108,16): error TS2304: Cannot find name 'HIDDevice'.
+src/services/nfcService.ts(154,51): error TS2304: Cannot find name 'HIDDevice'.
+src/services/nfcService.ts(173,11): error TS2304: Cannot find name 'HIDDevice'.
+src/services/nfcService.ts(185,34): error TS2304: Cannot find name 'HIDInputReportEvent'.
+src/services/nfcService.ts(218,15): error TS2304: Cannot find name 'HIDDevice'.
+src/services/spmbService.ts(427,39): error TS2339: Property 'nik' does not exist on type '{}'.
+src/services/spmbService.ts(431,39): error TS2339: Property 'namaSiswa' does not exist on type '{}'.
+src/services/spmbService.ts(449,23): error TS2339: Property 'namaSiswa' does not exist on type '{}'.
+src/services/spmbService.ts(458,31): error TS2339: Property 'jenisKelamin' does not exist on type '{}'.
+src/services/spmbService.ts(458,71): error TS2339: Property 'jenisKelamin' does not exist on type '{}'.
+src/services/spmbService.ts(459,31): error TS2339: Property 'tanggalLahir' does not exist on type '{}'.
+src/services/spmbService.ts(460,30): error TS2339: Property 'tempatLahir' does not exist on type '{}'.
+src/services/spmbService.ts(461,27): error TS2339: Property 'namaOrangTua' does not exist on type '{}'.
+src/services/spmbService.ts(462,25): error TS2339: Property 'kontakOrtu' does not exist on type '{}'.
+src/services/spmbService.ts(463,28): error TS2339: Property 'asrama' does not exist on type '{}'.
+src/services/spmbService.ts(463,59): error TS2339: Property 'asrama' does not exist on type '{}'.
+src/utils/attendancePdfGenerator.ts(131,39): error TS2339: Property 'getNumberOfPages' does not exist on type '{ events: PubSub; scaleFactor: number; pageSize: { width: number; getWidth: () => number; height: number; getHeight: () => number; }; pages: number[]; getEncryptor(objectId: number): (data: string) => string; }'.
+src/utils/biodataPdfGenerator.ts(212,39): error TS2339: Property 'getNumberOfPages' does not exist on type '{ events: PubSub; scaleFactor: number; pageSize: { width: number; getWidth: () => number; height: number; getHeight: () => number; }; pages: number[]; getEncryptor(objectId: number): (data: string) => string; }'.
+src/utils/holidayTasksOverallReportGenerator.ts(114,39): error TS2339: Property 'getNumberOfPages' does not exist on type '{ events: PubSub; scaleFactor: number; pageSize: { width: number; getWidth: () => number; height: number; getHeight: () => number; }; pages: number[]; getEncryptor(objectId: number): (data: string) => string; }'.
+src/utils/monthlyReportPdfGenerator.ts(68,39): error TS2339: Property 'getNumberOfPages' does not exist on type '{ events: PubSub; scaleFactor: number; pageSize: { width: number; getWidth: () => number; height: number; getHeight: () => number; }; pages: number[]; getEncryptor(objectId: number): (data: string) => string; }'.
+src/utils/paginationHelper.ts(142,5): error TS2322: Type 'string | number | boolean' is not assignable to type 'string | number'.
+  Type 'boolean' is not assignable to type 'string | number'.
+src/utils/paginationHelper.ts(143,5): error TS2322: Type 'string | number | boolean' is not assignable to type 'string | number'.
+  Type 'boolean' is not assignable to type 'string | number'.
+src/utils/pdfGenerator.ts(84,39): error TS2339: Property 'getNumberOfPages' does not exist on type '{ events: PubSub; scaleFactor: number; pageSize: { width: number; getWidth: () => number; height: number; getHeight: () => number; }; pages: number[]; getEncryptor(objectId: number): (data: string) => string; }'.
+src/utils/printExamCards.ts(640,7): error TS2353: Object literal may only specify known properties, and 'letterRendering' does not exist in type 'Partial<Options>'.
+src/utils/printExamCards.ts(706,9): error TS2353: Object literal may only specify known properties, and 'letterRendering' does not exist in type 'Partial<Options>'.
+src/utils/printExamCards.ts(833,11): error TS2353: Object literal may only specify known properties, and 'letterRendering' does not exist in type 'Partial<Options>'.
+src/utils/printIdCards.ts(1855,13): error TS2353: Object literal may only specify known properties, and 'letterRendering' does not exist in type 'Partial<Options>'.
+src/utils/printIdCards.ts(1883,9): error TS2353: Object literal may only specify known properties, and 'letterRendering' does not exist in type 'Partial<Options>'.
+src/utils/printIdCards.ts(1900,12): error TS2353: Object literal may only specify known properties, and 'letterRendering' does not exist in type 'Partial<Options>'.
+src/utils/printIdCards.ts(1943,30): error TS2345: Argument of type '{ margin: number[]; filename: string; image: { type: string; quality: number; }; html2canvas: { scale: number; useCORS: boolean; letterRendering: boolean; logging: boolean; backgroundColor: string; }; jsPDF: { ...; }; pagebreak: { ...; }; }' is not assignable to parameter of type 'Html2PdfOptions'.
+  Types of property 'margin' are incompatible.
+    Type 'number[]' is not assignable to type 'number | [number, number] | [number, number, number, number]'.
+      Type 'number[]' is not assignable to type '[number, number] | [number, number, number, number]'.
+        Type 'number[]' is not assignable to type '[number, number, number, number]'.
+          Target requires 4 element(s) but source may have fewer.
+src/utils/printIdCards.ts(1943,40): error TS2345: Argument of type 'Element' is not assignable to parameter of type 'string | HTMLElement | HTMLImageElement | HTMLCanvasElement'.
+  Type 'Element' is missing the following properties from type 'HTMLCanvasElement': height, width, captureStream, getContext, and 136 more.
+src/utils/sanksiDocxGenerator.ts(198,7): error TS2353: Object literal may only specify known properties, and 'insideH' does not exist in type 'ITableBordersOptions'.
+src/utils/sanksiDocxGenerator.ts(278,7): error TS2353: Object literal may only specify known properties, and 'insideH' does not exist in type 'ITableBordersOptions'.
+src/utils/sanksiDocxGenerator.ts(332,7): error TS2353: Object literal may only specify known properties, and 'insideH' does not exist in type 'ITableBordersOptions'.
+src/utils/sanksiDocxGenerator.ts(551,129): error TS2561: Object literal may only specify known properties, but 'italic' does not exist in type 'IRunOptions'. Did you mean to write 'italics'?
+src/utils/sanksiDocxGenerator.ts(670,119): error TS2561: Object literal may only specify known properties, but 'italic' does not exist in type 'IRunOptions'. Did you mean to write 'italics'?
+src/utils/sanksiDocxGenerator.ts(868,134): error TS2561: Object literal may only specify known properties, but 'italic' does not exist in type 'IRunOptions'. Did you mean to write 'italics'?
+src/utils/sanksiDocxGenerator.ts(1101,150): error TS2561: Object literal may only specify known properties, but 'italic' does not exist in type 'IRunOptions'. Did you mean to write 'italics'?
+src/utils/tahfizhDiligencePdfGenerator.ts(328,39): error TS2339: Property 'getNumberOfPages' does not exist on type '{ events: PubSub; scaleFactor: number; pageSize: { width: number; getWidth: () => number; height: number; getHeight: () => number; }; pages: number[]; getEncryptor(objectId: number): (data: string) => string; }'.
+src/utils/weeklyReportPdfGenerator.ts(69,39): error TS2339: Property 'getNumberOfPages' does not exist on type '{ events: PubSub; scaleFactor: number; pageSize: { width: number; getWidth: () => number; height: number; getHeight: () => number; }; pages: number[]; getEncryptor(objectId: number): (data: string) => string; }'.

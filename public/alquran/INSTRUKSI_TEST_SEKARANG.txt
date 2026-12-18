@@ -1,0 +1,148 @@
+═══════════════════════════════════════════════════════════
+  🔍 INSTRUKSI TEST - PERIKSA TOMBOL X
+═══════════════════════════════════════════════════════════
+
+Saya sudah membuat beberapa file test untuk membantu menemukan
+masalah tombol X yang tidak berfungsi.
+
+═══════════════════════════════════════════════════════════
+📝 LANGKAH 1: TEST PALING SEDERHANA (WAJIB!)
+═══════════════════════════════════════════════════════════
+
+File: test-x-button-only.html
+
+1. Buka file ini di browser
+2. Klik SEMUA tombol X (ada 6 test)
+3. Lihat log di bawah halaman
+
+HASIL YANG DIHARAPKAN:
+- Setiap klik harus muncul "✓ Test X BERHASIL"
+- Jika SEMUA berhasil → masalah BUKAN di button/onclick
+- Jika ADA yang gagal → catat test nomor berapa yang gagal
+
+═══════════════════════════════════════════════════════════
+📝 LANGKAH 2: TEST PANEL QARI LENGKAP
+═══════════════════════════════════════════════════════════
+
+File: test-panel-qari.html
+
+1. Buka file ini di browser
+2. Klik "Buka Panel Qari" → panel muncul dari bawah
+3. Klik tombol X di panel → panel harus tertutup
+4. Lihat log di bawah halaman
+
+JIKA TIDAK BERFUNGSI:
+- Klik "Test Klik X" untuk diagnostic lengkap
+- Screenshot log dan kirim ke saya
+
+═══════════════════════════════════════════════════════════
+📝 LANGKAH 3: TEST APLIKASI ASLI
+═══════════════════════════════════════════════════════════
+
+File: page.html?page=1
+
+1. Buka file ini di browser
+2. Buka Developer Console (F12)
+3. Periksa console log - harus ada:
+   - "📖 Mushaf Madinah Mobile"
+   - "✅ Mushaf Page Ready"
+   - "closePage available: function"
+   - "closeQariPanel available: function"
+
+4. TEST TOMBOL X DI TOPBAR:
+   - Klik tombol X di kanan atas
+   - Console harus muncul: "closePage called"
+
+5. TEST TOMBOL X DI PANEL QARI:
+   - Klik tombol "Putar"
+   - Klik icon user (qari)
+   - Panel qari muncul
+   - Klik tombol X di panel
+   - Console harus muncul: "closeQariPanel called"
+
+═══════════════════════════════════════════════════════════
+❓ PERTANYAAN UNTUK ANDA
+═══════════════════════════════════════════════════════════
+
+Setelah melakukan test di atas, tolong jawab:
+
+1. Test 1 (test-x-button-only.html):
+   [ ] Semua berhasil (6/6)
+   [ ] Ada yang gagal, nomor: _____
+
+2. Test 2 (test-panel-qari.html):
+   [ ] Tombol X berfungsi
+   [ ] Tombol X tidak berfungsi
+   [ ] Diagnostic info: _____________________
+
+3. Test 3 (page.html):
+   [ ] Console log lengkap muncul
+   [ ] Ada error di console
+   [ ] Tombol X topbar berfungsi
+   [ ] Tombol X panel qari berfungsi
+
+4. Browser yang digunakan:
+   [ ] Chrome/Edge
+   [ ] Firefox
+   [ ] Safari
+   [ ] Lainnya: _____
+
+5. Device:
+   [ ] Desktop/Laptop
+   [ ] Mobile/Tablet
+
+═══════════════════════════════════════════════════════════
+🐛 KEMUNGKINAN MASALAH
+═══════════════════════════════════════════════════════════
+
+Berdasarkan screenshot yang Anda kirim, saya melihat:
+- Panel Qari terbuka dengan benar ✓
+- Tombol X terlihat di pojok kanan atas ✓
+- Style tampak normal ✓
+
+Kemungkinan masalah:
+1. JavaScript error yang mencegah fungsi dimuat
+2. Event handler tidak terpasang dengan benar
+3. Ada elemen lain yang menutupi tombol (z-index)
+4. Touch event tidak berfungsi di mobile
+5. Browser cache yang lama
+
+═══════════════════════════════════════════════════════════
+💡 SOLUSI CEPAT (COBA INI DULU)
+═══════════════════════════════════════════════════════════
+
+1. HARD REFRESH:
+   - Windows: Ctrl + Shift + R
+   - Mac: Cmd + Shift + R
+   - Atau: Ctrl + F5
+
+2. CLEAR CACHE:
+   - Buka Developer Tools (F12)
+   - Klik kanan tombol refresh
+   - Pilih "Empty Cache and Hard Reload"
+
+3. TEST DI BROWSER LAIN:
+   - Jika Chrome tidak berfungsi, coba Firefox
+   - Jika Firefox tidak berfungsi, coba Edge
+
+4. TEST DI INCOGNITO/PRIVATE MODE:
+   - Buka browser dalam mode incognito
+   - Test lagi
+
+═══════════════════════════════════════════════════════════
+📞 JIKA MASIH TIDAK BERFUNGSI
+═══════════════════════════════════════════════════════════
+
+Kirim screenshot dari:
+1. Console log (F12 → Console tab) - FULL LOG dari awal
+2. Network tab (F12 → Network) - pastikan semua file status 200
+3. Element inspector untuk tombol X (klik kanan → Inspect)
+4. Hasil test dari test-x-button-only.html
+5. Hasil test dari test-panel-qari.html
+
+═══════════════════════════════════════════════════════════
+
+MULAI DARI LANGKAH 1 DULU!
+File: test-x-button-only.html
+
+═══════════════════════════════════════════════════════════

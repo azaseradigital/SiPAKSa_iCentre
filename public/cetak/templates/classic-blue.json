@@ -1,0 +1,26 @@
+{
+  "name": "Classic Blue",
+  "description": "Template klasik dengan warna biru elegan",
+  "colors": {
+    "primary": "#667eea",
+    "secondary": "#764ba2",
+    "accent": "#4c51bf",
+    "text": "#2d3748"
+  },
+  "border": {
+    "style": "double",
+    "width": 2,
+    "color": "#667eea",
+    "innerWidth": 0.5,
+    "innerColor": "#764ba2"
+  },
+  "ornaments": {
+    "corners": true,
+    "cornerSize": 3,
+    "cornerColor": "#667eea"
+  },
+  "background": {
+    "type": "gradient",
+    "colors": ["#ffffff", "#f7fafc"]
+  }
+}

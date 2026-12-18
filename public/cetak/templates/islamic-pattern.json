@@ -1,0 +1,30 @@
+{
+  "name": "Islamic Pattern",
+  "description": "Template dengan motif islami",
+  "colors": {
+    "primary": "#2563eb",
+    "secondary": "#7c3aed",
+    "accent": "#059669",
+    "text": "#1e293b"
+  },
+  "border": {
+    "style": "islamic",
+    "width": 2,
+    "color": "#2563eb",
+    "innerWidth": 0.5,
+    "innerColor": "#7c3aed",
+    "pattern": "geometric"
+  },
+  "ornaments": {
+    "corners": true,
+    "cornerSize": 6,
+    "cornerColor": "#2563eb",
+    "style": "islamic",
+    "decorative": true
+  },
+  "background": {
+    "type": "islamic-pattern",
+    "colors": ["#ffffff", "#eff6ff"],
+    "opacity": 0.05
+  }
+}

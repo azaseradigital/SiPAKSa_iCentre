@@ -1,0 +1,27 @@
+{
+  "name": "Elegant Gold",
+  "description": "Template mewah dengan aksen emas",
+  "colors": {
+    "primary": "#d4af37",
+    "secondary": "#c5a028",
+    "accent": "#8b7355",
+    "text": "#2d3748"
+  },
+  "border": {
+    "style": "ornate",
+    "width": 3,
+    "color": "#d4af37",
+    "innerWidth": 0.8,
+    "innerColor": "#c5a028"
+  },
+  "ornaments": {
+    "corners": true,
+    "cornerSize": 5,
+    "cornerColor": "#d4af37",
+    "decorative": true
+  },
+  "background": {
+    "type": "subtle-pattern",
+    "colors": ["#fffef7", "#faf8f0"]
+  }
+}

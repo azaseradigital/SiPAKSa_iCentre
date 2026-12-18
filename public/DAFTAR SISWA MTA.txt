@@ -1,0 +1,37 @@
+KELAS	NAMA SANTRI
+MTA I	Abercio Nabil Arazzak
+MTA I	Ahmad Fatih Rizqie Oetama
+MTA I	Umar Zhafran Yazid
+MTA I	Arza Zahir
+MTA I	Muhammad Abyan
+MTA I	Jerryansyah
+MTA II	Billy Permana Ramadhan
+MTA II	Haaziq Manbenmad
+MTA II	Jingga
+MTA II	Muhammad Daffa Al-Faqih
+MTA II	Yusuf Ahmad Prayogi
+MTA II	Muhammad Tsabit Qolbi
+MTA II	Zyan Fitra
+MTA II	Nizam Fahrezi
+MTA II	Muhammad Alif
+MTA III	Fadhl Fadlurrahman
+MTA III	Gilang Ramadhan
+MTA III	Rafasyah Adiyantra
+MTA III	Daffa Bayu Prasetya
+MTA III	Khairi Ramdhani
+MTA III	Wafa Al Barizi
+MTA III	Ken Alfarezha Haryadi
+MTA III	Adnan Alfathir
+MTA III	Nabil Abdullah
+MTA IV	Afdhal Shal Javier
+MTA IV	Athar Mutawally
+MTA IV	Hafiz Nuzril Ilham
+MTA IV	M. Daffa Ichsan
+MTA IV	Muhammad Arya Dwiguna
+MTA IV	Rofif Abqory
+MTA IV	Trisniawan Yusuf  Saputra
+MTA IV	Mu'adz Faiq Mufti
+MTA V	M. Arkananta Ridho
+MTA V	Muhammad Husain
+MTA V	Izaz Nawaf Firdaus
+MTA V	Bilal Putra Wijaya

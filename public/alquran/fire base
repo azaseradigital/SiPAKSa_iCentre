@@ -1,0 +1,56 @@
+Untuk menggunakan Firebase, Anda perlu:
+
+Buat proyek di Firebase Console:
+Kunjungi https://console.firebase.google.com/
+Klik "Add Project"
+Ikuti langkah-langkah setup
+Dapatkan konfigurasi Firebase:
+Di Firebase Console, pilih proyek Anda
+Klik ikon gear (Project Settings)
+Scroll ke bagian "Your apps"
+Pilih web platform (</>)
+Register app dan copy konfigurasi
+Ganti placeholder di kode dengan konfigurasi Firebase Anda:
+
+<!-- kode -->   
+const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_AUTH_DOMAIN",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_STORAGE_BUCKET",
+    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+    appId: "YOUR_APP_ID"
+};
+
+
+Aktifkan Authentication:
+Di Firebase Console, pilih "Authentication"
+Klik "Get Started"
+Aktifkan "Email/Password" provider
+Buat database di Firestore:
+Di Firebase Console, pilih "Firestore Database"
+Klik "Create Database"
+Pilih mode (testing atau production)
+Fitur yang telah diimplementasikan:
+
+Autentikasi email/password
+Penyimpanan data pengguna di Firestore
+Tracking progress pembelajaran
+Manajemen sesi
+Proteksi halaman
+Data yang tersimpan di Firestore:
+
+Collection 'users':
+Document ID: UID pengguna
+Fields:
+name: nama pengguna
+email: email pengguna
+registeredAt: timestamp registrasi
+progress: object berisi progress pembelajaran
+Keuntungan menggunakan Firebase:
+
+Data tersimpan di cloud
+Sinkronisasi real-time
+Autentikasi yang aman
+Skalabilitas tinggi
+Backup otomatis

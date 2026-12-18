@@ -1,0 +1,273 @@
+/* ═══════════════════════════════════════════════════════
+   SETTINGS-MOBILE.CSS — Halaman Pengaturan
+═══════════════════════════════════════════════════════ */
+
+.settings-page {
+    padding: 12px 0 80px;
+}
+
+/* ── User Card ─────────────────────────────────────────── */
+.settings-user-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(135deg, #1a6b3c, #2d9e5f);
+    margin: 12px 16px;
+    border-radius: 16px;
+    padding: 16px;
+    color: white;
+    cursor: pointer;
+}
+
+.settings-user-avatar {
+    width: 48px;
+    height: 48px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.settings-user-name {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.settings-user-sub {
+    font-size: 0.78rem;
+    opacity: 0.8;
+    margin-top: 2px;
+}
+
+.settings-user-card .settings-chevron {
+    margin-left: auto;
+    opacity: 0.7;
+    font-size: 0.85rem;
+}
+
+/* ── Section Label ─────────────────────────────────────── */
+.settings-section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #999;
+    letter-spacing: 0.08em;
+    padding: 16px 20px 6px;
+}
+
+/* ── Settings Group ────────────────────────────────────── */
+.settings-group {
+    background: white;
+    border-radius: 16px;
+    margin: 0 16px 4px;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+}
+
+/* ── Settings Item ─────────────────────────────────────── */
+.settings-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    border-bottom: 1px solid #f5f0e8;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.settings-item:last-child { border-bottom: none; }
+.settings-item:active { background: #faf7f0; }
+
+.settings-item-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.settings-item-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.settings-item-title {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #222;
+}
+
+.settings-item-sub {
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 2px;
+}
+
+.settings-item-value {
+    font-size: 0.82rem;
+    color: #888;
+    white-space: nowrap;
+    margin-right: 4px;
+}
+
+.settings-chevron {
+    color: #ccc;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+/* ── Toggle Switch ─────────────────────────────────────── */
+.settings-toggle {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 28px;
+    flex-shrink: 0;
+    cursor: pointer;
+    margin: 0;
+}
+
+.settings-toggle input { opacity: 0; width: 0; height: 0; }
+
+.toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: #ddd;
+    border-radius: 28px;
+    transition: background 0.25s;
+}
+
+.toggle-slider::before {
+    content: '';
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    left: 3px;
+    top: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.25s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+.settings-toggle input:checked + .toggle-slider { background: #1a6b3c; }
+.settings-toggle input:checked + .toggle-slider::before { transform: translateX(20px); }
+
+/* ── Version ───────────────────────────────────────────── */
+.settings-version {
+    text-align: center;
+    font-size: 0.72rem;
+    color: #bbb;
+    padding: 20px 16px 8px;
+}
+
+/* ── Modal Bottom Sheet ────────────────────────────────── */
+.settings-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: rgba(0,0,0,0.4);
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.settings-modal.open { display: flex; }
+
+.settings-modal-sheet {
+    background: white;
+    border-radius: 20px 20px 0 0;
+    width: 100%;
+    max-width: 600px;
+    padding: 20px 0 8px;
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: slideUp 0.25s ease-out;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+}
+
+.settings-modal-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #222;
+    padding: 0 20px 12px;
+    border-bottom: 1px solid #f0ebe0;
+    margin-bottom: 4px;
+}
+
+.settings-radio-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 20px;
+    border-bottom: 1px solid #f5f0e8;
+    cursor: pointer;
+    font-size: 0.92rem;
+    color: #333;
+    transition: background 0.15s;
+}
+
+.settings-radio-item:last-of-type { border-bottom: none; }
+.settings-radio-item:active { background: #faf7f0; }
+
+.settings-radio-item input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #1a6b3c;
+    cursor: pointer;
+}
+
+.settings-modal-close {
+    display: block;
+    width: calc(100% - 32px);
+    margin: 12px 16px 8px;
+    padding: 13px;
+    background: #1a6b3c;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.settings-modal-close:hover { background: #145530; }
+
+/* Font preview di modal */
+.font-preview-box {
+    direction: rtl;
+    text-align: center;
+    font-family: var(--arabic-font-family, 'LPMQ'), serif;
+    font-size: var(--arabic-font-size, 28px);
+    color: #1a6b3c;
+    background: #fffef5;
+    border: 1px solid #e8dfc0;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 12px 16px 4px;
+    min-height: 70px;
+    line-height: 2;
+}
+
+/* Desktop: settings pakai layout 2 kolom */
+@media (min-width: 768px) {
+    .settings-page {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .settings-modal-sheet {
+        border-radius: 20px;
+        margin-bottom: 40px;
+    }
+}

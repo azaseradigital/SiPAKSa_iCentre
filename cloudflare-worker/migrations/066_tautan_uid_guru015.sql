@@ -1,0 +1,33 @@
+-- MIGRASI 066: tautkan uid pZHY3DBQGmObTt0EQrLRI4Ms7Kw2 -> guru_015 (Muhammad Naufal Hudiya).
+--
+-- Baris ini MENAMBAH satu tautan pada keputusan migrasi 062, yang sengaja menyisakan 2 uid
+-- karena satu uid mengetik nama lebih dari satu orang.
+--
+-- Kenapa sekarang boleh ditautkan (probe baca-saja 2026-10-15, deret waktu created_at UTC):
+--   pZHY3DBQGmObTt0EQrLRI4Ms7Kw2 = 206 baris Oktober 2026, terdiri dari
+--     - 44 baris sharing SATU timestamp identik 2026-10-01 05:23:29, namanya bergantian
+--       Baginda / Tamrin / Ibnu Abbas / Sugeng / Alim. Itu satu aksi impor massal, bukan
+--       guru yang mengetik per santri.
+--     - sisanya ditulis satu per satu dengan waktu berbeda, dan nama yang diketik adalah
+--       "Muhammad Naufal Hudiya".
+--   Jadi "mengetik banyak nama" bukan perilaku uid ini — itu artefak impor sekali jalan.
+--   Perilaku normalnya menunjuk satu orang, dan orang itu guru_015.
+--
+-- Efek yang harus diketahui Kabid: baris hasil impor 1 Okt tadi tetap tercatat atas nama
+-- guru yang tertulis di kolom nama (Baginda, Tamrin, Ibnu Abbas, Sugeng, Alim), tapi
+-- pengetiknya sekarang dikenal, sehingga masuk sebagai entri_penulis_orang_lain bagi mereka
+-- dan entri_penulis_sendiri bagi guru_015. Untuk guru_015 ini menaikkan angka "diisi sendiri"
+-- dari 0% karena bagian pembaginya tidak lagi nol.
+--
+-- pZHY3 tidak lagi menyumbang entri_penulis_tak_dikenal. SMKawFm8GQNfSI1Fb0X6DJ397ty1 MASIH
+-- sengaja tidak ditautkan: 50 barisnya Sugeng(26) + Naufal(24) dengan waktu yang tersebar,
+-- jadi tidak ada pola impor yang bisa dipakai sebagai alasan. Identitasnya butuh email,
+-- yaitu role roles/firebaseauth.admin di project `mootabaah`.
+--
+-- sumber='manual' = kesimpulan koeksistensi, bukan bukti email. Setelah IAM itu terpasang,
+-- petakanPenulis() menimpa baris ini dengan sumber='admin_api' berbasis email.
+--
+-- Delegasi: Kabid Tahfizh menulis "kerjakan 1 dan 2" di chat 2026-10-20.
+
+INSERT OR IGNORE INTO guru_penulis_uid (uid, email, staff_id, nama, sumber) VALUES
+  ('pZHY3DBQGmObTt0EQrLRI4Ms7Kw2', NULL, 'guru_015', 'Naufal Hudiya(149) + 44 baris impor 2026-10-01 05:23:29', 'manual');

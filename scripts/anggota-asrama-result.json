@@ -1,0 +1,647 @@
+{
+  "timestamp": "2026-10-09T10:17:27.863Z",
+  "totalSantri": 103,
+  "dormitories": [
+    {
+      "name": "Abu bakar",
+      "currentOccupancy": 13,
+      "members": [
+        {
+          "nama": "Muhammad Fadhlan Al Farizi",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "nama": "Muhammad Hafiz Al Fattah",
+          "kelas": "7A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "nama": "Danish Atha Pratama",
+          "kelas": "9A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "nama": "yuda",
+          "kelas": "9A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0119054196",
+          "nama": "Faris Romadhon",
+          "kelas": "9B",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0122674707",
+          "nama": "Alif Wingki Gitara Prasaja",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0124195597",
+          "nama": "To Bagus Farhan",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0125142775",
+          "nama": "Muhamad Fahwan Al Zham Zam",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0126294788",
+          "nama": "Naufal Arifin",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0146861311",
+          "nama": "Alfazil Kandias",
+          "kelas": "7A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_3112559349",
+          "nama": "Habibie Dzakwan Amirudin",
+          "kelas": "9B",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_3137942943",
+          "nama": "Andy Rifqi Andrias",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "nama": "Al Ghazali Gusti Manggala",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        }
+      ]
+    },
+    {
+      "name": "Ali",
+      "currentOccupancy": 18,
+      "members": [
+        {
+          "id": "nis_0123661803",
+          "nama": "Asyraf Khairul Akbar",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0127535732",
+          "nama": "Afroz Darussalam Arafsar",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0128980837",
+          "nama": "Rizieq Muhammad Alnivri",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0129819592",
+          "nama": "Erlangga Desta Suifadis",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0132760647",
+          "nama": "Royan Arkhan Alfarizi",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0133038374",
+          "nama": "Pasha Dwi Ardika",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0134770022",
+          "nama": "Muhammad Enzi Barseka",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0135344017",
+          "nama": "Rian Alfarizi",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0136572960",
+          "nama": "Rayyan Yusuf Rahmatullah",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0136705102",
+          "nama": "Naufal Farras Kurnia Alfatih",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0138443783",
+          "nama": "Fatan Abdillah",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_3125218533",
+          "nama": "Alif Rifqi Ramadhan",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_3126976311",
+          "nama": "Aufar Rezky Ramadhan",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_3127687615",
+          "nama": "Muhammad Zhafran Kamil",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_3129065157",
+          "nama": "Shyahdan Al Adha",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_3131359767",
+          "nama": "Zelo Ahsan Al Fariz",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_3135120443",
+          "nama": "Riffat Al Naufal",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_3138729063",
+          "nama": "Ihsan Badrussalam",
+          "kelas": "8A",
+          "tingkat": "SMPITA"
+        }
+      ]
+    },
+    {
+      "name": "Sa'ad",
+      "currentOccupancy": 18,
+      "members": [
+        {
+          "nama": "Muhammad Aziz Al Ghandi",
+          "kelas": "10A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "nama": "Muhammad Mahesa Putra",
+          "kelas": "MTA 1",
+          "tingkat": "MTA"
+        },
+        {
+          "id": "mta_2223_03_0006",
+          "nama": "Hafiz Nuzril Ilham",
+          "kelas": "MTA 5",
+          "tingkat": "MTA"
+        },
+        {
+          "id": "mta_2223_03_0031",
+          "nama": "Mu'adz Faiq Mufti",
+          "kelas": "MTA 5",
+          "tingkat": "MTA"
+        },
+        {
+          "id": "mta_2223_03_0034",
+          "nama": "Bilal Putra Wijaya",
+          "kelas": "MTA 6",
+          "tingkat": "MTA"
+        },
+        {
+          "id": "mta_2324_03_0004",
+          "nama": "Khoiri Ramdhani",
+          "kelas": "MTA 4",
+          "tingkat": "MTA"
+        },
+        {
+          "id": "mta_2324_03_0005",
+          "nama": "Wafa Al Barizi",
+          "kelas": "MTA 3",
+          "tingkat": "MTA"
+        },
+        {
+          "id": "mta_2425_03_0001",
+          "nama": "Billy Permana Ramadhan",
+          "kelas": "MTA 3",
+          "tingkat": "MTA"
+        },
+        {
+          "id": "mta_2425_03_0006",
+          "nama": "Muhammad Tsabit Qolbi",
+          "kelas": "MTA 3",
+          "tingkat": "MTA"
+        },
+        {
+          "id": "mta_2425_03_0007",
+          "nama": "Zyan Fitra",
+          "kelas": "MTA 3",
+          "tingkat": "MTA"
+        },
+        {
+          "id": "mta_2425_03_0009",
+          "nama": "Muhammad Alif",
+          "kelas": "MTA 3",
+          "tingkat": "MTA"
+        },
+        {
+          "id": "mta_2526_03_0001",
+          "nama": "Abercio Nabil Arazzak",
+          "kelas": "MTA 2",
+          "tingkat": "MTA"
+        },
+        {
+          "id": "mta_2526_03_0002",
+          "nama": "Ahmad Fatih Rizqie Oetama",
+          "kelas": "MTA 2",
+          "tingkat": "MTA"
+        },
+        {
+          "id": "mta_2526_03_0003",
+          "nama": "Umar Zhafran Yazid",
+          "kelas": "MTA 2",
+          "tingkat": "MTA"
+        },
+        {
+          "id": "mta_2526_03_0004",
+          "nama": "Arza Zahir",
+          "kelas": "MTA 2",
+          "tingkat": "MTA"
+        },
+        {
+          "id": "mta_2526_03_0005",
+          "nama": "Muhammad Abyan",
+          "kelas": "MTA 2",
+          "tingkat": "MTA"
+        },
+        {
+          "id": "nik_1905042511100001",
+          "nama": "Ahmad Nizam",
+          "kelas": "11A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "id": "nis_0121585646",
+          "nama": "Aldenta Regan Abimayu",
+          "kelas": "9A",
+          "tingkat": "SMPITA"
+        }
+      ]
+    },
+    {
+      "name": "Sa'id",
+      "currentOccupancy": 18,
+      "members": [
+        {
+          "id": "-OqYzc6gbvKiNYqJubUF",
+          "nama": "Muhammad Al Fathih",
+          "kelas": "10A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "nama": "Yoanza Alkhaziem",
+          "kelas": "10A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "nama": "Muhammad Zaki",
+          "kelas": "10A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "nama": "Alvino Eghautama",
+          "kelas": "10A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "nama": "Jian Herdian",
+          "kelas": "10A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "nama": "Aldo Alpian",
+          "kelas": "10A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "nama": "Luthfi Sakhi Ramadhan",
+          "kelas": "10A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "nama": "Varrel",
+          "kelas": "10A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "nama": "Abdul Azhim",
+          "kelas": "10A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "nama": "Muhammad Nurkholish",
+          "kelas": "10A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "id": "mta_2324_03_0002",
+          "nama": "Rafasyah Adiyantra",
+          "kelas": "10A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "id": "mta_2425_03_0008",
+          "nama": "Nizam Fahrizi",
+          "kelas": "10A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "id": "mta_2425_03_0010",
+          "nama": "Nabil Abdullah",
+          "kelas": "10A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "id": "nis_0116893423",
+          "nama": "Muhammad Abiy Alfatih Hidayat",
+          "kelas": "9B",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0121055282",
+          "nama": "Ibnu Athaillah Al Iskandari",
+          "kelas": "9B",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0122308407",
+          "nama": "Ibrahim Lee Bardin",
+          "kelas": "9B",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0128485675",
+          "nama": "Rafiza Anugrah",
+          "kelas": "9B",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_3127542107",
+          "nama": "Irsyad Rafi Ghassani",
+          "kelas": "9A",
+          "tingkat": "SMPITA"
+        }
+      ]
+    },
+    {
+      "name": "Umar",
+      "currentOccupancy": 2,
+      "members": [
+        {
+          "nama": "Achmad Syafiq Al Baraja",
+          "kelas": "7A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0131778207",
+          "nama": "Alamqir Akhtar",
+          "kelas": "7A",
+          "tingkat": "SMPITA"
+        }
+      ]
+    },
+    {
+      "name": "Ustman",
+      "currentOccupancy": 17,
+      "members": [
+        {
+          "nama": "Muhammad Husain",
+          "kelas": "MTA 6",
+          "tingkat": "MTA"
+        },
+        {
+          "id": "mta_2223_03_0029",
+          "nama": "Rofif Abqory",
+          "kelas": "MTA 5",
+          "tingkat": "MTA"
+        },
+        {
+          "id": "mta_2425_03_0003",
+          "nama": "Jingga",
+          "kelas": "MTA 3",
+          "tingkat": "MTA"
+        },
+        {
+          "id": "nik_1503072708000001",
+          "nama": "M Raffa Azzaky",
+          "kelas": "11A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "id": "nik_1571072504100081",
+          "nama": "M Daffa Ichsan",
+          "kelas": "11A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "id": "nik_1671043105090002",
+          "nama": "M Dzaky Al Kahfi",
+          "kelas": "12A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "id": "nik_1802161501090001",
+          "nama": "Ahmad Raihan",
+          "kelas": "12A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "id": "nik_1901052111090003",
+          "nama": "Andy Rezqi Andhika",
+          "kelas": "12A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "id": "nik_1901072109090001",
+          "nama": "Alwan Fathin Darani",
+          "kelas": "12A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "id": "nik_1903012309080004",
+          "nama": "Imam Muzaki",
+          "kelas": "12A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "id": "nik_190303012080001",
+          "nama": "Zainullah Rois Al- Faruqies",
+          "kelas": "12A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "id": "nik_1904012001100001",
+          "nama": "Hafidz Rafie Rabbani",
+          "kelas": "11A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "id": "nik_1904012001100002",
+          "nama": "Khayran Afra Dzaki",
+          "kelas": "11A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "id": "nik_1905010902100002",
+          "nama": "Ilhamsyah Salamoni",
+          "kelas": "11A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "id": "nik_1905011907090003",
+          "nama": "Dzikril Huda",
+          "kelas": "12A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "id": "nik_1906011901090001",
+          "nama": "Ilfan Nurrizqi",
+          "kelas": "12A",
+          "tingkat": "SMAITA"
+        },
+        {
+          "id": "nik_1971043110090002",
+          "nama": "Alfattah Fayadhan Ispan",
+          "kelas": "11A",
+          "tingkat": "SMAITA"
+        }
+      ]
+    },
+    {
+      "name": "Zaid",
+      "currentOccupancy": 17,
+      "members": [
+        {
+          "nama": "Arsen Abrisam Ihsanul Haqq",
+          "kelas": "9B",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0117405365",
+          "nama": "Alfarezel Galih Bagaspati",
+          "kelas": "9B",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0121863673",
+          "nama": "Muhammad Wangga Wibisono",
+          "kelas": "9B",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0122275148",
+          "nama": "Achmad Ghaizan Alfaro",
+          "kelas": "9B",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0123085101",
+          "nama": "Alghazali Irfan Dinatha",
+          "kelas": "9B",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0124039799",
+          "nama": "Abian Nandana Respati",
+          "kelas": "9A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0125168218",
+          "nama": "Rafif Al Muzakki",
+          "kelas": "9B",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0126191472",
+          "nama": "Alfath Rafif Ubaidillah",
+          "kelas": "9B",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0126329411",
+          "nama": "Muhammad Almair Athayansyah",
+          "kelas": "9B",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0126331951",
+          "nama": "Abyakta Andes Prabaswara",
+          "kelas": "9A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0126834592",
+          "nama": "Dzaky Abdul Latif",
+          "kelas": "9A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0127487042",
+          "nama": "Khairan Alzam",
+          "kelas": "9A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0127647123",
+          "nama": "Firnando Alantino",
+          "kelas": "9B",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0128244209",
+          "nama": "Alfi Hanif",
+          "kelas": "9B",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_0128487935",
+          "nama": "Muhammad Rizqi Kurniawan",
+          "kelas": "9A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_3118259521",
+          "nama": "M Adira Maulana Putra",
+          "kelas": "9A",
+          "tingkat": "SMPITA"
+        },
+        {
+          "id": "nis_3125130910",
+          "nama": "Nazar Azohri",
+          "kelas": "9B",
+          "tingkat": "SMPITA"
+        }
+      ]
+    }
+  ]
+}

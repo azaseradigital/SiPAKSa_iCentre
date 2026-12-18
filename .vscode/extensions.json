@@ -1,0 +1,6 @@
+{
+    "recommendations": [
+        "anthropic.claude-code",
+        "10nates.ollama-autocoder"
+    ]
+}

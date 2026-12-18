@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+    h1 {
+      color: #333;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #555;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 16px;
+      box-sizing: border-box;
+      transition: border-color 0.3s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+    button:active {
+      transform: translateY(0);
+    }
+    .success {
+      background: #10b981;
+      padding: 15px;
+      border-radius: 10px;
+      color: white;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .error {
+      background: #ef4444;
+      padding: 15px;
+      border-radius: 10px;
+      color: white;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .info {
+      background: #f3f4f6;
+      padding: 15px;
+      border-radius: 10px;
+      color: #374151;
+      margin-bottom: 20px;
+    }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .tab {
+      flex: 1;
+      padding: 12px;
+      text-align: center;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+    .tab.active {
+      background: #667eea;
+      color: white;
+    }
+    .tab.inactive {
+      background: #e5e7eb;
+      color: #6b7280;
+    }
+    .kegiatan-section {
+      display: none;
+    }
+    .kegiatan-section.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📝 Absensi PTK - Tahsin & Kegiatan</h1>
+    
+    <div id="messageContainer"></div>
+    
+    <div class="info">
+      <strong>Informasi:</strong> Silakan pilih jenis absensi dan isi data dengan lengkap.
+    </div>
+    
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('tahsin')" id="tabTahsin">
+        📖 Tahsin
+      </div>
+      <div class="tab inactive" onclick="switchTab('ptk')" id="tabPtk">
+        📋 PTK
+      </div>
+    </div>
+    
+    <form id="absenForm">
+      <div class="form-group">
+        <label for="namaGuru">Nama Guru:</label>
+        <select id="namaGuru" required>
+          <option value="">-- Pilih Guru --</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="jabatan">Jabatan:</label>
+        <select id="jabatan" required>
+          <option value="">-- Pilih Jabatan --</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="jamMasuk">Jam Masuk:</label>
+        <input type="time" id="jamMasuk" required>
+      </div>
+      
+      <div class="form-group kegiatan-section active" id="sectionTahsin">
+        <label for="kegiatanTahsin">Kegiatan Tahsin:</label>
+        <select id="kegiatanTahsin" required>
+          <option value="">-- Pilih Kegiatan --</option>
+          <option value="Mengajar Tahsin">Mengajar Tahsin</option>
+          <option value="Membimbing Tahsin">Membimbing Tahsin</option>
+          <option value="Evaluasi Tahsin">Evaluasi Tahsin</option>
+          <option value="Koordinasi Tahsin">Koordinasi Tahsin</option>
+        </select>
+      </div>
+      
+      <div class="form-group kegiatan-section" id="sectionPtk">
+        <label for="kegiatanPtk">Kegiatan PTK:</label>
+        <select id="kegiatanPtk" required>
+          <option value="">-- Pilih Kegiatan --</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="status">Status:</label>
+        <select id="status" required>
+          <option value="">-- Pilih Status --</option>
+          <option value="Hadir">Hadir</option>
+          <option value="Izin">Izin</option>
+          <option value="Sakit">Sakit</option>
+          <option value="Alpha">Alpha</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="keterangan">Keterangan:</label>
+        <input type="text" id="keterangan" placeholder="Opsional: Tambahkan keterangan jika perlu">
+      </div>
+      
+      <button type="submit" id="submitBtn">Simpan Absensi</button>
+    </form>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      loadGuruData();
+      loadKegiatanData();
+      
+      document.getElementById('absenForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        submitAbsensi();
+      });
+    });
+    
+    function switchTab(tab) {
+      const tabTahsin = document.getElementById('tabTahsin');
+      const tabPtk = document.getElementById('tabPtk');
+      const sectionTahsin = document.getElementById('sectionTahsin');
+      const sectionPtk = document.getElementById('sectionPtk');
+      
+      if (tab === 'tahsin') {
+        tabTahsin.classList.add('active');
+        tabTahsin.classList.remove('inactive');
+        tabPtk.classList.add('inactive');
+        tabPtk.classList.remove('active');
+        sectionTahsin.classList.add('active');
+        sectionPtk.classList.remove('active');
+      } else {
+        tabPtk.classList.add('active');
+        tabPtk.classList.remove('inactive');
+        tabTahsin.classList.add('inactive');
+        tabTahsin.classList.remove('active');
+        sectionPtk.classList.add('active');
+        sectionTahsin.classList.remove('active');
+      }
+    }
+    
+    function loadGuruData() {
+      fetch('/getDataGuru')
+        .then(response => response.json())
+        .then(data => {
+          if (data.status === 'success') {
+            const namaSelect = document.getElementById('namaGuru');
+            const jabatanSelect = document.getElementById('jabatan');
+            
+            data.data.forEach(guru => {
+              const namaOption = document.createElement('option');
+              namaOption.value = guru.nama;
+              namaOption.textContent = guru.nama;
+              namaSelect.appendChild(namaOption);
+              
+              const jabatanOption = document.createElement('option');
+              jabatanOption.value = guru.jabatan;
+              jabatanOption.textContent = guru.jabatan;
+              jabatanSelect.appendChild(jabatanOption);
+            });
+          } else {
+            showMessage('error', 'Gagal memuat data guru: ' + data.message);
+          }
+        })
+        .catch(error => {
+          showMessage('error', 'Error: ' + error.message);
+        });
+    }
+    
+    function loadKegiatanData() {
+      fetch('/getDaftarKegiatan')
+        .then(response => response.json())
+        .then(data => {
+          if (data.status === 'success') {
+            const kegiatanPtkSelect = document.getElementById('kegiatanPtk');
+            
+            data.data.forEach(kegiatan => {
+              const option = document.createElement('option');
+              option.value = kegiatan.namaKegiatan;
+              option.textContent = kegiatan.namaKegiatan;
+              kegiatanPtkSelect.appendChild(option);
+            });
+          } else {
+            console.log('Gagal memuat data kegiatan:', data.message);
+          }
+        })
+        .catch(error => {
+          console.log('Error load kegiatan:', error.message);
+        });
+    }
+    
+    function submitAbsensi() {
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Menyimpan...';
+      
+      const kegiatan = document.getElementById('kegiatanTahsin').value || document.getElementById('kegiatanPtk').value;
+      
+      const data = {
+        tanggal: new Date().toISOString(),
+        jamMasuk: document.getElementById('jamMasuk').value,
+        namaGuru: document.getElementById('namaGuru').value,
+        jabatan: document.getElementById('jabatan').value,
+        kegiatan: kegiatan,
+        status: document.getElementById('status').value,
+        keterangan: document.getElementById('keterangan').value || ''
+      };
+      
+      fetch('/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+      })
+      .then(response => response.json())
+      .then(result => {
+        if (result.status === 'success') {
+          showMessage('success', result.message);
+          document.getElementById('absenForm').reset();
+          document.getElementById('jamMasuk').value = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        } else {
+          showMessage('error', result.message);
+        }
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Simpan Absensi';
+      })
+      .catch(error => {
+        showMessage('error', 'Error: ' + error.message);
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Simpan Absensi';
+      });
+    }
+    
+    function showMessage(type, message) {
+      const container = document.getElementById('messageContainer');
+      container.innerHTML = `<div class="${type}">${message}</div>`;
+      
+      setTimeout(() => {
+        container.innerHTML = '';
+      }, 5000);
+    }
+  </script>
+</body>
+</html>

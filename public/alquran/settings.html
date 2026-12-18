@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Pengaturan - Mushaf-Qu</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="mobile.css">
+    <link rel="stylesheet" href="settings-mobile.css">
+</head>
+<body class="app-body">
+
+    <!-- Header -->
+    <header class="app-header" style="padding-bottom:0;">
+        <div class="app-header-inner">
+            <div class="app-header-title">
+                <button onclick="history.back()" class="app-search-btn me-2" aria-label="Kembali">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div>
+                    <div class="app-name">Lainnya</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten -->
+    <main class="app-main" style="margin-top:64px;">
+        <div class="settings-page">
+
+            <!-- Profil / User -->
+            <div class="settings-user-card" id="btnLogin" style="cursor:pointer;">
+                <div class="settings-user-avatar"><i class="fas fa-user"></i></div>
+                <div class="settings-user-info">
+                    <div class="settings-user-name" id="userName">Login dengan Google</div>
+                    <div class="settings-user-sub" id="userEmail">Tap untuk masuk</div>
+                </div>
+                <i class="fas fa-chevron-right settings-chevron"></i>
+            </div>
+
+            <!-- Setelah login: tombol logout -->
+            <div id="btnLogout" style="display:none; margin:0 16px 8px; cursor:pointer;"
+                 class="d-flex align-items-center gap-2 text-danger small">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </div>
+
+            <!-- TAMPILAN -->
+            <div class="settings-section-label">TAMPILAN</div>
+            <div class="settings-group">
+
+                <div class="settings-item" id="itemTema">
+                    <div class="settings-item-icon" style="background:#fff3e0;">
+                        <i class="fas fa-adjust" style="color:#f59e0b;"></i>
+                    </div>
+                    <div class="settings-item-body">
+                        <div class="settings-item-title">Tema</div>
+                    </div>
+                    <div class="settings-item-value" id="themeLabel">Terang</div>
+                    <i class="fas fa-chevron-right settings-chevron"></i>
+                </div>
+
+                <div class="settings-item" id="itemFont">
+                    <div class="settings-item-icon" style="background:#e8f5e9;">
+                        <i class="fas fa-font" style="color:#1a6b3c;"></i>
+                    </div>
+                    <div class="settings-item-body">
+                        <div class="settings-item-title">Font Arab</div>
+                    </div>
+                    <div class="settings-item-value" id="fontLabel">LPMQ</div>
+                    <i class="fas fa-chevron-right settings-chevron"></i>
+                </div>
+
+                <div class="settings-item" id="itemFontSize">
+                    <div class="settings-item-icon" style="background:#e3f2fd;">
+                        <i class="fas fa-text-height" style="color:#1976d2;"></i>
+                    </div>
+                    <div class="settings-item-body">
+                        <div class="settings-item-title">Ukuran Font Arab</div>
+                    </div>
+                    <div class="settings-item-value" id="fontSizeLabel">24px</div>
+                    <i class="fas fa-chevron-right settings-chevron"></i>
+                </div>
+
+            </div>
+
+            <!-- KONTEN -->
+            <div class="settings-section-label">KONTEN</div>
+            <div class="settings-group">
+
+                <div class="settings-item">
+                    <div class="settings-item-icon" style="background:#e8f5e9;">
+                        <i class="fas fa-language" style="color:#1a6b3c;"></i>
+                    </div>
+                    <div class="settings-item-body">
+                        <div class="settings-item-title">Tampilkan Teks Arab</div>
+                    </div>
+                    <label class="settings-toggle">
+                        <input type="checkbox" id="showArabicSetting">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="settings-item">
+                    <div class="settings-item-icon" style="background:#e3f2fd;">
+                        <i class="fas fa-globe" style="color:#1976d2;"></i>
+                    </div>
+                    <div class="settings-item-body">
+                        <div class="settings-item-title">Tampilkan Terjemahan</div>
+                    </div>
+                    <label class="settings-toggle">
+                        <input type="checkbox" id="showTranslationSetting">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="settings-item">
+                    <div class="settings-item-icon" style="background:#fce4ec;">
+                        <i class="fas fa-book-open" style="color:#e91e63;"></i>
+                    </div>
+                    <div class="settings-item-body">
+                        <div class="settings-item-title">Tampilkan Tafsir</div>
+                    </div>
+                    <label class="settings-toggle">
+                        <input type="checkbox" id="showTafsirSetting">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+            </div>
+
+            <!-- AUDIO -->
+            <div class="settings-section-label">AUDIO</div>
+            <div class="settings-group">
+
+                <div class="settings-item" id="itemQari">
+                    <div class="settings-item-icon" style="background:#f3e5f5;">
+                        <i class="fas fa-headphones" style="color:#9c27b0;"></i>
+                    </div>
+                    <div class="settings-item-body">
+                        <div class="settings-item-title">Qari Default</div>
+                    </div>
+                    <div class="settings-item-value" id="qariLabel">Afasy</div>
+                    <i class="fas fa-chevron-right settings-chevron"></i>
+                </div>
+
+            </div>
+
+            <!-- SISTEM -->
+            <div class="settings-section-label">SISTEM</div>
+            <div class="settings-group">
+
+                <div class="settings-item" id="itemLastRead">
+                    <div class="settings-item-icon" style="background:#e8f5e9;">
+                        <i class="fas fa-history" style="color:#1a6b3c;"></i>
+                    </div>
+                    <div class="settings-item-body">
+                        <div class="settings-item-title">Terakhir Dibaca</div>
+                        <div class="settings-item-sub" id="lastReadSub">—</div>
+                    </div>
+                    <i class="fas fa-chevron-right settings-chevron"></i>
+                </div>
+
+                <div class="settings-item" id="itemReset">
+                    <div class="settings-item-icon" style="background:#ffebee;">
+                        <i class="fas fa-trash" style="color:#e53935;"></i>
+                    </div>
+                    <div class="settings-item-body">
+                        <div class="settings-item-title" style="color:#e53935;">Hapus Data Tersimpan</div>
+                    </div>
+                    <i class="fas fa-chevron-right settings-chevron"></i>
+                </div>
+
+            </div>
+
+            <!-- Versi -->
+            <div class="settings-version">Mushaf-Qu v1.0 &bull; Data dari Quran.com API</div>
+
+        </div><!-- .settings-page -->
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="app-bottom-nav">
+        <button class="bottom-nav-item" onclick="location.href='alquran.html'">
+            <i class="fas fa-quran"></i><span>Quran</span>
+        </button>
+        <button class="bottom-nav-item">
+            <i class="fas fa-mosque"></i><span>Waktu Sholat</span>
+        </button>
+        <button class="bottom-nav-item">
+            <i class="fas fa-feather-alt"></i><span>Penanda</span>
+        </button>
+        <button class="bottom-nav-item active">
+            <i class="fas fa-th"></i><span>Pengaturan</span>
+        </button>
+    </nav>
+
+    <!-- Modal Tema -->
+    <div class="settings-modal" id="modalTema">
+        <div class="settings-modal-sheet">
+            <div class="settings-modal-title">Tema</div>
+            <label class="settings-radio-item">
+                <span>Terang</span>
+                <input type="radio" name="themeRadio" value="light">
+            </label>
+            <label class="settings-radio-item">
+                <span>Gelap</span>
+                <input type="radio" name="themeRadio" value="dark">
+            </label>
+            <button class="settings-modal-close" onclick="closeModal('modalTema')">Tutup</button>
+        </div>
+    </div>
+
+    <!-- Modal Font Arab -->
+    <div class="settings-modal" id="modalFont">
+        <div class="settings-modal-sheet">
+            <div class="settings-modal-title">Font Arab</div>
+            <label class="settings-radio-item"><span>LPMQ IsepMisbah</span><input type="radio" name="fontRadio" value="LPMQ"></label>
+            <label class="settings-radio-item"><span>KFGQPC Uthmanic HAFS</span><input type="radio" name="fontRadio" value="Uthmani"></label>
+            <label class="settings-radio-item"><span>KFGQPC Hafs Varian 2</span><input type="radio" name="fontRadio" value="KfgqpcHafs"></label>
+            <label class="settings-radio-item"><span>Amiri Quran</span><input type="radio" name="fontRadio" value="AmiriQuran"></label>
+            <label class="settings-radio-item"><span>Al Qalam Quran</span><input type="radio" name="fontRadio" value="AlQalamQuran"></label>
+            <label class="settings-radio-item"><span>Arab Type</span><input type="radio" name="fontRadio" value="ArabType"></label>
+            <div class="font-preview-box" id="fontPreviewModal">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <button class="settings-modal-close" onclick="closeModal('modalFont')">Tutup</button>
+        </div>
+    </div>
+
+    <!-- Modal Ukuran Font -->
+    <div class="settings-modal" id="modalFontSize">
+        <div class="settings-modal-sheet">
+            <div class="settings-modal-title">Ukuran Font Arab</div>
+            <div class="font-preview-box" id="fontSizePreview">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <div class="d-flex align-items-center gap-3 px-2 mt-3">
+                <span class="text-muted small">A</span>
+                <input type="range" id="fontSizeSlider" min="18" max="48" step="2" class="form-range flex-grow-1">
+                <span class="text-muted" style="font-size:1.2rem;">A</span>
+            </div>
+            <div class="text-center mt-1"><span id="fontSizeSliderVal" class="badge bg-success">24px</span></div>
+            <button class="settings-modal-close" onclick="closeModal('modalFontSize')">Simpan</button>
+        </div>
+    </div>
+
+    <!-- Modal Qari -->
+    <div class="settings-modal" id="modalQari">
+        <div class="settings-modal-sheet">
+            <div class="settings-modal-title">Qari Default</div>
+            <label class="settings-radio-item"><span>Mishari Rashid al-Afasy</span><input type="radio" name="qariRadio" value="7"></label>
+            <label class="settings-radio-item"><span>Abdur-Rahman as-Sudais</span><input type="radio" name="qariRadio" value="3"></label>
+            <label class="settings-radio-item"><span>Hani ar-Rifai</span><input type="radio" name="qariRadio" value="5"></label>
+            <label class="settings-radio-item"><span>Abu Bakr al-Shatri</span><input type="radio" name="qariRadio" value="4"></label>
+            <label class="settings-radio-item"><span>AbdulBaset AbdulSamad (Murattal)</span><input type="radio" name="qariRadio" value="2"></label>
+            <label class="settings-radio-item"><span>AbdulBaset AbdulSamad (Mujawwad)</span><input type="radio" name="qariRadio" value="1"></label>
+            <label class="settings-radio-item"><span>Mahmoud Khalil Al-Husary</span><input type="radio" name="qariRadio" value="6"></label>
+            <label class="settings-radio-item"><span>Saud ash-Shuraym</span><input type="radio" name="qariRadio" value="10"></label>
+            <label class="settings-radio-item"><span>Mohamed al-Tablawi</span><input type="radio" name="qariRadio" value="11"></label>
+            <button class="settings-modal-close" onclick="closeModal('modalQari')">Tutup</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="settings.js"></script>
+    <script src="settings-page.js"></script>
+    <script type="module" src="auth.js"></script>
+</body>
+</html>

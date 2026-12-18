@@ -1,0 +1,962 @@
+/* ═══════════════════════════════════════════════════════════
+   MOBILE.CSS — Mushaf-Qu Mobile-First UI
+   Referensi: App Al-Quran modern (header hijau, list surat,
+   bottom nav, tab scroll horizontal)
+═══════════════════════════════════════════════════════════ */
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body.app-body {
+    margin: 0;
+    padding: 0;
+    background: #f5f0e8;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.app-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: linear-gradient(135deg, #1a6b3c 0%, #2d9e5f 100%);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+.app-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px 8px;
+}
+
+.app-header-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+}
+
+.app-logo-icon {
+    font-size: 1.8rem;
+    line-height: 1;
+    opacity: 0.9;
+}
+
+.app-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    line-height: 1.2;
+}
+
+.app-tagline {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.75);
+}
+
+.app-search-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.app-search-btn:hover { background: rgba(255,255,255,0.3); }
+
+/* Search bar */
+.app-search-bar {
+    padding: 0 16px 10px;
+    display: flex;
+}
+
+.app-search-input-wrap {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 24px;
+    padding: 8px 14px;
+    width: 100%;
+    gap: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.app-search-icon { color: #aaa; font-size: 0.85rem; }
+
+.app-search-input {
+    border: none;
+    outline: none;
+    flex: 1;
+    font-size: 0.9rem;
+    background: transparent;
+    color: #333;
+}
+
+.app-search-clear {
+    background: none;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    padding: 0;
+    font-size: 0.85rem;
+}
+
+/* ── Tabs ─────────────────────────────────────────────────── */
+.app-tabs-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0 12px 0;
+}
+
+.app-tabs-wrap::-webkit-scrollbar { display: none; }
+
+.app-tabs {
+    display: flex;
+    gap: 4px;
+    padding-bottom: 10px;
+    white-space: nowrap;
+}
+
+.app-tab {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: rgba(255,255,255,0.8);
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.app-tab.active {
+    background: #c9a84c;
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(201,168,76,0.4);
+}
+
+.app-tab:hover:not(.active) {
+    background: rgba(255,255,255,0.25);
+    color: white;
+}
+
+/* ── Main Content ─────────────────────────────────────────── */
+.app-main {
+    margin-top: 130px; /* tinggi header */
+    margin-bottom: 70px; /* tinggi bottom nav */
+    min-height: calc(100vh - 200px);
+}
+
+.app-loading {
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+/* ── Tab Panels ───────────────────────────────────────────── */
+.tab-panel {
+    display: none;
+    padding: 12px 0 16px;
+}
+
+.tab-panel.active { display: block; }
+
+/* ── Surah List ───────────────────────────────────────────── */
+#surahContainer {
+    background: white;
+    border-radius: 20px 20px 0 0;
+    overflow: hidden;
+    margin: 0 0 0 0;
+    box-shadow: 0 -2px 20px rgba(0,0,0,0.06);
+}
+
+/* Search bar di dalam panel surat */
+.surah-search-inline {
+    padding: 12px 16px 8px;
+    background: white;
+    border-radius: 20px 20px 0 0;
+    position: sticky;
+    top: 130px;
+    z-index: 10;
+    border-bottom: 1px solid #f0ebe0;
+}
+
+.surah-search-inline .input-wrap {
+    display: flex;
+    align-items: center;
+    background: #f5f0e8;
+    border-radius: 20px;
+    padding: 8px 14px;
+    gap: 8px;
+}
+
+.surah-search-inline input {
+    border: none;
+    outline: none;
+    background: transparent;
+    flex: 1;
+    font-size: 0.88rem;
+    color: #555;
+}
+
+.surah-search-inline .search-icon { color: #aaa; font-size: 0.85rem; }
+
+/* Item surat */
+.surah-item {
+    display: flex;
+    align-items: center;
+    padding: 13px 16px;
+    border-bottom: 1px solid #f5f0e8;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.15s;
+    background: white;
+    gap: 14px;
+}
+
+.surah-item:hover, .surah-item:active {
+    background: #faf7f0;
+    color: inherit;
+    text-decoration: none;
+}
+
+.surah-item:last-child { border-bottom: none; }
+
+/* Nomor surat — lingkaran bergaya */
+.surah-num-badge {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.surah-num-badge svg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+}
+
+.surah-num-badge .num-text {
+    position: relative;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #1a6b3c;
+    z-index: 1;
+    line-height: 1;
+}
+
+/* Info surat (tengah) */
+.surah-info-col {
+    flex: 1;
+    min-width: 0;
+}
+
+.surah-name-latin {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #222;
+    line-height: 1.3;
+}
+
+.surah-meta {
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 2px;
+}
+
+/* Nama Arab (kanan) */
+.surah-name-ar {
+    font-family: 'LPMQ', 'Uthmani', serif;
+    font-size: 1.4rem;
+    color: #c9a84c;
+    flex-shrink: 0;
+    text-align: right;
+    line-height: 1.4;
+}
+
+/* ── Grid 2 kolom (halaman, hizb) ─────────────────────────── */
+.grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 12px;
+}
+
+.grid-card {
+    background: white;
+    border-radius: 14px;
+    padding: 16px 12px;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: block;
+}
+
+.grid-card:hover, .grid-card:active {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+    color: inherit;
+    text-decoration: none;
+}
+
+.grid-card .grid-num {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, #1a6b3c, #2d9e5f);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin: 0 auto 8px;
+}
+
+.grid-card .grid-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.grid-card .grid-sub {
+    font-size: 0.72rem;
+    color: #888;
+    margin-top: 2px;
+}
+
+/* ── Juz List ─────────────────────────────────────────────── */
+.juz-item {
+    display: flex;
+    align-items: center;
+    padding: 13px 16px;
+    border-bottom: 1px solid #f0ebe0;
+    text-decoration: none;
+    color: inherit;
+    background: white;
+    gap: 14px;
+    transition: background 0.15s;
+}
+
+.juz-item:hover { background: #faf7f0; color: inherit; text-decoration: none; }
+.juz-item:last-child { border-bottom: none; }
+
+.juz-badge {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, #1a6b3c, #2d9e5f);
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.juz-info .juz-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #222;
+}
+
+.juz-info .juz-sub {
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 2px;
+}
+
+/* ── Bookmark & History ───────────────────────────────────── */
+.history-item, .bookmark-item {
+    display: flex;
+    align-items: center;
+    padding: 13px 16px;
+    border-bottom: 1px solid #f0ebe0;
+    text-decoration: none;
+    color: inherit;
+    background: white;
+    gap: 14px;
+    transition: background 0.15s;
+}
+
+.history-item:hover, .bookmark-item:hover {
+    background: #faf7f0;
+    color: inherit;
+    text-decoration: none;
+}
+
+.history-icon, .bookmark-icon {
+    width: 44px;
+    height: 44px;
+    background: #f5f0e8;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1a6b3c;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.history-info .h-title, .bookmark-info .b-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #222;
+}
+
+.history-info .h-sub, .bookmark-info .b-sub {
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 2px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #aaa;
+}
+
+.empty-state i {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+    display: block;
+    opacity: 0.4;
+}
+
+/* ── Bottom Navigation ────────────────────────────────────── */
+.app-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: white;
+    border-top: 1px solid #eee;
+    display: flex;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.bottom-nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 4px;
+    border: none;
+    background: none;
+    color: #aaa;
+    font-size: 0.65rem;
+    gap: 3px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.bottom-nav-item i {
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.bottom-nav-item.active {
+    color: #1a6b3c;
+}
+
+.bottom-nav-item.active i {
+    color: #1a6b3c;
+}
+
+/* Pill aktif di bottom nav */
+.bottom-nav-item.active span {
+    background: #e8f5ee;
+    color: #1a6b3c;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* ── Desktop: tampilkan sidebar, sembunyikan bottom nav ───── */
+@media (min-width: 768px) {
+
+    /* Layout utama: sidebar kiri + area kanan */
+    body.app-body {
+        display: block; /* bukan flex agar tidak konflik */
+    }
+
+    /* Header geser ke kanan sejauh sidebar */
+    .app-header {
+        left: 200px;
+    }
+
+    /* Sembunyikan logo/tombol home di header (sudah ada di sidebar) */
+    .app-header .app-header-title .app-logo-icon,
+    .app-header .app-header-title .app-tagline {
+        display: none;
+    }
+
+    /* Main content geser kanan, isi penuh */
+    .app-main {
+        margin-left: 200px;
+        margin-top: 120px;
+        margin-bottom: 0;
+        padding: 0 24px 40px;
+        max-width: none;
+        width: calc(100vw - 200px);
+        background-color: #f8f9fa; /* Added for visualization */
+    }
+
+    /* Tab panels full width di desktop */
+    .tab-panel {
+        width: 100%;
+        max-width: none;
+        padding: 16px 0;
+    }
+
+    /* Surah list full width */
+    #surahContainer,
+    #surahList,
+    .surah-search-inline {
+        max-width: none;
+        border-radius: 12px;
+    }
+
+    /* Sembunyikan bottom nav */
+    .app-bottom-nav { display: none; }
+
+    /* Tampilkan sidebar desktop */
+    .desktop-sidebar { display: flex !important; }
+
+    /* Sidebar lebih sempit */
+    .desktop-sidebar {
+        width: 200px;
+    }
+
+    /* Surah item lebih rapi di desktop */
+    .surah-item {
+        padding: 12px 20px;
+    }
+
+    /* Juz, bookmark, history full width */
+    #juzContainer, #bookmarkContainer, #historyContainer, #pageContainer, #hizbContainer {
+        max-width: none;
+    }
+
+    /* Verse container full width */
+    .verses-container, .swipe-area {
+        max-width: none;
+        width: 100%;
+    }
+
+    /* Mushaf view full width */
+    .mushaf-view {
+        max-width: none;
+    }
+}
+
+/* ── Desktop Sidebar ──────────────────────────────────────── */
+.desktop-sidebar {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 200px;
+    background: linear-gradient(180deg, #1a6b3c 0%, #145530 100%);
+    flex-direction: column;
+    padding: 20px 12px;
+    z-index: 200;
+    overflow-y: auto;
+}
+
+.desktop-sidebar .sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.desktop-sidebar .sidebar-logo .logo-icon { font-size: 2rem; }
+.desktop-sidebar .sidebar-logo .logo-name { font-size: 1.1rem; font-weight: 700; }
+.desktop-sidebar .sidebar-logo .logo-sub  { font-size: 0.7rem; opacity: 0.7; }
+
+.desktop-sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.desktop-sidebar a:hover,
+.desktop-sidebar a.active {
+    background: rgba(255,255,255,0.15);
+    color: white;
+}
+
+.desktop-sidebar a i { width: 20px; text-align: center; }
+
+/* ── Surah item — nomor badge SVG ─────────────────────────── */
+/* Bentuk bintang/bunga untuk nomor ayat */
+.surah-num-badge svg path {
+    fill: none;
+    stroke: #1a6b3c;
+    stroke-width: 1.5;
+}
+
+/* ═══════════════════════════════════════════════════════
+   PAGE LIST — Tampilan daftar halaman mushaf
+   Referensi: Halaman X bold + surah:ayat + preview Arab
+═══════════════════════════════════════════════════════ */
+
+/* Container halaman pakai list, bukan grid */
+#pageContainer {
+    background: white;
+    border-radius: 16px;
+    margin: 0 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+}
+
+.page-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    border-bottom: 1px solid #f5f0e8;
+    text-decoration: none;
+    color: inherit;
+    background: white;
+    gap: 12px;
+    transition: background 0.15s;
+}
+
+.page-list-item:last-child { border-bottom: none; }
+.page-list-item:hover,
+.page-list-item:active { background: #faf7f0; }
+
+.page-list-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.page-list-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #222;
+    line-height: 1.3;
+}
+
+.page-list-sub {
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 2px;
+}
+
+.page-list-arabic {
+    font-family: 'LPMQ', 'Uthmani', serif;
+    font-size: 1.15rem;
+    color: #333;
+    text-align: right;
+    direction: rtl;
+    max-width: 55%;
+    line-height: 1.8;
+    flex-shrink: 0;
+    /* Potong jika terlalu panjang */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Tombol navigasi ikon saja */
+.page-prev-btn.btn,
+.page-next-btn.btn,
+.prev-page.btn,
+.next-page.btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════════════
+   DESKTOP CARD GRID — Khusus layar ≥ 768px
+   Surah list tampil sebagai grid kartu 3 kolom
+═══════════════════════════════════════════════════════ */
+@media (min-width: 768px) {
+
+    /* Container surah jadi grid */
+    #surahList {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        padding: 16px;
+        background: transparent;
+    }
+
+    /* Search bar tetap full width di atas grid */
+    .surah-search-inline {
+        margin: 12px 0 0;
+        border-radius: 12px;
+        background: white;
+        box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    }
+
+    /* Setiap item jadi kartu */
+    .surah-item {
+        background: white;
+        border-radius: 14px;
+        padding: 16px;
+        border-bottom: none;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        transition: transform 0.15s, box-shadow 0.15s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .surah-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+        background: white;
+    }
+
+    /* Baris atas: nomor + nama Arab */
+    .surah-item .surah-num-badge {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+    }
+
+    .surah-item .surah-name-ar {
+        position: absolute;
+        top: 12px;
+        right: 14px;
+        font-size: 1.3rem;
+        line-height: 1.6;
+    }
+
+    /* Info di bawah */
+    .surah-item .surah-info-col {
+        margin-top: 48px; /* beri ruang untuk badge & nama Arab */
+        width: 100%;
+    }
+
+    .surah-item .surah-name-latin {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+
+    .surah-item .surah-meta {
+        font-size: 0.75rem;
+        color: #888;
+        margin-top: 3px;
+    }
+
+    /* Garis dekorasi bawah kartu */
+    .surah-item::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #1a6b3c, #c9a84c);
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
+
+    .surah-item:hover::after {
+        opacity: 1;
+    }
+
+    /* Juz list jadi grid 2 kolom di desktop */
+    #juzContainer {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding: 16px;
+        background: transparent;
+    }
+
+    .juz-item {
+        background: white;
+        border-radius: 14px;
+        border-bottom: none;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        padding: 16px;
+        transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .juz-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+
+    /* Bookmark & History jadi grid 2 kolom */
+    #bookmarkContainer,
+    #historyContainer {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding: 16px;
+        background: transparent;
+    }
+
+    .bookmark-item,
+    .history-item {
+        background: white;
+        border-radius: 14px;
+        border-bottom: none;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .bookmark-item:hover,
+    .history-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+
+    /* Halaman list tetap list tapi lebih rapi */
+    #pageContainer {
+        margin: 0;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+
+    /* Hizb grid 4 kolom di desktop */
+    #hizbContainer {
+        grid-template-columns: repeat(4, 1fr);
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .grid-card {
+        box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .grid-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+}
+
+/* ═══════════════════════════════════════════════════════
+   DESKTOP — Halaman list jadi kartu grid
+═══════════════════════════════════════════════════════ */
+@media (min-width: 768px) {
+
+    #pageContainer {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        padding: 16px;
+        background: transparent;
+        border-radius: 0;
+        box-shadow: none;
+        margin: 0;
+    }
+
+    .page-list-item {
+        background: white;
+        border-radius: 14px;
+        border-bottom: none;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 14px;
+        transition: transform 0.15s, box-shadow 0.15s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .page-list-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    /* Nomor halaman besar di atas */
+    .page-list-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #1a6b3c;
+    }
+
+    /* Surah:ayat di bawah judul */
+    .page-list-sub {
+        font-size: 0.72rem;
+        color: #888;
+        margin-top: 0;
+    }
+
+    /* Preview Arab di bawah, full width, rata kanan */
+    .page-list-arabic {
+        font-size: 1.1rem;
+        max-width: 100%;
+        width: 100%;
+        text-align: right;
+        direction: rtl;
+        color: #444;
+        line-height: 1.8;
+        margin-top: 6px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Garis dekorasi bawah */
+    .page-list-item::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #1a6b3c, #c9a84c);
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
+
+    .page-list-item:hover::after {
+        opacity: 1;
+    }
+}

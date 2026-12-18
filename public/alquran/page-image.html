@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Mushaf Al-Quran Digital — Baca Al-Quran dengan tampilan mushaf asli">
+    <meta name="theme-color" content="#fffdf8">
+    <title>Mushaf Al-Quran Digital</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Amiri: Arabic mushaf font -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="mushaf-image.css">
+</head>
+<body class="mushaf-app-body">
+
+    <!-- ═══ TOP BAR ═══ -->
+    <header class="mq-topbar" role="banner">
+        <button class="mq-tb-btn" onclick="closePage()" aria-label="Kembali" title="Kembali">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="mq-tb-center">
+            <select class="mq-surah-select" id="surahSelect"
+                    onchange="onSurahSelectChange(this.value)"
+                    aria-label="Pilih surah">
+                <option value="">Memuat surah...</option>
+            </select>
+            <i class="fas fa-chevron-down mq-select-arrow" aria-hidden="true"></i>
+        </div>
+        <div class="mq-tb-right">
+            <button class="mq-tb-btn" onclick="closePage()" aria-label="Tutup" title="Tutup">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══ KONTEN UTAMA ═══ -->
+    <main class="mq-main" id="mqMain" role="main">
+
+        <!-- Loading state -->
+        <div id="mqLoading" class="mq-loading" aria-live="polite">
+            <div class="mq-spinner" role="status" aria-label="Memuat"></div>
+            <p>Memuat halaman mushaf...</p>
+        </div>
+
+        <!-- Error state -->
+        <div id="mqError" class="mq-error" role="alert" style="display:none;"></div>
+
+        <!-- Mushaf: Gambar + Overlay Ayat -->
+        <div id="mqMushafContainer" class="mq-mushaf-container" style="display:none;">
+            <div class="mq-mushaf-wrapper">
+                <img id="mqPageImage" class="mq-page-image" alt="Halaman Mushaf Al-Quran"
+                     draggable="false">
+                <div id="mqAyahOverlay" class="mq-ayah-overlay" aria-hidden="true"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ═══ BOTTOM BAR ═══ -->
+    <footer class="mq-bottombar" id="mqBottomBar" role="navigation" aria-label="Navigasi halaman">
+        <nav class="mq-bottom-nav">
+
+            <!-- Slider row -->
+            <div class="mq-bnav-top">
+                <span class="mq-bnav-verse" id="mqVerseLabel" aria-live="polite">—</span>
+                <div class="mq-bnav-slider-row">
+                    <span class="mq-bnav-surah" id="mqPageSurahName" aria-live="polite"></span>
+                    <input type="range" class="mq-page-slider" id="mqPageSlider"
+                           min="1" max="604" value="1"
+                           aria-label="Nomor halaman"
+                           oninput="onSliderInput(this.value)"
+                           onchange="onSliderChange(this.value)">
+                    <span class="mq-bnav-pagenum" id="mqPageNum" aria-live="polite">1</span>
+                </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="mq-bnav-actions" role="toolbar" aria-label="Aksi">
+                <button class="mq-act-btn" id="btnBookmark"
+                        onclick="toggleBookmarkCurrent()"
+                        aria-label="Bookmark ayat ini"
+                        title="Bookmark">
+                    <i class="far fa-bookmark" aria-hidden="true"></i>
+                    <span>Bookmark</span>
+                </button>
+                <button class="mq-act-btn" id="btnTranslation"
+                        onclick="toggleTranslation()"
+                        aria-label="Lihat terjemahan"
+                        title="Terjemah">
+                    <i class="fas fa-language" aria-hidden="true"></i>
+                    <span>Terjemah</span>
+                </button>
+                <button class="mq-act-btn mq-act-play" id="btnPlay"
+                        onclick="togglePlayCurrent()"
+                        aria-label="Putar audio"
+                        title="Putar">
+                    <i class="fas fa-play-circle" aria-hidden="true"></i>
+                    <span>Putar</span>
+                </button>
+                <button class="mq-act-btn" id="btnTafsir"
+                        onclick="openTafsir()"
+                        aria-label="Buka tafsir"
+                        title="Tafsir">
+                    <i class="fas fa-book-open" aria-hidden="true"></i>
+                    <span>Tafsir</span>
+                </button>
+            </div>
+
+        </nav>
+    </footer>
+
+    <!-- ═══ PLAYER BAR ═══ -->
+    <div class="mq-player-bar" id="mqPlayerBar" role="region" aria-label="Pemutar audio">
+        <div class="mq-player-progress" role="progressbar" aria-label="Progress audio">
+            <div class="mq-player-fill" id="mqProgressFill"></div>
+        </div>
+        <div class="mq-player-row">
+            <div class="mq-player-info">
+                <span class="mq-player-verse" id="mqPlayerVerse" aria-live="polite">—</span>
+                <span class="mq-player-qari" id="mqPlayerQari">Misyari Rasyid Al-Afasi</span>
+            </div>
+            <div class="mq-player-controls">
+                <button class="mq-pc" onclick="playerPrev()" aria-label="Ayat sebelumnya" title="Sebelumnya">
+                    <i class="fas fa-step-backward"></i>
+                </button>
+                <button class="mq-pc mq-pc-main" id="mqBtnPlay"
+                        onclick="playerTogglePlay()"
+                        aria-label="Play/Pause">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button class="mq-pc" onclick="playerNext()" aria-label="Ayat berikutnya" title="Berikutnya">
+                    <i class="fas fa-step-forward"></i>
+                </button>
+                <button class="mq-pc" id="mqBtnRepeat"
+                        onclick="playerToggleRepeat()"
+                        aria-label="Ulang"
+                        title="Ulangi">
+                    <i class="fas fa-redo"></i>
+                </button>
+                <button class="mq-pc" onclick="toggleQariPanel()" aria-label="Pilih qari" title="Pilih Qari">
+                    <i class="fas fa-user-circle"></i>
+                </button>
+                <button class="mq-pc mq-pc-close" onclick="closePlayer()" aria-label="Tutup player" title="Tutup">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ PANEL TERJEMAH ═══ -->
+    <div class="mq-sheet" id="mqTransPanel" role="dialog" aria-modal="true" aria-label="Terjemahan">
+        <div class="mq-sheet-handle" aria-hidden="true"></div>
+        <div class="mq-sheet-header">
+            <span id="mqTransTitle">Terjemahan</span>
+            <button onclick="closeTransPanel()" aria-label="Tutup panel terjemahan">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mq-sheet-body" id="mqTransContent"></div>
+    </div>
+
+    <!-- ═══ PANEL QARI ═══ -->
+    <div class="mq-sheet mq-sheet-dark" id="mqQariPanel" role="dialog" aria-modal="true" aria-label="Pilih Qari">
+        <div class="mq-sheet-handle" aria-hidden="true"></div>
+        <div class="mq-sheet-header">
+            <span>Pilih Qari</span>
+            <button onclick="closeQariPanel()" aria-label="Tutup panel qari">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mq-sheet-body" id="mqQariList"></div>
+    </div>
+
+    <!-- Backdrop -->
+    <div class="mq-overlay" id="mqOverlay" onclick="closeAllPanels()" aria-hidden="true"></div>
+
+    <script src="page-image.js?v=6"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+    "name": "Frame Ornament 31358",
+    "description": "Bingkai sertifikat ornamen klasik 31358",
+    "background": {
+        "type": "image",
+        "imagePath": "frame/bingkai-sertifikat-31358.png",
+        "opacity": 1
+    },
+    "border": {
+        "width": 0,
+        "color": "#ffffff"
+    },
+    "colors": {
+        "primary": "#0056b3",
+        "secondary": "#6c757d",
+        "accent": "#17a2b8"
+    },
+    "layout": {
+        "titleY": 80,
+        "contentY": 110,
+        "signatureY": 150
+    }
+}

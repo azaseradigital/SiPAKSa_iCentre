@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SiPAKSa API Docs — iCentre Smart</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg2: #1e293b;
+      --bg3: #0c1d33;
+      --border: rgba(255,255,255,0.08);
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --yellow: #fbbf24;
+      --red: #f87171;
+      --purple: #a78bfa;
+      --orange: #fb923c;
+      --get: #22c55e;
+      --post: #3b82f6;
+      --patch: #f59e0b;
+      --put: #a78bfa;
+      --delete: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.6; }
+
+    /* ── Layout ── */
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar { width: 260px; flex-shrink: 0; background: var(--bg2); border-right: 1px solid var(--border); position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 0 0 40px; }
+    .main { flex: 1; padding: 40px 48px; max-width: 960px; }
+
+    /* ── Sidebar ── */
+    .sidebar-header { padding: 20px 20px 16px; border-bottom: 1px solid var(--border); }
+    .sidebar-logo { font-size: 16px; font-weight: 700; color: var(--accent); }
+    .sidebar-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .sidebar-version { display: inline-block; margin-top: 6px; font-size: 10px; background: rgba(56,189,248,0.1); color: var(--accent); padding: 2px 8px; border-radius: 20px; border: 1px solid rgba(56,189,248,0.2); }
+    .sidebar-section { padding: 12px 20px 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
+    .sidebar a { display: block; padding: 6px 20px; color: #94a3b8; text-decoration: none; font-size: 13px; transition: all 0.15s; }
+    .sidebar a:hover { color: var(--accent); background: rgba(56,189,248,0.05); }
+    .sidebar a.active { color: var(--accent); background: rgba(56,189,248,0.08); border-right: 2px solid var(--accent); }
+
+    /* ── Hero ── */
+    .hero { margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+    .hero h1 { font-size: 28px; font-weight: 800; color: #f1f5f9; }
+    .hero p { color: var(--muted); margin-top: 8px; font-size: 15px; }
+    .base-url-box { margin-top: 16px; background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; display: flex; align-items: center; gap: 10px; }
+    .base-url-label { font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+    .base-url-val { font-family: 'SF Mono', 'Fira Code', monospace; color: var(--accent); font-size: 13px; }
+
+    /* ── Info cards ── */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 20px; }
+    .info-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .info-card-title { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+    .info-card-val { font-size: 13px; color: var(--text); }
+
+    /* ── Section ── */
+    .section { margin-bottom: 52px; scroll-margin-top: 24px; }
+    .section-title { font-size: 20px; font-weight: 700; color: #f1f5f9; margin-bottom: 4px; display: flex; align-items: center; gap: 10px; }
+    .section-icon { font-size: 20px; }
+    .section-desc { color: var(--muted); margin-bottom: 20px; font-size: 13px; }
+
+    /* ── Endpoint card ── */
+    .endpoint { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+    .endpoint-header { padding: 14px 18px; display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; transition: background 0.15s; }
+    .endpoint-header:hover { background: rgba(255,255,255,0.03); }
+    .method-badge { font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 6px; letter-spacing: 0.06em; min-width: 60px; text-align: center; }
+    .GET    { background: rgba(34,197,94,0.15);  color: var(--get); }
+    .POST   { background: rgba(59,130,246,0.15); color: var(--post); }
+    .PATCH  { background: rgba(245,158,11,0.15); color: var(--patch); }
+    .PUT    { background: rgba(167,139,250,0.15);color: var(--put); }
+    .DELETE { background: rgba(239,68,68,0.15);  color: var(--delete); }
+    .endpoint-path { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13px; color: #cbd5e1; }
+    .endpoint-summary { margin-left: auto; font-size: 12px; color: var(--muted); }
+    .auth-badge { font-size: 10px; background: rgba(251,191,36,0.1); color: var(--yellow); border: 1px solid rgba(251,191,36,0.2); border-radius: 4px; padding: 1px 6px; }
+    .public-badge { font-size: 10px; background: rgba(52,211,153,0.08); color: var(--green); border: 1px solid rgba(52,211,153,0.15); border-radius: 4px; padding: 1px 6px; }
+    .chevron { color: var(--muted); font-size: 12px; transition: transform 0.2s; }
+    .endpoint.open .chevron { transform: rotate(90deg); }
+
+    .endpoint-body { padding: 0 18px 18px; display: none; }
+    .endpoint.open .endpoint-body { display: block; }
+    .endpoint-body > * + * { margin-top: 14px; }
+
+    /* ── Tables ── */
+    .param-label { font-size: 11px; font-weight: 700; letter-spacing: 0.07em; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th { text-align: left; padding: 7px 10px; background: rgba(255,255,255,0.04); color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--border); }
+    td { padding: 7px 10px; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: top; }
+    td code { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 11.5px; background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 4px; color: #93c5fd; }
+    .req-badge { font-size: 10px; background: rgba(239,68,68,0.1); color: var(--red); border: 1px solid rgba(239,68,68,0.2); border-radius: 4px; padding: 1px 5px; }
+    .opt-badge { font-size: 10px; background: rgba(100,116,139,0.1); color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; }
+
+    /* ── Code block ── */
+    .code-block { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; }
+    .code-block pre { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 12px; color: #94a3b8; white-space: pre; }
+    .code-block .k { color: #7dd3fc; }
+    .code-block .s { color: #86efac; }
+    .code-block .n { color: #fca5a5; }
+    .code-block .p { color: var(--muted); }
+
+    /* ── Notes ── */
+    .note { background: rgba(251,191,36,0.06); border: 1px solid rgba(251,191,36,0.15); border-radius: 8px; padding: 10px 14px; font-size: 12.5px; color: #fde68a; }
+    .note-info { background: rgba(56,189,248,0.06); border-color: rgba(56,189,248,0.15); color: #bae6fd; }
+    .note-success { background: rgba(52,211,153,0.06); border-color: rgba(52,211,153,0.15); color: #a7f3d0; }
+
+    /* ── TOC ── */
+    .toc-num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: rgba(56,189,248,0.12); color: var(--accent); font-size: 10px; font-weight: 700; text-align: center; line-height: 18px; margin-right: 6px; flex-shrink: 0; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .main { padding: 24px 20px; }
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+
+    hr.divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ══ SIDEBAR ══ -->
+  <nav class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">SiPAKSa API</div>
+      <div class="sidebar-sub">iCentre Smart · At-Tauhid</div>
+      <span class="sidebar-version">v1.0.0</span>
+    </div>
+
+    <div class="sidebar-section">Umum</div>
+    <a href="#overview">Overview</a>
+    <a href="#auth">Autentikasi</a>
+    <a href="#errors">Format Error</a>
+
+    <div class="sidebar-section">Resource</div>
+    <a href="#students">🎓 Students</a>
+    <a href="#setoran">📋 Setoran</a>
+    <a href="#staff">👤 Staff</a>
+    <a href="#attendance">🕐 Attendance</a>
+    <a href="#pelanggaran">⚠️ Pelanggaran</a>
+    <a href="#sanksi">📄 Sanksi</a>
+    <a href="#calendar">📅 Calendar</a>
+    <a href="#academic">🏫 Academic</a>
+    <a href="#sesi-ujian">📝 Sesi Ujian</a>
+    <a href="#bank-soal">📚 Bank Soal</a>
+    <a href="#raport">🗒️ Raport</a>
+    <a href="#ijazah">🏅 Ijazah</a>
+    <a href="#diniyah">📖 Diniyah</a>
+    <a href="#spmb">🏠 SPMB</a>
+    <a href="#spmb-config">⚙️ SPMB Config</a>
+    <a href="#spmb-jadwal">🗓️ SPMB Jadwal</a>
+    <a href="#spmb-soal">❓ SPMB Soal</a>
+    <a href="#spmb-biaya">💰 SPMB Biaya</a>
+    <a href="#supervision">🔍 Supervision</a>
+    <a href="#sync">🔄 Sync Hijrah</a>
+    <a href="#menu-permissions">🔐 Menu Permissions</a>
+  </nav>
+
+  <!-- ══ MAIN CONTENT ══ -->
+  <main class="main">
+
+    <!-- HERO -->
+    <div class="hero" id="overview">
+      <h1>SiPAKSa API Documentation</h1>
+      <p>REST API untuk Sistem Informasi Pesantren At-Tauhid iCentre Smart.<br>Backend: Cloudflare Worker · Database: Cloudflare D1 (SQLite)</p>
+      <div class="base-url-box">
+        <div>
+          <div class="base-url-label">Base URL</div>
+          <div class="base-url-val">https://sipaksa.azaseradigital.workers.dev</div>
+        </div>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-card-title">Format Response</div>
+          <div class="info-card-val">JSON · UTF-8</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">Autentikasi</div>
+          <div class="info-card-val">Firebase JWT / API Key</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">CORS</div>
+          <div class="info-card-val">icentresmart.my.id · localhost</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">Terakhir Diperbarui</div>
+          <div class="info-card-val">Oktober 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUTH -->
+    <div class="section" id="auth">
+      <div class="section-title"><span class="section-icon">🔑</span> Autentikasi</div>
+      <div class="section-desc">Endpoint GET (read) bersifat publik — tidak memerlukan token. Endpoint mutasi (POST/PUT/PATCH/DELETE) memerlukan salah satu dari:</div>
+      <div class="note note-info">
+        <strong>Firebase JWT:</strong> Kirim header <code>Authorization: Bearer &lt;token&gt;</code><br>
+        <strong>API Key Internal:</strong> Kirim header <code>x-api-key: &lt;key&gt;</code>
+      </div>
+      <br>
+      <div class="note">
+        <strong>🔒 Auth Required</strong> ditampilkan pada endpoint yang secara eksplisit mewajibkan autentikasi. Endpoint mutasi tanpa tanda ini masih diproteksi di level middleware.
+      </div>
+    </div>
+
+    <!-- ERRORS -->
+    <div class="section" id="errors">
+      <div class="section-title"><span class="section-icon">⛔</span> Format Error</div>
+      <div class="section-desc">Semua response error mengikuti format berikut:</div>
+      <div class="code-block"><pre>{
+  <span class="k">"ok"</span><span class="p">:</span> <span class="n">false</span><span class="p">,</span>
+  <span class="k">"error"</span><span class="p">:</span> <span class="s">"Pesan error yang menjelaskan masalah"</span>
+}</pre></div>
+      <br>
+      <table>
+        <tr><th>HTTP Status</th><th>Keterangan</th></tr>
+        <tr><td><code>400</code></td><td>Request tidak valid (field wajib kosong, format salah)</td></tr>
+        <tr><td><code>401</code></td><td>Unauthorized — token tidak ada atau tidak valid</td></tr>
+        <tr><td><code>404</code></td><td>Data tidak ditemukan</td></tr>
+        <tr><td><code>409</code></td><td>Konflik — data dengan ID yang sama sudah ada</td></tr>
+        <tr><td><code>500</code></td><td>Server error</td></tr>
+      </table>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ══ STUDENTS ══ -->
+    <div class="section" id="students">
+      <div class="section-title"><span class="section-icon">🎓</span> Students — Data Santri</div>
+      <div class="section-desc">CRUD lengkap data santri aktif & alumni. Data utama di tabel <code>students</code>.</div>
+
+      <!-- GET /api/students -->
+      <div class="endpoint" id="ep-list-students">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/students</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Daftar santri dengan filter</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <div class="param-label">Query Parameters</div>
+          <table>
+            <tr><th>Parameter</th><th>Tipe</th><th>Default</th><th>Keterangan</th></tr>
+            <tr><td><code>tingkat</code></td><td>string</td><td>—</td><td><code>SDITA</code> / <code>SMPITA</code> / <code>SMAITA</code> / <code>MTA</code></td></tr>
+            <tr><td><code>kelas</code></td><td>string</td><td>—</td><td>Nama kelas, contoh: <code>7A</code></td></tr>
+            <tr><td><code>status</code></td><td>string</td><td><code>Aktif</code></td><td>Gunakan <code>all</code> untuk semua status</td></tr>
+            <tr><td><code>dormitory</code></td><td>string</td><td>—</td><td>Filter asrama</td></tr>
+            <tr><td><code>guru</code></td><td>string</td><td>—</td><td>Nama guru halaqah (exact match)</td></tr>
+            <tr><td><code>search</code></td><td>string</td><td>—</td><td>Cari di nama, nisn, nis, nik, id_santri</td></tr>
+            <tr><td><code>hp_ortu</code></td><td>string</td><td>—</td><td>LIKE search di nomor HP orang tua</td></tr>
+            <tr><td><code>limit</code></td><td>number</td><td><code>200</code></td><td>Maks <code>10000</code></td></tr>
+            <tr><td><code>offset</code></td><td>number</td><td><code>0</code></td><td>Untuk pagination</td></tr>
+          </table>
+          <div class="param-label">Response</div>
+          <div class="code-block"><pre>{
+  <span class="k">"ok"</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+  <span class="k">"data"</span><span class="p">: [</span> <span class="p">{</span> <span class="s">"id"</span><span class="p">,</span> <span class="s">"nama"</span><span class="p">,</span> <span class="s">"nis"</span><span class="p">,</span> <span class="s">"nisn"</span><span class="p">,</span> <span class="s">"kelas"</span><span class="p">,</span> <span class="s">"tingkat"</span><span class="p">,</span>
+              <span class="s">"status"</span><span class="p">,</span> <span class="s">"totalHafalan"</span><span class="p">,</span> <span class="s">"hpOrtu"</span><span class="p">,</span> <span class="s">"...</span><span class="p">"</span> <span class="p">}</span> <span class="p">],</span>
+  <span class="k">"meta"</span><span class="p">:</span> <span class="p">{</span> <span class="s">"limit"</span><span class="p">,</span> <span class="s">"offset"</span><span class="p">,</span> <span class="s">"count"</span> <span class="p">}</span>
+}</pre></div>
+        </div>
+      </div>
+
+      <!-- GET /api/students/:id -->
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/students/:id</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Detail satu santri</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <div class="note note-info">Response: <code>{ "ok": true, "data": Student }</code> atau <code>404</code> jika tidak ditemukan.</div>
+        </div>
+      </div>
+
+      <!-- GET /api/students/by-nfc/:uid -->
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/students/by-nfc/:uid</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Lookup by NFC UID</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <p>UID dinormalisasi otomatis (uppercase, strip non-hex). Hanya santri berstatus <strong>Aktif</strong>.</p>
+          <div class="note note-info">Contoh: <code>/api/students/by-nfc/A1B2C3D4</code></div>
+        </div>
+      </div>
+
+      <!-- GET /api/students/by-phone/:phone -->
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/students/by-phone/:phone</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Lookup by nomor HP ortu</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <p>Nomor dinormalisasi otomatis: hapus spasi/tanda, konversi <code>62xxx</code> → <code>08xxx</code>. Hanya santri Aktif.</p>
+          <div class="note note-info">Response: <code>{ "ok": true, "data": [Student] }</code></div>
+        </div>
+      </div>
+
+      <!-- GET /api/students/lembaga -->
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/students/lembaga</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Statistik per lembaga</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <div class="code-block"><pre>{
+  <span class="k">"ok"</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+  <span class="k">"data"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s">"SDITA"</span><span class="p">:</span> <span class="p">{</span> <span class="s">"total"</span><span class="p">:</span> <span class="n">120</span><span class="p">,</span> <span class="s">"Aktif"</span><span class="p">:</span> <span class="n">110</span><span class="p">,</span> <span class="s">"Lulus"</span><span class="p">:</span> <span class="n">10</span> <span class="p">},</span>
+    <span class="s">"SMPITA"</span><span class="p">:</span> <span class="p">{</span> <span class="s">"..."</span> <span class="p">}</span>
+  <span class="p">},</span>
+  <span class="k">"meta"</span><span class="p">:</span> <span class="p">{</span> <span class="s">"totalStudents"</span><span class="p">,</span> <span class="s">"totalAktif"</span><span class="p">,</span> <span class="s">"lembaga"</span><span class="p">,</span> <span class="s">"kelasPerLembaga"</span> <span class="p">}</span>
+}</pre></div>
+        </div>
+      </div>
+
+      <!-- GET /api/students/by-lembaga/:lembaga -->
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/students/by-lembaga/:lembaga</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Daftar santri per lembaga</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <div class="param-label">Parameter URL</div>
+          <p>Alias lembaga yang didukung: <code>sd</code>→SDITA · <code>smp</code>→SMPITA · <code>sma</code>/<code>smita</code>→SMAITA · <code>mta</code>/<code>ma</code>/<code>takhasus</code>→MTA</p>
+          <div class="param-label">Query Parameters</div>
+          <table>
+            <tr><th>Parameter</th><th>Default</th><th>Keterangan</th></tr>
+            <tr><td><code>status</code></td><td><code>all</code></td><td>Filter status santri</td></tr>
+            <tr><td><code>kelas</code></td><td>—</td><td>Filter kelas</td></tr>
+            <tr><td><code>guru</code></td><td>—</td><td>Filter guru halaqah</td></tr>
+            <tr><td><code>q</code></td><td>—</td><td>Search nama/NIS</td></tr>
+            <tr><td><code>limit</code></td><td><code>500</code></td><td>Maks <code>2000</code></td></tr>
+            <tr><td><code>offset</code></td><td><code>0</code></td><td>—</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- POST /api/students -->
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge POST">POST</span>
+          <span class="endpoint-path">/api/students</span>
+          <span class="endpoint-summary">Tambah santri baru</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <div class="param-label">Request Body</div>
+          <table>
+            <tr><th>Field</th><th>Wajib</th><th>Keterangan</th></tr>
+            <tr><td><code>id</code></td><td><span class="req-badge">Wajib</span></td><td>Primary key unik</td></tr>
+            <tr><td><code>nama</code></td><td><span class="req-badge">Wajib</span></td><td>Nama lengkap santri</td></tr>
+            <tr><td><code>tingkat</code></td><td><span class="opt-badge">Opsional</span></td><td>SDITA / SMPITA / SMAITA / MTA</td></tr>
+            <tr><td><code>kelas</code></td><td><span class="opt-badge">Opsional</span></td><td>Nama kelas</td></tr>
+            <tr><td><code>status</code></td><td><span class="opt-badge">Opsional</span></td><td>Default: <code>Aktif</code></td></tr>
+            <tr><td><code>nis</code>, <code>nisn</code>, <code>nik</code></td><td><span class="opt-badge">Opsional</span></td><td>Nomor identitas</td></tr>
+            <tr><td><code>hpOrtu</code></td><td><span class="opt-badge">Opsional</span></td><td>Nomor HP orang tua</td></tr>
+            <tr><td><code>guruHalaqah</code>, <code>namaHalaqah</code></td><td><span class="opt-badge">Opsional</span></td><td>Info halaqah</td></tr>
+            <tr><td><code>totalHafalan</code>, <code>targetJuz</code></td><td><span class="opt-badge">Opsional</span></td><td>Progress hafalan</td></tr>
+            <tr><td><code>dormitory</code></td><td><span class="opt-badge">Opsional</span></td><td>Default: <code>Non Asrama</code></td></tr>
+          </table>
+          <div class="note note-success">Response 201: <code>{ "ok": true, "data": Student }</code></div>
+        </div>
+      </div>
+
+      <!-- PATCH /api/students/:id -->
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge PATCH">PATCH</span>
+          <span class="endpoint-path">/api/students/:id</span>
+          <span class="endpoint-summary">Update parsial santri</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <p>Kirim hanya field yang ingin diubah. Semua field students bersifat opsional.</p>
+        </div>
+      </div>
+
+      <!-- PUT /api/students/:id -->
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge PUT">PUT</span>
+          <span class="endpoint-path">/api/students/:id</span>
+          <span class="endpoint-summary">Update lengkap santri</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <p>Full update. Body sama dengan POST. Field null tidak akan menimpa nilai wajib yang sudah ada.</p>
+        </div>
+      </div>
+
+      <!-- DELETE /api/students/:id -->
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge DELETE">DELETE</span>
+          <span class="endpoint-path">/api/students/:id</span>
+          <span class="endpoint-summary">Hapus santri (hard delete)</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <div class="note">⚠️ Hard delete — tidak bisa dipulihkan.</div>
+        </div>
+      </div>
+
+      <!-- POST bulk -->
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge POST">POST</span>
+          <span class="endpoint-path">/api/students/bulk</span>
+          <span class="endpoint-summary">Import massal (maks 500)</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <p>Body: <code>{ "students": [Student[]] }</code>. Menggunakan INSERT OR IGNORE — duplikat dilewati.</p>
+        </div>
+      </div>
+
+      <!-- POST bulk-upsert -->
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge POST">POST</span>
+          <span class="endpoint-path">/api/students/bulk-upsert</span>
+          <span class="endpoint-summary">Upsert massal</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <p>Body: <code>{ "students": [Student[]] }</code>. INSERT OR REPLACE — update jika sudah ada.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SETORAN ══ -->
+    <div class="section" id="setoran">
+      <div class="section-title"><span class="section-icon">📋</span> Setoran — Ringkasan Santri</div>
+      <div class="section-desc">Format ringkas untuk sinkronisasi dengan sistem Mutaaba'ah. Tanpa data biodata sensitif (NIK, alamat, dll).</div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/setoran</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Daftar santri ringkas</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <div class="param-label">Query Parameters</div>
+          <table>
+            <tr><th>Parameter</th><th>Default</th><th>Keterangan</th></tr>
+            <tr><td><code>jenjang</code></td><td><code>all</code></td><td>Alias: <code>sd</code>, <code>smp</code>, <code>sma</code>, <code>mta</code></td></tr>
+            <tr><td><code>status</code></td><td><code>aktif</code></td><td>Filter status santri</td></tr>
+            <tr><td><code>kelas</code></td><td>—</td><td>Filter kelas</td></tr>
+            <tr><td><code>guru</code></td><td>—</td><td>Filter guru halaqah</td></tr>
+            <tr><td><code>q</code></td><td>—</td><td>Search</td></tr>
+            <tr><td><code>limit</code></td><td><code>2000</code></td><td>Maks <code>5000</code></td></tr>
+            <tr><td><code>offset</code></td><td><code>0</code></td><td>—</td></tr>
+          </table>
+          <div class="param-label">Field Response (SetoranSantri)</div>
+          <p><code>santriId</code> (id_santri → nis → nisn → id) · <code>nama</code> · <code>kelas</code> · <code>jenjang</code> · <code>guruHalaqah</code> · <code>totalHafalan</code> · <code>targetJuz</code> · <code>dormitory</code> · <code>points</code> · <code>status</code></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ STAFF ══ -->
+    <div class="section" id="staff">
+      <div class="section-title"><span class="section-icon">👤</span> Staff — Data Staf & Pengguna</div>
+      <div class="section-desc">Data asatidzah, staf, dan admin pengguna sistem.</div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/staff</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Daftar staf</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <div class="param-label">Query Parameters</div>
+          <table>
+            <tr><th>Parameter</th><th>Keterangan</th></tr>
+            <tr><td><code>search</code></td><td>Cari di nama, email, position</td></tr>
+            <tr><td><code>institution</code></td><td>Filter lembaga (SDITA, SMPITA, dll)</td></tr>
+            <tr><td><code>position</code></td><td>Filter jabatan</td></tr>
+            <tr><td><code>email</code></td><td>Filter email (exact)</td></tr>
+            <tr><td><code>status</code></td><td>Default: exclude nonaktif. Gunakan <code>all</code> untuk semua.</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/staff/:id</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Detail staf (by ID atau email)</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <div class="note note-info">Bisa menggunakan ID atau alamat email sebagai parameter <code>:id</code>.</div>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge POST">POST</span>
+          <span class="endpoint-path">/api/staff</span>
+          <span class="endpoint-summary">Tambah staf baru</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <table>
+            <tr><th>Field</th><th>Wajib</th></tr>
+            <tr><td><code>name</code></td><td><span class="req-badge">Wajib</span></td></tr>
+            <tr><td><code>email</code></td><td><span class="req-badge">Wajib</span></td></tr>
+            <tr><td><code>role</code>, <code>position</code>, <code>institution</code></td><td><span class="opt-badge">Opsional</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge PATCH">PATCH</span>
+          <span class="endpoint-path">/api/staff/:id</span>
+          <span class="endpoint-summary">Update parsial staf</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Kirim hanya field yang ingin diubah.</p></div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge DELETE">DELETE</span>
+          <span class="endpoint-path">/api/staff/:id</span>
+          <span class="endpoint-summary">Hapus staf</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><div class="note">Bisa match by id, email, atau niy. Hard delete.</div></div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/admin-users</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Daftar admin users</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Mengembalikan semua pengguna dari tabel <code>admin_users</code>.</p></div>
+      </div>
+    </div>
+
+    <!-- ══ ATTENDANCE ══ -->
+    <div class="section" id="attendance">
+      <div class="section-title"><span class="section-icon">🕐</span> Attendance — Presensi</div>
+      <div class="section-desc">Data presensi santri, staf, dan piket.</div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/attendance/santri</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Daftar presensi santri</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <table>
+            <tr><th>Parameter</th><th>Keterangan</th></tr>
+            <tr><td><code>student_id</code></td><td>Filter per santri</td></tr>
+            <tr><td><code>lembaga</code></td><td>Filter lembaga</td></tr>
+            <tr><td><code>kelas</code></td><td>Filter kelas</td></tr>
+            <tr><td><code>aktivitas</code></td><td>Jenis aktivitas</td></tr>
+            <tr><td><code>date</code></td><td>Prefix match tanggal (YYYY-MM-DD)</td></tr>
+            <tr><td><code>start_date</code> / <code>end_date</code></td><td>Range tanggal</td></tr>
+            <tr><td><code>limit</code></td><td>Default 50, maks 5000</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge POST">POST</span>
+          <span class="endpoint-path">/api/attendance/santri</span>
+          <span class="endpoint-summary">Catat presensi santri</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <table>
+            <tr><th>Field</th><th>Wajib</th></tr>
+            <tr><td><code>namaSantri</code></td><td><span class="req-badge">Wajib</span></td></tr>
+            <tr><td><code>aktivitas</code></td><td><span class="req-badge">Wajib</span></td></tr>
+            <tr><td><code>status</code></td><td><span class="req-badge">Wajib</span></td></tr>
+            <tr><td><code>studentId</code>, <code>kelas</code>, <code>lembaga</code>, <code>jamMasuk</code>, <code>tanggal</code></td><td><span class="opt-badge">Opsional</span></td></tr>
+          </table>
+          <div class="note note-info">Upsert on conflict — aman dipanggil ulang.</div>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge POST">POST</span>
+          <span class="endpoint-path">/api/attendance/santri/bulk</span>
+          <span class="endpoint-summary">Bulk upsert presensi (maks 1000)</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <p>Body: <code>{ "records": [...] }</code> atau <code>{ "data": [...] }</code></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PELANGGARAN ══ -->
+    <div class="section" id="pelanggaran">
+      <div class="section-title"><span class="section-icon">⚠️</span> Pelanggaran</div>
+      <div class="section-desc">Pencatatan pelanggaran santri. Otomatis update poin di tabel <code>students</code>.</div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/pelanggaran</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Riwayat pelanggaran</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <table>
+            <tr><th>Parameter</th><th>Default</th><th>Keterangan</th></tr>
+            <tr><td><code>student_id</code></td><td>—</td><td>Filter per santri</td></tr>
+            <tr><td><code>lembaga</code></td><td>—</td><td>Filter lembaga</td></tr>
+            <tr><td><code>kelas</code></td><td>—</td><td>Filter kelas</td></tr>
+            <tr><td><code>search</code></td><td>—</td><td>Cari nama santri / jenis pelanggaran</td></tr>
+            <tr><td><code>start_date</code> / <code>end_date</code></td><td>—</td><td>Range tanggal (YYYY-MM-DD)</td></tr>
+            <tr><td><code>limit</code></td><td>50</td><td>Maks 500</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge POST">POST</span>
+          <span class="endpoint-path">/api/pelanggaran</span>
+          <span class="endpoint-summary">Catat pelanggaran baru</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <table>
+            <tr><th>Field</th><th>Wajib</th></tr>
+            <tr><td><code>studentId</code></td><td><span class="req-badge">Wajib</span></td></tr>
+            <tr><td><code>namaSantri</code></td><td><span class="req-badge">Wajib</span></td></tr>
+            <tr><td><code>jenisPelanggaran</code></td><td><span class="req-badge">Wajib</span></td></tr>
+            <tr><td><code>pointsAdded</code>, <code>keterangan</code>, <code>kelas</code>, <code>lembaga</code></td><td><span class="opt-badge">Opsional</span></td></tr>
+          </table>
+          <div class="note">Side effect: <code>students.points += pointsAdded</code></div>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge DELETE">DELETE</span>
+          <span class="endpoint-path">/api/pelanggaran/:id</span>
+          <span class="endpoint-summary">Soft delete pelanggaran</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <div class="note note-info">Soft delete (<code>is_deleted = 1</code>). Side effect: <code>students.points -= pointsAdded</code></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SANKSI ══ -->
+    <div class="section" id="sanksi">
+      <div class="section-title"><span class="section-icon">📄</span> Sanksi</div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/sanksi</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Daftar sanksi aktif</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <p>Query params: <code>student_id</code>, <code>status</code></p>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/sanksi/arsip</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Arsip surat sanksi</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Mengembalikan seluruh arsip dokumen sanksi.</p></div>
+      </div>
+    </div>
+
+    <!-- ══ CALENDAR ══ -->
+    <div class="section" id="calendar">
+      <div class="section-title"><span class="section-icon">📅</span> Calendar — Kalender Akademik</div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/calendar</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Daftar event kalender</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <p>Query params: <code>tp</code> (tahun pelajaran), <code>cat</code> (kategori), <code>lembaga</code> (<code>all</code> = semua)</p>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge POST">POST</span>
+          <span class="endpoint-path">/api/calendar</span>
+          <span class="endpoint-summary">Tambah event</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <table>
+            <tr><th>Field</th><th>Wajib</th></tr>
+            <tr><td><code>title</code></td><td><span class="req-badge">Wajib</span></td></tr>
+            <tr><td><code>startDate</code></td><td><span class="req-badge">Wajib</span></td></tr>
+            <tr><td><code>endDate</code>, <code>cat</code>, <code>lembaga</code>, <code>tp</code>, <code>desc</code>, <code>abbr</code></td><td><span class="opt-badge">Opsional</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge PUT">PUT</span>
+          <span class="endpoint-path">/api/calendar/:id</span>
+          <span class="endpoint-summary">Update event</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Body sama dengan POST.</p></div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge DELETE">DELETE</span>
+          <span class="endpoint-path">/api/calendar/:id</span>
+          <span class="endpoint-summary">Hapus event</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><div class="note">Hard delete.</div></div>
+      </div>
+    </div>
+
+    <!-- ══ ACADEMIC ══ -->
+    <div class="section" id="academic">
+      <div class="section-title"><span class="section-icon">🏫</span> Academic — Kelas & Halaqah</div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/classrooms</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Daftar kelas</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Query params: <code>institution</code>, <code>level</code>, <code>year</code> (academic_year_id)</p></div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/classrooms/:id</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Detail kelas + anggota</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Includes <code>memberCount</code> dan array <code>members</code>.</p></div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/halaqah</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Daftar halaqah</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Query params: <code>lembaga</code>, <code>guru</code> (LIKE search)</p></div>
+      </div>
+    </div>
+
+    <!-- ══ SESI UJIAN ══ -->
+    <div class="section" id="sesi-ujian">
+      <div class="section-title"><span class="section-icon">📝</span> Sesi Ujian — Ujian Hafalan</div>
+      <div class="section-desc">Sesi ujian hafalan Al-Qur'an per santri.</div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/sesi-ujian</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Daftar sesi ujian</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <table>
+            <tr><th>Parameter</th><th>Default</th><th>Keterangan</th></tr>
+            <tr><td><code>santri_id</code></td><td>—</td><td>Filter per santri</td></tr>
+            <tr><td><code>status</code></td><td>—</td><td><code>aktif</code> / <code>selesai</code> / <code>dibatalkan</code></td></tr>
+            <tr><td><code>deleted</code></td><td><code>0</code></td><td><code>1</code> = tampilkan yang dihapus</td></tr>
+            <tr><td><code>juz</code></td><td>—</td><td>Filter per juz</td></tr>
+            <tr><td><code>include_soal</code></td><td><code>1</code></td><td><code>0</code> = exclude soal_json (lebih ringan)</td></tr>
+            <tr><td><code>limit</code></td><td><code>500</code></td><td>Maks 10000</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge POST">POST</span>
+          <span class="endpoint-path">/api/sesi-ujian</span>
+          <span class="endpoint-summary">Buat sesi ujian baru</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <table>
+            <tr><th>Field</th><th>Wajib</th></tr>
+            <tr><td><code>id</code>, <code>santri_name</code>, <code>juz</code>, <code>generated_at</code>, <code>locked_at</code></td><td><span class="req-badge">Wajib</span></td></tr>
+            <tr><td><code>santri_id</code>, <code>kelas</code>, <code>tingkat</code>, <code>tipe_ujian</code>, <code>soal[]</code>, <code>catatan</code></td><td><span class="opt-badge">Opsional</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge PATCH">PATCH</span>
+          <span class="endpoint-path">/api/sesi-ujian/:id</span>
+          <span class="endpoint-summary">Update progress / hasil ujian</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <p>Field yang bisa diupdate: <code>status</code>, <code>total_skor</code>, <code>nilai_hafalan</code>, <code>nilai_tajwid</code>, <code>rata_rata</code>, <code>keterangan</code>, <code>catatan</code>, <code>progress_errors</code>, <code>progress_question_index</code>, <code>progress_timer</code>, dll.</p>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge DELETE">DELETE</span>
+          <span class="endpoint-path">/api/sesi-ujian/:id</span>
+          <span class="endpoint-summary">Soft delete sesi</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><div class="note note-info">Soft delete: <code>deleted = 1</code>, status → <code>dibatalkan</code>.</div></div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge POST">POST</span>
+          <span class="endpoint-path">/api/sesi-ujian/:id/restore</span>
+          <span class="endpoint-summary">Restore sesi dari arsip</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><div class="note note-success">Memulihkan sesi yang di-soft-delete.</div></div>
+      </div>
+    </div>
+
+    <!-- ══ BANK SOAL ══ -->
+    <div class="section" id="bank-soal">
+      <div class="section-title"><span class="section-icon">📚</span> Bank Soal</div>
+      <div class="section-desc">Kumpulan soal ujian hafalan Al-Qur'an per juz/surah/ayat.</div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/bank-soal</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Daftar soal</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <p>Query params: <code>juz</code>, <code>level</code>, <code>surah</code> (nomor_surah), <code>limit</code> (default 200, maks 10000), <code>offset</code></p>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge POST">POST</span>
+          <span class="endpoint-path">/api/bank-soal</span>
+          <span class="endpoint-summary">Tambah soal baru</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <table>
+            <tr><th>Field</th><th>Wajib</th></tr>
+            <tr><td><code>id</code>, <code>surah</code>, <code>juz</code>, <code>nomor_surah</code>, <code>nomor_ayat</code>, <code>teks_ayat</code>, <code>potongan_tengah</code></td><td><span class="req-badge">Wajib</span></td></tr>
+            <tr><td><code>halaman</code>, <code>level</code> (default: <code>sedang</code>)</td><td><span class="opt-badge">Opsional</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ RAPORT ══ -->
+    <div class="section" id="raport">
+      <div class="section-title"><span class="section-icon">🗒️</span> Raport Tahfizh</div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/raport/all</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Semua data raport (settings + kurikulum + data)</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Mengembalikan gabungan: settings per lembaga, kurikulum, savedRaportData, dan sessions (selesai).</p></div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/raport/data</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Data raport per santri</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Query params: <code>student_id</code>, <code>tahun_ajaran</code>, <code>semester</code>, <code>exam_type</code></p></div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge POST">POST</span>
+          <span class="endpoint-path">/api/raport/data</span>
+          <span class="endpoint-summary">Simpan data raport</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Mendukung single object atau array. Upsert on conflict.</p></div>
+      </div>
+    </div>
+
+    <!-- ══ IJAZAH ══ -->
+    <div class="section" id="ijazah">
+      <div class="section-title"><span class="section-icon">🏅</span> Ijazah Tahfizh</div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/ijazah/all</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Semua data ijazah</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Gabungan: configs, records, students, dan sessions ujian selesai.</p></div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge POST">POST</span>
+          <span class="endpoint-path">/api/ijazah/records</span>
+          <span class="endpoint-summary">Simpan record ijazah</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <p>Mendukung single atau array. Field: <code>student_id</code>, <code>nomor_ijazah</code>, <code>nomor_urut</code>, <code>tanggal_terbit</code>, <code>kelas</code>, <code>lembaga</code>, <code>tahun_ajaran</code></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ DINIYAH ══ -->
+    <div class="section" id="diniyah">
+      <div class="section-title"><span class="section-icon">📖</span> Diniyah — Raport & Nilai</div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/diniyah/raport</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Data raport diniyah</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Query params: <code>tahun_ajaran</code>, <code>semester</code>, <code>periode</code>, <code>lembaga</code>, <code>kelas</code>, <code>student_id</code></p></div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/diniyah/nilai</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Nilai diniyah per mapel</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Query params: <code>tahun_ajaran</code>, <code>semester</code>, <code>tingkat</code>, <code>kelas</code>, <code>mapel</code>, <code>type</code> (draft/nilai)</p></div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/diniyah/settings</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Pengaturan diniyah</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Query params: <code>key</code> (opsional, untuk ambil satu setting)</p></div>
+      </div>
+    </div>
+
+    <!-- ══ SPMB ══ -->
+    <div class="section" id="spmb">
+      <div class="section-title"><span class="section-icon">🏠</span> SPMB — Calon Santri</div>
+      <div class="section-desc">Data pendaftar calon santri baru. Sumber: sinkronisasi dari Hijrah API → tabel <code>spmb_students</code>.</div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/spmb</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Daftar pendaftar SPMB</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <table>
+            <tr><th>Parameter</th><th>Keterangan</th></tr>
+            <tr><td><code>lembaga</code></td><td>Filter lembaga (default: ALL)</td></tr>
+            <tr><td><code>status</code></td><td><code>BELUM DIUJI</code> / <code>SUDAH DIUJI</code> / <code>LULUS</code> / <code>TIDAK LULUS</code></td></tr>
+            <tr><td><code>q</code></td><td>Search di id, no_tes, data calon santri</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge PATCH">PATCH</span>
+          <span class="endpoint-path">/api/spmb/:id</span>
+          <span class="endpoint-summary">Update data penilaian</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <p>Field: <code>kelulusan</code> (LULUS/CADANGAN/TIDAK LULUS), <code>status</code>, <code>penguji</code>, <code>mathCorrect</code>, <code>hafalanBenar</code>, <code>nilaiAkhir</code>, <code>catatanPenguji</code>, <code>penilaianAnak</code>, <code>penilaianOrtu</code></p>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge PATCH">PATCH</span>
+          <span class="endpoint-path">/api/spmb/:id/milestone</span>
+          <span class="endpoint-summary">Update milestone kelulusan</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <table>
+            <tr><th>Field</th><th>Wajib</th><th>Nilai</th></tr>
+            <tr><td><code>action</code></td><td><span class="req-badge">Wajib</span></td><td><code>tes</code> / <code>lulus</code> / <code>tidak_lulus</code></td></tr>
+            <tr><td><code>catatan</code></td><td><span class="opt-badge">Opsional</span></td><td>—</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge PATCH">PATCH</span>
+          <span class="endpoint-path">/api/spmb/:id/konfirmasi</span>
+          <span class="endpoint-summary">Update konfirmasi hadir</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <p>Body: <code>{ "konfirmasi_hadir": "YA" | "TIDAK" | "BELUM" }</code></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SPMB CONFIG ══ -->
+    <div class="section" id="spmb-config">
+      <div class="section-title"><span class="section-icon">⚙️</span> SPMB Config — Konfigurasi Penilaian</div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/spmb-config</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Konfigurasi rubrik + soal penilaian</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Query params: <code>lembaga</code>. Response: <code>{ rubrik, mathQuestions, hafalanQuestions, updatedAt }</code></p></div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/spmb-config/rubrik</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Rubrik penilaian anak & ortu</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Query params: <code>lembaga</code></p></div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/spmb-config/math</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Soal matematika per lembaga</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Query params: <code>lembaga</code></p></div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/spmb-config/hafalan</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Paket hafalan per lembaga</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Query params: <code>lembaga</code></p></div>
+      </div>
+    </div>
+
+    <!-- ══ SPMB JADWAL ══ -->
+    <div class="section" id="spmb-jadwal">
+      <div class="section-title"><span class="section-icon">🗓️</span> SPMB Jadwal — Jadwal Tes</div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/spmb-jadwal</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Daftar slot jadwal tes</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Query params: <code>lembaga</code>, <code>tanggal</code>. Response includes field <code>terisi</code> (jumlah peserta per slot).</p></div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge POST">POST</span>
+          <span class="endpoint-path">/api/spmb-jadwal</span>
+          <span class="endpoint-summary">Buat slot jadwal baru</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <table>
+            <tr><th>Field</th><th>Wajib</th></tr>
+            <tr><td><code>lembaga</code>, <code>tanggal</code>, <code>jam_mulai</code>, <code>jam_selesai</code>, <code>tempat</code></td><td><span class="req-badge">Wajib</span></td></tr>
+            <tr><td><code>nama_sesi</code>, <code>kapasitas</code> (default 10), <code>catatan</code></td><td><span class="opt-badge">Opsional</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge POST">POST</span>
+          <span class="endpoint-path">/api/spmb-jadwal/bulk-assign</span>
+          <span class="endpoint-summary">Assign banyak santri ke jadwal</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <p>Body: <code>{ "jadwal_id": "...", "santri_ids": ["id1", "id2", ...] }</code>. Cek kapasitas slot secara otomatis.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SPMB SOAL ══ -->
+    <div class="section" id="spmb-soal">
+      <div class="section-title"><span class="section-icon">❓</span> SPMB Soal — Soal Ujian Penerimaan</div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/spmb-soal</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Semua soal (PG + analisis suara + hafalan)</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Response: <code>{ pilihanGanda, analisisSuara, hafalan }</code>. Query params: <code>lembaga</code></p></div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/spmb-soal/pilihan-ganda</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Soal pilihan ganda</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Response: array soal dengan field <code>no</code>, <code>pertanyaan</code>, <code>opsi</code>, <code>kunci</code>, <code>penjelasan</code></p></div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/spmb-soal/hafalan</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Soal hafalan per lembaga</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Query params: <code>lembaga</code></p></div>
+      </div>
+    </div>
+
+    <!-- ══ SPMB BIAYA ══ -->
+    <div class="section" id="spmb-biaya">
+      <div class="section-title"><span class="section-icon">💰</span> SPMB Biaya — Biaya Pendidikan</div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/spmb-biaya</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Daftar biaya pendidikan</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Query params: <code>all=1</code> untuk include item nonaktif.</p></div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge POST">POST</span>
+          <span class="endpoint-path">/api/spmb-biaya</span>
+          <span class="endpoint-summary">Tambah item biaya</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <table>
+            <tr><th>Field</th><th>Wajib</th></tr>
+            <tr><td><code>kategori</code>, <code>label</code>, <code>biaya</code></td><td><span class="req-badge">Wajib</span></td></tr>
+            <tr><td><code>satuan</code>, <code>keterangan</code>, <code>aktif</code>, <code>urutan</code></td><td><span class="opt-badge">Opsional</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge POST">POST</span>
+          <span class="endpoint-path">/api/spmb-biaya/reorder</span>
+          <span class="endpoint-summary">Urutkan ulang item biaya</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Body: <code>{ "items": [{ "id": "...", "urutan": 1 }] }</code></p></div>
+      </div>
+    </div>
+
+    <!-- ══ SUPERVISION ══ -->
+    <div class="section" id="supervision">
+      <div class="section-title"><span class="section-icon">🔍</span> Supervision — Supervisi Guru</div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/supervision/general</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Daftar supervisi umum</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Response: <code>{ ok, data: [GeneralSupervision], total }</code></p></div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge POST">POST</span>
+          <span class="endpoint-path">/api/supervision/general</span>
+          <span class="endpoint-summary">Simpan / update supervisi umum</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Field: <code>teacher_id</code>, <code>teacher_name</code>, <code>position</code>, <code>subject</code>, <code>institution</code>, <code>supervision_date</code>, <code>period</code>, <code>year</code>, <code>status</code>, <code>scores</code></p></div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/supervision/tahfidz</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Supervisi tahfizh</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Query params: <code>institution</code></p></div>
+      </div>
+    </div>
+
+    <!-- ══ SYNC HIJRAH ══ -->
+    <div class="section" id="sync">
+      <div class="section-title"><span class="section-icon">🔄</span> Sync Hijrah — Sinkronisasi Data</div>
+      <div class="section-desc">Sinkronisasi data dari Hijrah At-Tauhid API ke Cloudflare D1.</div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge POST">POST</span>
+          <span class="endpoint-path">/api/sync/hijrah</span>
+          <span class="auth-badge">🔒 Auth</span>
+          <span class="endpoint-summary">Trigger sinkronisasi</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <div class="param-label">Request Body</div>
+          <table>
+            <tr><th>type</th><th>Sumber Hijrah API</th><th>Target Tabel D1</th></tr>
+            <tr><td><code>spmb</code></td><td>/api/v1/pendaftaran (calon santri)</td><td>spmb_students</td></tr>
+            <tr><td><code>students</code></td><td>/api/v1/siswa + /api/v1/kelas</td><td>students</td></tr>
+            <tr><td><code>staff</code></td><td>/api/v1/pegawai</td><td>authorized_staff</td></tr>
+            <tr><td><code>nis_only</code></td><td>/api/v1/siswa (hanya NIS/NISN/NIK)</td><td>students</td></tr>
+            <tr><td><code>all</code></td><td>Semua di atas</td><td>Semua</td></tr>
+          </table>
+          <div class="code-block"><pre><span class="p">{</span> <span class="k">"type"</span><span class="p">:</span> <span class="s">"spmb"</span> <span class="p">}</span></pre></div>
+          <div class="param-label">Response</div>
+          <div class="code-block"><pre>{
+  <span class="k">"success"</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+  <span class="k">"syncType"</span><span class="p">:</span> <span class="s">"spmb"</span><span class="p">,</span>
+  <span class="k">"spmb"</span><span class="p">:</span> <span class="p">{</span> <span class="s">"total"</span><span class="p">:</span> <span class="n">120</span><span class="p">,</span> <span class="s">"updated"</span><span class="p">:</span> <span class="n">5</span> <span class="p">},</span>
+  <span class="k">"timestamp"</span><span class="p">:</span> <span class="s">"2026-10-02T10:00:00.000Z"</span>
+}</pre></div>
+          <div class="note">Memerlukan env var <code>HIJRAH_TOKEN</code> dikonfigurasi di Cloudflare Worker. Juga bisa dipanggil via Cloudflare Cron.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MENU PERMISSIONS ══ -->
+    <div class="section" id="menu-permissions">
+      <div class="section-title"><span class="section-icon">🔐</span> Menu Permissions</div>
+      <div class="section-desc">Kontrol akses menu berdasarkan role pengguna.</div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge GET">GET</span>
+          <span class="endpoint-path">/api/menu-permissions</span>
+          <span class="public-badge">Publik</span>
+          <span class="endpoint-summary">Semua aturan akses menu</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Response: array MenuPermission dengan field <code>route</code>, <code>label</code>, <code>allowed_roles</code>, <code>group_label</code>, <code>is_active</code></p></div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge PUT">PUT</span>
+          <span class="endpoint-path">/api/menu-permissions/:route</span>
+          <span class="endpoint-summary">Upsert aturan akses</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body">
+          <table>
+            <tr><th>Field</th><th>Wajib</th></tr>
+            <tr><td><code>label</code></td><td><span class="req-badge">Wajib</span></td></tr>
+            <tr><td><code>allowed_roles</code> (array)</td><td><span class="req-badge">Wajib</span></td></tr>
+            <tr><td><code>group_label</code>, <code>exclude_institutions</code>, <code>is_active</code></td><td><span class="opt-badge">Opsional</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="endpoint">
+        <div class="endpoint-header" onclick="toggle(this)">
+          <span class="method-badge POST">POST</span>
+          <span class="endpoint-path">/api/menu-permissions/bulk</span>
+          <span class="endpoint-summary">Bulk update aturan akses</span>
+          <span class="chevron">▶</span>
+        </div>
+        <div class="endpoint-body"><p>Body: <code>{ "items": [MenuPermissionPayload[]] }</code></p></div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <hr class="divider">
+    <div style="color: var(--muted); font-size: 12px; text-align: center; padding-bottom: 40px;">
+      SiPAKSa API — Cloudflare Worker · D1 SQLite<br>
+      Ponpes At-Tauhid iCentre Smart · <span id="year"></span>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function toggle(header) {
+    const card = header.parentElement;
+    card.classList.toggle('open');
+  }
+
+  // Highlight active sidebar link on scroll
+  const sections = document.querySelectorAll('.section, .hero');
+  const links = document.querySelectorAll('.sidebar a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    links.forEach(l => {
+      l.classList.remove('active');
+      if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+    });
+  }, { passive: true });
+</script>
+</body>
+</html>

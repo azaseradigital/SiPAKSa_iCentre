@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+
+    <rect x="8" y="10" width="32" height="24" rx="6" fill="#10B981"/>
+    <path d="M16 34L12 42L24 34Z" fill="#10B981"/>
+    <text x="24" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#FFFFFF">ع</text>
+    <rect x="24" y="26" width="32" height="24" rx="6" fill="#3B82F6"/>
+    <path d="M46 50L52 57L40 50Z" fill="#3B82F6"/>
+    <text x="40" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">Aa</text>
+  
+</svg>

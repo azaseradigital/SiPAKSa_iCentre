@@ -1,0 +1,30 @@
+{
+  "name": "Ocean Blue",
+  "description": "Template segar dengan warna biru laut",
+  "colors": {
+    "primary": "#0c4a6e",
+    "secondary": "#0284c7",
+    "accent": "#38bdf8",
+    "text": "#1e293b"
+  },
+  "border": {
+    "style": "ornate",
+    "width": 2.5,
+    "color": "#0c4a6e",
+    "innerWidth": 0.8,
+    "innerColor": "#0284c7"
+  },
+  "ornaments": {
+    "corners": true,
+    "cornerSize": 5,
+    "cornerColor": "#0c4a6e",
+    "decorative": true,
+    "useUnicode": true,
+    "unicodeChar": "☪",
+    "ornamentSize": 5
+  },
+  "background": {
+    "type": "solid",
+    "colors": ["#ffffff"]
+  }
+}

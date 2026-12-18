@@ -1,0 +1,27 @@
+{
+  "name": "Modern Green",
+  "description": "Template modern dengan warna hijau segar",
+  "colors": {
+    "primary": "#10b981",
+    "secondary": "#059669",
+    "accent": "#047857",
+    "text": "#1f2937"
+  },
+  "border": {
+    "style": "modern",
+    "width": 2.5,
+    "color": "#10b981",
+    "innerWidth": 0.5,
+    "innerColor": "#059669"
+  },
+  "ornaments": {
+    "corners": true,
+    "cornerSize": 4,
+    "cornerColor": "#10b981",
+    "style": "minimal"
+  },
+  "background": {
+    "type": "clean",
+    "colors": ["#ffffff", "#f0fdf4"]
+  }
+}

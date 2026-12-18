@@ -1,0 +1,2 @@
+# Proxy Firebase Auth requests for custom domain icentresmart.my.id
+/__/auth/* https://sipaksa-icentre-874ee.firebaseapp.com/__/auth/:splat 200

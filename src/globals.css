@@ -1,0 +1,295 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 30% 98%; /* Very light blue-gray, almost white */
+    --foreground: 210 10% 15%; /* Darker blue-gray */
+
+    --card: 0 0% 100%; /* Pure white for cards */
+    --card-foreground: 210 10% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 10% 15%;
+
+    --primary: 150 60% 30%; /* A slightly more vibrant, cooler green */
+    --primary-foreground: 0 0% 100%; /* White */
+
+    --secondary: 210 30% 90%; /* Light blue-gray */
+    --secondary-foreground: 210 10% 20%;
+
+    --muted: 210 30% 90%;
+    --muted-foreground: 210 10% 40%; /* Slightly lighter muted text */
+
+    --accent: 210 30% 90%;
+    --accent-foreground: 210 10% 20%;
+
+    --destructive: 0 84% 45%; /* Red for destructive actions */
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 20% 88%; /* Softer, cooler border */
+    --input: 210 20% 88%;
+    --ring: 150 60% 30%; /* Primary color for ring */
+
+    --sidebar-background: 210 30% 95%; /* Slightly darker blue-gray for sidebar */
+    --sidebar-foreground: 210 10% 25%; /* Darker text for sidebar */
+    --sidebar-primary: 150 60% 25%; /* Slightly darker primary green for sidebar */
+    --sidebar-primary-foreground: 0 0% 100%; /* White */
+    --sidebar-accent: 210 30% 88%; /* Slightly darker accent for sidebar */
+    --sidebar-accent-foreground: 210 10% 25%;
+    --sidebar-border: 210 20% 80%; /* Softer border for sidebar */
+    --sidebar-ring: 150 60% 30%; /* Primary green */
+
+    /* New Islamic Theme Colors */
+    --islamic-bg-light: 40 20% 95%; /* Light cream for inactive cards */
+    --islamic-accent-light: 40 80% 60%; /* Golden yellow for active card */
+    --islamic-text-primary: 150 60% 20%; /* Dark green text */
+    --islamic-text-accent: 40 80% 40%; /* Darker golden yellow for text */
+
+    /* Semantic status colors */
+    --success: 152 60% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 30 30% 15%;
+    --info: 200 85% 32%;
+    --info-foreground: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 210 15% 15%; /* Deep blue-gray */
+    --foreground: 210 20% 85%; /* Lighter blue-gray */
+
+    --card: 210 15% 15%;
+    --card-foreground: 210 20% 85%;
+
+    --popover: 210 15% 15%;
+    --popover-foreground: 210 20% 85%;
+
+    --primary: 150 40% 60%; /* A desaturated, brighter green for contrast */
+    --primary-foreground: 210 15% 15%;
+
+    --secondary: 210 15% 25%; /* Slightly lighter green-gray */
+    --secondary-foreground: 210 20% 85%;
+
+    --muted: 210 15% 25%;
+    --muted-foreground: 210 20% 70%; /* Light enough for >=4.5 contrast on --muted in dark */
+
+    --accent: 210 15% 25%;
+    --accent-foreground: 210 20% 85%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 15% 30%; /* Slightly lighter green-gray */
+    --input: 210 15% 30%;
+    --ring: 150 40% 60%; /* Primary color for ring */
+
+    --sidebar-background: 210 15% 18%; /* Darker green-gray for sidebar */
+    --sidebar-foreground: 210 20% 80%; /* Lighter text for sidebar */
+    --sidebar-primary: 150 40% 55%; /* Slightly darker primary green for sidebar */
+    --sidebar-primary-foreground: 0 0% 100%; /* White */
+    --sidebar-accent: 210 15% 28%; /* Slightly darker accent for sidebar */
+    --sidebar-accent-foreground: 210 20% 80%;
+    --sidebar-border: 210 15% 33%; /* Softer border for sidebar */
+    --sidebar-ring: 150 40% 60%; /* Primary green */
+    
+    /* New Islamic Theme Colors for Dark Mode */
+    --islamic-bg-light: 210 15% 20%; /* Darker background for inactive cards */
+    --islamic-accent-light: 40 80% 40%; /* Slightly muted golden yellow for active card */
+    --islamic-text-primary: 150 40% 70%; /* Lighter green text */
+    --islamic-text-accent: 40 80% 60%; /* Lighter golden yellow for text */
+
+    /* Semantic status colors */
+    --success: 152 45% 55%;
+    --success-foreground: 152 40% 12%;
+    --warning: 38 85% 58%;
+    --warning-foreground: 30 30% 12%;
+    --info: 200 70% 62%;
+    --info-foreground: 200 40% 12%;
+  }
+}
+
+@layer base {
+  *, *::before, *::after {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    @apply overflow-x-hidden;
+    /* `clip` mencegah overflow horizontal TANPA menjadikan elemen sebagai scroll
+       container, sehingga `position: sticky` (header utama) tetap bekerja.
+       Browser lama yang tidak mengenal `clip` otomatis memakai `hidden` di atas. */
+    overflow-x: clip;
+  }
+
+  html {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    min-height: 100dvh;
+  }
+}
+
+/* Removed html5-qrcode specific styles */
+
+/* ── Running Text (Marquee) Animation ── */
+@keyframes marquee-scroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+.animate-marquee-scroll {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee-scroll 18s linear infinite;
+}
+.animate-marquee-scroll:hover {
+  animation-play-state: paused;
+}
+
+/* Disable Browser Autofill Overlay Icons & Popups on Search Inputs */
+input::-webkit-contacts-auto-fill-button,
+input::-webkit-credentials-auto-fill-button {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Hide scrollbar for tab bars (cross-browser) */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ── Sidebar: animasi accordion kategori ──
+   Tinggi diukur oleh Radix (`--radix-collapsible-content-height`) sehingga
+   expand/collapse halus tanpa menggeser layout sidebar atau halaman utama. */
+@keyframes sidebar-group-open {
+  from { height: 0; }
+  to { height: var(--radix-collapsible-content-height); }
+}
+
+@keyframes sidebar-group-close {
+  from { height: var(--radix-collapsible-content-height); }
+  to { height: 0; }
+}
+
+.sidebar-group-content[data-state='open'] {
+  animation: sidebar-group-open 0.18s ease-out;
+}
+
+.sidebar-group-content[data-state='closed'] {
+  animation: sidebar-group-close 0.15s ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-group-content[data-state] {
+    animation: none;
+  }
+}
+
+/* ── Cetak sertifikat kegiatan ──
+   Overlay dicetak dari portal ke <body>; #root disembunyikan dengan display:none
+   agar konten aplikasi tidak menyisakan halaman kosong.
+   Ukuran lembar mengikuti A4 landscape dengan margin 10mm. */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  body > #root {
+    display: none !important;
+  }
+
+  .sertifikat-print-root {
+    position: static !important;
+    inset: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+    padding: 0 !important;
+  }
+
+  .sertifikat-print-controls {
+    display: none !important;
+  }
+
+  .sertifikat-print-stack {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    gap: 0 !important;
+  }
+
+  .sertifikat-sheet {
+    width: 277mm !important;
+    height: 190mm !important;
+    max-width: none !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .sertifikat-sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  /* ── Tanda pengenal peserta & panitia ──
+     Badge portrait 70×100 mm; lembar sendiri A4 portrait (4 badge/lembar). */
+  @page kartu {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  .kartu-cetak-root {
+    position: static !important;
+    inset: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+    padding: 0 !important;
+    page: kartu;
+  }
+
+  .kartu-cetak-controls {
+    display: none !important;
+  }
+
+  .kartu-cetak-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 70mm) !important;
+    justify-content: center !important;
+    gap: 4mm !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+
+  .kartu-cetak-item {
+    width: 70mm !important;
+    height: 100mm !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    /* Chrome mematikan warna latar secara default ("Background graphics" mati);
+       badge butuh warna header dan chip status tetap tercetak. */
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .kartu-cetak-item * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

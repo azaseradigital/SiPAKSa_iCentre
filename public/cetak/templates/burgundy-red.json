@@ -1,0 +1,30 @@
+{
+  "name": "Burgundy Red",
+  "description": "Template mewah dengan warna merah marun",
+  "colors": {
+    "primary": "#7f1d1d",
+    "secondary": "#b91c1c",
+    "accent": "#ef4444",
+    "text": "#1f2937"
+  },
+  "border": {
+    "style": "ornate",
+    "width": 2.5,
+    "color": "#7f1d1d",
+    "innerWidth": 0.8,
+    "innerColor": "#b91c1c"
+  },
+  "ornaments": {
+    "corners": true,
+    "cornerSize": 5,
+    "cornerColor": "#7f1d1d",
+    "decorative": true,
+    "useUnicode": true,
+    "unicodeChar": "✦",
+    "ornamentSize": 6
+  },
+  "background": {
+    "type": "solid",
+    "colors": ["#ffffff"]
+  }
+}

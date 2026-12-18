@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test X Button Only</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        .button-container {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        /* Style dari mushaf-mobile.css */
+        .mq-sheet-header button {
+            background: none;
+            border: none;
+            color: #aaa;
+            font-size: 0.9rem;
+            cursor: pointer;
+            padding: 4px;
+            transition: color 0.15s;
+        }
+        .mq-sheet-header button:hover {
+            color: #666;
+        }
+        
+        /* Dark theme */
+        .dark-bg {
+            background: #1c1c1e;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .mq-sheet-dark .mq-sheet-header button {
+            color: rgba(255,255,255,0.4);
+        }
+        .mq-sheet-dark .mq-sheet-header button:hover {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .log {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border-left: 4px solid #4CAF50;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .log-entry {
+            padding: 3px 0;
+        }
+        .success { color: #4CAF50; font-weight: bold; }
+        .error { color: #f44336; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test X Button - Isolated</h1>
+    <p>Test tombol X dengan berbagai style untuk menemukan masalahnya</p>
+
+    <div class="test-section">
+        <h2>Test 1: Button Biasa</h2>
+        <div class="button-container">
+            <button onclick="testClick(1)">
+                <i class="fas fa-times"></i>
+            </button>
+            <span>← Klik tombol X ini (button biasa)</span>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 2: Button dengan Style Mushaf (Light)</h2>
+        <div class="button-container">
+            <div class="mq-sheet-header">
+                <button onclick="testClick(2)">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <span>← Klik tombol X ini (style mushaf light)</span>
+        </div>
+    </div>
+
+    <div class="test-section dark-bg">
+        <h2 style="color: white;">Test 3: Button dengan Style Mushaf (Dark)</h2>
+        <div class="button-container">
+            <div class="mq-sheet-header mq-sheet-dark">
+                <button onclick="testClick(3)">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <span style="color: white;">← Klik tombol X ini (style mushaf dark)</span>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 4: Exact Copy dari Panel Qari</h2>
+        <div class="dark-bg">
+            <div class="mq-sheet-header mq-sheet-dark" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 16px 8px; border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <span style="font-size: 0.88rem; font-weight: 700; color: #fff;">Pilih Qari</span>
+                <button onclick="testClick(4)">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <p style="margin-top: 10px;">↑ Klik tombol X di header (exact copy dari panel qari)</p>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 5: Button dengan Inline Style</h2>
+        <div class="button-container">
+            <button onclick="testClick(5)" style="background: none; border: none; color: #aaa; font-size: 0.9rem; cursor: pointer; padding: 4px;">
+                <i class="fas fa-times"></i>
+            </button>
+            <span>← Klik tombol X ini (inline style)</span>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 6: Icon Langsung (tanpa button)</h2>
+        <div class="button-container">
+            <i class="fas fa-times" onclick="testClick(6)" style="font-size: 1.2rem; cursor: pointer; color: #aaa;"></i>
+            <span>← Klik icon X ini (tanpa button wrapper)</span>
+        </div>
+    </div>
+
+    <div class="log" id="log">
+        <strong>📋 Click Log:</strong><br>
+        <div id="logContent"></div>
+    </div>
+
+    <script>
+        const logContent = document.getElementById('logContent');
+        
+        function addLog(msg, type = 'info') {
+            const time = new Date().toLocaleTimeString();
+            const className = type === 'success' ? 'success' : type === 'error' ? 'error' : '';
+            logContent.innerHTML += `<div class="log-entry ${className}">[${time}] ${msg}</div>`;
+            logContent.scrollTop = logContent.scrollHeight;
+        }
+
+        function testClick(testNum) {
+            addLog(`✓ Test ${testNum} BERHASIL - Button clicked!`, 'success');
+            console.log(`Test ${testNum} clicked`);
+        }
+
+        // Monitor all clicks
+        document.addEventListener('click', (e) => {
+            const target = e.target;
+            const info = `${target.tagName}${target.className ? '.' + target.className : ''}${target.id ? '#' + target.id : ''}`;
+            addLog(`Click on: ${info}`, 'info');
+        });
+
+        window.addEventListener('load', () => {
+            addLog('═══════════════════════════════════', 'info');
+            addLog('Test X Button Ready', 'success');
+            addLog('Klik semua tombol X untuk test', 'info');
+            addLog('═══════════════════════════════════', 'info');
+        });
+    </script>
+</body>
+</html>
