@@ -165,6 +165,11 @@
     "check:keterangan-diri": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/utils/keteranganDiri.check.ts",
     "check:staff-list": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/utils/staffList.check.ts",
     "check:santri-cache": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/utils/santriCacheScope.check.ts",
+    "check:musyrif-akses": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/laporan-koordinator-musyrif/App.check.ts",
+    "check:arsip-musyrif": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/laporan-koordinator-musyrif/utils/arsip.check.ts",
+    "check:sinkron-musyrif": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/laporan-koordinator-musyrif/utils/sinkronPelanggaran.check.ts",
+    "check:tanggal-musyrif": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/laporan-koordinator-musyrif/utils/tanggalLokal.check.ts",
+    "check:presensi-musyrif": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/laporan-koordinator-musyrif/utils/presensiMusyrif.check.ts",
     "check:id-santri": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/utils/idSantriGenerator.check.ts",
     "check:santri-terhalaqah": "node -e \"const fs=require('fs'),p=require('path'),cp=require('child_process');const d=fs.readdirSync('node_modules/.pnpm').find(x=>x.startsWith('esbuild@'));cp.execFileSync(process.execPath,[p.join('node_modules/.pnpm',d,'node_modules/esbuild/bin/esbuild'),'src/utils/santriTerhalaqah.check.ts','--bundle','--platform=node','--format=cjs','--alias:@=./src','--outfile=scratch/santri-terhalaqah.check.cjs'],{stdio:'inherit'})\" && node scratch/santri-terhalaqah.check.cjs"
   }

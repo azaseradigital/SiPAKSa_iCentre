@@ -28,7 +28,7 @@ export interface StaffMusyrif {
   status: 'Aktif' | 'Cuti' | 'Nonaktif';
 }
 
-export type AttendanceStatus = 'Hadir' | 'Izin' | 'Sakit' | 'Alpa' | 'Tugas Luar';
+export type AttendanceStatus = 'Belum Diisi' | 'Hadir' | 'Izin' | 'Sakit' | 'Alpa' | 'Tugas Luar';
 
 export interface MusyrifAttendance {
   staffId: string;
@@ -39,7 +39,7 @@ export interface MusyrifAttendance {
   keterangan?: string;
 }
 
-export type StatusPelanggaran = 'Selesai' | 'Dalam Pembinaan' | 'Menunggu Sidang' | 'Proses Takzir';
+export type StatusPelanggaran = 'Baru' | 'Selesai' | 'Dalam Pembinaan' | 'Menunggu Sidang' | 'Proses Takzir';
 export type KategoriPelanggaran = 'Ringan' | 'Sedang' | 'Berat';
 
 export interface PelanggaranSantriItem {

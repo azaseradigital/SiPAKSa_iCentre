@@ -3,7 +3,7 @@
  * Fake DB meniru D1 yang menolak query dengan >100 parameter terikat.
  * Jalankan: npm run check:docs-hydrate
  */
-import { handleDocs } from './app-docs.ts';
+import { handleDocs, koleksiWajibLogin } from './app-docs.ts';
 
 let failures = 0;
 const cek = (label: string, kondisi: boolean) => {
@@ -119,6 +119,12 @@ async function run() {
   const resDefault = await handleDocs(reqDefault, env, cors, 'holiday_tasks', null);
   const bodyDefault: any = await resDefault.json();
   cek('permintaan tanpa limit tetap memuat semua dokumen', resDefault.status === 200 && bodyDefault?.data?.length === 130);
+
+  // Koleksi berisi data pribadi wajib login untuk baca; koleksi biasa tetap terbuka.
+  cek('koleksi laporan musyrif wajib login untuk baca', koleksiWajibLogin('laporan_koordinator_musyrif') === true);
+  cek('nama koleksi laporan musyrif tidak peka huruf besar', koleksiWajibLogin('Laporan_Koordinator_Musyrif') === true);
+  cek('koleksi biasa tidak wajib login', koleksiWajibLogin('holiday_tasks') === false && koleksiWajibLogin('settings') === false);
+  cek('koleksi kosong/tidak valid tidak wajib login', koleksiWajibLogin(null) === false && koleksiWajibLogin('bad name!') === false);
 
   if (failures > 0) {
     console.error(`\n${failures} cek gagal.`);

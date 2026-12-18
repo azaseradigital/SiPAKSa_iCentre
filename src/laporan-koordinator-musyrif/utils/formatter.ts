@@ -1,4 +1,4 @@
-﻿import { LaporanMusyrif } from '../types';
+﻿import type { LaporanMusyrif } from '../types';
 
 export function formatLaporanToText(laporan: LaporanMusyrif, isForWhatsApp: boolean = false): string {
   const b = (text: string) => (isForWhatsApp ? `*${text}*` : text);
@@ -17,7 +17,7 @@ export function formatLaporanToText(laporan: LaporanMusyrif, isForWhatsApp: bool
     }
   }
   if (!kehadiranText) {
-    kehadiranText = '• Semua musyrif hadir dan bertugas sesuai jadwal.';
+    kehadiranText = '• Belum diisi.';
   }
 
   // 2. Pelanggaran santri

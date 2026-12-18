@@ -131,7 +131,7 @@ import { handlePpak } from './routes/ppak';
 import { handleJadwalAkademik } from './routes/jadwal-akademik';
 import { handleGiatLapor } from './routes/giat-lapor';
 import { handleKegiatanPanitia } from './routes/kegiatan-panitia';
-import { handleDocs } from './routes/app-docs';
+import { handleDocs, koleksiWajibLogin } from './routes/app-docs';
 import { handleSurat } from './routes/surat';
 import {
   listNotifications, createNotification, markNotificationRead,
@@ -773,6 +773,10 @@ export default {
       // /api/docs/:collection          → list / upsert banyak / hapus banyak
       // /api/docs/:collection/:id      → read / replace / merge / delete
       if (resource === 'docs') {
+        // Koleksi berisi data pribadi (laporan musyrif) tidak boleh dibaca anonim.
+        if (method === 'GET' && koleksiWajibLogin(id) && !user) {
+          return error('Unauthorized: Login diperlukan untuk membaca koleksi ini', 401, corsHeaders);
+        }
         return handleDocs(request, env, corsHeaders, id, action);
       }
 

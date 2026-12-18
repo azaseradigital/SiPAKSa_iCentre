@@ -3,11 +3,18 @@ import {
   Santri, 
   StaffMusyrif, 
   LaporanMusyrif, 
-  PelanggaranSantriItem,
-  AttendanceStatus
+  PelanggaranSantriItem
 } from './types';
-import { getStoredLaporan, saveStoredLaporan } from './utils/storage';
+import { loadLaporanMusyrif, saveLaporanMusyrif, deleteLaporanMusyrif } from './utils/storage';
+import { rencanaSinkronPelanggaran, buatIdPelanggaranBaris } from './utils/sinkronPelanggaran';
 import { formatLaporanToText, copyToClipboard } from './utils/formatter';
+import { tanggalLokalIso, bulanLokalIso } from './utils/tanggalLokal';
+import {
+  STATUS_KEHADIRAN_TERISI,
+  statusKehadiranTerisi,
+  hitungBelumDiisi,
+  ringkasPresensiMusyrif,
+} from './utils/presensiMusyrif';
 import { DAFTAR_ASRAMA } from './data/initialData';
 
 // ── Live Data Hooks & Services ──────────────────────────────────
@@ -17,17 +24,8 @@ import { PedomanService, VioTypeParsed, defaultPedomanData } from '@/services/pe
 import { LaporanMusyrifService } from '@/services/laporanMusyrifService';
 import { useAuthorizedStaff } from '@/hooks/useAuthorizedStaff';
 import { useNavigate } from 'react-router-dom';
-// Daftar staf & profil pengguna sudah otoritatif di Cloudflare D1
-// (tabel `authorized_staff` lewat staffApi, tabel `users` lewat userProfileService).
-import { staffApi } from '@/services/sipaksaApi';
-import { upsertUserProfile } from '@/services/userProfileService';
-import { invalidateStaffCache } from '@/services/globalStaffCache';
 import { useAuth } from '@/contexts/AuthContext';
-import { ThemeToggle } from '@/components/ThemeToggle';
 import { useConfirm } from '@/components/layout';
-import { auth } from '@/firebase-config';
-import { GoogleAuthService } from '@/services/googleAuthService';
-import { signOut } from 'firebase/auth';
 
 import { 
   Printer, 
@@ -39,25 +37,16 @@ import {
   Trash2, 
   Search, 
   Sparkles, 
-  BookOpen, 
   History, 
   CheckCircle2, 
   X,
   Building,
   UserCheck,
   Lock,
-  LogOut,
-  ShieldCheck,
   ShieldAlert,
   AlertCircle,
   Loader2,
-  User as UserIcon,
-  LayoutDashboard,
-  KeyRound,
-  UserPlus,
-  ArrowRight,
-  Eye,
-  EyeOff
+  User as UserIcon
 } from 'lucide-react';
 
 // ── Helper: Valid 7 Asrama Filter (103 Santri Boarding) ─────────
@@ -86,26 +75,10 @@ export default function LaporanMusyrifApp() {
 
   // ── Auth & Authorization ───────────────────────────────────────
   const { currentUser, loading: authLoading } = useAuth();
-  const [isSigningIn, setIsSigningIn] = useState(false);
-  const [authError, setAuthError] = useState<string | null>(null);
-
-  // ── Self Registration State ───────────────────────────────────
-  const [isSelfRegistered, setIsSelfRegistered] = useState(false);
-  const [showRegisterForm, setShowRegisterForm] = useState(false);
-  const [regName, setRegName] = useState('');
-  const [regRole, setRegRole] = useState('Musyrif Asrama');
-  const [regAsrama, setRegAsrama] = useState('Asrama Abu Bakar Ash-Shiddiq');
-  const [regPhone, setRegPhone] = useState('');
-  const [regPasscode, setRegPasscode] = useState('');
-  const [isSubmittingReg, setIsSubmittingReg] = useState(false);
-  const [regError, setRegError] = useState<string | null>(null);
-  const [showPasscode, setShowPasscode] = useState(false);
-
 
   // ── Live Data Queries ─────────────────────────────────────────
   const { students: allStudentsList } = useStudentData();
-  const { authorizedStaffList, loadingAuthorizedStaff } = useAuthorizedStaff();
-  const [isStaffVerifiedDirect, setIsStaffVerifiedDirect] = useState<boolean | null>(null);
+  const { authorizedStaffList } = useAuthorizedStaff();
   const [asramaList, setAsramaList] = useState<AsramaData[]>([]);
   const [pedomanViolations, setPedomanViolations] = useState<VioTypeParsed[]>([]);
 
@@ -134,57 +107,8 @@ export default function LaporanMusyrifApp() {
     };
   }, []);
 
-  // ── Pre-fill registration name & verify staff status directly ────────
-  useEffect(() => {
-    if (currentUser) {
-      if (!regName) {
-        setRegName(currentUser.displayName || '');
-      }
-
-      // Direct check ke RTDB & Firestore secara independen
-      GoogleAuthService.checkIsStaffEmail(currentUser.email).then(res => {
-        if (res.isStaff) {
-          setIsStaffVerifiedDirect(true);
-        } else {
-          setIsStaffVerifiedDirect(false);
-        }
-      }).catch(() => {
-        setIsStaffVerifiedDirect(false);
-      });
-    } else {
-      setIsStaffVerifiedDirect(null);
-    }
-  }, [currentUser]);
-
-  // ── Cek Hak Akses Pimpinan (Mudir / Kepsek / Kesiswaan / Admin) ──
-  const isLeadershipOrAdmin = useMemo(() => {
-    if (!currentUser) return false;
-    const userRole = ((currentUser as any).role || '').toLowerCase();
-    const userPos = ((currentUser as any).position || '').toLowerCase();
-    const userPositions = ((currentUser as any).positions || []).map((p: string) => (p || '').toLowerCase());
-    
-    if (['admin', 'super_admin', 'kepala_sekolah', 'kesiswaan'].includes(userRole)) return true;
-    if (
-      userPos.includes('mudir') || 
-      userPos.includes('kepsek') || 
-      userPos.includes('kepala sekolah') || 
-      userPos.includes('kesiswaan') || 
-      userPos.includes('direktur') || 
-      userPos.includes('admin') || 
-      userPos.includes('pimpinan')
-    ) {
-      return true;
-    }
-    if (userPositions.some((p: string) => p.includes('mudir') || p.includes('kepala sekolah') || p.includes('kesiswaan') || p.includes('admin') || p.includes('pimpinan'))) {
-      return true;
-    }
-    return false;
-  }, [currentUser]);
-
   // ── Verifikasi Apakah Email Google Terdaftar Sebagai Staff/Musyrif ──
   const isStaffAuthorized = useMemo(() => {
-    if (isSelfRegistered) return true;
-    if (isStaffVerifiedDirect === true) return true;
     if (!currentUser) return false;
     const emailLower = (currentUser.email || '').toLowerCase().trim();
     
@@ -215,7 +139,7 @@ export default function LaporanMusyrifApp() {
       return true;
     }
 
-    // Check authorizedStaffList (RTDB / Firestore)
+    // Check authorizedStaffList (D1 authorized_staff)
     const inStaffList = (authorizedStaffList || []).some(
       s => (s.email || '').toLowerCase().trim() === emailLower
     );
@@ -230,122 +154,7 @@ export default function LaporanMusyrifApp() {
     if (inAsrama) return true;
 
     return false;
-  }, [currentUser, authorizedStaffList, asramaList, isSelfRegistered, isStaffVerifiedDirect]);
-
-  // Handle Google Sign In
-  const handleGoogleLogin = async () => {
-    try {
-      setIsSigningIn(true);
-      setAuthError(null);
-      const user = await GoogleAuthService.signInWithGoogle();
-      
-      const emailLower = (user.email || '').toLowerCase().trim();
-      const staffCheck = await GoogleAuthService.checkIsStaffEmail(emailLower);
-      const inStaffList = (authorizedStaffList || []).some(s => (s.email || '').toLowerCase().trim() === emailLower);
-      
-      let inAsrama = false;
-      if (asramaList && asramaList.length > 0) {
-        const userDisplay = (user.displayName || '').toLowerCase().trim();
-        inAsrama = asramaList.some(a => {
-          const musyrifName = (a.musyrif || '').toLowerCase().trim();
-          return musyrifName && (userDisplay.includes(musyrifName) || musyrifName.includes(userDisplay));
-        });
-      }
-
-      if (staffCheck.isStaff || inStaffList || inAsrama) {
-        showToast(`Ahlan wa Sahlan, ${user.displayName || 'Ustadz'}!`);
-      }
-    } catch (err: any) {
-      if (err.message && !err.message.includes('ditutup') && !err.message.includes('closed') && !err.message.includes('cancelled')) {
-        setAuthError(err.message || 'Terjadi kesalahan saat masuk dengan Google.');
-      }
-    } finally {
-      setIsSigningIn(false);
-    }
-  };
-
-  // Handle Self Registration Submit
-  const handleRegisterSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!currentUser || !currentUser.email) return;
-
-    const trimmedName = regName.trim();
-    const trimmedPasscode = regPasscode.trim().toUpperCase();
-
-    if (!trimmedName) {
-      setRegError('Mohon masukkan nama lengkap dan gelar.');
-      return;
-    }
-
-    const VALID_CODES = ['ATTAUHID', 'ATTAUHID2026', 'MUSYRIF2026', 'TAUHID', '123456', 'SANTRI'];
-    if (!VALID_CODES.includes(trimmedPasscode)) {
-      setRegError('Kode Akses Registrasi salah. Silakan tanyakan kode resmi kepada Koordinator Musyrif atau Admin Pondok.');
-      return;
-    }
-
-    try {
-      setIsSubmittingReg(true);
-      setRegError(null);
-
-      const staffRole = (regRole.toLowerCase().includes('mudir') || regRole.toLowerCase().includes('kepsek')) 
-        ? 'kepala_sekolah' 
-        : (regRole.toLowerCase().includes('kesiswaan') ? 'kesiswaan' : 'staff');
-
-      const formattedName = trimmedName.startsWith('Ust') ? trimmedName : `Ustadz ${trimmedName}`;
-
-      const newStaffPayload = {
-        name: formattedName,
-        email: currentUser.email.toLowerCase().trim(),
-        position: regRole,
-        phoneNumber: regPhone.trim(),
-        role: staffRole,
-        assignedDormitory: regAsrama,
-        source: 'rtdb_self_registration',
-        createdAt: new Date().toISOString()
-      };
-
-      // 1. Simpan ke tabel D1 `authorized_staff` lewat /api/staff
-      await staffApi.create({
-        name: newStaffPayload.name,
-        email: newStaffPayload.email,
-        position: newStaffPayload.position,
-        phoneNumber: newStaffPayload.phoneNumber,
-        role: newStaffPayload.role,
-        assignedDormitory: newStaffPayload.assignedDormitory,
-        source: newStaffPayload.source,
-        createdAt: newStaffPayload.createdAt,
-      } as any);
-      invalidateStaffCache();
-
-      // 2. Simpan/Update profil di tabel D1 `users` lewat /api/users
-      await upsertUserProfile(currentUser.uid, {
-        name: newStaffPayload.name,
-        email: newStaffPayload.email,
-        position: newStaffPayload.position,
-        role: newStaffPayload.role,
-        phoneNumber: newStaffPayload.phoneNumber,
-        assignedDormitory: newStaffPayload.assignedDormitory,
-        isApproved: true,
-        updatedAt: new Date().toISOString()
-      });
-
-      setIsSelfRegistered(true);
-      setShowRegisterForm(false);
-      showToast(`Pendaftaran berhasil! Ahlan wa Sahlan, ${newStaffPayload.name}.`);
-    } catch (err: any) {
-      console.error('Error self registering:', err);
-      setRegError(err.message || 'Gagal mendaftarkan akun. Periksa koneksi internet.');
-    } finally {
-      setIsSubmittingReg(false);
-    }
-  };
-
-  const handleLogout = async () => {
-    await signOut(auth);
-    setIsSelfRegistered(false);
-    setShowRegisterForm(false);
-    showToast('Anda telah keluar.');
-  };
+  }, [currentUser, authorizedStaffList, asramaList]);
 
   // ── Derived: Daftar 103 Santri 7 Asrama ───────────────────────
   const santriList: Santri[] = useMemo(() => {
@@ -452,32 +261,30 @@ export default function LaporanMusyrifApp() {
     return names.length > 0 ? [...names, 'Semua Asrama / Gabungan'] : DAFTAR_ASRAMA;
   }, [asramaList]);
 
-  // ── State Form Laporan ────────────────────────────────────────
-  const [savedLaporanList, setSavedLaporanList] = useState<LaporanMusyrif[]>(() => getStoredLaporan());
-  
-  const [currentLaporan, setCurrentLaporan] = useState<LaporanMusyrif>(() => {
-    const list = getStoredLaporan();
-    if (list.length > 0) return list[0];
-    return {
-      id: `lap-${Date.now()}`,
-      periode: new Date().toISOString().slice(0, 7),
-      tanggal: new Date().toISOString().split('T')[0],
-      koordinatorId: '',
-      namaKoordinator: '',
-      asramaGedung: 'Semua Asrama / Gabungan',
-      kehadiranMusyrifTeks: 'Alhamdulillah seluruh musyrif hadir lengkap sesuai jadwal piket.',
-      kehadiranMusyrifDetail: [],
-      pelanggaranSantri: [],
-      santriPerhatianKhususTeks: '',
-      santriPerhatianKhususItems: [],
-      masalahAsrama: '',
-      evaluasiMusyrifTeks: '',
-      evaluasiMusyrifItems: [],
-      rekomendasi: '',
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString()
-    };
-  });
+  // ── State Form Laporan (arsip tersimpan di D1) ────────────────
+  const [savedLaporanList, setSavedLaporanList] = useState<LaporanMusyrif[]>([]);
+  const [isLoadingLaporan, setIsLoadingLaporan] = useState(true);
+  const [laporanError, setLaporanError] = useState<string | null>(null);
+
+  const [currentLaporan, setCurrentLaporan] = useState<LaporanMusyrif>(() => ({
+    id: `lap-${Date.now()}`,
+    periode: bulanLokalIso(),
+    tanggal: tanggalLokalIso(),
+    koordinatorId: '',
+    namaKoordinator: '',
+    asramaGedung: 'Semua Asrama / Gabungan',
+    kehadiranMusyrifTeks: '',
+    kehadiranMusyrifDetail: [],
+    pelanggaranSantri: [],
+    santriPerhatianKhususTeks: '',
+    santriPerhatianKhususItems: [],
+    masalahAsrama: '',
+    evaluasiMusyrifTeks: '',
+    evaluasiMusyrifItems: [],
+    rekomendasi: '',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  }));
 
   // UI States
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -500,8 +307,29 @@ export default function LaporanMusyrifApp() {
     setTimeout(() => setToastMessage(null), 3000);
   };
 
+  const muatArsipLaporan = async () => {
+    setIsLoadingLaporan(true);
+    setLaporanError(null);
+    try {
+      const list = await loadLaporanMusyrif();
+      setSavedLaporanList(list);
+      if (list.length > 0) setCurrentLaporan(list[0]);
+    } catch (err) {
+      console.error('Gagal memuat arsip laporan musyrif:', err);
+      setLaporanError((err as Error).message || 'Gagal memuat arsip laporan dari server.');
+    } finally {
+      setIsLoadingLaporan(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!currentUser || !isStaffAuthorized) return;
+    void muatArsipLaporan();
+  }, [currentUser, isStaffAuthorized]);
+
   // Sync default staff presence when staffList loads
   useEffect(() => {
+    if (isLoadingLaporan) return;
     if (staffList.length > 0 && (!currentLaporan.kehadiranMusyrifDetail || currentLaporan.kehadiranMusyrifDetail.length === 0)) {
       setCurrentLaporan(prev => ({
         ...prev,
@@ -509,87 +337,102 @@ export default function LaporanMusyrifApp() {
           staffId: st.id,
           nama: st.nama,
           peran: st.peran,
-          status: 'Hadir',
+          status: 'Belum Diisi',
           keterangan: '',
           asrama: st.asramaBinaan || ''
         }))
       }));
     }
-  }, [staffList]);
+  }, [staffList, isLoadingLaporan]);
 
   // ── Actions ───────────────────────────────────────────────────
-  const handleSaveLaporan = async () => {
-    if (isSaving) return;
+  const handleSaveLaporan = async (): Promise<boolean> => {
+    if (isSaving) return false;
     setIsSaving(true);
-    let syncedCount = 0;
+    let dibuatCount = 0;
+    let diperbaruiCount = 0;
+    let dicabutCount = 0;
     let syncErrorCount = 0;
 
     try {
-      // 1. Auto-sync unsynced violations to Cloudflare D1 and update student points
-      const currentViolations = currentLaporan.pelanggaranSantri || [];
-      const updatedViolations = [...currentViolations];
+      // 1. Sinkronkan pelanggaran dua arah ke database pusat: baris baru dicatat,
+      //    baris tersinkron ditulis ulang (edit ikut ke poin), baris yang dihapus ditarik poinnya.
+      const updatedViolations = [...(currentLaporan.pelanggaranSantri || [])];
+      const laporanTersimpan = savedLaporanList.find((l) => l.id === currentLaporan.id) || null;
+      const rencana = rencanaSinkronPelanggaran(laporanTersimpan, updatedViolations);
 
-      for (let i = 0; i < updatedViolations.length; i++) {
-        const v = updatedViolations[i];
-        const studentName = (v.namaSantri || (v as any).nama || '').trim();
-        const vioName = (v.pelanggaran || '').trim();
-
-        // Hanya sinkronkan pelanggaran yang valid dan belum tersinkron
-        if (!v.syncedToPelanggaran && studentName && vioName) {
-          try {
-            const targetStudent = allStudentsList?.find(s => 
-              (v.santriId && (s.id === v.santriId || s.nis === v.santriId)) ||
-              (s.nama && s.nama.toLowerCase().trim() === studentName.toLowerCase())
-            );
-
-            const pencatat = {
-              uid: currentUser?.uid || '',
-              name: currentLaporan.namaKoordinator || currentUser?.displayName || 'Koordinator Musyrif'
-            };
-
-            const studentDetails = {
-              id: targetStudent?.id || v.santriId || '',
-              points: targetStudent?.points || 0,
-              tingkat: targetStudent?.tingkat || '',
-              lembaga: targetStudent?.lembaga || targetStudent?.tingkat || ''
-            };
-
-            const docId = await LaporanMusyrifService.syncViolationToCentralDB(
-              {
-                id: v.id,
-                nama: studentName,
-                kelas: v.kelas || targetStudent?.kelas || '',
-                asrama: v.asrama || targetStudent?.dormitory || targetStudent?.asrama || '',
-                pelanggaran: vioName,
-                tindakan: v.tindakan || '',
-                status: v.status || 'Dalam Pembinaan',
-                points: typeof v.points === 'number' ? v.points : 1,
-                tanggalPelanggaran: v.tanggal || currentLaporan.tanggal || new Date().toISOString().split('T')[0]
-              } as any,
-              pencatat,
-              studentDetails
-            );
-
-            updatedViolations[i] = {
-              ...v,
-              syncedToPelanggaran: true,
-              pelanggaranDocId: docId
-            };
-            syncedCount++;
-          } catch (err) {
-            console.error('Error auto-syncing violation for:', studentName, err);
-            syncErrorCount++;
-          }
+      for (const c of rencana.dicabut) {
+        try {
+          await LaporanMusyrifService.removeViolationFromCentralDB(c.docId);
+          dicabutCount++;
+        } catch (err) {
+          console.error('Gagal menarik pelanggaran dari database pusat:', c.rowId, err);
+          showToast('Gagal menarik poin pelanggaran yang dihapus dari database pusat. Laporan belum disimpan — coba lagi.');
+          return false;
         }
       }
 
-      // 2. Simpan draft laporan (termasuk status sync terbaru)
+      for (const aksi of rencana.ditulis) {
+        const v = aksi.row;
+        const studentName = (v.namaSantri || '').trim();
+        const vioName = (v.pelanggaran || '').trim();
+
+        try {
+          const targetStudent = allStudentsList?.find(s =>
+            (v.santriId && (s.id === v.santriId || s.nis === v.santriId)) ||
+            (s.nama && s.nama.toLowerCase().trim() === studentName.toLowerCase())
+          );
+
+          const pencatat = {
+            uid: currentUser?.uid || '',
+            name: currentLaporan.namaKoordinator || currentUser?.displayName || 'Koordinator Musyrif'
+          };
+
+          const studentDetails = {
+            id: targetStudent?.id || v.santriId || '',
+            points: targetStudent?.points || 0,
+            tingkat: targetStudent?.tingkat || '',
+            lembaga: targetStudent?.lembaga || targetStudent?.tingkat || ''
+          };
+
+          const docId = await LaporanMusyrifService.terapkanPelanggaranKePusat(
+            aksi.mode,
+            aksi.docId,
+            {
+              id: v.id,
+              studentId: v.santriId || '',
+              nama: studentName,
+              kelas: v.kelas || targetStudent?.kelas || '',
+              asrama: v.asrama || targetStudent?.dormitory || targetStudent?.asrama || '',
+              pelanggaran: vioName,
+              tindakan: v.tindakan || '',
+              status: v.status || 'Dalam Pembinaan',
+              points: typeof v.points === 'number' ? v.points : 1,
+              tanggalPelanggaran: v.tanggal || currentLaporan.tanggal || tanggalLokalIso()
+            },
+            pencatat,
+            studentDetails
+          );
+
+          updatedViolations[aksi.index] = {
+            ...v,
+            syncedToPelanggaran: true,
+            pelanggaranDocId: docId
+          };
+          if (aksi.mode === 'baru') dibuatCount++;
+          else diperbaruiCount++;
+        } catch (err) {
+          console.error('Error auto-syncing violation for:', studentName, err);
+          syncErrorCount++;
+        }
+      }
+
+      // 2. Simpan laporan ke D1 (termasuk status sync terbaru)
       const updated = { 
         ...currentLaporan, 
         pelanggaranSantri: updatedViolations,
         updatedAt: new Date().toISOString() 
       };
-      setCurrentLaporan(updated);
 
       const existingIdx = savedLaporanList.findIndex((l) => l.id === updated.id);
       let newList: LaporanMusyrif[];
@@ -598,16 +441,29 @@ export default function LaporanMusyrifApp() {
       } else {
         newList = [updated, ...savedLaporanList];
       }
+      await saveLaporanMusyrif(updated);
+      setCurrentLaporan(updated);
       setSavedLaporanList(newList);
-      saveStoredLaporan(newList);
 
-      if (syncedCount > 0) {
-        showToast(`Alhamdulillah! Laporan disimpan & ${syncedCount} pelanggaran otomatis disinkronkan ke poin santri!`);
-      } else if (syncErrorCount > 0) {
-        showToast('Laporan disimpan, namun ada pelanggaran yang gagal terhubung ke database pusat.');
+      const bagianPoin: string[] = [];
+      if (dibuatCount > 0) bagianPoin.push(`${dibuatCount} pelanggaran disinkronkan ke poin santri`);
+      if (diperbaruiCount > 0) bagianPoin.push(`${diperbaruiCount} pelanggaran diperbarui di poin santri`);
+      if (dicabutCount > 0) bagianPoin.push(`${dicabutCount} pelanggaran ditarik dari poin santri`);
+
+      if (syncErrorCount > 0) {
+        showToast(bagianPoin.length > 0
+          ? `Laporan disimpan; ${bagianPoin.join(', ')}, namun ${syncErrorCount} gagal terhubung ke database pusat.`
+          : 'Laporan disimpan, namun ada pelanggaran yang gagal terhubung ke database pusat.');
+      } else if (bagianPoin.length > 0) {
+        showToast(`Alhamdulillah! Laporan disimpan & ${bagianPoin.join(', ')}.`);
       } else {
         showToast('Laporan berhasil disimpan!');
       }
+      return true;
+    } catch (err) {
+      console.error('Error menyimpan laporan musyrif:', err);
+      showToast('Gagal menyimpan laporan ke server. Periksa koneksi lalu coba lagi.');
+      return false;
     } finally {
       setIsSaving(false);
     }
@@ -620,21 +476,22 @@ export default function LaporanMusyrifApp() {
       confirmLabel: 'Mulai Baru',
     });
     if (okBaru) {
-      await handleSaveLaporan();
+      const tersimpan = await handleSaveLaporan();
+      if (!tersimpan) return;
       const defaultKoordinator = staffList.find(s => s.peran === 'Koordinator Musyrif') || staffList[0];
       const newLap: LaporanMusyrif = {
         id: `lap-${Date.now()}`,
-        periode: new Date().toISOString().slice(0, 7),
-        tanggal: new Date().toISOString().split('T')[0],
+        periode: bulanLokalIso(),
+        tanggal: tanggalLokalIso(),
         koordinatorId: defaultKoordinator ? defaultKoordinator.id : '',
         namaKoordinator: defaultKoordinator ? defaultKoordinator.nama : '',
         asramaGedung: daftarAsramaLive[0] || 'Semua Asrama / Gabungan',
-        kehadiranMusyrifTeks: 'Alhamdulillah seluruh musyrif hadir lengkap sesuai jadwal piket.',
+        kehadiranMusyrifTeks: '',
         kehadiranMusyrifDetail: staffList.map(st => ({
           staffId: st.id,
           nama: st.nama,
           peran: st.peran,
-          status: 'Hadir',
+          status: 'Belum Diisi',
           keterangan: '',
           asrama: st.asramaBinaan || ''
         })),
@@ -676,7 +533,7 @@ export default function LaporanMusyrifApp() {
   // ── Pelanggaran Handler ───────────────────────────────────────
   const handleAddViolation = () => {
     const newItem: PelanggaranSantriItem = {
-      id: `plg-${Date.now()}`,
+      id: buatIdPelanggaranBaris(),
       santriId: '',
       namaSantri: '',
       kelas: '',
@@ -684,8 +541,8 @@ export default function LaporanMusyrifApp() {
       points: undefined,
       kategori: 'Ringan',
       tindakan: '',
-      status: 'Baru' as any,
-      tanggal: new Date().toISOString().split('T')[0]
+      status: 'Baru',
+      tanggal: tanggalLokalIso()
     };
     setCurrentLaporan({
       ...currentLaporan,
@@ -758,24 +615,17 @@ export default function LaporanMusyrifApp() {
   // Quick summary for Musyrif presence
   const handleGeneratePresensiSummary = () => {
     const details = currentLaporan.kehadiranMusyrifDetail || [];
-    const total = details.length;
-    const hadir = details.filter(d => d.status === 'Hadir');
-    const izin = details.filter(d => d.status === 'Izin');
-    const sakit = details.filter(d => d.status === 'Sakit');
-    const tugasLuar = details.filter(d => d.status === 'Tugas Luar');
-    const alpa = details.filter(d => d.status === 'Alpa');
-
-    let summary = '';
-    if (hadir.length === total) {
-      summary = `Alhamdulillah seluruh musyrif (${total} orang) hadir lengkap bertugas mendampingi santri.`;
-    } else {
-      const parts = [`Total musyrif: ${total} orang. Hadir: ${hadir.length}.`];
-      if (izin.length > 0) parts.push(`Izin: ${izin.map(i => `${i.nama}${i.keterangan ? ` (${i.keterangan})` : ''}`).join(', ')}.`);
-      if (sakit.length > 0) parts.push(`Sakit: ${sakit.map(s => `${s.nama}${s.keterangan ? ` (${s.keterangan})` : ''}`).join(', ')}.`);
-      if (tugasLuar.length > 0) parts.push(`Tugas Luar: ${tugasLuar.map(t => `${t.nama}${t.keterangan ? ` (${t.keterangan})` : ''}`).join(', ')}.`);
-      if (alpa.length > 0) parts.push(`Tanpa Keterangan: ${alpa.map(a => a.nama).join(', ')}.`);
-      summary = parts.join(' ');
+    if (details.length === 0) {
+      showToast('Belum ada daftar musyrif untuk dirangkum.');
+      return;
     }
+    const belumDiisi = hitungBelumDiisi(details);
+    if (belumDiisi > 0) {
+      showToast(`Masih ada ${belumDiisi} musyrif yang belum diisi presensinya.`);
+      return;
+    }
+    const summary = ringkasPresensiMusyrif(details);
+    if (!summary) return;
     setCurrentLaporan({ ...currentLaporan, kehadiranMusyrifTeks: summary });
     setShowRosterModal(false);
     showToast('Ringkasan presensi berhasil disinkronkan!');
@@ -783,6 +633,7 @@ export default function LaporanMusyrifApp() {
 
   // ── Auto-sync Musyrif Name to Current User ───────────────────
   useEffect(() => {
+    if (isLoadingLaporan) return;
     if (currentUser && isStaffAuthorized && staffList.length > 0) {
       const userDisplay = (currentUser.displayName || '').toLowerCase().trim();
       const matched = staffList.find(s => {
@@ -799,7 +650,7 @@ export default function LaporanMusyrifApp() {
         }));
       }
     }
-  }, [currentUser, isStaffAuthorized, staffList]);
+  }, [currentUser, isStaffAuthorized, staffList, isLoadingLaporan]);
 
   // ── Render Guard 1: Loading Auth ─────────────────────────────
   if (authLoading) {
@@ -823,218 +674,69 @@ export default function LaporanMusyrifApp() {
           <h1 className="text-lg font-black text-slate-800 tracking-tight mb-0.5">Laporan Musyrif</h1>
           <p className="text-[11px] text-slate-400 mb-5">Ponpes Islamic Centre At-Tauhid</p>
 
-          {authError && (
-            <div className="mb-4 p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-700 text-left leading-relaxed">
-              {authError}
-            </div>
-          )}
-
-          <button
-            type="button"
-            onClick={handleGoogleLogin}
-            disabled={isSigningIn}
-            className="w-full py-3 px-4 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm rounded-2xl border-2 border-slate-200 shadow-sm transition-all flex items-center justify-center gap-3 disabled:opacity-50 cursor-pointer"
-          >
-            {isSigningIn ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin text-emerald-600" />
-                <span className="text-xs">Memverifikasi...</span>
-              </>
-            ) : (
-              <>
-                <svg className="w-4 h-4" viewBox="0 0 24 24">
-                  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-                  <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
-                  <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
-                </svg>
-                <span>Masuk dengan Google</span>
-              </>
-            )}
-          </button>
-
-          <p className="mt-5 text-[10px] text-slate-300 flex items-center justify-center gap-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-            Khusus Asatidzah & Musyrif Resmi
+          <p className="text-xs text-slate-600 leading-relaxed">
+            Sesi login belum aktif. Silakan masuk terlebih dahulu melalui halaman login SiPAKSa.
           </p>
 
-          {/* Jalur cadangan kalau popup Google diblokir browser. */}
           <button
             type="button"
             onClick={() => navigate('/login?redirect=%2Flaporan-musyrif')}
-            className="mt-3 text-[11px] font-semibold text-slate-500 hover:text-emerald-700 underline cursor-pointer"
+            className="mt-5 w-full py-2.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl transition-all cursor-pointer"
           >
-            Masuk lewat halaman login SiPAKSA
+            Masuk ke SiPAKSa
           </button>
         </div>
       </div>
     );
   }
 
-  // ── Render Guard 3: Logged In but Not Authorized (Offer Self-Registration) ──
+  // ── Render Guard 3: Logged In but Not Authorized ─────────────
   if (!isStaffAuthorized) {
     return (
       <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4 font-sans selection:bg-emerald-200">
-        <div className="max-w-sm w-full bg-white rounded-3xl shadow-2xl p-6 sm:p-8 border border-slate-100">
-          <form onSubmit={handleRegisterSubmit} className="space-y-3">
-            <div className="text-center mb-3">
-              <div className="w-12 h-12 bg-emerald-50 rounded-2xl flex items-center justify-center mx-auto mb-2.5 text-emerald-600">
-                <UserPlus className="w-6 h-6" />
-              </div>
-              <h2 className="text-base font-bold text-slate-800">Daftar Akun Asatidzah</h2>
-              <p className="text-[11px] text-slate-500 mt-0.5 truncate">{currentUser.email}</p>
-              <div className="mt-2 py-1 px-2.5 bg-amber-50 rounded-lg text-[11px] text-amber-700 inline-block font-medium">
-                Akun belum terdaftar. Lengkapi data untuk aktivasi:
-              </div>
-            </div>
-
-            {regError && (
-              <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-700 leading-relaxed">
-                {regError}
-              </div>
-            )}
-
-            <div>
-              <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                Nama Lengkap & Gelar
-              </label>
-              <input
-                type="text"
-                value={regName}
-                onChange={(e) => setRegName(e.target.value)}
-                placeholder="Contoh: Ustadz Ahmad, S.Pd"
-                required
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              />
-            </div>
-
-            <div>
-              <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                Peran / Tugas di Pondok
-              </label>
-              <select
-                value={regRole}
-                onChange={(e) => {
-                  setRegRole(e.target.value);
-                  if (e.target.value !== 'Musyrif Asrama' && e.target.value !== 'Koordinator Musyrif') {
-                    setRegAsrama('Semua Asrama / Gabungan');
-                  }
-                }}
-                className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
-              >
-                <option value="Musyrif Asrama">Musyrif Asrama</option>
-                <option value="Koordinator Musyrif">Koordinator Musyrif</option>
-                <option value="Mudir Pesantren">Mudir Pesantren</option>
-                <option value="Kepala Sekolah">Kepala Sekolah</option>
-                <option value="Kesiswaan & Pengasuhan">Kesiswaan & Pengasuhan</option>
-                <option value="Guru / Pembina">Guru / Asatidzah</option>
-              </select>
-            </div>
-
-            {(regRole === 'Musyrif Asrama' || regRole === 'Koordinator Musyrif') && (
-              <div>
-                <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                  Asrama Binaan
-                </label>
-                <select
-                  value={regAsrama}
-                  onChange={(e) => setRegAsrama(e.target.value)}
-                  className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
-                >
-                  <option value="Asrama Abu Bakar Ash-Shiddiq">Asrama Abu Bakar</option>
-                  <option value="Asrama Umar bin Khattab">Asrama Umar</option>
-                  <option value="Asrama Utsman bin Affan">Asrama Utsman</option>
-                  <option value="Asrama Ali bin Abi Thalib">Asrama Ali</option>
-                  <option value="Asrama Sa'ad bin Abi Waqqash">Asrama Sa'ad</option>
-                  <option value="Asrama Sa'id bin Zaid">Asrama Sa'id</option>
-                  <option value="Asrama Zaid bin Haritsah">Asrama Zaid</option>
-                  <option value="Semua Asrama / Gabungan">Semua Asrama</option>
-                </select>
-              </div>
-            )}
-
-            <div>
-              <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                Nomor WhatsApp (opsional)
-              </label>
-              <input
-                type="tel"
-                value={regPhone}
-                onChange={(e) => setRegPhone(e.target.value)}
-                placeholder="Contoh: 08123456789"
-                autoComplete="off"
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-              />
-            </div>
-
-            <div>
-              <label className="block text-[11px] font-semibold text-slate-600 mb-1">
-                Kode Akses Pondok
-              </label>
-              <div className="relative">
-                <KeyRound className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-3" />
-                <input
-                  type={showPasscode ? "text" : "password"}
-                  value={regPasscode}
-                  onChange={(e) => setRegPasscode(e.target.value)}
-                  placeholder="Masukkan kode resmi pondok"
-                  required
-                  autoComplete="new-password"
-                  className="w-full pl-9 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPasscode(!showPasscode)}
-                  className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600 cursor-pointer p-0.5"
-                  title={showPasscode ? "Sembunyikan sandi" : "Lihat sandi"}
-                  tabIndex={-1}
-                >
-                  {showPasscode ? <Eye className="w-4 h-4 text-emerald-600" /> : <EyeOff className="w-4 h-4" />}
-                </button>
-              </div>
-            </div>
-
-            <div className="pt-1 space-y-1.5">
-              <button
-                type="submit"
-                disabled={isSubmittingReg}
-                className="w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
-              >
-                {isSubmittingReg ? (
-                  <><Loader2 className="w-4 h-4 animate-spin" /><span>Mendaftarkan...</span></>
-                ) : (
-                  <><Check className="w-4 h-4" /><span>Simpan & Aktifkan</span></>
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={handleLogout}
-                disabled={isSubmittingReg}
-                className="w-full py-2.5 px-3 text-center text-xs font-semibold text-slate-600 hover:text-slate-800 bg-slate-100 hover:bg-slate-200/80 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
-                  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-                  <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
-                  <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
-                </svg>
-                <span>Ganti akun (keluar)</span>
-              </button>
-            </div>
-          </form>
+        <div className="max-w-sm w-full bg-white rounded-3xl shadow-2xl p-6 sm:p-8 text-center border border-slate-100">
+          <div className="w-14 h-14 bg-amber-50 rounded-2xl flex items-center justify-center mx-auto mb-4 text-amber-600">
+            <ShieldAlert className="w-7 h-7" />
+          </div>
+          <h2 className="text-base font-bold text-slate-800">Akses Terbatas</h2>
+          <p className="text-[11px] text-slate-500 mt-1">{currentUser.email}</p>
+          <p className="text-xs text-slate-600 mt-3 leading-relaxed">
+            Akun ini belum terdaftar sebagai asatidzah atau musyrif. Hubungi Admin Pondok untuk aktivasi akun.
+          </p>
+          <button
+            type="button"
+            onClick={() => navigate('/home')}
+            className="mt-5 w-full py-2.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl transition-all cursor-pointer"
+          >
+            Kembali ke Beranda
+          </button>
         </div>
+      </div>
+    );
+  }
+
+  // ── Render Guard 4: Memuat arsip laporan dari server ─────────
+  if (isLoadingLaporan) {
+    return (
+      <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center p-4 text-white font-sans">
+        <Loader2 className="w-9 h-9 animate-spin text-emerald-400 mb-3" />
+        <p className="text-sm font-medium text-slate-300">Memuat arsip laporan...</p>
       </div>
     );
   }
 
   return (
-    <div className="bg-background text-foreground font-sans min-h-screen pb-32 selection:bg-emerald-100 selection:text-emerald-900 dark:selection:bg-emerald-500/30 dark:selection:text-emerald-200">
+    <div className="print-shell -m-3.5 md:-m-5 p-3.5 md:p-5 bg-background text-foreground font-sans selection:bg-emerald-100 selection:text-emerald-900 dark:selection:bg-emerald-500/30 dark:selection:text-emerald-200">
       
       {/* Custom Styles for Print */}
       <style>{`
         @media print {
           body { background-color: white !important; padding: 0 !important; margin: 0 !important; }
           .no-print { display: none !important; }
+          /* Saat dicetak dari dalam kerangka SiPAKSa, sembunyikan sidebar & topbar aplikasi */
+          [data-sidebar="sidebar"], .group.peer, header.sticky { display: none !important; }
+          main { padding: 0 !important; }
+          .print-shell { margin: 0 !important; padding: 0 !important; background: #ffffff !important; }
           .print-container { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; margin: 0 !important; background: #ffffff !important; }
           .print-container form { background: #ffffff !important; border: none !important; box-shadow: none !important; }
           .print-container, .print-container * { color: #111111 !important; }
@@ -1049,97 +751,51 @@ export default function LaporanMusyrifApp() {
         }
       `}</style>
 
-      {/* Header Mobile / Desktop Navbar */}
-      <header className="bg-emerald-700 text-white p-4 sticky top-0 z-30 shadow-md no-print">
-        <div className="max-w-3xl mx-auto flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-emerald-700/80 flex items-center justify-center text-white shadow-inner shrink-0">
-              <BookOpen className="w-5 h-5" />
-            </div>
-            <div className="min-w-0">
-              <h1 className="text-lg sm:text-xl font-bold leading-tight truncate">Laporan Musyrif</h1>
-              <div className="flex items-center gap-1.5 text-xs text-emerald-100 truncate">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 inline-block shrink-0"></span>
-                <span className="truncate">{currentUser?.displayName || currentUser?.email}</span>
-                {isLeadershipOrAdmin && (
-                  <span className="bg-emerald-800/90 text-amber-200 text-[10px] px-1.5 py-0.2 rounded font-bold border border-emerald-500/40">
-                    Pimpinan / Admin
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Quick Header Actions */}
-          <div className="flex items-center gap-1.5 shrink-0">
-            {/* Back Button for All Users */}
-            <button
-              type="button"
-              onClick={() => navigate(-1)}
-              className="px-2.5 py-1.5 bg-emerald-700/80 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors border border-emerald-500/50"
-              title="Kembali ke halaman sebelumnya"
-            >
-              <ArrowRight className="w-3.5 h-3.5 rotate-180" />
-              <span className="hidden xs:inline">Kembali</span>
-            </button>
-
-            {/* Leadership Special Button: Back to Main Admin Dashboard */}
-            {isLeadershipOrAdmin && (
-              <button
-                type="button"
-                onClick={() => navigate('/dashboard')}
-                className="px-2.5 py-1.5 bg-emerald-800/90 hover:bg-emerald-900 text-emerald-100 hover:text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors border border-emerald-400/40 shadow-xs"
-                title="Masuk ke Dashboard Utama Admin / Pimpinan"
-              >
-                <LayoutDashboard className="w-3.5 h-3.5 text-amber-300" />
-                <span className="hidden md:inline">Dashboard Utama</span>
-              </button>
-            )}
-
-            <button
-              type="button"
-              onClick={() => setShowHistoryModal(true)}
-              className="px-2.5 py-1.5 bg-emerald-700/80 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors border border-emerald-500/50"
-              title="Buka Arsip Laporan"
-            >
-              <History className="w-3.5 h-3.5 text-amber-300" />
-              <span className="hidden xs:inline">Arsip</span>
-              <span className="bg-emerald-900/60 text-emerald-200 text-[10px] px-1.5 py-0.5 rounded-full font-bold">
-                {savedLaporanList.length}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleNewLaporan}
-              className="px-2.5 py-1.5 bg-white text-emerald-800 hover:bg-emerald-50 rounded-lg text-xs font-bold flex items-center gap-1 transition-colors shadow-xs"
-              title="Mulai Laporan Baru"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Laporan Baru</span>
-            </button>
-
-            <ThemeToggle className="p-1.5 bg-emerald-700/80 hover:bg-emerald-700 text-emerald-100 hover:text-white rounded-lg transition-colors border border-emerald-500/50" />
-
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="p-1.5 bg-emerald-700/80 hover:bg-rose-700 text-emerald-100 hover:text-white rounded-lg transition-colors border border-emerald-500/50"
-              title="Keluar / Ganti Akun"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
-      </header>
-
       {/* Main Content Form */}
-      <main className="max-w-3xl mx-auto p-3 sm:p-5 print-container">
-        
+      <main className="max-w-3xl mx-auto p-0 sm:p-2 print-container">
+
+        {/* Toolbar halaman (inline di dalam kerangka SiPAKSa) */}
+        {laporanError && (
+          <div className="no-print mb-3 p-3 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 rounded-xl text-xs text-rose-700 dark:text-rose-300 flex items-center justify-between gap-2">
+            <span>Gagal memuat arsip dari server: {laporanError}</span>
+            <button
+              type="button"
+              onClick={() => void muatArsipLaporan()}
+              className="font-bold underline shrink-0"
+            >
+              Coba lagi
+            </button>
+          </div>
+        )}
+        <div className="no-print flex items-center justify-end gap-1.5 mb-3">
+          <button
+            type="button"
+            onClick={() => setShowHistoryModal(true)}
+            className="px-2.5 py-1.5 bg-card hover:bg-muted text-foreground rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors border border-border"
+            title="Buka Arsip Laporan"
+          >
+            <History className="w-3.5 h-3.5 text-emerald-600" />
+            <span>Arsip</span>
+            <span className="bg-muted text-muted-foreground text-[10px] px-1.5 py-0.5 rounded-full font-bold">
+              {savedLaporanList.length}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleNewLaporan}
+            className="px-2.5 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm"
+            title="Mulai Laporan Baru"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            <span>Laporan Baru</span>
+          </button>
+        </div>
+
         {/* Printable Official Header (Only Visible When Printing) */}
         <div className="hidden print:block pb-4 mb-4 border-b border-gray-300">
           <h2 className="text-xl font-bold text-gray-900">Laporan Koordinator Musyrif Asrama</h2>
-          <p className="text-xs text-gray-600">Ponpes Islamic Centre At-Tauhid Surabaya</p>
+          <p className="text-xs text-gray-600">Ponpes Islamic Centre At-Tauhid Pangkalpinang</p>
           <div className="mt-2 text-xs text-gray-700">
             <span>Periode: <strong>{currentLaporan.periode || '-'}</strong></span> | 
             <span> Koordinator: <strong>{currentLaporan.namaKoordinator || '-'}</strong></span> | 
@@ -1449,6 +1105,7 @@ export default function LaporanMusyrifApp() {
                             <option value="Baru">Baru</option>
                             <option value="Dalam Pembinaan">Dalam Pembinaan</option>
                             <option value="Proses Takzir">Proses Takzir</option>
+                            <option value="Menunggu Sidang">Menunggu Sidang</option>
                             <option value="Selesai">Selesai</option>
                           </select>
                         </div>
@@ -1470,7 +1127,7 @@ export default function LaporanMusyrifApp() {
                             className="no-print text-[11px] text-emerald-700 hover:text-emerald-800 font-bold flex items-center gap-1"
                           >
                             <Search className="w-3 h-3 text-emerald-600" />
-                            <span>🔍 Pilih dari Buku Pedoman (Bab V)</span>
+                            <span>Pilih dari Buku Pedoman (Bab V)</span>
                           </button>
                         </div>
                         
@@ -1565,11 +1222,10 @@ export default function LaporanMusyrifApp() {
           </div>
 
         </form>
-      </main>
 
-      {/* Bottom Action Bar (Sticky Mobile & Desktop) */}
-      <div className="fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-md border-t border-border p-3 sm:p-4 flex flex-wrap items-center justify-center gap-2 sm:gap-3 no-print z-30 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
-        <div className="max-w-3xl w-full flex items-center gap-2">
+        {/* Bottom Action Bar */}
+        <div className="mt-4 bg-card border border-border rounded-2xl p-3 sm:p-4 flex items-center justify-center gap-2 sm:gap-3 no-print shadow-sm">
+          <div className="w-full flex items-center gap-2">
           
           {/* 1. Cetak / Simpan PDF */}
           <button 
@@ -1606,10 +1262,11 @@ export default function LaporanMusyrifApp() {
             type="button" 
             disabled={isSaving}
             onClick={handleSaveLaporan}
-            className="p-2.5 sm:p-3 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white rounded-xl font-bold shadow-md active:scale-95 transition flex items-center justify-center shrink-0"
+            className="flex-1 bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white py-2.5 sm:py-3 px-3 rounded-xl font-bold text-xs sm:text-sm shadow-md active:scale-95 transition flex items-center justify-center gap-1.5"
             title={isSaving ? "Menyinkronkan pelanggaran & menyimpan..." : "Simpan Laporan & Auto-Sync Poin Santri"}
           >
             {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+            <span>{isSaving ? 'Menyimpan...' : 'Simpan'}</span>
           </button>
 
           {/* 5. Reset Form */}
@@ -1642,8 +1299,9 @@ export default function LaporanMusyrifApp() {
             <Trash2 className="w-4 h-4" />
           </button>
 
+          </div>
         </div>
-      </div>
+      </main>
 
       {/* ── Modal: Buku Pedoman Santri (Bab V) Violation Picker ── */}
       {activeViolationIndex !== null && (
@@ -1752,11 +1410,18 @@ export default function LaporanMusyrifApp() {
                 <div key={st.staffId || idx} className="py-2.5 space-y-1.5 text-xs">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-foreground">{st.nama}</span>
-                    <span className="text-[11px] text-emerald-700 dark:text-emerald-400">{st.asrama || st.peran}</span>
+                    <span className="text-[11px] text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
+                      {st.asrama || st.peran}
+                      {!statusKehadiranTerisi(st.status) && (
+                        <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 px-1.5 py-0.5 rounded">
+                          Belum diisi
+                        </span>
+                      )}
+                    </span>
                   </div>
 
                   <div className="flex items-center gap-1">
-                    {(['Hadir', 'Izin', 'Sakit', 'Tugas Luar', 'Alpa'] as AttendanceStatus[]).map((status) => (
+                    {STATUS_KEHADIRAN_TERISI.map((status) => (
                       <button
                         key={status}
                         type="button"
@@ -1791,7 +1456,12 @@ export default function LaporanMusyrifApp() {
               ))}
             </div>
 
-            <div className="p-3 bg-muted/50 border-t border-border flex justify-end gap-2">
+            <div className="p-3 bg-muted/50 border-t border-border flex items-center justify-between gap-2">
+              <span className="text-[11px] text-muted-foreground">
+                {hitungBelumDiisi(currentLaporan.kehadiranMusyrifDetail) > 0
+                  ? `${hitungBelumDiisi(currentLaporan.kehadiranMusyrifDetail)} musyrif belum diisi`
+                  : 'Semua presensi sudah diisi'}
+              </span>
               <button
                 type="button"
                 onClick={handleGeneratePresensiSummary}
@@ -1851,11 +1521,32 @@ export default function LaporanMusyrifApp() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => {
-                          const updated = savedLaporanList.filter(l => l.id !== lap.id);
-                          setSavedLaporanList(updated);
-                          saveStoredLaporan(updated);
-                          showToast('Laporan dihapus');
+                        onClick={async () => {
+                          const barisTersinkron = (lap.pelanggaranSantri || []).filter(
+                            (v) => v.syncedToPelanggaran && v.pelanggaranDocId
+                          );
+                          const okHapus = await confirm({
+                            title: 'Hapus laporan?',
+                            description: barisTersinkron.length > 0
+                              ? `Laporan periode ${lap.periode || '-'} dan ${barisTersinkron.length} poin pelanggaran terkait akan dihapus permanen.`
+                              : `Laporan periode ${lap.periode || '-'} akan dihapus permanen.`,
+                            confirmLabel: 'Hapus',
+                            tone: 'danger',
+                          });
+                          if (!okHapus) return;
+                          try {
+                            for (const v of barisTersinkron) {
+                              await LaporanMusyrifService.removeViolationFromCentralDB(v.pelanggaranDocId as string);
+                            }
+                            await deleteLaporanMusyrif(lap.id);
+                            setSavedLaporanList(prev => prev.filter(l => l.id !== lap.id));
+                            showToast(barisTersinkron.length > 0
+                              ? `Laporan dihapus & ${barisTersinkron.length} poin pelanggaran ditarik`
+                              : 'Laporan dihapus');
+                          } catch (err) {
+                            console.error('Gagal menghapus laporan musyrif:', err);
+                            showToast('Gagal menghapus laporan / menarik poin dari server. Coba lagi.');
+                          }
                         }}
                         className="p-1 text-rose-500 hover:text-rose-700"
                         title="Hapus Laporan"

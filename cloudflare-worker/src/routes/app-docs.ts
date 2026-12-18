@@ -49,6 +49,18 @@ function validId(id: unknown): string | null {
   return s;
 }
 
+/**
+ * Koleksi yang baca (GET) wajib sesi login staf karena memuat data pribadi:
+ * laporan koordinator musyrif berisi nama santri, pelanggaran, perhatian khusus,
+ * dan evaluasi musyrif — tidak boleh terbaca publik lewat /api/docs.
+ */
+const KOLEKSI_WAJIB_LOGIN = new Set(['laporan_koordinator_musyrif']);
+
+export function koleksiWajibLogin(collectionRaw: string | null | undefined): boolean {
+  const c = safeCollection(collectionRaw);
+  return !!c && KOLEKSI_WAJIB_LOGIN.has(c.toLowerCase());
+}
+
 function now(): string { return new Date().toISOString(); }
 
 function chunkText(text: string): string[] {

@@ -57,6 +57,8 @@ const pageTitles: Record<string, string> = {
   '/student-database': 'Master Data Santri',
   '/pedoman': 'Pedoman Santri',
   '/asrama-management': 'Manajemen Asrama',
+  '/laporan-musyrif': 'Laporan Koordinator Musyrif',
+  '/musyrif': 'Laporan Koordinator Musyrif',
   '/laporan-koordinator-musyrif': 'Laporan Koordinator Musyrif',
   '/staff-dialog': 'Komunikasi Kita',
   '/kegiatan-panitia': 'Panitia Kegiatan',

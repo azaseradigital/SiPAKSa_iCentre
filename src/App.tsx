@@ -178,13 +178,6 @@ const AppRoutes = () => {
           {/* Full Screen Pages without Sidebar Layout */}
           <Route path="/leaderboard-tv" element={<LeaderboardTvPage />} />
 
-          {/* Laporan Musyrif — mode fokus tanpa sidebar.
-              Dipasang di dalam ProtectedRoute supaya memakai sesi login SiPAKSA,
-              tidak lagi menampilkan layar "Masuk dengan Google" sendiri. */}
-          <Route path="/laporan-musyrif" element={<LaporanKoordinatorMusyrifPage />} />
-          <Route path="/laporan-koordinator-musyrif" element={<LaporanKoordinatorMusyrifPage />} />
-          <Route path="/musyrif" element={<LaporanKoordinatorMusyrifPage />} />
-
           <Route element={<AdaptiveLayout />}>
             <Route path="/home" element={<HomePage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
@@ -213,6 +206,10 @@ const AppRoutes = () => {
             <Route path="/sop-guru-tahfizh" element={<SopGuruTahfizhPage />} />
             <Route path="/sop-alur-halaqah" element={<SopAlurHalaqahPage />} />
             <Route path="/tugas-liburan" element={<TugasLiburanPage />} />
+            {/* Laporan Koordinator Musyrif — halaman inline di dalam kerangka SiPAKSa */}
+            <Route path="/laporan-musyrif" element={<LaporanKoordinatorMusyrifPage />} />
+            <Route path="/laporan-koordinator-musyrif" element={<LaporanKoordinatorMusyrifPage />} />
+            <Route path="/musyrif" element={<LaporanKoordinatorMusyrifPage />} />
             <Route path="/pelanggaran" element={<PelanggaranPage />} />
             <Route path="/absen" element={<AbsenPage />} />
             <Route path="/absensi" element={<AbsenPage />} />

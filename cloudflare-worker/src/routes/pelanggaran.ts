@@ -310,13 +310,31 @@ export async function updatePelanggaran(
   if (!id) return error('ID pelanggaran diperlukan', 400, corsHeaders);
   try {
     const existing = await env.DB.prepare(
-      'SELECT id, is_deleted, points_added, student_id FROM pelanggaran WHERE id = ?'
+      'SELECT id, is_deleted, points_added, student_id, nama_santri, kelas FROM pelanggaran WHERE id = ?'
     ).bind(id).first<any>();
     if (!existing) return error('Pelanggaran tidak ditemukan', 404, corsHeaders);
 
     const body: any = await request.json();
     const setClauses: string[] = [];
     const params: any[] = [];
+
+    let resolvedStudentId: string | null = null;
+    if (body.studentId !== undefined) {
+      resolvedStudentId = await resolveStudentId(env, {
+        studentId: body.studentId,
+        namaSantri: body.namaSantri ?? existing.nama_santri,
+        kelas: body.kelas ?? existing.kelas,
+      });
+      if (!resolvedStudentId) {
+        return error(
+          `Santri "${body.namaSantri ?? existing.nama_santri ?? ''}" tidak ditemukan di basis data — pelanggaran tidak dipindahkan`,
+          400,
+          corsHeaders
+        );
+      }
+      setClauses.push('student_id = ?');
+      params.push(resolvedStudentId);
+    }
 
     if (body.jenisPelanggaran !== undefined) { setClauses.push('jenis_pelanggaran = ?'); params.push(body.jenisPelanggaran); }
     if (body.keterangan !== undefined)       { setClauses.push('keterangan = ?');        params.push(body.keterangan); }
@@ -356,17 +374,30 @@ export async function updatePelanggaran(
     // points_added, arsip tidak. Selisih dihitung atomik dari kontribusi lama
     // ke baru agar edit nominal, arsipkan, dan pulihkan tidak menimpa poin
     // absolut dari cache browser dan menekan aksi yang sama dua kali tidak
-    // dihitung ganda.
+    // dihitung ganda. Bila santri diganti, kontribusi lama ditarik dari santri
+    // lama lalu kontribusi baru ditambahkan ke santri baru.
     const oldPoints = Number(existing.points_added) || 0;
     const newPoints = body.pointsAdded !== undefined ? (Number(body.pointsAdded) || 0) : oldPoints;
     const wasActive = Number(existing.is_deleted || 0) === 0;
     const isActive = wantsDeleted !== undefined ? wantsDeleted === 0 : wasActive;
-    const delta = (isActive ? newPoints : 0) - (wasActive ? oldPoints : 0);
-    let pointsAdjusted = 0;
-    if (delta !== 0 && existing.student_id) {
+    const oldContribution = wasActive ? oldPoints : 0;
+    const newContribution = isActive ? newPoints : 0;
+    const oldStudentId = existing.student_id as string | null;
+    const targetStudentId = resolvedStudentId ?? oldStudentId;
+    const geserPoin = async (studentId: string | null, delta: number) => {
+      if (!studentId || delta === 0) return;
       await env.DB.prepare(`
         UPDATE students SET points = MAX(0, points + ?) WHERE id = ? OR id_santri = ? OR nis = ?
-      `).bind(delta, existing.student_id, existing.student_id, existing.student_id).run();
+      `).bind(delta, studentId, studentId, studentId).run();
+    };
+    let pointsAdjusted = 0;
+    if (resolvedStudentId && oldStudentId && resolvedStudentId !== oldStudentId) {
+      await geserPoin(oldStudentId, -oldContribution);
+      await geserPoin(resolvedStudentId, newContribution);
+      pointsAdjusted = newContribution;
+    } else {
+      const delta = newContribution - oldContribution;
+      await geserPoin(targetStudentId, delta);
       pointsAdjusted = delta;
     }
 
