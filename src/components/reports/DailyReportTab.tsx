@@ -26,6 +26,8 @@ interface Violation {
   jenisPelanggaran: string;
   keterangan?: string;
   pointsAdded: number;
+  kategori?: string | null;
+  statusPembinaan?: string | null;
   studentTotalPoints?: number;
   pencatatId?: string;
   pencatatNama?: string;

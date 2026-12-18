@@ -28,12 +28,34 @@ interface Violation {
   jenisPelanggaran: string;
   keterangan?: string;
   pointsAdded: number;
+  kategori?: string | null;
+  statusPembinaan?: string | null;
   studentTotalPoints?: number;
   pencatatNama?: string;
   isDeleted?: boolean;
   deletedAt?: Date;
   deletedBy?: string;
 }
+
+const KATEGORI_BADGE: Record<string, string> = {
+  Ringan: 'bg-slate-50 text-slate-700 border-slate-200 dark:bg-slate-500/10 dark:text-slate-300 dark:border-slate-500/30',
+  Sedang: 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30',
+  Berat: 'bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-500/10 dark:text-rose-300 dark:border-rose-500/30',
+};
+
+const STATUS_PEMBINAAN_BADGE: Record<string, string> = {
+  Baru: 'bg-sky-50 text-sky-800 border-sky-200 dark:bg-sky-500/10 dark:text-sky-300 dark:border-sky-500/30',
+  'Dalam Pembinaan': 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30',
+  'Proses Takzir': 'bg-orange-50 text-orange-800 border-orange-200 dark:bg-orange-500/10 dark:text-orange-300 dark:border-orange-500/30',
+  'Menunggu Sidang': 'bg-violet-50 text-violet-800 border-violet-200 dark:bg-violet-500/10 dark:text-violet-300 dark:border-violet-500/30',
+  Selesai: 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/30',
+};
+
+const BadgeNilai: React.FC<{ nilai: string; palet: Record<string, string> }> = ({ nilai, palet }) => (
+  <span className={`inline-flex items-center whitespace-nowrap px-2 py-0.5 rounded-full text-[11px] font-semibold border ${palet[nilai] || 'bg-muted text-muted-foreground border-border'}`}>
+    {nilai}
+  </span>
+);
 
 interface DailyViolationTableProps {
   fetching: boolean;
@@ -122,7 +144,17 @@ export const DailyViolationTable: React.FC<DailyViolationTableProps> = ({
               </TableCell>
               <TableCell>{item.kelas}</TableCell>
               <TableCell>{formatInstitution(item.tingkat)}</TableCell>
-              <TableCell>{item.jenisPelanggaran}</TableCell>
+              <TableCell>
+                <div className="space-y-1">
+                  <div>{item.jenisPelanggaran}</div>
+                  {(item.kategori || item.statusPembinaan) && (
+                    <div className="flex flex-wrap items-center gap-1">
+                      {item.kategori && <BadgeNilai nilai={item.kategori} palet={KATEGORI_BADGE} />}
+                      {item.statusPembinaan && <BadgeNilai nilai={item.statusPembinaan} palet={STATUS_PEMBINAAN_BADGE} />}
+                    </div>
+                  )}
+                </div>
+              </TableCell>
               <TableCell className="font-medium text-red-600">+{item.pointsAdded || 0}</TableCell>
               <TableCell>{item.pencatatNama || '-'}</TableCell>
               <TableCell>{item.keterangan || '-'}</TableCell>

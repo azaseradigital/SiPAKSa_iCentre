@@ -50,6 +50,12 @@ cek('status awal presensi Belum Diisi', sumber.includes("status: 'Belum Diisi'")
 cek('tidak ada cast as any untuk status Baru', !sumber.includes("'Baru' as any"));
 cek('opsi Menunggu Sidang tersedia di pilihan status', sumber.includes('<option value="Menunggu Sidang">'));
 
+// Perhatian khusus: daftar santri terstruktur & hitungan jujur
+cek('hitungan perhatian khusus dari baris terstruktur', sumber.includes('hitungSantriPerhatianKhusus(currentLaporan.santriPerhatianKhususItems)'));
+cek('tidak ada hitungan 0/1 dari teks bebas', !sumber.includes('santriPerhatianKhususTeks ? 1 : 0'));
+cek('bagian 3 punya tambah & hapus santri', sumber.includes('handleAddPerhatian') && sumber.includes('handleRemovePerhatian'));
+cek('formatter memuat santri perhatian khusus terstruktur', readFileSync(join(here, 'utils', 'formatter.ts'), 'utf8').includes('santriPerhatianKhususItems'));
+
 const tipeSumber = readFileSync(join(here, 'types.ts'), 'utf8');
 cek('tipe StatusPelanggaran memuat Baru', tipeSumber.includes("'Baru'"));
 cek('tipe AttendanceStatus memuat Belum Diisi', tipeSumber.includes("'Belum Diisi'"));

@@ -12,6 +12,7 @@ import {
   idDokumenPusat,
   buatIdPelanggaranBaris,
 } from './sinkronPelanggaran.ts';
+import { susunPayloadPelanggaranPusat, tanggalLokalIso } from './payloadPelanggaranPusat.ts';
 
 let gagal = 0;
 const cek = (label: string, kondisi: boolean) => {
@@ -100,6 +101,24 @@ cek('baris tersinkron yang dikosongkan tidak dicabut (masih ada di laporan)', re
 const rencanaTanpaDoc = rencanaSinkronPelanggaran(lama, [baris({ id: 'plg-5', syncedToPelanggaran: true, pelanggaranDocId: '' })]);
 cek('flag tersinkron tanpa docId diperlakukan sebagai baru', rencanaTanpaDoc.ditulis[0]?.mode === 'baru' && rencanaTanpaDoc.ditulis[0]?.docId === 'musyrif_plg-5');
 
+// ── payload pusat: status pembinaan & kategori ikut diteruskan ──────────────
+const payloadLengkap = susunPayloadPelanggaranPusat(
+  baris({ kategori: 'Sedang', status: 'Dalam Pembinaan', tindakan: 'Teguran lisan', tanggalPelanggaran: '2026-12-18' }),
+  { id: 'st1', lembaga: 'SMPITA' },
+);
+cek('payload meneruskan kategori', payloadLengkap.kategori === 'Sedang');
+cek('payload meneruskan status pembinaan', payloadLengkap.statusPembinaan === 'Dalam Pembinaan');
+cek('payload tidak menulis status pembinaan ke kolom status sinkron', !('status' in payloadLengkap));
+cek('payload tetap membawa field dasar', payloadLengkap.studentId === 'st1' && payloadLengkap.namaSantri === 'Santri Satu' && payloadLengkap.jenisPelanggaran === 'Terlambat' && payloadLengkap.pointsAdded === 2 && payloadLengkap.lembaga === 'SMPITA');
+cek('payload menulis tindakan di keterangan', payloadLengkap.keterangan === 'Tindakan: Teguran lisan');
+cek('tanggal payload memakai tanggal lokal', payloadLengkap.tanggal === '2026-12-18');
+
+const payloadKosong = susunPayloadPelanggaranPusat(baris({ kategori: '  ', status: undefined }));
+cek('kategori kosong/tidak ada -> null', payloadKosong.kategori === null);
+cek('status pembinaan tidak ada -> null', payloadKosong.statusPembinaan === null);
+cek('tanggal kosong tetap terisi hari ini (format YYYY-MM-DD)', /^\d{4}-\d{2}-\d{2}$/.test(tanggalLokalIso(undefined)));
+cek('tanggal rusak jatuh ke hari ini', /^\d{4}-\d{2}-\d{2}$/.test(tanggalLokalIso('bukan-tanggal')));
+
 // ── sumber kode: pengkabelan App, service, Worker ───────────────────────────
 const here = dirname(fileURLToPath(import.meta.url));
 const app = readFileSync(join(here, '..', 'App.tsx'), 'utf8');
@@ -111,7 +130,15 @@ cek('App memakai id baris unik, bukan plg-Date.now()', app.includes('buatIdPelan
 cek('hapus laporan di arsip menarik pelanggaran pusat', app.includes('removeViolationFromCentralDB(v.pelanggaranDocId'));
 cek('service mem-PATCH catatan pusat dan menyelaraskan hasil dedup', service.includes('pelanggaranApi.update') && service.includes('created.deduplicated'));
 cek('service menarik catatan pusat lewat delete', service.includes('pelanggaranApi.delete'));
+cek('service menyusun payload lewat util bersama', service.includes('susunPayloadPelanggaranPusat'));
+cek('App meneruskan kategori baris ke service', app.includes('kategori: v.kategori'));
 cek('Worker PATCH menerima perpindahan studentId', worker.includes('resolvedStudentId') && worker.includes("setClauses.push('student_id = ?')"));
+cek('Worker menyimpan kolom kategori & status_pembinaan', worker.includes('kategori, status_pembinaan') && worker.includes('kategori = ?') && worker.includes('status_pembinaan = ?'));
+cek('Worker mengembalikan kategori & statusPembinaan di toRecord', worker.includes('kategori: row.kategori') && worker.includes('statusPembinaan: row.status_pembinaan'));
+cek('Worker memvalidasi nilai kategori & status pembinaan', worker.includes('normalisasiNilaiSah') && worker.includes('KATEGORI_SAH') && worker.includes('STATUS_PEMBINAAN_SAH'));
+
+const migrasi095 = readFileSync(join(here, '..', '..', '..', 'cloudflare-worker', 'migrations', '095_pelanggaran_kategori_status_pembinaan.sql'), 'utf8');
+cek('migrasi 095 menambah kolom kategori & status_pembinaan', migrasi095.includes('ADD COLUMN kategori') && migrasi095.includes('ADD COLUMN status_pembinaan'));
 
 if (gagal > 0) {
   console.error(`\n${gagal} cek gagal`);

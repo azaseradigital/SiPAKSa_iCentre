@@ -2,33 +2,10 @@
 // `laporan_koordinator_musyrif` (id dokumen = id laporan) lewat /api/docs.
 import { PelanggaranSantriItem } from '@/types/laporanMusyrif';
 import { pelanggaranApi } from '@/services/sipaksaApi';
-
-function tanggalLokalIso(rawDate?: string): string {
-  const tanggalDate = rawDate ? new Date(rawDate) : new Date();
-  const aman = isNaN(tanggalDate.getTime()) ? new Date() : tanggalDate;
-  return `${aman.getFullYear()}-${String(aman.getMonth() + 1).padStart(2, '0')}-${String(aman.getDate()).padStart(2, '0')}`;
-}
-
-interface DetailSantriPusat {
-  id?: string;
-  points?: number;
-  tingkat?: string;
-  lembaga?: string;
-}
-
-function susunPayloadPelanggaranPusat(item: PelanggaranSantriItem, studentDetails?: DetailSantriPusat) {
-  const points = typeof item.points === 'number' ? item.points : 1;
-  return {
-    studentId: studentDetails?.id || item.studentId || (item as any).santriId || '',
-    namaSantri: item.nama || (item as any).namaSantri || '',
-    kelas: item.kelas || '',
-    lembaga: studentDetails?.lembaga || studentDetails?.tingkat || '',
-    jenisPelanggaran: item.pelanggaran,
-    keterangan: item.tindakan ? `Tindakan: ${item.tindakan}` : 'Dicatat melalui Laporan Koordinator Musyrif',
-    pointsAdded: points,
-    tanggal: tanggalLokalIso(item.tanggalPelanggaran || (item as any).tanggal),
-  };
-}
+import {
+  susunPayloadPelanggaranPusat,
+  type DetailSantriPusat,
+} from '@/laporan-koordinator-musyrif/utils/payloadPelanggaranPusat';
 
 export const LaporanMusyrifService = {
   /**

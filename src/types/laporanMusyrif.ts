@@ -7,6 +7,7 @@ export interface PelanggaranSantriItem {
   pelanggaran: string;
   tindakan: string;
   status: 'Selesai' | 'Diproses' | 'Dalam Pembinaan' | 'Panggilan Ortu' | 'Teguran' | string;
+  kategori?: 'Ringan' | 'Sedang' | 'Berat' | string;
   points?: number;
   syncedToPelanggaran?: boolean;
   pelanggaranDocId?: string;

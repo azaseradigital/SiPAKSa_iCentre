@@ -55,6 +55,16 @@ async function resolveStudentId(
   return byName?.id || null;
 }
 
+const KATEGORI_SAH = ['Ringan', 'Sedang', 'Berat'];
+const STATUS_PEMBINAAN_SAH = ['Baru', 'Dalam Pembinaan', 'Proses Takzir', 'Menunggu Sidang', 'Selesai'];
+
+/** Nilai kategori/status pembinaan dari klien dinormalkan ke daftar sah; selain itu null. */
+function normalisasiNilaiSah(nilai: unknown, daftarSah: string[]): string | null {
+  if (typeof nilai !== 'string') return null;
+  const teks = nilai.trim();
+  return daftarSah.includes(teks) ? teks : null;
+}
+
 /** Baris D1 → bentuk camelCase yang dipakai frontend. */
 function toRecord(row: any): any {
   return {
@@ -69,6 +79,8 @@ function toRecord(row: any): any {
     pencatatId: row.pencatat_id,
     pencatatNama: row.pencatat_nama,
     status: row.status,
+    kategori: row.kategori ?? null,
+    statusPembinaan: row.status_pembinaan ?? null,
     isDraft: Boolean(row.is_draft),
     isDeleted: Boolean(row.is_deleted),
     deletedAt: row.deleted_at ?? null,
@@ -188,6 +200,8 @@ export async function createPelanggaran(
     const id = body.id || `pel_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`;
     const tanggal = body.tanggal || new Date().toISOString();
     const points = typeof body.pointsAdded === 'number' ? body.pointsAdded : (typeof body.points === 'number' ? body.points : 0);
+    const kategori = normalisasiNilaiSah(body.kategori, KATEGORI_SAH);
+    const statusPembinaan = normalisasiNilaiSah(body.statusPembinaan, STATUS_PEMBINAAN_SAH);
 
     // ON CONFLICT: pemanggil yang memakai id tetap (mis. absensi terlambat) tidak
     // membuat salinan ganda dan tidak menaikkan poin dua kali kalau diulang.
@@ -195,8 +209,8 @@ export async function createPelanggaran(
       INSERT INTO pelanggaran (
         id, student_id, nama_santri, kelas, lembaga, jenis_pelanggaran,
         points_added, keterangan, pencatat_id, pencatat_nama, status,
-        is_draft, is_deleted, tanggal, raw_json
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)
+        kategori, status_pembinaan, is_draft, is_deleted, tanggal, raw_json
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)
       ON CONFLICT(id) DO NOTHING
     `).bind(
       id,
@@ -210,6 +224,8 @@ export async function createPelanggaran(
       body.pencatatId || user?.uid || null,
       body.pencatatNama || user?.name || null,
       body.status || 'applied',
+      kategori,
+      statusPembinaan,
       body.isDraft ? 1 : 0,
       tanggal,
       JSON.stringify(body)
@@ -345,6 +361,8 @@ export async function updatePelanggaran(
     if (body.namaSantri !== undefined)       { setClauses.push('nama_santri = ?');       params.push(body.namaSantri); }
     if (body.kelas !== undefined)            { setClauses.push('kelas = ?');             params.push(body.kelas); }
     if (body.lembaga !== undefined)          { setClauses.push('lembaga = ?');           params.push(body.lembaga); }
+    if (body.kategori !== undefined)         { setClauses.push('kategori = ?');          params.push(normalisasiNilaiSah(body.kategori, KATEGORI_SAH)); }
+    if (body.statusPembinaan !== undefined)  { setClauses.push('status_pembinaan = ?');   params.push(normalisasiNilaiSah(body.statusPembinaan, STATUS_PEMBINAAN_SAH)); }
 
     // isDeleted dipakai tab laporan: true = arsipkan, false = kembalikan.
     // Poin hanya digeser pada perpindahan status (0->1 atau 1->0), memakai

@@ -3,10 +3,12 @@ import {
   Santri, 
   StaffMusyrif, 
   LaporanMusyrif, 
-  PelanggaranSantriItem
+  PelanggaranSantriItem,
+  SantriPerhatianKhususItem
 } from './types';
 import { loadLaporanMusyrif, saveLaporanMusyrif, deleteLaporanMusyrif } from './utils/storage';
 import { rencanaSinkronPelanggaran, buatIdPelanggaranBaris } from './utils/sinkronPelanggaran';
+import { buatItemPerhatianKhusus, hitungSantriPerhatianKhusus } from './utils/perhatianKhusus';
 import { formatLaporanToText, copyToClipboard } from './utils/formatter';
 import { tanggalLokalIso, bulanLokalIso } from './utils/tanggalLokal';
 import {
@@ -67,6 +69,18 @@ function formatAsramaName(rawDorm: string): string {
   if (!d) return '';
   if (d.toLowerCase().startsWith('asrama')) return d;
   return `Asrama ${d}`;
+}
+
+function cariSantri(santriList: Santri[], query: string): Santri[] {
+  const q = query.toLowerCase().trim();
+  if (!q) return santriList.slice(0, 15);
+  return santriList
+    .filter((s) =>
+      s.nama.toLowerCase().includes(q) ||
+      s.kelas.toLowerCase().includes(q) ||
+      s.asrama.toLowerCase().includes(q)
+    )
+    .slice(0, 20);
 }
 
 export default function LaporanMusyrifApp() {
@@ -301,6 +315,8 @@ export default function LaporanMusyrifApp() {
   // Active Santri Picker Dropdown state
   const [activeSantriIndex, setActiveSantriIndex] = useState<number | null>(null);
   const [santriSearchQuery, setSantriSearchQuery] = useState('');
+  const [activePerhatianIndex, setActivePerhatianIndex] = useState<number | null>(null);
+  const [perhatianSearchQuery, setPerhatianSearchQuery] = useState('');
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -405,6 +421,7 @@ export default function LaporanMusyrifApp() {
               kelas: v.kelas || targetStudent?.kelas || '',
               asrama: v.asrama || targetStudent?.dormitory || targetStudent?.asrama || '',
               pelanggaran: vioName,
+              kategori: v.kategori || '',
               tindakan: v.tindakan || '',
               status: v.status || 'Dalam Pembinaan',
               points: typeof v.points === 'number' ? v.points : 1,
@@ -590,16 +607,49 @@ export default function LaporanMusyrifApp() {
     setViolationSearchQuery('');
   };
 
+  // ── Santri Perlu Perhatian Khusus Handler ────────────────────
+  const handleAddPerhatian = () => {
+    setCurrentLaporan({
+      ...currentLaporan,
+      santriPerhatianKhususItems: [
+        ...(currentLaporan.santriPerhatianKhususItems || []),
+        buatItemPerhatianKhusus()
+      ]
+    });
+  };
+
+  const handleRemovePerhatian = (index: number) => {
+    const updated = (currentLaporan.santriPerhatianKhususItems || []).filter((_, i) => i !== index);
+    setCurrentLaporan({ ...currentLaporan, santriPerhatianKhususItems: updated });
+  };
+
+  const handleUpdatePerhatian = (index: number, field: keyof SantriPerhatianKhususItem, value: string) => {
+    const updated = [...(currentLaporan.santriPerhatianKhususItems || [])];
+    updated[index] = { ...updated[index], [field]: value };
+    setCurrentLaporan({ ...currentLaporan, santriPerhatianKhususItems: updated });
+  };
+
+  const handleSelectSantriPerhatian = (index: number, santri: Santri) => {
+    const updated = [...(currentLaporan.santriPerhatianKhususItems || [])];
+    updated[index] = {
+      ...updated[index],
+      santriId: santri.id,
+      namaSantri: santri.nama,
+      kelas: santri.kelas || ''
+    };
+    setCurrentLaporan({ ...currentLaporan, santriPerhatianKhususItems: updated });
+    setActivePerhatianIndex(null);
+    setPerhatianSearchQuery('');
+  };
+
   // Filtered Santri list for active search
   const filteredSantri = useMemo(() => {
-    const q = santriSearchQuery.toLowerCase().trim();
-    if (!q) return santriList.slice(0, 15);
-    return santriList.filter(s => 
-      s.nama.toLowerCase().includes(q) || 
-      s.kelas.toLowerCase().includes(q) || 
-      s.asrama.toLowerCase().includes(q)
-    ).slice(0, 20);
+    return cariSantri(santriList, santriSearchQuery);
   }, [santriList, santriSearchQuery]);
+
+  const filteredSantriPerhatian = useMemo(() => {
+    return cariSantri(santriList, perhatianSearchQuery);
+  }, [santriList, perhatianSearchQuery]);
 
   // Filtered Pedoman Violations
   const filteredPedomanViolations = useMemo(() => {
@@ -725,6 +775,9 @@ export default function LaporanMusyrifApp() {
     );
   }
 
+  const pelaporTerpilih = staffList.find((s) => s.nama === currentLaporan.namaKoordinator) || null;
+  const perhatianItems = currentLaporan.santriPerhatianKhususItems || [];
+
   return (
     <div className="print-shell -m-3.5 md:-m-5 p-3.5 md:p-5 bg-background text-foreground font-sans selection:bg-emerald-100 selection:text-emerald-900 dark:selection:bg-emerald-500/30 dark:selection:text-emerald-200">
       
@@ -742,7 +795,7 @@ export default function LaporanMusyrifApp() {
           .print-container, .print-container * { color: #111111 !important; }
           input, textarea, select { border: none !important; border-bottom: 1px solid #ddd !important; resize: none !important; background: transparent !important; padding: 4px 0 !important; }
           textarea { overflow: hidden; height: auto; min-height: 35px; }
-          .violation-item { border: 1px solid #eee !important; background: #fff !important; page-break-inside: avoid; }
+          .violation-item, .perhatian-item { border: 1px solid #eee !important; background: #fff !important; page-break-inside: avoid; }
         }
         input[type="number"]::-webkit-inner-spin-button,
         input[type="number"]::-webkit-outer-spin-button {
@@ -835,8 +888,7 @@ export default function LaporanMusyrifApp() {
                 <div className="bg-card rounded-lg p-3 border border-emerald-100 dark:border-emerald-500/20">
                   <p className="text-[10px] text-muted-foreground mb-1">Perhatian Khusus</p>
                   <p className="text-xl font-bold text-amber-600 dark:text-amber-400">
-                    {currentLaporan.santriPerhatianKhususItems?.length || 
-                     (currentLaporan.santriPerhatianKhususTeks ? 1 : 0)}
+                    {hitungSantriPerhatianKhusus(currentLaporan.santriPerhatianKhususItems)}
                   </p>
                 </div>
               </div>
@@ -844,31 +896,36 @@ export default function LaporanMusyrifApp() {
           )}
 
           {/* Periode & Musyrif Pelapor */}
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 pb-2">
-            
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-x-4 gap-y-3 pb-2">
+
             {/* Periode */}
-            <div className="sm:col-span-4">
-              <label className="block text-xs sm:text-sm font-semibold text-foreground mb-1">
+            <div className="sm:col-span-3">
+              <label htmlFor="laporan-periode" className="flex items-center text-xs sm:text-sm font-semibold text-foreground mb-1">
                 Periode Laporan
               </label>
-              <input 
-                type="text" 
+              <input
+                id="laporan-periode"
+                type="text"
                 value={currentLaporan.periode}
                 onChange={(e) => setCurrentLaporan({ ...currentLaporan, periode: e.target.value })}
                 placeholder="Pekan Ke-3 Sep 2026"
-                className="w-full p-2.5 bg-background text-foreground border border-border rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition"
+                className="w-full h-11 px-3 bg-background text-foreground border border-border rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition"
               />
+              <p className="no-print mt-1.5 text-[11px] leading-snug text-muted-foreground">
+                Judul arsip laporan
+              </p>
             </div>
 
             {/* Musyrif / Koordinator Pelapor (Daftar Staf Bebas Duplikat) */}
             <div className="sm:col-span-5">
-              <label className="block text-xs sm:text-sm font-semibold text-foreground mb-1 flex items-center justify-between">
+              <label htmlFor="laporan-musyrif" className="flex items-center justify-between gap-2 mb-1 text-xs sm:text-sm font-semibold text-foreground">
                 <span>Musyrif / Koordinator</span>
-                <span className="text-[10px] text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/10 px-1.5 py-0.5 rounded font-medium no-print">
+                <span className="no-print shrink-0 text-[10px] text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/10 px-1.5 py-0.5 rounded font-medium">
                   {staffList.length} Staf
                 </span>
               </label>
               <select
+                id="laporan-musyrif"
                 value={currentLaporan.namaKoordinator}
                 onChange={(e) => {
                   const selName = e.target.value;
@@ -884,7 +941,7 @@ export default function LaporanMusyrifApp() {
                     asramaGedung: targetAsrama
                   });
                 }}
-                className="w-full p-2.5 bg-background text-foreground border border-border rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition"
+                className="w-full h-11 px-3 bg-background text-foreground border border-border rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition"
               >
                 <option value="">-- Pilih Nama Musyrif / Koordinator --</option>
                 {staffList.map((st) => (
@@ -893,52 +950,54 @@ export default function LaporanMusyrifApp() {
                   </option>
                 ))}
               </select>
+              <p className="no-print mt-1.5 text-[11px] leading-snug text-muted-foreground">
+                {pelaporTerpilih
+                  ? `${pelaporTerpilih.peran}${pelaporTerpilih.asramaBinaan ? ` • ${pelaporTerpilih.asramaBinaan}` : ''}`
+                  : 'Pilih nama penanggung jawab laporan'}
+              </p>
             </div>
 
             {/* Asrama / Gedung Binaan */}
-            <div className="sm:col-span-3">
-              <label className="block text-xs sm:text-sm font-semibold text-foreground mb-1 flex items-center gap-1">
-                <Building className="w-3.5 h-3.5 text-muted-foreground" />
-                Asrama {currentLaporan.namaKoordinator && `(untuk ${currentLaporan.namaKoordinator})`}
+            <div className="sm:col-span-4">
+              <label htmlFor="laporan-asrama" className="flex items-center gap-1.5 mb-1 text-xs sm:text-sm font-semibold text-foreground">
+                <Building className="w-3.5 h-3.5 shrink-0 text-muted-foreground" />
+                <span>Asrama</span>
               </label>
               <select
+                id="laporan-asrama"
                 value={currentLaporan.asramaGedung}
                 onChange={(e) => setCurrentLaporan({ ...currentLaporan, asramaGedung: e.target.value })}
-                className="w-full p-2.5 bg-background text-foreground border border-border rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition"
+                className="w-full h-11 px-3 bg-background text-foreground border border-border rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition"
               >
-                {/* Show selected musyrif's asrama first if available */}
-                {(() => {
-                  const matchedStaff = staffList.find(s => s.nama === currentLaporan.namaKoordinator);
-                  const staffAsrama = matchedStaff?.asramaBinaan;
-                  
-                  // If staff has specific asrama, show it first and only option
-                  if (staffAsrama) {
-                    return (
-                      <>
-                        <option value={staffAsrama}>{staffAsrama}</option>
-                        <option value="Semua Asrama / Gabungan">Semua Asrama / Gabungan</option>
-                      </>
-                    );
-                  }
-                  
-                  // Otherwise show all asrama options
-                  return daftarAsramaLive.map((a) => (
+                {pelaporTerpilih?.asramaBinaan ? (
+                  <>
+                    <option value={pelaporTerpilih.asramaBinaan}>{pelaporTerpilih.asramaBinaan}</option>
+                    <option value="Semua Asrama / Gabungan">Semua Asrama / Gabungan</option>
+                  </>
+                ) : (
+                  daftarAsramaLive.map((a) => (
                     <option key={a} value={a}>{a}</option>
-                  ));
-                })()}
+                  ))
+                )}
               </select>
-              {currentLaporan.namaKoordinator && (() => {
-                const matchedStaff = staffList.find(s => s.nama === currentLaporan.namaKoordinator);
-                if (matchedStaff?.asramaBinaan) {
-                  return (
-                    <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-1 flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3" />
-                      Otomatis memilih {matchedStaff.asramaBinaan}
-                    </p>
-                  );
-                }
-                return null;
-              })()}
+              <p className="no-print mt-1.5 text-[11px] leading-snug flex items-start gap-1">
+                {!pelaporTerpilih ? (
+                  <span className="text-muted-foreground">Pilih musyrif untuk isi otomatis</span>
+                ) : !pelaporTerpilih.asramaBinaan ? (
+                  <span className="text-muted-foreground">Staf ini belum punya asrama binaan</span>
+                ) : currentLaporan.asramaGedung === pelaporTerpilih.asramaBinaan ? (
+                  <>
+                    <CheckCircle2 className="w-3 h-3 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" />
+                    <span className="text-emerald-600 dark:text-emerald-400">
+                      Otomatis memilih {pelaporTerpilih.asramaBinaan}
+                    </span>
+                  </>
+                ) : (
+                  <span className="text-muted-foreground">
+                    Dipilih manual — asrama binaan {pelaporTerpilih.asramaBinaan}
+                  </span>
+                )}
+              </p>
             </div>
           </div>
 
@@ -1167,16 +1226,138 @@ export default function LaporanMusyrifApp() {
 
           {/* 3. Santri Perlu Perhatian Khusus */}
           <div className="border-t border-border pt-4">
-            <label className="block text-xs sm:text-sm font-semibold text-foreground mb-1">
-              3. Santri yang Perlu Perhatian Khusus
-            </label>
-            <textarea 
-              rows={3} 
-              value={currentLaporan.santriPerhatianKhususTeks}
-              onChange={(e) => setCurrentLaporan({ ...currentLaporan, santriPerhatianKhususTeks: e.target.value })}
-              className="w-full p-3 bg-background text-foreground border border-border rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition leading-relaxed" 
-              placeholder="Contoh: Fatih (VII-B) demam istirahat di UKS, Zikri (X) adaptasi hafalan..."
-            />
+            <div className="flex justify-between items-center mb-3">
+              <label className="block text-xs sm:text-sm font-semibold text-foreground">
+                3. Santri yang Perlu Perhatian Khusus
+              </label>
+              <button
+                type="button"
+                onClick={handleAddPerhatian}
+                className="no-print text-xs bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-xl font-bold flex items-center gap-1 shadow-xs active:scale-95 transition"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                Tambah Santri
+              </button>
+            </div>
+
+            {(currentLaporan.santriPerhatianKhususTeks || '').trim() !== '' && (
+              <div className="mb-3 p-3 bg-muted/50 border border-border rounded-xl text-xs text-muted-foreground">
+                <div className="flex items-start justify-between gap-2">
+                  <p className="whitespace-pre-wrap leading-relaxed">{currentLaporan.santriPerhatianKhususTeks}</p>
+                  <button
+                    type="button"
+                    onClick={() => setCurrentLaporan({ ...currentLaporan, santriPerhatianKhususTeks: '' })}
+                    className="no-print text-rose-600 hover:text-rose-700 shrink-0"
+                    title="Hapus catatan"
+                    aria-label="Hapus catatan"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {perhatianItems.length === 0 ? (
+              <div className="p-4 bg-muted/50 rounded-xl border border-dashed border-border text-center text-xs text-muted-foreground">
+                Belum ada santri yang perlu perhatian khusus. (Nihil)
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {perhatianItems.map((item, index) => (
+                  <div key={item.id || index} className="perhatian-item bg-muted/50 p-4 rounded-xl border border-border space-y-3">
+                    <div className="flex items-center justify-between pb-1 border-b border-border">
+                      <span className="text-[11px] font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider">
+                        Santri #{index + 1}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleRemovePerhatian(index)}
+                        className="no-print text-rose-600 hover:text-rose-700 text-xs font-bold flex items-center gap-1 transition"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span>Hapus</span>
+                      </button>
+                    </div>
+
+                    <div className="relative">
+                      <label className="text-[11px] font-semibold text-muted-foreground mb-0.5 block">
+                        Nama Santri (Database 7 Asrama):
+                      </label>
+                      <input
+                        type="text"
+                        value={item.namaSantri}
+                        onChange={(e) => {
+                          handleUpdatePerhatian(index, 'namaSantri', e.target.value);
+                          setActivePerhatianIndex(index);
+                          setPerhatianSearchQuery(e.target.value);
+                        }}
+                        onFocus={() => {
+                          setActivePerhatianIndex(index);
+                          setPerhatianSearchQuery(item.namaSantri || '');
+                        }}
+                        className="w-full p-2.5 bg-background text-foreground border border-border rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-medium"
+                        placeholder="Ketik nama santri..."
+                      />
+
+                      {activePerhatianIndex === index && filteredSantriPerhatian.length > 0 && (
+                        <div className="absolute z-20 left-0 right-0 mt-1 bg-card border border-border rounded-xl shadow-xl max-h-48 overflow-y-auto divide-y divide-border no-print">
+                          {filteredSantriPerhatian.map((st) => (
+                            <button
+                              key={st.id}
+                              type="button"
+                              onClick={() => handleSelectSantriPerhatian(index, st)}
+                              className="w-full p-2.5 text-left hover:bg-emerald-50 dark:hover:bg-emerald-500/10 flex items-center justify-between text-xs transition"
+                            >
+                              <div>
+                                <div className="font-bold text-foreground">{st.nama}</div>
+                                <div className="text-[10px] text-muted-foreground">{st.asrama} • {st.kelas}</div>
+                              </div>
+                              <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded">
+                                Pilih
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label className="text-[11px] font-semibold text-muted-foreground mb-0.5 block">Kelas</label>
+                        <input
+                          type="text"
+                          value={item.kelas}
+                          onChange={(e) => handleUpdatePerhatian(index, 'kelas', e.target.value)}
+                          className="w-full p-2 bg-background text-foreground border border-border rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none text-sm"
+                          placeholder="Contoh: VII-B"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-[11px] font-semibold text-muted-foreground mb-0.5 block">Tindak Lanjut</label>
+                        <input
+                          type="text"
+                          value={item.tindakLanjut || ''}
+                          onChange={(e) => handleUpdatePerhatian(index, 'tindakLanjut', e.target.value)}
+                          className="w-full p-2 bg-background text-foreground border border-border rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none text-sm"
+                          placeholder="Contoh: Kontrol kesehatan oleh musyrif"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="text-[11px] font-semibold text-muted-foreground mb-0.5 block">Alasan Perlu Perhatian</label>
+                      <textarea
+                        rows={2}
+                        value={item.alasan}
+                        onChange={(e) => handleUpdatePerhatian(index, 'alasan', e.target.value)}
+                        className="w-full p-2 bg-background text-foreground border border-border rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none text-sm leading-relaxed"
+                        placeholder="Contoh: Demam dan istirahat di UKS..."
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* 4. Masalah Asrama */}

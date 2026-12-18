@@ -30,6 +30,8 @@ interface Violation {
   jenisPelanggaran: string;
   keterangan?: string;
   pointsAdded: number; // Changed from pointsDeducted
+  kategori?: string | null;
+  statusPembinaan?: string | null;
   pencatatNama?: string; // Added
   // Soft delete fields
   isDeleted?: boolean;
@@ -139,6 +141,17 @@ export const EditPelanggaranDialog: React.FC<EditPelanggaranDialogProps> = ({
                   min="-100"
                   max="100" // Added max attribute
                 />
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <label>Kategori</label>
+                  <Input value={currentItem.kategori || '—'} readOnly disabled />
+                </div>
+                <div className="space-y-2">
+                  <label>Status Pembinaan</label>
+                  <Input value={currentItem.statusPembinaan || '—'} readOnly disabled />
+                </div>
               </div>
               
               <div className="space-y-2">

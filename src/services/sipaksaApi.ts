@@ -922,6 +922,8 @@ export interface PelanggaranRecord {
   pencatatId?: string | null;
   pencatatNama?: string | null;
   status?: string;
+  kategori?: string | null;
+  statusPembinaan?: string | null;
   isDraft?: boolean;
   isDeleted?: boolean;
   deletedAt?: string | null;
