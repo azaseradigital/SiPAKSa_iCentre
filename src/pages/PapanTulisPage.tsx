@@ -1,10 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import jsPDF from 'jspdf';
+import { ClipboardPaste, Copy } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import {
+  Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
+} from '@/components/ui/dialog';
+import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/components/ui/use-toast';
 import { useConfirm } from '@/components/layout';
 import { PapanTulisKanvas, type PapanTulisKanvasHandle } from '@/components/papan-tulis/PapanTulisKanvas';
 import { PapanTulisToolbar, type StatusSimpan, WARNA_PAPAN } from '@/components/papan-tulis/PapanTulisToolbar';
 import { muatPapanTersimpan, simpanPapanTersimpan } from '@/lib/papanTulisStorage';
+import { hasGeminiAccess } from '@/services/geminiClient';
+import { konversiTulisanTanganKeTeks } from '@/services/papanTulisAiService';
 import {
   parsePapan, VERSI_PAPAN,
   type AlatPapan, type Goresan, type LatarPapan,
@@ -40,10 +48,14 @@ export default function PapanTulisPage() {
   const [alat, setAlat] = useState<AlatPapan>('pen');
   const [warna, setWarna] = useState(WARNA_PAPAN[0].nilai);
   const [tebal, setTebal] = useState(4.5);
+  const [ukuranTeks, setUkuranTeks] = useState(32);
   const [latar, setLatar] = useState<LatarPapan>('putih');
   const [status, setStatus] = useState<StatusSimpan>('memuat');
   const [siap, setSiap] = useState(false);
   const [layarPenuh, setLayarPenuh] = useState(false);
+  const [memprosesAi, setMemprosesAi] = useState(false);
+  const [dialogTeksTerbuka, setDialogTeksTerbuka] = useState(false);
+  const [hasilTeks, setHasilTeks] = useState('');
 
   useEffect(() => {
     let batal = false;
@@ -97,6 +109,11 @@ export default function PapanTulisPage() {
     setGoresan(prev => prev.filter(item => !ids.includes(item.id)));
   };
 
+  const tanganiUbahGoresan = (baru: Goresan[]) => {
+    simpanRiwayat();
+    setGoresan(baru);
+  };
+
   const undo = () => {
     if (undoStack.length === 0) return;
     const sebelumnya = undoStack[undoStack.length - 1];
@@ -128,7 +145,80 @@ export default function PapanTulisPage() {
 
   const pilihWarna = (nilai: string) => {
     setWarna(nilai);
-    if (alat === 'penghapus') setAlat('pen');
+    if (alat === 'penghapus' || alat === 'seleksi') setAlat('pen');
+  };
+
+  const tanganiKeTeksAi = async () => {
+    if (memprosesAi) return;
+    if (!hasGeminiAccess()) {
+      toast({
+        title: 'Login diperlukan',
+        description: 'Masuk ke akun SiPAKSa terlebih dahulu untuk memakai fitur AI.',
+        variant: 'destructive',
+      });
+      return;
+    }
+    const gambar = kanvasRef.current?.ambilGambarTulisanTangan();
+    if (!gambar) {
+      toast({
+        title: 'Belum ada tulisan tangan',
+        description: 'Tulis sesuatu di papan dengan pulpen atau stabilo terlebih dahulu.',
+        variant: 'destructive',
+      });
+      return;
+    }
+    setMemprosesAi(true);
+    try {
+      const teks = await konversiTulisanTanganKeTeks(gambar.base64, gambar.mimeType);
+      setHasilTeks(teks);
+      setDialogTeksTerbuka(true);
+    } catch (err) {
+      toast({
+        title: 'Gagal mengubah tulisan tangan',
+        description: err instanceof Error ? err.message : 'Coba lagi.',
+        variant: 'destructive',
+      });
+    } finally {
+      setMemprosesAi(false);
+    }
+  };
+
+  const salinHasilTeks = async () => {
+    if (!hasilTeks.trim()) {
+      toast({ title: 'Teks masih kosong', variant: 'destructive' });
+      return;
+    }
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Papan klip tidak tersedia di browser ini.');
+      await navigator.clipboard.writeText(hasilTeks);
+      toast({ title: 'Teks disalin' });
+    } catch (err) {
+      toast({
+        title: 'Gagal menyalin teks',
+        description: err instanceof Error ? err.message : 'Coba lagi.',
+        variant: 'destructive',
+      });
+    }
+  };
+
+  const tempelHasilTeks = () => {
+    const teks = hasilTeks.trim();
+    if (!teks) {
+      toast({ title: 'Teks masih kosong', variant: 'destructive' });
+      return;
+    }
+    const baru = kanvasRef.current?.tempelTeksDiTengah(teks, warna, ukuranTeks);
+    if (!baru) {
+      toast({ title: 'Papan belum siap', description: 'Tunggu sebentar lalu coba lagi.', variant: 'destructive' });
+      return;
+    }
+    simpanRiwayat();
+    setGoresan(prev => [...prev, baru]);
+    setDialogTeksTerbuka(false);
+    toast({
+      title: 'Teks ditempel ke papan',
+      description: 'Pindahkan atau ubah ukurannya dengan Seleksi laso.',
+    });
   };
 
   const ubahLayarPenuh = async () => {
@@ -207,6 +297,8 @@ export default function PapanTulisPage() {
         onWarna={pilihWarna}
         tebal={tebal}
         onTebal={setTebal}
+        ukuranTeks={ukuranTeks}
+        onUkuranTeks={setUkuranTeks}
         latar={latar}
         onLatar={setLatar}
         bisaUndo={undoStack.length > 0}
@@ -217,6 +309,8 @@ export default function PapanTulisPage() {
         layarPenuh={layarPenuh}
         onLayarPenuh={() => void ubahLayarPenuh()}
         onEkspor={format => void ekspor(format)}
+        memprosesAi={memprosesAi}
+        onKeTeksAi={() => void tanganiKeTeksAi()}
         status={status}
       />
       <div className="min-h-0 flex-1">
@@ -226,12 +320,40 @@ export default function PapanTulisPage() {
           alat={alat}
           warna={warna}
           tebal={tebal}
+          ukuranTeks={ukuranTeks}
           latar={latar}
           onSelesai={tanganiSelesai}
           onMulaiHapus={simpanRiwayat}
           onHapus={tanganiHapus}
+          onUbahGoresan={tanganiUbahGoresan}
         />
       </div>
+      <Dialog open={dialogTeksTerbuka} onOpenChange={setDialogTeksTerbuka}>
+        <DialogContent className="max-w-xl">
+          <DialogHeader>
+            <DialogTitle>Tulisan tangan menjadi teks</DialogTitle>
+            <DialogDescription>
+              Periksa dan rapikan hasil konversi sebelum ditempel ke papan.
+            </DialogDescription>
+          </DialogHeader>
+          <Textarea
+            value={hasilTeks}
+            onChange={event => setHasilTeks(event.target.value)}
+            rows={8}
+            placeholder="Hasil konversi akan tampil di sini…"
+            aria-label="Hasil konversi tulisan tangan"
+            className="min-h-[180px] text-[15px] leading-relaxed"
+          />
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={() => void salinHasilTeks()}>
+              <Copy className="mr-1.5 h-4 w-4" /> Salin
+            </Button>
+            <Button type="button" onClick={tempelHasilTeks}>
+              <ClipboardPaste className="mr-1.5 h-4 w-4" /> Tempel ke papan
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

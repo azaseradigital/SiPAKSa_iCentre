@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import {
-  Check, Download, Eraser, FileText, Grid3x3, Highlighter, Image, Maximize2, Minimize2, Pen,
-  Redo2, Trash2, Undo2,
+  Check, Download, Eraser, FileText, Grid3x3, Highlighter, Image, LassoSelect, Loader2, Maximize2, Minimize2,
+  Pen, Redo2, Sparkles, Trash, Type, Undo2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -25,6 +25,12 @@ export const UKURAN_PAPAN = [
   { nilai: 8, nama: 'Tebal' },
 ];
 
+export const UKURAN_TEKS_PAPAN = [
+  { nilai: 20, nama: 'Kecil' },
+  { nilai: 32, nama: 'Sedang' },
+  { nilai: 52, nama: 'Besar' },
+];
+
 const LABEL_LATAR: Record<LatarPapan, string> = {
   putih: 'putih polos',
   grid: 'grid',
@@ -40,6 +46,8 @@ interface Props {
   onWarna: (warna: string) => void;
   tebal: number;
   onTebal: (tebal: number) => void;
+  ukuranTeks: number;
+  onUkuranTeks: (ukuran: number) => void;
   latar: LatarPapan;
   onLatar: (latar: LatarPapan) => void;
   bisaUndo: boolean;
@@ -50,6 +58,8 @@ interface Props {
   layarPenuh: boolean;
   onLayarPenuh: () => void;
   onEkspor: (format: 'png' | 'pdf') => void;
+  memprosesAi: boolean;
+  onKeTeksAi: () => void;
   status: StatusSimpan;
 }
 
@@ -76,9 +86,9 @@ const TombolAlat = ({
 );
 
 export function PapanTulisToolbar({
-  alat, onAlat, warna, onWarna, tebal, onTebal, latar, onLatar,
+  alat, onAlat, warna, onWarna, tebal, onTebal, ukuranTeks, onUkuranTeks, latar, onLatar,
   bisaUndo, bisaRedo, onUndo, onRedo, onBersihkan, layarPenuh, onLayarPenuh,
-  onEkspor, status,
+  onEkspor, memprosesAi, onKeTeksAi, status,
 }: Props) {
   const pesanStatus = {
     memuat: 'Memuat papan…',
@@ -97,6 +107,20 @@ export function PapanTulisToolbar({
       </TombolAlat>
       <TombolAlat aktif={alat === 'penghapus'} label="Penghapus" onClick={() => onAlat('penghapus')}>
         <Eraser className="h-4 w-4" />
+      </TombolAlat>
+      <TombolAlat
+        aktif={alat === 'seleksi'}
+        label="Seleksi laso — lingkari tulisan untuk memindah atau mengubah ukuran"
+        onClick={() => onAlat('seleksi')}
+      >
+        <LassoSelect className="h-4 w-4" />
+      </TombolAlat>
+      <TombolAlat
+        aktif={alat === 'teks'}
+        label="Teks — klik di papan untuk mengetik teks"
+        onClick={() => onAlat('teks')}
+      >
+        <Type className="h-4 w-4" />
       </TombolAlat>
 
       <span className="mx-1 h-6 w-px bg-border" aria-hidden="true" />
@@ -122,24 +146,40 @@ export function PapanTulisToolbar({
       <span className="mx-1 h-6 w-px bg-border" aria-hidden="true" />
 
       <div className="flex items-center gap-1">
-        {UKURAN_PAPAN.map(item => (
-          <Button
-            key={item.nilai}
-            type="button"
-            variant={tebal === item.nilai ? 'secondary' : 'ghost'}
-            size="icon"
-            className="h-9 w-9 shrink-0"
-            title={`Garis ${item.nama.toLowerCase()}`}
-            aria-label={`Garis ${item.nama.toLowerCase()}`}
-            aria-pressed={tebal === item.nilai}
-            onClick={() => onTebal(item.nilai)}
-          >
-            <span
-              className="rounded-full bg-slate-700 dark:bg-slate-200"
-              style={{ width: item.nilai + 2, height: item.nilai + 2 }}
-            />
-          </Button>
-        ))}
+        {alat === 'teks'
+          ? UKURAN_TEKS_PAPAN.map(item => (
+            <Button
+              key={item.nilai}
+              type="button"
+              variant={ukuranTeks === item.nilai ? 'secondary' : 'ghost'}
+              size="icon"
+              className="h-9 w-9 shrink-0"
+              title={`Teks ${item.nama.toLowerCase()}`}
+              aria-label={`Teks ${item.nama.toLowerCase()}`}
+              aria-pressed={ukuranTeks === item.nilai}
+              onClick={() => onUkuranTeks(item.nilai)}
+            >
+              <Type style={{ width: Math.round(item.nilai / 2.4), height: Math.round(item.nilai / 2.4) }} />
+            </Button>
+          ))
+          : UKURAN_PAPAN.map(item => (
+            <Button
+              key={item.nilai}
+              type="button"
+              variant={tebal === item.nilai ? 'secondary' : 'ghost'}
+              size="icon"
+              className="h-9 w-9 shrink-0"
+              title={`Garis ${item.nama.toLowerCase()}`}
+              aria-label={`Garis ${item.nama.toLowerCase()}`}
+              aria-pressed={tebal === item.nilai}
+              onClick={() => onTebal(item.nilai)}
+            >
+              <span
+                className="rounded-full bg-slate-700 dark:bg-slate-200"
+                style={{ width: item.nilai + 2, height: item.nilai + 2 }}
+              />
+            </Button>
+          ))}
       </div>
 
       <span className="mx-1 h-6 w-px bg-border" aria-hidden="true" />
@@ -173,7 +213,7 @@ export function PapanTulisToolbar({
         type="button" variant="ghost" size="icon" className="h-9 w-9 shrink-0"
         title="Bersihkan papan" aria-label="Bersihkan papan" onClick={onBersihkan}
       >
-        <Trash2 className="h-4 w-4 text-rose-600" />
+        <Trash className="h-4 w-4 text-rose-600" />
       </Button>
 
       <Button
@@ -183,6 +223,22 @@ export function PapanTulisToolbar({
         onClick={onLayarPenuh}
       >
         {layarPenuh ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+      </Button>
+
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        className="h-9 shrink-0"
+        title="Ubah tulisan tangan menjadi teks dengan AI"
+        aria-label="Ubah tulisan tangan menjadi teks dengan AI"
+        disabled={memprosesAi}
+        onClick={onKeTeksAi}
+      >
+        {memprosesAi
+          ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" />
+          : <Sparkles className="mr-1.5 h-4 w-4" />}
+        {memprosesAi ? 'Membaca…' : 'Tulisan ke teks'}
       </Button>
 
       <DropdownMenu>
