@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Progress } from '@/components/ui/progress';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { 
   Search, 
   Download, 
@@ -24,7 +25,9 @@ import {
   generateHolidayTasksOverallPDF,
   generateHolidayWinnersExcel,
   generateHolidayWinnersPDF,
-  generateHolidayCertificatesPDF
+  generateHolidayCertificatesPDF,
+  generateStudentRankingPDF,
+  generateTeacherRankingPDF
 } from '@/utils/holidayTasksOverallReportGenerator';
 import { calculateHolidayWinners } from '@/utils/holidayWinnersCalculator';
 import {
@@ -41,6 +44,9 @@ import {
   hariPeriodeTerhitung,
   tanggalHariIniWib,
   hitungSkorLiburan,
+  rataRataHariPerSantri,
+  susunPeringkatSantri,
+  susunPeringkatGuruAktif,
   type FillFilter,
   type ToneStatus,
 } from '@/utils/holidayOverallMetrics';
@@ -197,6 +203,9 @@ export const HolidayTaskOverallReport: React.FC<Props> = ({
   const [selectedAsrama, setSelectedAsrama] = useState('all');
   const [selectedFill, setSelectedFill] = useState<FillFilter>('all');
   const [showTeacherRanking, setShowTeacherRanking] = useState(false);
+  const [rankingDialogOpen, setRankingDialogOpen] = useState(false);
+  const [rankingGuru, setRankingGuru] = useState('all');
+  const [rankingLimit, setRankingLimit] = useState<'all' | '20'>('all');
 
   const winnerRange = useMemo(
     () => resolveHolidayWinnerRange(holidaySettings, selectedYearMonth),
@@ -365,11 +374,16 @@ export const HolidayTaskOverallReport: React.FC<Props> = ({
     });
 
     return Object.keys(map)
-      .map(name => ({
-        name,
-        verifications: map[name].verifications,
-        studentsCount: map[name].studentsCount.size
-      }))
+      .map(name => {
+        const verifications = map[name].verifications;
+        const studentsCount = map[name].studentsCount.size;
+        return {
+          name,
+          verifications,
+          studentsCount,
+          avgDaysPerStudent: rataRataHariPerSantri(verifications, studentsCount),
+        };
+      })
       // Tampilkan guru yang memiliki verifikasi > 0 atau namanya valid
       .filter(t => t.verifications > 0 || (t.name !== 'Belum Ditentukan' && t.name !== ''))
       .sort((a, b) => b.verifications - a.verifications);
@@ -472,6 +486,68 @@ export const HolidayTaskOverallReport: React.FC<Props> = ({
 
     const title = 'LAPORAN REKAPITULASI TUGAS LIBURAN SANTRI (PANTAU GIAT SANTRI)';
     generateHolidayTasksOverallPDF(title, headers, body, monthLabel);
+  };
+
+  // Pilihan cakupan halaqah untuk unduhan peringkat, mengikuti data terfilter aktif
+  const halaqahOptions = useMemo(() => {
+    const set = new Set<string>();
+    filteredData.forEach(s => { if (s.guruHalaqah) set.add(s.guruHalaqah); });
+    return Array.from(set).sort((a, b) => a.localeCompare(b));
+  }, [filteredData]);
+
+  const resolveRankingScope = () => {
+    const effectiveGuru = rankingGuru !== 'all' && halaqahOptions.includes(rankingGuru) ? rankingGuru : 'all';
+    const scopeLabel = effectiveGuru === 'all' ? 'Semua Halaqah' : `Halaqah ${effectiveGuru}`;
+    return { effectiveGuru, scopeLabel };
+  };
+
+  const handleExportStudentRankingPDF = () => {
+    const { effectiveGuru, scopeLabel } = resolveRankingScope();
+    const rowsSantri = effectiveGuru === 'all'
+      ? filteredData
+      : filteredData.filter(s => (s.guruHalaqah || '') === effectiveGuru);
+    const limit = rankingLimit === '20' ? 20 : null;
+    let santriPeringkat = susunPeringkatSantri(rowsSantri);
+    if (limit) santriPeringkat = santriPeringkat.slice(0, limit);
+    if (santriPeringkat.length === 0) {
+      toast({ title: 'Gagal Download', description: 'Belum ada santri yang mengisi jurnal pada filter terpilih.', variant: 'destructive' });
+      return false;
+    }
+    generateStudentRankingPDF(
+      santriPeringkat.map(s => ({
+        nama: s.nama,
+        kelas: s.kelas,
+        lembaga: formatInstitution(s.tingkat || s.institution || ''),
+        keaktifan: `${s.score || 0}%`,
+        sholat: `${s.sholatPercent}%`,
+        guruHalaqah: s.guruHalaqah || '',
+      })),
+      monthLabel,
+      { scopeLabel, limit },
+    );
+    return true;
+  };
+
+  const handleExportTeacherRankingPDF = () => {
+    const { effectiveGuru, scopeLabel } = resolveRankingScope();
+    const guruPeringkat = susunPeringkatGuruAktif(
+      effectiveGuru === 'all' ? teacherStats : teacherStats.filter(t => t.name === effectiveGuru),
+    );
+    if (guruPeringkat.length === 0) {
+      toast({ title: 'Gagal Download', description: 'Belum ada guru yang memverifikasi jurnal pada filter terpilih.', variant: 'destructive' });
+      return false;
+    }
+    generateTeacherRankingPDF(
+      guruPeringkat.map(t => ({
+        nama: t.name,
+        verifikasi: t.verifications,
+        rataRata: t.avgDaysPerStudent,
+        santri: t.studentsCount,
+      })),
+      monthLabel,
+      { scopeLabel },
+    );
+    return true;
   };
 
   const handleExportWinnersExcel = () => {
@@ -671,8 +747,11 @@ export const HolidayTaskOverallReport: React.FC<Props> = ({
                       </div>
                       <div className="text-right">
                         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-650 dark:bg-indigo-950/30">
-                          {item.verifications} Hari
+                          {item.verifications} verifikasi
                         </span>
+                        <div className="text-[10px] text-slate-400 mt-1">
+                          rata-rata {item.avgDaysPerStudent} hari/santri
+                        </div>
                       </div>
                     </div>
                   );
@@ -766,6 +845,14 @@ export const HolidayTaskOverallReport: React.FC<Props> = ({
             >
               <Printer className="w-4 h-4" />
               <span>Rekap PDF</span>
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => setRankingDialogOpen(true)}
+              className="h-10 rounded-xl border-indigo-200 bg-indigo-50/50 hover:bg-indigo-100 dark:border-indigo-900/50 dark:bg-indigo-950/20 dark:hover:bg-indigo-900/40 font-semibold flex items-center gap-2 text-indigo-700 dark:text-indigo-400"
+            >
+              <TrendingUp className="w-4 h-4" />
+              <span>Peringkat (PDF)</span>
             </Button>
             <div className="w-full h-px bg-slate-100 dark:bg-slate-800/60 my-1 xl:hidden"></div>
             <Button 
@@ -910,6 +997,66 @@ export const HolidayTaskOverallReport: React.FC<Props> = ({
           <ScrollBar orientation="horizontal" />
         </ScrollArea>
       </Card>
+
+      <Dialog open={rankingDialogOpen} onOpenChange={setRankingDialogOpen}>
+        <DialogContent className="rounded-2xl sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Unduh Peringkat (PDF)</DialogTitle>
+            <DialogDescription>
+              Peringkat keaktifan santri dan guru halaqah aktif bulan {monthLabel} diunduh sebagai dua berkas PDF terpisah.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 py-2">
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold text-slate-500 dark:text-slate-400">Cakupan Halaqah</label>
+              <Select value={rankingGuru} onValueChange={setRankingGuru}>
+                <SelectTrigger className="h-10 rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+                  <SelectValue placeholder="Semua Halaqah" />
+                </SelectTrigger>
+                <SelectContent className="rounded-xl">
+                  <SelectItem value="all">Semua Halaqah</SelectItem>
+                  {halaqahOptions.map(guru => (
+                    <SelectItem key={guru} value={guru}>{guru}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold text-slate-500 dark:text-slate-400">Batas Peringkat Santri</label>
+              <Select value={rankingLimit} onValueChange={(val) => setRankingLimit(val as 'all' | '20')}>
+                <SelectTrigger className="h-10 rounded-xl border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent className="rounded-xl">
+                  <SelectItem value="all">Semua peringkat</SelectItem>
+                  <SelectItem value="20">20 teratas</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <p className="text-[11px] text-slate-400">
+              Mengikuti filter tabel dan bulan aktif. Berkas peringkat guru hanya memuat guru yang sudah memverifikasi jurnal. Batas peringkat santri hanya berlaku untuk berkas peringkat santri.
+            </p>
+          </div>
+          <DialogFooter className="gap-2 sm:flex-wrap">
+            <Button variant="outline" onClick={() => setRankingDialogOpen(false)} className="h-10 rounded-xl">
+              Batal
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => { if (handleExportStudentRankingPDF()) setRankingDialogOpen(false); }}
+              className="h-10 rounded-xl border-indigo-200 text-indigo-700 hover:bg-indigo-50 dark:border-indigo-900 dark:text-indigo-300 dark:hover:bg-indigo-950/40 font-semibold"
+            >
+              Unduh PDF Santri
+            </Button>
+            <Button
+              onClick={() => { if (handleExportTeacherRankingPDF()) setRankingDialogOpen(false); }}
+              className="h-10 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold"
+            >
+              Unduh PDF Guru
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };

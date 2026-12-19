@@ -17,6 +17,9 @@ import {
   hariPeriodeTerhitung,
   tanggalHariIniWib,
   hitungSkorLiburan,
+  rataRataHariPerSantri,
+  susunPeringkatSantri,
+  susunPeringkatGuruAktif,
 } from './holidayOverallMetrics.ts';
 
 let failures = 0;
@@ -256,6 +259,31 @@ cek(
   ),
   { sholatPercent: 20, score: 43 },
 );
+
+// 20. Rata-rata hari verifikasi guru per santri terverifikasi.
+cek('51 verifikasi untuk 17 santri = 3 hari/santri', rataRataHariPerSantri(51, 17), 3);
+cek('pembagian tidak bulat dibulatkan 1 desimal', rataRataHariPerSantri(4, 3), 1.3);
+cek('sebaran setengah', rataRataHariPerSantri(10, 4), 2.5);
+cek('tanpa santri aman', rataRataHariPerSantri(0, 0), 0);
+cek('penyebut negatif aman', rataRataHariPerSantri(5, -1), 0);
+
+// 21. Susunan peringkat untuk unduhan PDF.
+const kandidatSantri = [
+  { nama: 'Budi', activeDaysCount: 0, score: 0 },
+  { nama: 'Ani', activeDaysCount: 3, score: 80 },
+  { nama: 'Cici', activeDaysCount: 2, score: 80 },
+  { nama: 'Dodi', activeDaysCount: 5, score: 95 },
+];
+cek('peringkat santri hanya yang mengisi, urut skor lalu nama', susunPeringkatSantri(kandidatSantri).map((s) => s.nama), ['Dodi', 'Ani', 'Cici']);
+cek('peringkat santri kosong aman', susunPeringkatSantri([]), []);
+const kandidatGuru = [
+  { name: 'Naysha', verifications: 51 },
+  { name: 'Kosong', verifications: 0 },
+  { name: 'Kirana', verifications: 9 },
+  { name: 'Tamrin', verifications: 1 },
+];
+cek('peringkat guru hanya verifikasi > 0 urut terbanyak', susunPeringkatGuruAktif(kandidatGuru).map((g) => g.name), ['Naysha', 'Kirana', 'Tamrin']);
+cek('peringkat guru kosong aman', susunPeringkatGuruAktif([]), []);
 
 if (failures > 0) {
   console.error(`\n${failures} cek gagal`);

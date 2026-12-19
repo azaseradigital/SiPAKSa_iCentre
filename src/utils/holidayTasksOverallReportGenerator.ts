@@ -131,6 +131,183 @@ export const generateHolidayTasksOverallPDF = (
   doc.save(fileName);
 };
 
+export interface RankingStudentRow {
+  nama: string;
+  kelas: string;
+  lembaga: string;
+  keaktifan: string;
+  sholat: string;
+  guruHalaqah: string;
+}
+
+export interface RankingTeacherRow {
+  nama: string;
+  verifikasi: number;
+  rataRata: number;
+  santri: number;
+}
+
+const createRankingDoc = (title: string, monthLabel: string) => {
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const width = doc.internal.pageSize.width;
+  const pageHeight = doc.internal.pageSize.height;
+
+  doc.setFont('Helvetica', 'bold');
+  doc.setFontSize(15);
+  doc.setTextColor(0, 100, 60);
+  doc.text('PONDOK PESANTREN ISLAMIC CENTRE AT-TAUHID BABEL', width / 2, 15, { align: 'center' });
+
+  doc.setFontSize(12);
+  doc.setTextColor(40, 40, 40);
+  doc.text(title, width / 2, 22, { align: 'center' });
+
+  doc.setFont('Helvetica', 'normal');
+  doc.setFontSize(9);
+  doc.setTextColor(100, 100, 100);
+  doc.text(`Periode Laporan: ${monthLabel}`, width / 2, 27.5, { align: 'center' });
+
+  doc.setDrawColor(0, 120, 70);
+  doc.setLineWidth(0.8);
+  doc.line(14, 30.5, width - 14, 30.5);
+  doc.setLineWidth(0.2);
+  doc.line(14, 32, width - 14, 32);
+
+  return { doc, width, pageHeight };
+};
+
+const finalizeRankingDoc = (doc: jsPDF, width: number, pageHeight: number, fileName: string) => {
+  const totalPages = (doc.internal as any).getNumberOfPages();
+  const printDate = new Date().toLocaleDateString('id-ID', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).replace('Minggu', 'Ahad');
+  for (let page = 1; page <= totalPages; page++) {
+    doc.setPage(page);
+    doc.setFont('Helvetica', 'normal');
+    doc.setFontSize(7.5);
+    doc.setTextColor(120, 120, 120);
+    doc.text(`Hal ${page} dari ${totalPages}`, width - 14, pageHeight - 8, { align: 'right' });
+    doc.text(`iCentre Attauhid Smart System • Dicetak: ${printDate}`, 14, pageHeight - 8);
+  }
+  doc.save(fileName);
+};
+
+export const generateStudentRankingPDF = (
+  students: RankingStudentRow[],
+  monthLabel: string,
+  options: { scopeLabel?: string; limit?: number | null } = {},
+) => {
+  const { doc, width, pageHeight } = createRankingDoc('PERINGKAT KEAKTIFAN SANTRI', monthLabel);
+
+  let y = 39;
+  doc.setFont('Helvetica', 'normal');
+  doc.setFontSize(8);
+  doc.setTextColor(110, 110, 110);
+  const scopeLine = [
+    options.scopeLabel ? `Cakupan: ${options.scopeLabel}` : null,
+    options.limit ? `${options.limit} peringkat teratas` : null,
+  ].filter(Boolean).join(' • ');
+  if (scopeLine) {
+    doc.text(scopeLine, 14, y);
+    y += 3.5;
+  }
+  doc.text('Santri yang sudah mengisi jurnal pada filter dan bulan terpilih, urut dari keaktifan tertinggi.', 14, y);
+  y += 4;
+
+  if (students.length === 0) {
+    doc.setFont('Helvetica', 'italic');
+    doc.setFontSize(9);
+    doc.setTextColor(90, 90, 90);
+    doc.text('Belum ada santri yang mengisi pada filter terpilih.', 14, y + 2);
+  } else {
+    autoTable(doc, {
+      startY: y,
+      head: [['No', 'Nama Santri', 'Kelas', 'Lembaga', 'Keaktifan (%)', 'Sholat (%)', 'Guru Halaqah']],
+      body: students.map((s, i) => [
+        i + 1,
+        s.nama,
+        s.kelas || '—',
+        s.lembaga,
+        s.keaktifan,
+        s.sholat,
+        s.guruHalaqah || '—',
+      ]),
+      theme: 'grid',
+      margin: { left: 14, right: 14 },
+      styles: { font: 'Helvetica', fontSize: 8, cellPadding: 2, valign: 'middle', halign: 'center' },
+      headStyles: { fillColor: [0, 110, 65], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8.5 },
+      alternateRowStyles: { fillColor: [245, 252, 248] },
+      columnStyles: {
+        0: { cellWidth: 10 },
+        1: { cellWidth: 58, halign: 'left', fontStyle: 'bold' },
+        2: { cellWidth: 16 },
+        3: { cellWidth: 20 },
+        4: { cellWidth: 22, fontStyle: 'bold', textColor: [0, 110, 65] },
+        5: { cellWidth: 18 },
+        6: { cellWidth: 38, halign: 'left' },
+      },
+    });
+  }
+
+  const fileName = `Peringkat_Santri_${monthLabel.replace(/\s+/g, '_')}_${new Date().getTime()}.pdf`;
+  finalizeRankingDoc(doc, width, pageHeight, fileName);
+};
+
+export const generateTeacherRankingPDF = (
+  teachers: RankingTeacherRow[],
+  monthLabel: string,
+  options: { scopeLabel?: string } = {},
+) => {
+  const { doc, width, pageHeight } = createRankingDoc('PERINGKAT GURU HALAQAH AKTIF', monthLabel);
+
+  let y = 39;
+  doc.setFont('Helvetica', 'normal');
+  doc.setFontSize(8);
+  doc.setTextColor(110, 110, 110);
+  if (options.scopeLabel) {
+    doc.text(`Cakupan: ${options.scopeLabel}`, 14, y);
+    y += 3.5;
+  }
+  doc.text('Guru yang sudah memverifikasi jurnal santri (verifikasi > 0), urut dari verifikasi terbanyak.', 14, y);
+  y += 4;
+
+  if (teachers.length === 0) {
+    doc.setFont('Helvetica', 'italic');
+    doc.setFontSize(9);
+    doc.setTextColor(90, 90, 90);
+    doc.text('Belum ada guru yang memverifikasi jurnal pada filter terpilih.', 14, y + 2);
+  } else {
+    autoTable(doc, {
+      startY: y,
+      head: [['No', 'Nama Guru', 'Verifikasi', 'Rata-rata', 'Santri Terverifikasi']],
+      body: teachers.map((t, i) => [
+        i + 1,
+        t.nama,
+        `${t.verifikasi} verifikasi`,
+        `${t.rataRata} hari/santri`,
+        t.santri,
+      ]),
+      theme: 'grid',
+      margin: { left: 14, right: 14 },
+      styles: { font: 'Helvetica', fontSize: 9, cellPadding: 2.5, valign: 'middle', halign: 'center' },
+      headStyles: { fillColor: [0, 110, 65], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 9 },
+      alternateRowStyles: { fillColor: [245, 252, 248] },
+      columnStyles: {
+        0: { cellWidth: 12 },
+        1: { cellWidth: 74, halign: 'left', fontStyle: 'bold' },
+        2: { cellWidth: 38 },
+        3: { cellWidth: 38 },
+        4: { cellWidth: 30 },
+      },
+    });
+  }
+
+  const fileName = `Peringkat_Guru_Halaqah_${monthLabel.replace(/\s+/g, '_')}_${new Date().getTime()}.pdf`;
+  finalizeRankingDoc(doc, width, pageHeight, fileName);
+};
+
 export const generateHolidayWinnersExcel = (
   winnersByLembaga: Record<string, WinnerRecord[]>,
   periodLabel: string

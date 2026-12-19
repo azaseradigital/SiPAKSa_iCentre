@@ -240,6 +240,27 @@ export function hariPeriodeTerhitung(range: HolidayRange, yearMonth: string, tod
   );
 }
 
+/**
+ * Rata-rata hari terverifikasi guru per santri terverifikasi (dibulatkan 1 desimal).
+ * Penyebut hanya santri yang punya minimal satu hari terverifikasi.
+ */
+export function rataRataHariPerSantri(verifications: number, studentsCount: number): number {
+  if (!studentsCount || studentsCount <= 0) return 0;
+  return Math.round((verifications / studentsCount) * 10) / 10;
+}
+
+/** Baris santri untuk peringkat keaktifan: hanya yang sudah mengisi, urut skor lalu nama. */
+export function susunPeringkatSantri<T extends { activeDaysCount: number; score?: number; nama?: string }>(rows: T[]): T[] {
+  return rows
+    .filter((row) => row.activeDaysCount > 0)
+    .sort((a, b) => (b.score || 0) - (a.score || 0) || (a.nama || '').localeCompare(b.nama || ''));
+}
+
+/** Peringkat guru halaqah aktif: hanya guru dengan verifikasi > 0, urut terbanyak. */
+export function susunPeringkatGuruAktif<T extends { verifications: number }>(rows: T[]): T[] {
+  return rows.filter((row) => row.verifications > 0).sort((a, b) => b.verifications - a.verifications);
+}
+
 export interface HolidayDayCounts {
   sholatChecked: number;
   quranActiveDays: number;
