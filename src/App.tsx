@@ -32,7 +32,6 @@ import GenerateQrPage from './pages/GenerateQrPage';
 import StaffManagementPage from './pages/StaffManagementPage';
 import GuruCleanupToolPage from './pages/GuruCleanupToolPage';
 import StaffListPage from './pages/StaffListPage';
-import UserManagementPage from './pages/UserManagementPage';
 import ProfilePage from './pages/ProfilePage';
 import NotFound from './pages/NotFound';
 import BackupRestorePage from './pages/BackupRestorePage';
@@ -354,6 +353,7 @@ const AppRoutes = () => {
               {/* Admin System Routes */}
               <Route path="/admin" element={<AdminPanelPage />} />
               <Route path="/admin-panel" element={<AdminPanelPage />} />
+              <Route path="/user-management" element={<Navigate to="/admin-panel?tab=users" replace />} />
               <Route path="/name-matching" element={<NameMatchingToolPage />} />
               <Route path="/bulk-add-members" element={<BulkAddMembersPage />} />
               <Route path="/asrama-transfer" element={<AsramaTransferPage />} />
@@ -362,7 +362,6 @@ const AppRoutes = () => {
             {/* Super Admin Routes */}
             <Route element={<SuperAdminRoute />}>
               <Route path="/nfc-registrasi" element={<NfcRegistrationPage />} />
-              <Route path="/user-management" element={<UserManagementPage />} />
               <Route path="/ortu-account-manager" element={<OrtuAccountManagerPage />} />
               <Route path="/sync-tahfidz" element={<TahfidzSyncPage />} />
             </Route>

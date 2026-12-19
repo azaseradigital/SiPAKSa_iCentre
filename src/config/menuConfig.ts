@@ -542,14 +542,6 @@ export const menuConfig: MenuItem[] = [
     isNew: true
   },
   {
-    icon: Users,
-    label: 'Akun Login & Hak Akses',
-    color: 'bg-indigo-600',
-    category: 'admin',
-    route: '/user-management',
-    permission: 'admin'
-  },
-  {
     icon: BookOpen,
     label: 'Kelola Kelas',
     color: 'bg-blue-500',

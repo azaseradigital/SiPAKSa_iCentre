@@ -205,7 +205,6 @@ export const sidebarMenuGroups: SidebarMenuGroup[] = [
       { icon: Settings, iconImage: '/icons/menu/admin-panel.svg', label: 'Admin Panel', route: '/admin-panel', permission: 'admin' },
       { icon: ShieldCheck, iconImage: '/icons/menu/manajemen-halaqah.svg', label: 'Manajemen Halaqah', route: '/manajemen-halaqah', permission: 'admin', isNew: true },
       { icon: Sparkles, iconImage: '/icons/menu/face-id.svg', label: 'Laboratorium Face ID V.2', route: '/face-id', permission: 'admin', isNew: true },
-      { icon: Users, iconImage: '/icons/menu/user-management.svg', label: 'Akun Login & Hak Akses', route: '/user-management', permission: 'admin' },
       { icon: BookOpen, iconImage: '/icons/menu/kelola-kelas.svg', label: 'Kelola Kelas', route: '/kelola-kelas', permission: 'admin', isNew: true },
       { icon: Briefcase, iconImage: '/icons/menu/staff-management.svg', label: 'Data Kepegawaian (TU / HRD)', route: '/staff-management', permission: 'admin' },
       { icon: UserPlus, iconImage: '/icons/menu/ortu-account-manager.svg', label: 'Akun Wali Santri', route: '/ortu-account-manager', permission: 'super_admin' },

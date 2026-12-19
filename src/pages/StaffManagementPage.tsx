@@ -812,7 +812,7 @@ const StaffManagementPage = () => {
         </div>
         <div className="shrink-0 bg-white/80 dark:bg-slate-900/80 border border-primary/20 rounded-xl p-3 text-xs flex items-center gap-2">
           <span>🔐 Ingin atur role / password?</span>
-          <a href="/user-management" className="text-primary font-bold hover:underline flex items-center gap-1">
+          <a href="/admin-panel?tab=users" className="text-primary font-bold hover:underline flex items-center gap-1">
             Buka Akun Login & Hak Akses →
           </a>
         </div>

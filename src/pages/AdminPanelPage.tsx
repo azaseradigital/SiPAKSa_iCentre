@@ -21,7 +21,6 @@ import {
   ChevronDown,
   Image,
   Upload,
-  Database,
   BarChart3,
   Book,
   Radio,
@@ -31,7 +30,6 @@ import {
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
 import { AdminDataService, CategoryData, MenuPermission, SlideData, KajianData, ChannelDakwah } from '@/services/adminDataService';
-import MasterDatabaseManager from '@/components/admin/MasterDatabaseManager';
 import StatsDashboard from '@/components/admin/StatsDashboard';
 import MenuAccessManager from '@/components/admin/MenuAccessManager';
 import { ViolationTypeManagement } from '@/components/ViolationTypeManagement';
@@ -53,6 +51,9 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetDescri
 import { Menu } from 'lucide-react';
 import { useConfirm, usePrompt } from '@/components/layout';
 
+const ADMIN_TAB_IDS = ['users', 'categories', 'stats', 'card-templates', 'piket', 'kajian', 'permissions', 'slides', 'poin', 'absensi'];
+const normalizeAdminTab = (tab: string | null) => (tab && ADMIN_TAB_IDS.includes(tab) ? tab : 'users');
+
 const AdminPanelPage = () => {
   const { currentUser } = useAuth();
   const { toast } = useToast();
@@ -62,7 +63,7 @@ const AdminPanelPage = () => {
   const location = useLocation();
   
   // Set initial tab based on query params
-  const initialTab = new URLSearchParams(location.search).get('tab') || 'users';
+  const initialTab = normalizeAdminTab(new URLSearchParams(location.search).get('tab'));
   const [activeTab, setActiveTab] = useState(initialTab);
   
   const [loading, setLoading] = useState(true);
@@ -469,7 +470,6 @@ const AdminPanelPage = () => {
 
   const ADMIN_MENUS = [
     { id: 'users', label: 'Akun & Hak Akses', icon: <Users className="w-4 h-4" /> },
-    { id: 'master', label: 'Master Data', icon: <Database className="w-4 h-4" /> },
     { id: 'categories', label: 'Muroqobah', icon: <Settings className="w-4 h-4" /> },
     { id: 'stats', label: 'Statistik', icon: <BarChart3 className="w-4 h-4" /> },
     { id: 'card-templates', label: 'Template Kartu', icon: <CreditCard className="w-4 h-4" /> },
@@ -501,7 +501,7 @@ const AdminPanelPage = () => {
               </Badge>
             </div>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-normal mt-0.5 leading-relaxed">
-              Kelola pengguna, master database, hak akses, dan konfigurasi modul sistem
+              Kelola pengguna, hak akses, dan konfigurasi modul sistem
             </p>
           </div>
         </div>
@@ -616,11 +616,6 @@ const AdminPanelPage = () => {
         {/* Outer Tab Content Container */}
         <div className="bg-white dark:bg-card border border-slate-200/90 dark:border-border rounded-2xl p-3.5 sm:p-5 md:p-6 shadow-xs">
 
-        {/* Master Database Tab */}
-        <TabsContent value="master" className="space-y-6 mt-0">
-           <MasterDatabaseManager />
-        </TabsContent>
-
         {/* Stats Tab */}
         <TabsContent value="stats" className="space-y-6 mt-0">
            <StatsDashboard />
@@ -628,15 +623,6 @@ const AdminPanelPage = () => {
 
         {/* Users Management Tab */}
         <TabsContent value="users" className="space-y-4 mt-0">
-          <div className="bg-indigo-50/80 dark:bg-indigo-950/30 border border-indigo-150 rounded-xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-indigo-950 dark:text-indigo-100">
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-indigo-700 dark:text-indigo-300 shrink-0">💡 Info Akun:</span>
-              <span>Modul ini mengelola <strong>akun login aplikasi & hak akses</strong>. Untuk data kepegawaian resmi (NIP, penugasan, sinkronisasi Hijrah), gunakan menu <strong>Data Kepegawaian</strong>.</span>
-            </div>
-            <a href="/staff-management" className="shrink-0 text-indigo-700 dark:text-indigo-300 hover:text-indigo-900 font-bold hover:underline self-end sm:self-auto">
-              Buka Data Kepegawaian →
-            </a>
-          </div>
           <UserManagementPage isEmbedded={true} />
         </TabsContent>
 
