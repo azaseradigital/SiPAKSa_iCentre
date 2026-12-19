@@ -3,7 +3,7 @@
  * pada baris santri untuk wali, tetapi tidak untuk pembaca mesin (x-api-key).
  * Jalankan: npm run check:email-ortu-santri
  */
-import { rowToStudent, redaksiWali, redaksiMesin } from './students.ts';
+import { rowToStudent, redaksiWali, redaksiMesin, redaksiMootabaah } from './students.ts';
 
 let gagal = 0;
 const cek = (label: string, aktual: unknown, harapan: unknown) => {
@@ -41,6 +41,13 @@ cek('wali tetap tanpa NIK', untukWali.nik, null);
 const untukMesin = redaksiMesin(santri);
 cek('pembaca mesin tidak menerima emailOrtu', untukMesin.emailOrtu, null);
 cek('pembaca mesin tetap menerima id_santri', 'id_santri' in untukMesin, true);
+
+const untukMootabaah = redaksiMootabaah(santri);
+cek('pembaca mootabaah menerima nik', untukMootabaah.nik, '1901010709100004');
+cek('pembaca mootabaah menerima hpOrtu', untukMootabaah.hpOrtu, '081234567890');
+cek('pembaca mootabaah tidak menerima emailOrtu', untukMootabaah.emailOrtu, null);
+cek('pembaca mootabaah tidak menerima nfcUid', untukMootabaah.nfcUid, null);
+cek('pembaca mootabaah tetap menerima id_santri', 'id_santri' in untukMootabaah, true);
 
 if (gagal > 0) {
   console.error(`\n${gagal} cek gagal`);

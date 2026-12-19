@@ -215,6 +215,18 @@ const KOLOM_MESIN = [
   'id', 'nama', 'nis', 'nisn', 'id_santri', 'tingkat', 'kelas', 'status', 'angkatan', 'jenisKelamin', 'updatedAt',
 ] as const;
 
+/**
+ * Pemegang kunci baca khusus Mootaba'ah (admin internal pesantren): kolom
+ * akademik seperti Hijrah ditambah 7 kolom kependudukan/kontak yang diminta
+ * admin Mootaba'ah (nik, tempatLahir, tanggalLahir, namaAyah, namaIbu, alamat,
+ * hpOrtu). Kartu NFC, NIK turunan (hijrah/dapodik), email ortu, dan kolom lain
+ * tetap tidak keluar. Hanya-baca, sama seperti kunci mesin.
+ */
+const KOLOM_MOOTABAAH = [
+  ...KOLOM_MESIN,
+  'nik', 'tempatLahir', 'tanggalLahir', 'namaAyah', 'namaIbu', 'alamat', 'hpOrtu',
+] as const;
+
 /** Batas halaman untuk pembaca berkunci: satu unduhan massal tetap butuh banyak request. */
 const LIMIT_MESIN = 1000;
 
@@ -224,11 +236,15 @@ const DOMAIN_WALI = '@ortu.icentre.id';
 type AksesBacaSantri =
   | { tier: 'staf' }
   | { tier: 'mesin' }
+  | { tier: 'mootabaah' }
   | { tier: 'wali'; santriIds: string[] }
   | { tier: 'ditolak'; response: Response };
 
-/** Pemanggil yang tidak mengoper kunci integrasi tidak mungkin menerima tier 'mesin'. */
-type AksesBacaSantriBerlogin = Exclude<AksesBacaSantri, { tier: 'mesin' }>;
+/** Tier pembaca tanpa sesi yang diterima dari header `x-api-key`. */
+export type AksesKunciBaca = 'mesin' | 'mootabaah' | null;
+
+/** Pemanggil yang tidak mengoper kunci integrasi tidak mungkin menerima tier mesin/mootabaah. */
+type AksesBacaSantriBerlogin = Exclude<AksesBacaSantri, { tier: 'mesin' } | { tier: 'mootabaah' }>;
 
 export function redaksiWali(s: Student): Student {
   const salinan = { ...s } as Record<string, unknown>;
@@ -240,6 +256,14 @@ export function redaksiMesin(s: Student): Student {
   const salinan = { ...s } as Record<string, unknown>;
   for (const kolom of Object.keys(salinan)) {
     if (!(KOLOM_MESIN as readonly string[]).includes(kolom)) salinan[kolom] = null;
+  }
+  return salinan as unknown as Student;
+}
+
+export function redaksiMootabaah(s: Student): Student {
+  const salinan = { ...s } as Record<string, unknown>;
+  for (const kolom of Object.keys(salinan)) {
+    if (!(KOLOM_MOOTABAAH as readonly string[]).includes(kolom)) salinan[kolom] = null;
   }
   return salinan as unknown as Student;
 }
@@ -372,16 +396,17 @@ export async function gerbangBacaSantri(
   env: Env,
   user: DecodedToken | null,
   corsHeaders: Headers,
-  apiKeyReader: boolean
+  aksesKunci: AksesKunciBaca
 ): Promise<AksesBacaSantri>;
 export async function gerbangBacaSantri(
   env: Env,
   user: DecodedToken | null,
   corsHeaders: Headers,
-  apiKeyReader = false
+  aksesKunci: AksesKunciBaca = null
 ): Promise<AksesBacaSantri> {
   if (!user?.uid) {
-    if (apiKeyReader) return { tier: 'mesin' };
+    if (aksesKunci === 'mesin') return { tier: 'mesin' };
+    if (aksesKunci === 'mootabaah') return { tier: 'mootabaah' };
     return { tier: 'ditolak', response: error('Unauthorized: Login diperlukan untuk melihat data santri', 401, corsHeaders) };
   }
   const { role, position } = await resolveUserRole(env, user);
@@ -457,12 +482,14 @@ export async function listStudents(
   env: Env,
   corsHeaders: Headers,
   user: DecodedToken | null,
-  apiKeyReader = false
+  aksesKunci: AksesKunciBaca = null
 ): Promise<Response> {
-  const akses = await gerbangBacaSantri(env, user, corsHeaders, apiKeyReader);
+  const akses = await gerbangBacaSantri(env, user, corsHeaders, aksesKunci);
   if (akses.tier === 'ditolak') return akses.response;
   const hanyaWali = akses.tier === 'wali' ? akses.santriIds : null;
   const untukMesin = akses.tier === 'mesin';
+  const untukMootabaah = akses.tier === 'mootabaah';
+  const pembacaKunci = untukMesin || untukMootabaah;
 
   const url = new URL(request.url);
 
@@ -473,11 +500,11 @@ export async function listStudents(
   const guru      = url.searchParams.get('guru');
   const search    = url.searchParams.get('search');      // cari nama / nisn / nis
   const limitRaw  = parseInt(url.searchParams.get('limit')  || '200');
-  const limit     = Math.min(Number.isFinite(limitRaw) ? limitRaw : 200, untukMesin ? LIMIT_MESIN : 10000);
+  const limit     = Math.min(Number.isFinite(limitRaw) ? limitRaw : 200, pembacaKunci ? LIMIT_MESIN : 10000);
   const offset    = parseInt(url.searchParams.get('offset') || '0');
   const hpOrtu    = url.searchParams.get('hp_ortu');
 
-  if (untukMesin && (dormitory || guru || hpOrtu)) {
+  if (pembacaKunci && (dormitory || guru || hpOrtu)) {
     return error('Filter dormitory/guru/hp_ortu khusus akun staf yang login', 403, corsHeaders);
   }
 
@@ -501,7 +528,7 @@ export async function listStudents(
   if (search) {
     // NIK tidak lagi dipakai sebagai kunci pencarian untuk wali — kolom itu
     // data pribadi dan tidak boleh menjadi alat tebak identitas.
-    const kolomCari = hanyaWali || untukMesin
+    const kolomCari = hanyaWali || pembacaKunci
       ? ['nama', 'nisn', 'nis', 'id_santri']
       : ['nama', 'nisn', 'nis', 'nik', 'id_santri'];
     conditions.push(`(${kolomCari.map((k) => `${k} LIKE ?`).join(' OR ')} OR REPLACE(nis, ".", "") LIKE ? OR REPLACE(id_santri, ".", "") LIKE ?)`);
@@ -530,7 +557,10 @@ export async function listStudents(
       .all();
 
     const data = (results as Record<string, unknown>[]).map(rowToStudent).map((s) =>
-      hanyaWali ? redaksiWali(s) : untukMesin ? redaksiMesin(s) : s
+      hanyaWali ? redaksiWali(s)
+        : untukMesin ? redaksiMesin(s)
+          : untukMootabaah ? redaksiMootabaah(s)
+            : s
     );
     return json({ ok: true, data, meta: { limit, offset, count: data.length } }, 200, corsHeaders);
   } catch (err: any) {
@@ -573,9 +603,9 @@ export async function getStudent(
   corsHeaders: Headers,
   user: DecodedToken | null,
   id: string,
-  apiKeyReader = false
+  aksesKunci: AksesKunciBaca = null
 ): Promise<Response> {
-  const akses = await gerbangBacaSantri(env, user, corsHeaders, apiKeyReader);
+  const akses = await gerbangBacaSantri(env, user, corsHeaders, aksesKunci);
   if (akses.tier === 'ditolak') return akses.response;
 
   const row = await cariSantriByKey(env, id);
@@ -588,7 +618,10 @@ export async function getStudent(
 
   if (!row) return error('Santri tidak ditemukan', 404, corsHeaders);
   const siswa = rowToStudent(row);
-  const keluar = akses.tier === 'wali' ? redaksiWali(siswa) : akses.tier === 'mesin' ? redaksiMesin(siswa) : siswa;
+  const keluar = akses.tier === 'wali' ? redaksiWali(siswa)
+    : akses.tier === 'mesin' ? redaksiMesin(siswa)
+      : akses.tier === 'mootabaah' ? redaksiMootabaah(siswa)
+        : siswa;
   return json({ ok: true, data: keluar }, 200, corsHeaders);
 }
 
@@ -1044,12 +1077,14 @@ export async function listStudentsByLembaga(
   corsHeaders: Headers,
   user: DecodedToken | null,
   rawLembaga: string,
-  apiKeyReader = false
+  aksesKunci: AksesKunciBaca = null
 ): Promise<Response> {
-  const akses = await gerbangBacaSantri(env, user, corsHeaders, apiKeyReader);
+  const akses = await gerbangBacaSantri(env, user, corsHeaders, aksesKunci);
   if (akses.tier === 'ditolak') return akses.response;
   const hanyaWali = akses.tier === 'wali' ? akses.santriIds : null;
   const untukMesin = akses.tier === 'mesin';
+  const untukMootabaah = akses.tier === 'mootabaah';
+  const pembacaKunci = untukMesin || untukMootabaah;
 
   const url = new URL(request.url);
   const tingkat = resolveTingkatFromLembaga(decodeURIComponent(rawLembaga));
@@ -1060,10 +1095,10 @@ export async function listStudentsByLembaga(
   const guru   = url.searchParams.get('guru');
   const q      = url.searchParams.get('q') || url.searchParams.get('search');
   const limitRaw = parseInt(url.searchParams.get('limit') || '500');
-  const limit  = Math.min(Number.isFinite(limitRaw) ? limitRaw : 500, untukMesin ? LIMIT_MESIN : 2000);
+  const limit  = Math.min(Number.isFinite(limitRaw) ? limitRaw : 500, pembacaKunci ? LIMIT_MESIN : 2000);
   const offset = parseInt(url.searchParams.get('offset') || '0');
 
-  if (untukMesin && guru) {
+  if (pembacaKunci && guru) {
     return error('Filter guru khusus akun staf yang login', 403, corsHeaders);
   }
 
@@ -1085,7 +1120,7 @@ export async function listStudentsByLembaga(
   if (kelas) { conditions.push('kelas = ?'); params.push(kelas.toUpperCase()); }
   if (guru)  { conditions.push('guruHalaqah LIKE ?'); params.push(`%${guru}%`); }
   if (q) {
-    const kolomCari = hanyaWali || untukMesin
+    const kolomCari = hanyaWali || pembacaKunci
       ? ['nama', 'nisn', 'nis', "COALESCE(id_santri,'')"]
       : ['nama', 'nisn', 'nis', "COALESCE(id_santri,'')", 'nik'];
     conditions.push(`(${kolomCari.map((k) => `${k} LIKE ?`).join(' OR ')})`);
@@ -1110,7 +1145,10 @@ export async function listStudentsByLembaga(
 
   const { results } = await env.DB.prepare(sql).bind(...params, limit, offset).all();
   const data = (results as Record<string, unknown>[]).map(rowToStudent).map((s) =>
-    hanyaWali ? redaksiWali(s) : untukMesin ? redaksiMesin(s) : s
+    hanyaWali ? redaksiWali(s)
+      : untukMesin ? redaksiMesin(s)
+        : untukMootabaah ? redaksiMootabaah(s)
+          : s
   );
 
   let total = data.length;

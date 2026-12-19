@@ -41,6 +41,7 @@ import {
   bulkCreateStudents, bulkUpsertStudents, bulkDeleteStudents, bulkPatchStudents, listSetoranSantri,
   lembagaSummary, listStudentsByLembaga, backfillIdSantri,
 } from './routes/students';
+import type { AksesKunciBaca } from './routes/students';
 import { handleSyncHijrah, performHijrahSync } from './routes/sync-hijrah';
 import {
   handleSyncRustbase, performRustbaseSantriSync, rustbaseTerkonfigurasi,
@@ -210,6 +211,8 @@ export default {
     // mutasi — sebelumnya ia lolos gerbang ini dan juga melompati cek peran.
     const apiKey = request.headers.get('x-api-key');
     const isApiKeyValid = Boolean(env.API_SECRET_KEY && apiKey === env.API_SECRET_KEY);
+    const isMootabaahKeyValid = Boolean(env.MOOTABAAH_READ_KEY && apiKey === env.MOOTABAAH_READ_KEY);
+    const aksesKunciBaca: AksesKunciBaca = isMootabaahKeyValid ? 'mootabaah' : isApiKeyValid ? 'mesin' : null;
     const isMutation = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(method);
     // Satu-satunya POST /api/staff yang boleh tanpa sesi: verify-claim, dipakai
     // staf membuktikan NIY/no. HP di halaman pendaftaran mandiri (saat itu ia
@@ -293,10 +296,11 @@ export default {
           return lembagaSummary(request, env, corsHeaders, user);
         }
         // GET  /api/students/by-lembaga/:lembaga  → list full detail santri per lembaga
-        // `isApiKeyValid` hanya membuka jalur BACA dengan kolom non-identitas
-        // (lihat redaksiMesin di routes/students.ts); tulis tetap wajib login.
+        // Kunci baca (`mesin`/`mootabaah`) hanya membuka jalur BACA dengan kolom
+        // terbatas (lihat redaksiMesin/redaksiMootabaah di routes/students.ts);
+        // tulis tetap wajib login.
         if (id === 'by-lembaga' && action && method === 'GET') {
-          return listStudentsByLembaga(request, env, corsHeaders, user, action, isApiKeyValid);
+          return listStudentsByLembaga(request, env, corsHeaders, user, action, aksesKunciBaca);
         }
         if (id === 'bulk' && method === 'POST') {
           return bulkCreateStudents(request, env, corsHeaders, user);
@@ -316,12 +320,12 @@ export default {
         }
 
         if (!id) {
-          if (method === 'GET')  return listStudents(request, env, corsHeaders, user, isApiKeyValid);
+          if (method === 'GET')  return listStudents(request, env, corsHeaders, user, aksesKunciBaca);
           if (method === 'POST') return createStudent(request, env, corsHeaders, user);
           return error('Method tidak didukung', 405, corsHeaders);
         }
 
-        if (method === 'GET')    return getStudent(request, env, corsHeaders, user, id, isApiKeyValid);
+        if (method === 'GET')    return getStudent(request, env, corsHeaders, user, id, aksesKunciBaca);
         if (method === 'PUT')    return updateStudent(request, env, corsHeaders, user, id);
         if (method === 'PATCH')  return patchStudent(request, env, corsHeaders, user, id);
         if (method === 'DELETE') return deleteStudent(request, env, corsHeaders, user, id);

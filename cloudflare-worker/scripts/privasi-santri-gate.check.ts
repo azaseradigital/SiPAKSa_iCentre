@@ -18,9 +18,9 @@ interface Baris { [k: string]: any }
 const santri: Baris[] = [
   {
     id: 'uidSantriA', nama: 'Anak Satu', nis: '24.01.136', nisn: '00998877', nik: '1970010120000001',
-    id_santri: '24.01.136', tanggalLahir: '2017-11-13', hpOrtu: '6281234567890', kelas: '7A',
+    id_santri: '24.01.136', tempatLahir: 'Sungailiat', tanggalLahir: '2017-11-13', hpOrtu: '6281234567890', kelas: '7A',
     tingkat: 'SMPITA', status: 'Aktif', nfcUid: '04:A5:B6', namaAyah: 'AYAH SATU', namaIbu: 'IBU SATU',
-    alamat: 'Jl. Rahasia 1', jenisKelamin: 'L', dormitory: 'B', points: 0,
+    alamat: 'Jl. Rahasia 1', emailOrtu: 'ortu.satu@gmail.com', jenisKelamin: 'L', dormitory: 'B', points: 0,
   },
   {
     id: 'uidSantriB', nama: 'Anak Dua', nis: '24.01.137', nisn: '00998878', nik: '1970010120000002',
@@ -86,9 +86,24 @@ function buatDb() {
     }
 
     // ---- taut wali -> santri (profil users) ----
-    if (sql.startsWith('SELECT santri_id, santri_ids_json, raw_json FROM users')) {
+    if (/^SELECT santri_id, santri_ids_json, raw_json(?:, email)? FROM users/.test(sql)) {
       const email = String(params[1] || '').toLowerCase();
       return profil.filter((p) => p.uid === params[0] || String(p.email).toLowerCase() === email);
+    }
+
+    // ---- id santri milik akun wali (gerbang baca): identitas & nomor HP ----
+    if (/^SELECT id, hpOrtu FROM students/.test(sql.trim())) {
+      if (sql.includes("LIKE '%'")) {
+        const nomorDicari = params.map((p) => String(p).replace(/\D/g, ''));
+        return santri.filter((r) => {
+          const hp = String(r.hpOrtu ?? '').replace(/\D/g, '');
+          return hp && nomorDicari.some((n) => n && hp.includes(n));
+        }).map((r) => ({ id: r.id, hpOrtu: r.hpOrtu }));
+      }
+      const dicari = new Set(params.map((p) => String(p)));
+      const cocokIdentitas = (r: Baris) =>
+        [r.id, r.id_santri, r.nis, r.nisn, r.nik].some((v) => bersih(v) && dicari.has(bersih(v)));
+      return santri.filter(cocokIdentitas).map((r) => ({ id: r.id, hpOrtu: r.hpOrtu }));
     }
 
     // ---- akun tertaut satu santri (wali-login-links) ----
@@ -97,6 +112,16 @@ function buatDb() {
       return profil.filter((p) => {
         const kuncinya = [p.santri_id, ...safeArray(p.santri_ids_json)].filter(Boolean).map(String);
         return kuncinya.some((k) => set.has(k));
+      });
+    }
+
+    // ---- akun wali lewat bagian lokal email @ortu.icentre.id ----
+    if (sql.includes('FROM users') && sql.includes('@ortu.icentre.id')) {
+      const set = new Set(params.map((p) => String(p)));
+      return profil.filter((p) => {
+        const email = String(p.email || '').toLowerCase();
+        if (!email.endsWith('@ortu.icentre.id')) return false;
+        return set.has(email.slice(0, email.indexOf('@')));
       });
     }
 
@@ -129,6 +154,8 @@ function buatDb() {
   };
 
   const statement = (sql: string, params: any[]) => ({
+    sql,
+    get params() { return params; },
     bind(...values: any[]) {
       params = values;
       return this;
@@ -141,6 +168,9 @@ function buatDb() {
   return {
     DB: {
       prepare(sql: string) { return statement(sql, []); },
+      async batch(statements: { sql: string; params: any[] }[]) {
+        return statements.map((s) => ({ results: rows(s.sql, s.params) }));
+      },
     },
   };
 }
@@ -178,13 +208,16 @@ async function main() {
   const barisStaf = jsonStaf?.data || [];
   cek('GET /api/students staf -> 200 semua baris + NIK', staf.status === 200 && barisStaf.length === 4 && !!barisStaf[0].nik, `count ${barisStaf.length}`);
 
-  // 3. Wali hanya anaknya sendiri, tanpa NIK/kartu
+  // 3. Wali melihat anak tertaut + saudara sekeluarga (hpOrtu sama), tanpa NIK/kartu
   const wali = await listStudents(await request('https://w/api/students?limit=100'), env, cors, tokenWali);
   const jsonWali = await wali.json() as any;
   const barisWali = jsonWali?.data || [];
+  const idWali = barisWali.map((s: any) => s.id).sort();
   cek(
-    'GET /api/students wali -> hanya anak tertaut, nik & nfcUid null',
-    wali.status === 200 && barisWali.length === 1 && barisWali[0].id === 'uidSantriA' && barisWali[0].nik === null && barisWali[0].nfcUid === null,
+    'GET /api/students wali -> anak tertaut + saudara sekeluarga, nik & nfcUid null',
+    wali.status === 200
+      && idWali.length === 2 && idWali[0] === 'uidSantriA' && idWali[1] === 'uidSantriC'
+      && barisWali.every((s: any) => s.nik === null && s.nfcUid === null),
     JSON.stringify(barisWali.map((s: any) => ({ id: s.id, nik: s.nik })))
   );
 
@@ -318,6 +351,69 @@ async function main() {
     method: 'POST', body: JSON.stringify({ ids: ['uidSantriA'] }),
   }), env, cors, tokenWali);
   cek('POST /api/students/bulk-delete wali -> 403', bulkWali.status === 403, `status ${bulkWali.status}`);
+
+  // 14. Kunci baca tanpa sesi: mesin (Hijrah) tetap 11 kolom, mootabaah + 7 kolom
+  const mesin = await listStudents(await request('https://w/api/students?limit=100'), env, cors, null, 'mesin');
+  const jsonMesin = await mesin.json() as any;
+  const barisMesin = jsonMesin?.data || [];
+  cek(
+    'x-api-key mesin -> 200 11 kolom akademik, PII tetap null',
+    mesin.status === 200 && barisMesin.length === 4
+      && barisMesin[0].id_santri === '24.01.136' && barisMesin[0].kelas === '7A'
+      && barisMesin[0].nik === null && barisMesin[0].tempatLahir === null && barisMesin[0].tanggalLahir === null
+      && barisMesin[0].namaAyah === null && barisMesin[0].namaIbu === null && barisMesin[0].alamat === null
+      && barisMesin[0].hpOrtu === null,
+    JSON.stringify(barisMesin[0] && { nik: barisMesin[0].nik, hpOrtu: barisMesin[0].hpOrtu })
+  );
+
+  const mitra = await listStudents(await request('https://w/api/students?limit=100'), env, cors, null, 'mootabaah');
+  const jsonMitra = await mitra.json() as any;
+  const barisMitra = jsonMitra?.data || [];
+  const a = barisMitra.find((s: any) => s.id === 'uidSantriA') || {};
+  cek(
+    'x-api-key mootabaah -> 200 11 kolom akademik + nik/tempatLahir/tanggalLahir/namaAyah/namaIbu/alamat/hpOrtu',
+    mitra.status === 200 && barisMitra.length === 4
+      && a.id_santri === '24.01.136' && a.kelas === '7A'
+      && a.nik === '1970010120000001' && a.tempatLahir === 'Sungailiat'
+      && a.tanggalLahir === '2017-11-13' && a.namaAyah === 'AYAH SATU'
+      && a.namaIbu === 'IBU SATU' && a.alamat === 'Jl. Rahasia 1' && a.hpOrtu === '6281234567890',
+    JSON.stringify({ nik: a.nik, hpOrtu: a.hpOrtu, namaIbu: a.namaIbu })
+  );
+  cek(
+    'x-api-key mootabaah -> kolom sensitif lain (nfcUid, emailOrtu, nik_hijrah, nik_dapodik) tetap null',
+    a.nfcUid === null && a.emailOrtu === null && a.nik_hijrah === null && a.nik_dapodik === null,
+    JSON.stringify({ nfcUid: a.nfcUid, emailOrtu: a.emailOrtu })
+  );
+
+  const detailMitra = await getStudent(await request('https://w/x'), env, cors, null, 'uidSantriA', 'mootabaah');
+  const jsonDetailMitra = await detailMitra.json() as any;
+  cek(
+    'GET /api/students/:id kunci mootabaah -> nik & hpOrtu keluar, nfcUid null',
+    detailMitra.status === 200 && jsonDetailMitra?.data?.nik === '1970010120000001'
+      && jsonDetailMitra?.data?.hpOrtu === '6281234567890' && jsonDetailMitra?.data?.nfcUid === null,
+    `status ${detailMitra.status}`
+  );
+
+  const detailMesin = await getStudent(await request('https://w/x'), env, cors, null, 'uidSantriA', 'mesin');
+  const jsonDetailMesin = await detailMesin.json() as any;
+  cek(
+    'GET /api/students/:id kunci mesin -> nik tetap null',
+    detailMesin.status === 200 && jsonDetailMesin?.data?.nik === null && jsonDetailMesin?.data?.hpOrtu === null,
+    `status ${detailMesin.status}`
+  );
+
+  const mitraFilterHp = await listStudents(await request('https://w/api/students?hp_ortu=0812'), env, cors, null, 'mootabaah');
+  cek('x-api-key mootabaah + filter hp_ortu -> 403', mitraFilterHp.status === 403, `status ${mitraFilterHp.status}`);
+
+  const mitraLimit = await listStudents(await request('https://w/api/students?limit=10000'), env, cors, null, 'mootabaah');
+  const jsonMitraLimit = await mitraLimit.json() as any;
+  cek('x-api-key mootabaah limit 10000 dipotong ke 1000', mitraLimit.status === 200 && jsonMitraLimit?.meta?.limit === 1000, `limit ${jsonMitraLimit?.meta?.limit}`);
+
+  // 15. Kunci baca tidak bisa menulis (gerbang tulis tetap butuh sesi login)
+  const patchKunci = await patchStudent(await request('https://w/x', {
+    method: 'PATCH', body: JSON.stringify({ alamat: 'Jl. Ubah' }),
+  }), env, cors, null, 'uidSantriA');
+  cek('PATCH /api/students/:id tanpa sesi (kunci baca) -> 401', patchKunci.status === 401, `status ${patchKunci.status}`);
 
   const lulus = hasil.filter((h) => h.lulus).length;
   console.log(`\n${lulus}/${hasil.length} cek lulus`);

@@ -28,6 +28,10 @@ export interface Env {
   // VITE_MOOTABAAH_API_KEY yang dipakai browser, jadi bukan rahasia baru.
   MOOTABAAH_API_URL?: string;
   MOOTABAAH_API_KEY?: string;
+  // Kunci baca khusus admin Mootaba'ah (internal pesantren): `x-api-key` yang
+  // hanya membuka GET data santri dengan tambahan 7 kolom kependudukan/kontak.
+  // Terpisah dari API_SECRET_KEY (yang juga dipegang Hijrah) agar tidak melebar.
+  MOOTABAAH_READ_KEY?: string;           // SECRET — via `wrangler secret put`
   // RustBase — cermin satu arah D1 `students` → project SiPAKSa (`santri`).
   // URL boleh di [vars]; service key HANYA secret lewat `wrangler secret put`.
   RUSTBASE_URL?: string;
