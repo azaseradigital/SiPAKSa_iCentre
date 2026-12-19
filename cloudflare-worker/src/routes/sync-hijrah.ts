@@ -12,6 +12,7 @@ import { idSantriDariHijrah, maxSequencesByPrefix, nextIdSantriFromMaxMap } from
 import { rapikanTempatLahir, selaraskanTanggalLahir } from '../lib/tanggal-lahir';
 import { cleanStaffName, cocokStafHijrah, identitasStafSama, niyBersih } from '../lib/cocok-staf';
 import { emailOrtuUtama } from '../lib/email-ortu';
+import { peranDariJabatanHijrah, resolusiPeranStafHijrah } from '../lib/peran-staf-hijrah';
 
 const HIJRAH_HOST = 'https://app.hijrah-attauhid.or.id';
 
@@ -789,34 +790,7 @@ function statementsWarisanStaf(db: D1Database, idLama: string, idBaru: string): 
       const hpStatus = hp.status === 'aktif' ? 'aktif' : 'nonaktif';
 
       const jabatanRaw = (hp.jabatan || '').trim();
-      const jLower = jabatanRaw.toLowerCase();
-      let position = 'Guru';
-      let role = 'guru';
-
-      if (jLower.includes('tahfidz') || jLower.includes('tahfizh')) {
-        position = 'Guru Tahfizh';
-        role = 'guru_tahfidz';
-      } else if (jLower.includes('wali kelas')) {
-        position = 'Wali Kelas';
-        role = 'wali_kelas';
-      } else if (jLower.includes('kepala')) {
-        position = 'Kepala Sekolah';
-        role = 'kepala_sekolah';
-      } else if (jLower.includes('musyrif')) {
-        position = 'Musyrif';
-        role = 'musyrif';
-      } else if (jLower.includes('tu') || jLower.includes('tata usaha') || jLower.includes('administrasi')) {
-        position = 'TU';
-        role = 'tu';
-      } else if (jLower.includes('kurikulum')) {
-        position = 'Kurikulum';
-        role = 'kurikulum';
-      } else if (jLower.includes('kesiswaan')) {
-        position = 'Kesiswaan';
-        role = 'kesiswaan';
-      } else if (jabatanRaw && jabatanRaw !== '-') {
-        position = jabatanRaw;
-      }
+      const peranHijrah = peranDariJabatanHijrah(jabatanRaw);
 
       // Cari semua kandidat yang cocok di D1. Baris ber-NIY lain bukan milik
       // pegawai ini; NIY yang sama pun harus didukung nama yang cocok agar
@@ -855,10 +829,10 @@ function statementsWarisanStaf(db: D1Database, idLama: string, idBaru: string): 
           ? primaryMatch.email
           : (matchingRows.find(s => !isDummyEmail(s.email))?.email || (!isDummyEmail(hp.email) ? hp.email : primaryMatch.email) || `${normName.replace(/\s+/g, '.').slice(0, 30) || hpNip || hp.id}@icentre.id`);
 
-        const privilegedRoles = ['admin', 'super_admin', 'superadmin', 'tu', 'tata_usaha', 'tata usaha', 'kepala_sekolah', 'kepala sekolah'];
-        const existingRoleLower = (primaryMatch.role || '').toLowerCase().trim();
-        const finalRole = privilegedRoles.includes(existingRoleLower) ? primaryMatch.role : role;
-        const finalPosition = privilegedRoles.includes(existingRoleLower) ? primaryMatch.position : position;
+        const { position: finalPosition, role: finalRole } = resolusiPeranStafHijrah(
+          peranHijrah,
+          primaryMatch
+        );
 
         try {
           await db.prepare(`
@@ -924,8 +898,8 @@ function statementsWarisanStaf(db: D1Database, idLama: string, idBaru: string): 
             hp.id,
             hpNama,
             fallbackEmail,
-            role,
-            position,
+            peranHijrah.role,
+            peranHijrah.position,
             lemCode,
             dutyLocation,
             hpGender,
@@ -939,8 +913,8 @@ function statementsWarisanStaf(db: D1Database, idLama: string, idBaru: string): 
           id: hp.id,
           name: hpNama,
           email: fallbackEmail,
-          position,
-          role,
+          position: peranHijrah.position,
+          role: peranHijrah.role,
           institution: lemCode,
           dutyLocation,
           gender: hpGender,

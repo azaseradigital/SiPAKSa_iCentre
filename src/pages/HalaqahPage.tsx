@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { useStudentData, stripTeacherPrefix, isSameTeacher, invalidateStudentCache, resolveOfficialTeacherName } from '@/hooks/useStudentData';
+import { isKandidatGuruHalaqah, punyaPenugasanHalaqah } from '@/utils/guruHalaqahOptions';
 import { useAuthorizedStaff } from '@/hooks/useAuthorizedStaff';
 import { useNfcScanner } from '@/hooks/useNfcScanner';
 import { normalizeUid, matchNfcUids } from '@/services/nfcService';
@@ -92,7 +93,7 @@ interface HalaqahPageProps {
 }
 
 export default function HalaqahPage({ isEmbedded = false }: HalaqahPageProps = {}) {
-  const { currentUser, role, roles, position, positions, institution, assignedLembaga } = useAuth();
+  const { currentUser, role, roles, position, positions, institution, assignedLembaga, assignedHalaqahId, assignedHalaqahName, assignedHalaqahIds } = useAuth();
   const { activeLembaga, userAssignedLembaga } = useLembaga();
   
   const isAdmin = useMemo(() => {
@@ -139,9 +140,10 @@ export default function HalaqahPage({ isEmbedded = false }: HalaqahPageProps = {
       p.includes('tahfizh') ||
       p.includes('tahfidz') ||
       p.includes('guru') ||
-      pos.some(up => up.includes('halaqah') || up.includes('tahfizh') || up.includes('tahfidz') || up.includes('guru'))
+      pos.some(up => up.includes('halaqah') || up.includes('tahfizh') || up.includes('tahfidz') || up.includes('guru')) ||
+      punyaPenugasanHalaqah({ assignedHalaqahId, assignedHalaqahName, assignedHalaqahIds })
     );
-  }, [role, position, roles, positions, isAdmin, isKepsek]);
+  }, [role, position, roles, positions, isAdmin, isKepsek, assignedHalaqahId, assignedHalaqahName, assignedHalaqahIds]);
 
   // Target institution for users with restricted view (Kepsek or Guru Tahfizh / non-admin with assigned lembaga)
   const lockedInstitution = useMemo(() => {
@@ -587,13 +589,11 @@ export default function HalaqahPage({ isEmbedded = false }: HalaqahPageProps = {
       }
     };
 
-    // Hanya tambahkan staf dari authorizedStaffList yang memiliki jabatan Guru Tahfizh / Musyrif
+    // Guru Tahfizh / Musyrif atau staf yang memegang penugasan halaqah (rangkap Wali Kelas)
     (authorizedStaffList || []).forEach(staff => {
-      if (staff.name && staff.name.trim()) {
-        const pos = (staff.position || '').toLowerCase();
-        if (pos.includes('tahfizh') || pos.includes('tahfidz') || pos.includes('tahfiz') || pos.includes('musyrif')) {
-          addTeacher(staff.name.trim());
-        }
+      if (!staff.name || !staff.name.trim()) return;
+      if (isKandidatGuruHalaqah(staff)) {
+        addTeacher(staff.name.trim());
       }
     });
 

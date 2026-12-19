@@ -19,6 +19,9 @@ interface AuthContextType {
   positions: string[];
   assignedClass: string | null;
   assignedLembaga: string | null;
+  assignedHalaqahId: string | null;
+  assignedHalaqahName: string | null;
+  assignedHalaqahIds: string[];
   /** ID santri yang terhubung ke akun ini (untuk staf yang sekaligus wali santri) */
   linkedSantriId: string | null;
   /** Semua ID santri yang terhubung ke akun ini */
@@ -63,6 +66,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [positions, setPositions] = useState<string[]>([]);
   const [assignedClass, setAssignedClass] = useState<string | null>(null);
   const [assignedLembaga, setAssignedLembaga] = useState<string | null>(null);
+  const [assignedHalaqahId, setAssignedHalaqahId] = useState<string | null>(null);
+  const [assignedHalaqahName, setAssignedHalaqahName] = useState<string | null>(null);
+  const [assignedHalaqahIds, setAssignedHalaqahIds] = useState<string[]>([]);
   const [linkedSantriId, setLinkedSantriId] = useState<string | null>(null);
   const [linkedSantriIds, setLinkedSantriIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
@@ -85,6 +91,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       institution: null,
       assignedClass: null,
       assignedLembaga: null,
+      assignedHalaqahId: null,
+      assignedHalaqahName: null,
+      assignedHalaqahIds: [],
     };
 
     // 1. Baca profil dari D1 lewat /api/users (sumber utama profil akun)
@@ -144,6 +153,12 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
             if (s.assignedLembaga) {
               userData.assignedLembaga = s.assignedLembaga;
             }
+            // Penugasan halaqah ikut dibaca: staf rangkap (Wali Kelas + Guru
+            // Tahfizh) tidak kehilangan status guru halaqah hanya karena
+            // jabatan HR-nya bukan Guru Tahfizh.
+            userData.assignedHalaqahId = s.assignedHalaqahId || null;
+            userData.assignedHalaqahName = s.assignedHalaqahName || null;
+            userData.assignedHalaqahIds = Array.isArray(s.assignedHalaqahIds) ? s.assignedHalaqahIds : [];
             if (s.name) {
               userData.displayName = s.name;
               userData.nama = s.name;
@@ -189,6 +204,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     setPositions(userData.positions && userData.positions.length > 0 ? userData.positions : (userData.position ? [userData.position] : []));
     setAssignedClass(userData.assignedClass || null);
     setAssignedLembaga(userData.assignedLembaga || null);
+    setAssignedHalaqahId(userData.assignedHalaqahId || null);
+    setAssignedHalaqahName(userData.assignedHalaqahName || null);
+    setAssignedHalaqahIds(Array.isArray(userData.assignedHalaqahIds) ? userData.assignedHalaqahIds : []);
     setLinkedSantriId(userData.santriId || null);
     setLinkedSantriIds(Array.isArray(userData.santriIds) && userData.santriIds.length > 0 ? userData.santriIds : (userData.santriId ? [userData.santriId] : []));
 
@@ -241,6 +259,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           setPositions([]);
           setAssignedClass(null);
           setAssignedLembaga(null);
+          setAssignedHalaqahId(null);
+          setAssignedHalaqahName(null);
+          setAssignedHalaqahIds([]);
           setLinkedSantriId(null);
           setLinkedSantriIds([]);
         }
@@ -285,6 +306,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     positions,
     assignedClass,
     assignedLembaga,
+    assignedHalaqahId,
+    assignedHalaqahName,
+    assignedHalaqahIds,
     linkedSantriId,
     linkedSantriIds,
     refreshProfile,

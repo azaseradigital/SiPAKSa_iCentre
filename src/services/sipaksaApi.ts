@@ -14,6 +14,7 @@ import type { GeneralSupervision } from '@/types/generalSupervision';
 import type { SupervisionCategory, TahfidzSupervision, TahfidzSupervisionSchedule } from '@/types/tahfidzSupervision';
 import { PIKET_AREAS_MASTER, type PiketAreaMaster } from '@/utils/piketAreasMaster';
 import { timeoutSignal } from '@/utils/fetchTimeout';
+import { punyaPenugasanHalaqah } from '@/utils/guruHalaqahOptions';
 
 // Import Student type dari route
 export interface Student {
@@ -764,7 +765,8 @@ export const guruTahfizhApi = {
         pos.includes('halaq') ||
         role.includes('tahfizh') ||
         role.includes('tahfidz') ||
-        role.includes('halaq')
+        role.includes('halaq') ||
+        punyaPenugasanHalaqah(s)
       );
     });
 

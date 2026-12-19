@@ -31,6 +31,7 @@ import {
 import { getStudents } from '@/services/globalStudentCache';
 import { mootabaahService } from '@/services/mootabaahService';
 import { isSameTeacher, stripTeacherPrefix } from '@/hooks/useStudentData';
+import { susunOpsiGuruHalaqah } from '@/utils/guruHalaqahOptions';
 import { isStudentActive } from '@/utils/studentUtils';
 import { useAuthorizedStaff } from '@/hooks/useAuthorizedStaff';
 import { TahfizhTeacherStatsModal } from '@/components/tahfizh/TahfizhTeacherStatsModal';
@@ -254,22 +255,10 @@ export default function MonitoringTahfidzPage() {
     loadData();
   }, [selectedDate]);
 
-  // List of unique Guru Halaqah (Filtered STRICTLY for Guru Tahfizh / Musyrif from authorizedStaffList)
+  // List of unique Guru Halaqah (Guru Tahfizh / Musyrif atau staf berpenugasan halaqah)
   const teacherList = useMemo(() => {
     if (!authorizedStaffList || authorizedStaffList.length === 0) return [];
-
-    const set = new Set<string>();
-    authorizedStaffList.forEach(staff => {
-      if (staff.name && staff.name.trim()) {
-        const pos = (staff.position || '').toLowerCase().trim();
-        // Filter khusus posisi Guru Tahfizh / Tahfidz / Musyrif
-        if (pos.includes('tahfizh') || pos.includes('tahfidz') || pos.includes('tahfiz') || pos.includes('musyrif')) {
-          set.add(stripTeacherPrefix(staff.name.trim()));
-        }
-      }
-    });
-
-    return Array.from(set).filter(Boolean).sort((a, b) => a.localeCompare(b));
+    return susunOpsiGuruHalaqah(authorizedStaffList, stripTeacherPrefix);
   }, [authorizedStaffList]);
 
   // List of unique Classes (Dynamic filter based on selected Level and selected Teacher!)

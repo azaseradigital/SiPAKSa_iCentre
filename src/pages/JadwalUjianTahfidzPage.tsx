@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useStudentData, isSameTeacher, stripTeacherPrefix } from '@/hooks/useStudentData';
 import { useAuthorizedStaff } from '@/hooks/useAuthorizedStaff';
+import { punyaPenugasanHalaqah } from '@/utils/guruHalaqahOptions';
 import { useAuth } from '@/contexts/AuthContext';
 import { useMenuPermissions } from '@/hooks/useMenuPermissions';
 import { useNavigate } from 'react-router-dom';
@@ -316,7 +317,7 @@ function JadwalUjianTahfidzContent() {
         pos.includes('musyrif') ||
         role === 'guru_tahfidz' ||
         role === 'guru_tahfizh' ||
-        Boolean(s.assignedHalaqahName);
+        punyaPenugasanHalaqah(s);
 
       if (isTahfizh) {
         const clean = cleanExaminerName(rawName);

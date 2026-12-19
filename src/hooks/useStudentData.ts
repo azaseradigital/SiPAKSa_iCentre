@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useToast } from '@/components/ui/use-toast';
 import { useAuthorizedStaff } from './useAuthorizedStaff';
 import { isStudentActive } from '@/utils/studentUtils';
+import { susunOpsiGuruHalaqah } from '@/utils/guruHalaqahOptions';
 import { getNfcUidVariants, matchNfcUids } from '@/services/nfcService';
 import { useCanSeeTkta } from '@/lib/lembagaVisibility';
 import {
@@ -290,20 +291,9 @@ export const useStudentData = (options?: {
 
   const guruHalaqahOptions = useMemo(() => {
     if (!authorizedStaffList || authorizedStaffList.length === 0) return [];
-    
-    // Ambil HANYA dari authorizedStaffList dengan jabatan Guru Tahfizh / Musyrif
-    const set = new Set<string>();
-    authorizedStaffList.forEach(staff => {
-      if (staff.name && staff.name.trim()) {
-        const pos = (staff.position || '').toLowerCase().trim();
-        // Filter khusus posisi Guru Tahfizh / Tahfidz / Musyrif
-        if (pos.includes('tahfizh') || pos.includes('tahfidz') || pos.includes('tahfiz') || pos.includes('musyrif')) {
-          set.add(stripTeacherPrefix(staff.name.trim()));
-        }
-      }
-    });
-
-    return Array.from(set).filter(Boolean).sort();
+    // Penugasan halaqah ikut dihitung: staf rangkap (mis. Wali Kelas) tetap
+    // muncul sebagai Guru Halaqah walau jabatan Hijrah-nya bukan Guru Tahfizh.
+    return susunOpsiGuruHalaqah(authorizedStaffList, stripTeacherPrefix);
   }, [authorizedStaffList]);
 
   const dormitoryOptions = useMemo(() => {

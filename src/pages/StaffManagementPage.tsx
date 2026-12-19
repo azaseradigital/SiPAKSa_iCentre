@@ -13,6 +13,7 @@ import StaffEmailMappingModal, { isDummyEmail } from '@/components/admin/StaffEm
 import { useToast } from '@/components/ui/use-toast';
 import { useAuthorizedStaff } from '@/hooks/useAuthorizedStaff';
 import { isSameTeacher, stripTeacherPrefix } from '@/hooks/useStudentData';
+import { punyaPenugasanHalaqah } from '@/utils/guruHalaqahOptions';
 import { listUserProfiles, upsertUserProfile } from '@/services/userProfileService';
 import { invalidateStaffCache, cleanTeacherPrefix } from '@/services/globalStaffCache';
 import { getStudents, invalidateStudentCache } from '@/services/globalStudentCache';
@@ -575,12 +576,19 @@ const StaffManagementPage = () => {
         email: newEmailLower,
         role
       };
+      // Staf rangkap (mis. Wali Kelas yang juga memegang halaqah) tidak melihat
+      // pemilih halaqah di form jabatan non-Guru Tahfizh; jangan hapus penugasan
+      // yang sudah tersimpan. Untuk melepasnya, ubah jabatan ke Guru Tahfizh lalu
+      // kosongkan pilihan halaqah.
+      const pertahankanHalaqah = punyaPenugasanHalaqah(editingStaff);
       if (role === 'wali_kelas') {
         updates.assignedClass = editAssignedClass || null;
         updates.assignedLembaga = editAssignedLembaga || null;
-        updates.assignedHalaqahId = null;
-        updates.assignedHalaqahName = null;
-        updates.assignedHalaqahIds = null;
+        if (!pertahankanHalaqah) {
+          updates.assignedHalaqahId = null;
+          updates.assignedHalaqahName = null;
+          updates.assignedHalaqahIds = null;
+        }
         updates.assignedDormitory = null;
         updates.institution = editAssignedLembaga || null;
       } else if (role === 'guru_tahfidz') {
@@ -595,17 +603,21 @@ const StaffManagementPage = () => {
       } else if (role === 'musyrif') {
         updates.assignedClass = null;
         updates.assignedLembaga = null;
-        updates.assignedHalaqahId = null;
-        updates.assignedHalaqahName = null;
-        updates.assignedHalaqahIds = null;
+        if (!pertahankanHalaqah) {
+          updates.assignedHalaqahId = null;
+          updates.assignedHalaqahName = null;
+          updates.assignedHalaqahIds = null;
+        }
         updates.assignedDormitory = editAssignedDormitory || null;
         updates.institution = editInstitution || null;
       } else {
         updates.assignedClass = null;
         updates.assignedLembaga = null;
-        updates.assignedHalaqahId = null;
-        updates.assignedHalaqahName = null;
-        updates.assignedHalaqahIds = null;
+        if (!pertahankanHalaqah) {
+          updates.assignedHalaqahId = null;
+          updates.assignedHalaqahName = null;
+          updates.assignedHalaqahIds = null;
+        }
         updates.assignedDormitory = null;
         updates.institution = editInstitution || null;
       }

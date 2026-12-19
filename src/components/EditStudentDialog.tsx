@@ -9,6 +9,7 @@ import { Pencil } from 'lucide-react';
 import { useToast } from '@/components/ui/use-toast';
 import { useConfirm } from '@/components/layout';
 import { useAuth } from '@/contexts/AuthContext';
+import { punyaPenugasanHalaqah } from '@/utils/guruHalaqahOptions';
 import { formatInstitution } from '@/lib/utils';
 import { useCanSeeTkta } from '@/lib/lembagaVisibility';
 import { useStudentData, stripTeacherPrefix } from '@/hooks/useStudentData';
@@ -64,7 +65,7 @@ export const EditStudentDialog: React.FC<EditStudentDialogProps> = ({
   isSaving,
   readOnly = false,
 }) => {
-  const { role, position } = useAuth();
+  const { role, position, assignedHalaqahId, assignedHalaqahName, assignedHalaqahIds } = useAuth();
   const canSeeTkta = useCanSeeTkta();
   const { students: allExistingStudents, guruHalaqahOptions } = useStudentData({ includeInactive: true });
 
@@ -99,9 +100,10 @@ export const EditStudentDialog: React.FC<EditStudentDialogProps> = ({
       r === 'guru' ||
       p.includes('halaqah') || 
       p.includes('tahfizh') || 
-      p.includes('tahfidz')
+      p.includes('tahfidz') ||
+      punyaPenugasanHalaqah({ assignedHalaqahId, assignedHalaqahName, assignedHalaqahIds })
     );
-  }, [role, position]);
+  }, [role, position, assignedHalaqahId, assignedHalaqahName, assignedHalaqahIds]);
 
   const [formData, setFormData] = useState<StudentData>({
     nama: '',

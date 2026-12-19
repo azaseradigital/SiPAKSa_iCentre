@@ -18,6 +18,7 @@ import { QrScannerCard } from '@/components/QrScannerCard';
 import { FaceScannerCard } from '@/components/FaceScannerCard';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLembaga } from '@/contexts/LembagaContext';
+import { punyaPenugasanHalaqah } from '@/utils/guruHalaqahOptions';
 
 type Activity = 'Pagi' | 'KBM' | 'Kembali Pondok';
 
@@ -39,7 +40,7 @@ export default function AbsenPage() {
   const { addNotification, notifyAdmins, notifyParentsOfStudent } = useNotifications();
   const { students, allStudentsList, loading: loadingStudents, institutions, studentDetailsMap, nfcUidMap, dormitoryOptions } = useStudentData();
   const { settings, loading: loadingSettings } = useAttendanceSettings();
-  const { role, roles, position, positions, displayName } = useAuth(); // Get user role
+  const { role, roles, position, positions, displayName, assignedHalaqahId, assignedHalaqahName, assignedHalaqahIds } = useAuth(); // Get user role
   const isHalaqahTeacher = useMemo(() => {
     const r = (role || '').toLowerCase().trim();
     const p = (position || '').toLowerCase().trim();
@@ -71,9 +72,10 @@ export default function AbsenPage() {
       r === 'guru' ||
       p.includes('halaqah') || 
       p.includes('tahfizh') || 
-      p.includes('tahfidz')
+      p.includes('tahfidz') ||
+      punyaPenugasanHalaqah({ assignedHalaqahId, assignedHalaqahName, assignedHalaqahIds })
     );
-  }, [role, position]);
+  }, [role, position, assignedHalaqahId, assignedHalaqahName, assignedHalaqahIds]);
 
   const isAdmin = useMemo(() => {
     const userRoles = roles || [];

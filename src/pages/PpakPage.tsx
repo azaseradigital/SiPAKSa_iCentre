@@ -4,6 +4,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useConfirm, usePrompt } from '@/components/layout';
 import { useAuthorizedStaff } from '@/hooks/useAuthorizedStaff';
 import { isSameTeacher } from '@/hooks/useStudentData';
+import { punyaPenugasanHalaqah } from '@/utils/guruHalaqahOptions';
 import { uploadAudioToSupabase } from '@/lib/supabase-storage';
 import { listUserProfiles } from '@/services/userProfileService';
 import {
@@ -361,7 +362,12 @@ const PpakPage = () => {
     if (!Array.isArray(rawStaffList)) return [];
     return rawStaffList.filter(st => {
       const pos = (st.position || '').toLowerCase().trim();
-      return pos.includes('tahfizh') || pos.includes('tahfidz') || pos.includes('halaqah');
+      const role = (st.role || '').toLowerCase().trim();
+      return (
+        pos.includes('tahfizh') || pos.includes('tahfidz') || pos.includes('halaqah') ||
+        role.includes('tahfidz') || role.includes('tahfizh') || role.includes('halaqah') ||
+        punyaPenugasanHalaqah(st)
+      );
     });
   }, [rawStaffList]);
   

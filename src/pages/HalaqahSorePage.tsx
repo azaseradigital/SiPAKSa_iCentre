@@ -4,6 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useHalaqahSore, HalaqahSoreGroup } from '@/hooks/useHalaqahSore';
 import { useAuthorizedStaff } from '@/hooks/useAuthorizedStaff';
 import { isSameTeacher } from '@/hooks/useStudentData';
+import { isKandidatGuruHalaqah, punyaPenugasanHalaqah } from '@/utils/guruHalaqahOptions';
 import { studentsApi } from '@/services/sipaksaApi';
 import { invalidateStudentCache } from '@/services/globalStudentCache';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -37,7 +38,7 @@ interface HalaqahSorePageProps {
 }
 
 export default function HalaqahSorePage({ isEmbedded = false }: HalaqahSorePageProps = {}) {
-  const { currentUser, role, position, institution, roles, positions } = useAuth();
+  const { currentUser, role, position, institution, roles, positions, assignedHalaqahId, assignedHalaqahName, assignedHalaqahIds } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
   const { groups, loading, updateGroupSettings, refetchStudents } = useHalaqahSore();
@@ -104,9 +105,10 @@ export default function HalaqahSorePage({ isEmbedded = false }: HalaqahSorePageP
       p.includes('tahfizh') ||
       p.includes('tahfidz') ||
       userRoles.some(ur => ['staff','user','tahfidz','guru_tahfidz','guru_halaqah','guru'].includes(ur)) ||
-      userPositions.some(up => up.includes('halaqah') || up.includes('tahfizh') || up.includes('tahfidz'))
+      userPositions.some(up => up.includes('halaqah') || up.includes('tahfizh') || up.includes('tahfidz')) ||
+      punyaPenugasanHalaqah({ assignedHalaqahId, assignedHalaqahName, assignedHalaqahIds })
     );
-  }, [role, position, roles, positions, isAdmin, isKepsek]);
+  }, [role, position, roles, positions, isAdmin, isKepsek, assignedHalaqahId, assignedHalaqahName, assignedHalaqahIds]);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedInst, setSelectedInst] = useState(isKepsek && institution ? institution : 'all');
@@ -574,10 +576,9 @@ export default function HalaqahSorePage({ isEmbedded = false }: HalaqahSorePageP
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="none">-- Tidak Ada --</SelectItem>
-                  {Array.from(new Set(authorizedStaffList.filter(staff => {
-                    const pos = (staff.position || '').toLowerCase();
-                    return pos.includes('tahfizh') || pos.includes('tahfidz') || pos.includes('musyrif');
-                  }).map(s => s.name?.trim()).filter(Boolean))).sort().map(name => (
+                  {Array.from(new Set(authorizedStaffList.filter(staff =>
+                    isKandidatGuruHalaqah(staff)
+                  ).map(s => s.name?.trim()).filter(Boolean))).sort().map(name => (
                     <SelectItem key={name} value={name}>{name}</SelectItem>
                   ))}
                 </SelectContent>

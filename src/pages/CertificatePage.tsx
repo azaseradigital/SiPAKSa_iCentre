@@ -4,6 +4,7 @@ import { sesiUjianApi } from '@/services/sipaksaApi';
 import { useAuth } from '@/contexts/AuthContext';
 import { useStudentData, stripTeacherPrefix, isSameTeacher } from '@/hooks/useStudentData';
 import { useAuthorizedStaff } from '@/hooks/useAuthorizedStaff';
+import { isKandidatGuruHalaqah } from '@/utils/guruHalaqahOptions';
 import { getSessionRataRata, getExaminerName } from './HasilUjianPage';
 import { resolveEffectiveCurriculumClass } from '@/config/curriculumData';
 import { TAHFIZH_PREDIKAT_THRESHOLDS } from '@/utils/tahfizhPredikat';
@@ -248,17 +249,14 @@ const CertificatePage: React.FC = () => {
     loadSessions();
   }, []);
 
-  // Get list of unique Guru Halaqah (Source EXCLUSIVELY from authorizedStaffList with Guru Tahfizh position)
+  // Get list of unique Guru Halaqah (Guru Tahfizh / Musyrif atau staf berpenugasan halaqah)
   const guruList = useMemo(() => {
     if (!authorizedStaffList || authorizedStaffList.length === 0) return [];
     
     const set = new Set<string>();
     (authorizedStaffList || []).forEach(staff => {
-      if (staff.name && staff.name.trim()) {
-        const pos = (staff.position || '').toLowerCase().trim();
-        if (pos.includes('tahfizh') || pos.includes('tahfidz') || pos.includes('tahfiz') || pos.includes('musyrif')) {
-          set.add(stripTeacherPrefix(staff.name.trim()));
-        }
+      if (staff.name && staff.name.trim() && isKandidatGuruHalaqah(staff)) {
+        set.add(stripTeacherPrefix(staff.name.trim()));
       }
     });
 

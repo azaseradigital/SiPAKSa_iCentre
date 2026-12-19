@@ -18,6 +18,7 @@ import { formatInstitution } from '@/lib/utils';
 import { useAuth } from '@/contexts/AuthContext';
 import { useAuthorizedStaff } from '@/hooks/useAuthorizedStaff';
 import { resolveOfficialTeacherName } from '@/hooks/useStudentData';
+import { punyaPenugasanHalaqah } from '@/utils/guruHalaqahOptions';
 import { generateBiodataSantriPDF } from '@/utils/biodataPdfGenerator';
 import { generateKeteranganDiriPDF } from '@/utils/keteranganDiriPdfGenerator';
 import { pilihNamaKepalaSekolah } from '@/utils/keteranganDiriData';
@@ -68,7 +69,7 @@ export const StudentDetailsCard: React.FC<StudentDetailsCardProps> = ({
   onDeleteStudent,
   onDeleteAllViolations,
 }) => {
-  const { role, roles, position, positions } = useAuth();
+  const { role, roles, position, positions, assignedHalaqahId, assignedHalaqahName, assignedHalaqahIds } = useAuth();
   const isAdmin = React.useMemo(() => {
     const userRoles = roles || [];
     const userPositions = positions || [];
@@ -123,9 +124,10 @@ export const StudentDetailsCard: React.FC<StudentDetailsCardProps> = ({
       r === 'guru' ||
       p.includes('halaqah') || 
       p.includes('tahfizh') || 
-      p.includes('tahfidz')
+      p.includes('tahfidz') ||
+      punyaPenugasanHalaqah({ assignedHalaqahId, assignedHalaqahName, assignedHalaqahIds })
     );
-  }, [role, position]);
+  }, [role, position, assignedHalaqahId, assignedHalaqahName, assignedHalaqahIds]);
 
   if (loading) {
     return (

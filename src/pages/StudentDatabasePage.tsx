@@ -25,6 +25,7 @@ import PromosiJenjangPage from './PromosiJenjangPage';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLembaga } from '@/contexts/LembagaContext';
+import { punyaPenugasanHalaqah } from '@/utils/guruHalaqahOptions';
 import { useEffect } from 'react';
 import { jsPDF } from 'jspdf';
 import 'jspdf-autotable';
@@ -220,7 +221,7 @@ export default function StudentDatabasePage() {
     includeInactive: true,
     academicYear: selectedAcademicYear
   });
-  const { role, roles, currentUser, position, positions, displayName } = useAuth();
+  const { role, roles, currentUser, position, positions, displayName, assignedHalaqahId, assignedHalaqahName, assignedHalaqahIds } = useAuth();
   const { authorizedStaffList } = useAuthorizedStaff();
   const { activeLembaga } = useLembaga();
   const canSeeTkta = useCanSeeTkta();
@@ -259,9 +260,10 @@ export default function StudentDatabasePage() {
       r === 'guru' ||
       p.includes('halaqah') || 
       p.includes('tahfizh') || 
-      p.includes('tahfidz')
+      p.includes('tahfidz') ||
+      punyaPenugasanHalaqah({ assignedHalaqahId, assignedHalaqahName, assignedHalaqahIds })
     );
-  }, [role, position, roles, positions]);
+  }, [role, position, roles, positions, assignedHalaqahId, assignedHalaqahName, assignedHalaqahIds]);
 
   const isAdmin = role === 'admin' || role === 'super_admin' || (roles || []).includes('admin') || (roles || []).includes('super_admin');
   const isOrtu = role === 'ortu';

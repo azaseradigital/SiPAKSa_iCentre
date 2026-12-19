@@ -15,6 +15,7 @@ import { stripTeacherPrefix, isSameTeacher } from '@/hooks/useStudentData';
 import { useAuthorizedStaff } from '@/hooks/useAuthorizedStaff';
 import { formatInstitution } from '@/lib/utils';
 import { isStudentActive } from '@/utils/studentUtils';
+import { isKandidatGuruHalaqah } from '@/utils/guruHalaqahOptions';
 import { QURAN_SURAH_LIST, getSurahsInJuz, getVerseRangeInJuz, getJuzFromSurahAndAyah } from '@/utils/quranData';
 import { mootabaahService } from '@/services/mootabaahService';
 import { sesiUjianApi, bankSoalApi, sessionFetch } from '@/services/sipaksaApi';
@@ -4338,7 +4339,8 @@ const BankSoalContent: React.FC = () => {
         if (
           pos.includes('tahfizh') || pos.includes('tahfidz') || pos.includes('tahfiz') || 
           pos.includes('musyrif') || pos.includes('halaqah') ||
-          role.includes('tahfidz') || role.includes('tahfizh') || role.includes('halaqah') || role === 'musyrif'
+          role.includes('tahfidz') || role.includes('tahfizh') || role.includes('halaqah') || role === 'musyrif' ||
+          isKandidatGuruHalaqah(staff)
         ) {
           const cleaned = stripTeacherPrefix(staff.name.trim());
           if (cleaned) set.add(cleaned);
