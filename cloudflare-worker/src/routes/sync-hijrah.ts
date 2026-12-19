@@ -10,7 +10,7 @@ import { json, error } from '../cors';
 import type { DecodedToken } from '../auth';
 import { idSantriDariHijrah, maxSequencesByPrefix, nextIdSantriFromMaxMap } from '../lib/id-santri';
 import { rapikanTempatLahir, selaraskanTanggalLahir } from '../lib/tanggal-lahir';
-import { cleanStaffName, cocokStafHijrah, identitasStafSama } from '../lib/cocok-staf';
+import { cleanStaffName, cocokStafHijrah, identitasStafSama, niyBersih } from '../lib/cocok-staf';
 import { emailOrtuUtama } from '../lib/email-ortu';
 
 const HIJRAH_HOST = 'https://app.hijrah-attauhid.or.id';
@@ -779,7 +779,7 @@ function statementsWarisanStaf(db: D1Database, idLama: string, idBaru: string): 
 
     for (const hp of pegawaiList) {
       activeHijrahIds.add(hp.id);
-      const hpNip = hp.nip ? hp.nip.trim() : null;
+      const hpNip = niyBersih(hp.nip) || null;
       const hpNama = (hp.nama || '').trim();
       const normName = normalizeName(hpNama);
       const hpGender = hp.jenis_kelamin === 'P' ? 'Akhwat' : (hp.jenis_kelamin === 'L' ? 'Ikhwan' : null);
@@ -827,10 +827,10 @@ function statementsWarisanStaf(db: D1Database, idLama: string, idBaru: string): 
       // sama (dahulukan yang beremail asli), baru baris lain yang cocok.
       const cleanHp = cleanStaffName(hpNama);
       const exactMatch = matchingRows.find(s => s.id === hp.id)
-        || (hpNip ? matchingRows.find(s => String(s.niy || '').trim() === hpNip && cleanStaffName(s.name) === cleanHp) : undefined)
+        || (hpNip ? matchingRows.find(s => niyBersih(s.niy) === hpNip && cleanStaffName(s.name) === cleanHp) : undefined)
         || matchingRows.find(s => cleanStaffName(s.name) === cleanHp && !isDummyEmail(s.email))
         || matchingRows.find(s => cleanStaffName(s.name) === cleanHp)
-        || (hpNip ? matchingRows.find(s => String(s.niy || '').trim() === hpNip) : undefined)
+        || (hpNip ? matchingRows.find(s => niyBersih(s.niy) === hpNip) : undefined)
         || matchingRows.find(s => !isDummyEmail(s.email));
       let primaryMatch = exactMatch || matchingRows[0];
 
@@ -899,7 +899,7 @@ function statementsWarisanStaf(db: D1Database, idLama: string, idBaru: string): 
           institution: lemCode,
           dutyLocation,
           gender: hpGender || primaryMatch.gender,
-          niy: hpNip || primaryMatch.niy,
+          niy: hpNip || niyBersih(primaryMatch.niy) || null,
           status: hpStatus
         });
       } else {
@@ -985,14 +985,20 @@ function statementsWarisanStaf(db: D1Database, idLama: string, idBaru: string): 
         if (group.length <= 1) continue;
 
         // Nama persis sama belum tentu orang yang sama. Bila NIY-nya berbeda
-        // nyata, jangan digabung — biarkan admin memutuskan.
-        const niyUnik = new Set(group.map(s => String(s.niy || '').trim()).filter(Boolean));
+        // nyata, jangan digabung — biarkan admin memutuskan. Placeholder seperti
+        // "-" dianggap kosong, bukan NIY yang bertabrakan.
+        const niyUnik = new Set(group.map(s => niyBersih(s.niy)).filter(Boolean));
         if (niyUnik.size > 1) continue;
 
-        // Pilih primary: prioritaskan yang punya email asli (e.g. gmail), atau punya auth_uid, atau yang ada NIP/NIY
-        const primary = group.find(s => !isDummyEmail(s.email)) || group.find(s => s.auth_uid) || group.find(s => s.niy) || group[0];
+        // Pilih primary: prioritaskan yang punya email asli + NIY nyata, atau punya auth_uid,
+        // atau yang ada NIP/NIY nyata (bukan placeholder seperti "-").
+        const primary = group.find(s => !isDummyEmail(s.email) && niyBersih(s.niy))
+          || group.find(s => s.auth_uid)
+          || group.find(s => niyBersih(s.niy))
+          || group.find(s => !isDummyEmail(s.email))
+          || group[0];
         const realEmail = group.find(s => !isDummyEmail(s.email))?.email || primary.email || null;
-        const bestNiy = group.find(s => s.niy && String(s.niy).trim())?.niy || primary.niy || null;
+        const bestNiy = group.map(s => niyBersih(s.niy)).find(Boolean) || niyBersih(primary.niy) || null;
         const bestName = group.find(s => s.name && String(s.name).includes(','))?.name || primary.name || null;
 
         // 1. Pindahkan anak baris duplikat ke primary, baru hapus duplikatnya

@@ -2,7 +2,13 @@
  * Cek: pencocokan nama & identitas staf saat sinkronisasi Hijrah.
  * Jalankan: npm run check:cocok-staf
  */
-import { isSameStaffName, identitasStafSama, cocokStafHijrah, cleanStaffName } from './cocok-staf.ts';
+import {
+  isSameStaffName,
+  identitasStafSama,
+  cocokStafHijrah,
+  cleanStaffName,
+  niyBersih,
+} from './cocok-staf.ts';
 
 let gagal = 0;
 const cek = (label: string, kondisi: boolean) => {
@@ -88,6 +94,28 @@ cek(
 cek(
   'id Hijrah sama menang atas nama yang berbeda',
   cocokStafHijrah({ id: 'same-id', name: 'Nur Azizah', nip: '111' }, { id: 'same-id', name: 'Nama Lama', niy: null })
+);
+
+// ── NIY placeholder dianggap kosong, bukan nomor nyata ───────────────────────
+cek('niyBersih("-") kosong', niyBersih('-') === '' && niyBersih(' — ') === '');
+cek('niyBersih menjaga nomor nyata', niyBersih(' 200304260720261281 ') === '200304260720261281');
+cek(
+  'baris Rendi ber-NIY "-" boleh dilebur dengan baris primer ber-NIY nyata',
+  identitasStafSama(
+    { id: '-OxcHLnWBpVNi4E30IXS', name: 'RENDI', niy: '-' },
+    { id: 'da2111f5-fbb9-4a04-9ba2-8445fb3b69ca', name: 'Rendi', niy: '200304260720261281' }
+  )
+);
+cek(
+  'pegawai Hijrah cocok dengan baris lama ber-NIY "-"',
+  cocokStafHijrah(
+    { id: 'da2111f5-fbb9-4a04-9ba2-8445fb3b69ca', name: 'Rendi', nip: '200304260720261281' },
+    { id: '-OxcHLnWBpVNi4E30IXS', name: 'RENDI', niy: '-' }
+  )
+);
+cek(
+  'baris placeholder NIP Hijrah tidak dianggap bertabrakan',
+  cocokStafHijrah({ id: 'h-x', name: 'Rendi', nip: '-' }, { id: 'y', name: 'Rendi', niy: '200304260720261281' })
 );
 
 // ── Nama bersih tetap mempertahankan penanda gelar di nama asli ──────────────

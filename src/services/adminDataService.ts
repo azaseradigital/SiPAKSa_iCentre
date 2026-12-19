@@ -1,10 +1,11 @@
 // Master data admin (homepage_slides, monitoring_categories, admin_piket_areas,
-// admin_kajian, admin_channels, settings/global, jadwal/*, roster/*) sudah pindah
-// dari Realtime Database ke dokumen D1 (tabel app_documents via /api/docs).
+// admin_kajian, admin_channels, settings/global, jadwal/*, roster/urutan) sudah
+// pindah dari Realtime Database ke dokumen D1 (tabel app_documents via /api/docs).
 import { ref, get, set, push, update, remove, onValue, query, orderByChild } from '@/services/d1/rtdbShim';
 import { getAuth } from 'firebase/auth';
 import { invalidateMenuPermissionsCache } from '@/hooks/useMenuPermissions';
-import { getStaff } from '@/services/globalStaffCache';
+import { getStaff, subscribeStaffCache, type CachedStaffMember } from '@/services/globalStaffCache';
+import { ROSTER_URUTAN_PATH, bacaUrutanRoster, susunRosterStaf, type RosterGuru } from '@/utils/rosterStaf';
 import { cacheService } from '@/services/cacheService';
 import { violationTypesApi, dormitoriesApi } from '@/services/sipaksaApi';
 import { getStudents } from '@/services/globalStudentCache';
@@ -135,7 +136,6 @@ export class AdminDataService {
   static readonly PIKET_AREAS_PATH = 'admin_piket_areas';
   static readonly CATEGORIES_PATH = 'monitoring_categories';
   static readonly PERMISSIONS_PATH = 'menu_permissions';
-  static readonly ROSTER_PATH = 'roster';
   private static readonly KAJIAN_PATH = 'admin_kajian';
   private static readonly CHANNELS_PATH = 'admin_channels';
 
@@ -449,98 +449,67 @@ export class AdminDataService {
     await update(ref(null), updates);
   }
 
-  // Roster (Guru) Operations
-  // Daftar staf baca dari D1 `authorized_staff` lewat /api/staff (globalStaffCache).
-  static subscribeToRoster(callback: (data: any[]) => void) {
-    const rosterRef = ref(null, this.ROSTER_PATH);
-    
-    let rosterData: any[] = [];
-    let authStaffData: any[] = [];
+  // Roster (Guru) Operations — satu sumber: daftar staf D1 (`authorized_staff`,
+  // disinkronkan dari API Hijrah). Dokumen `roster/urutan` hanya menyimpan
+  // urutan id guru yang dipilih pengguna.
+  static async getRosterUrutan(): Promise<string[]> {
+    const snap = await get(ref(null, ROSTER_URUTAN_PATH));
+    return bacaUrutanRoster(snap.exists() ? snap.val() : null);
+  }
 
-    const handleUpdate = () => {
-      // Filter out invalid roster entries first
-      const validRoster = rosterData.filter(g => (g.nama || g.name || "").trim().length > 0);
-      
-      // Merge unique by name and ID
-      const combined = [...validRoster];
-      const seenNames = new Set(validRoster.map(g => (String(g.nama || g.name || "").toLowerCase().trim())));
-      const seenIds = new Set(validRoster.map(g => String(g.id)));
+  static async simpanRosterUrutan(ids: string[]): Promise<void> {
+    await set(ref(null, ROSTER_URUTAN_PATH), { ids: ids.map(id => String(id).trim()).filter(Boolean) });
+  }
 
-      authStaffData.forEach(s => {
-        const name = String(s.name || s.nama || "").trim();
-        const sid = String(s.id);
-        
-        if (name && !seenNames.has(name.toLowerCase()) && !seenIds.has(sid)) {
-          combined.push({
-            id: sid,
-            nama: name,
-            jabatan: s.position || s.jabatan || "Staf",
-            jenisKelamin: s.gender || s.jenisKelamin || "",
-            source: 'auth'
-          });
-          seenNames.add(name.toLowerCase());
-          seenIds.add(sid);
-        }
-      });
+  static subscribeToRoster(callback: (data: RosterGuru[]) => void) {
+    let stafData: CachedStaffMember[] = [];
+    let urutanIds: string[] = [];
+    let stafSiap = false;
+    let berhenti = false;
 
-      callback(combined);
+    const emit = () => {
+      if (!stafSiap || berhenti) return;
+      callback(susunRosterStaf(stafData, urutanIds));
     };
 
-    const unsubRoster = onValue(rosterRef, (snap) => {
-      const data = snap.val();
-      rosterData = data ? Object.keys(data).map(key => ({ ...data[key], id: key })) : [];
-      handleUpdate();
+    const unsubUrutan = onValue(ref(null, ROSTER_URUTAN_PATH), (snap) => {
+      urutanIds = bacaUrutanRoster(snap.exists() ? snap.val() : null);
+      emit();
     });
 
-    let berhentiStaff = false;
+    const unsubStaff = subscribeStaffCache((staff) => {
+      stafData = staff;
+      stafSiap = true;
+      emit();
+    });
+
     getStaff()
       .then((staff) => {
-        if (berhentiStaff) return;
-        authStaffData = staff.map(s => ({ ...s }));
-        handleUpdate();
+        if (berhenti) return;
+        stafData = staff;
+        stafSiap = true;
+        emit();
       })
-      .catch((err) => console.error('[adminDataService] Gagal memuat staf dari D1:', err));
+      .catch((err) => {
+        console.error('[adminDataService] Gagal memuat staf untuk roster:', err);
+        if (berhenti) return;
+        stafSiap = true;
+        emit();
+      });
 
     return () => {
-      berhentiStaff = true;
-      unsubRoster();
+      berhenti = true;
+      unsubUrutan();
+      unsubStaff();
     };
   }
 
-  static async getRoster(): Promise<any[]> {
-    return cacheService.getOrFetch('roster_combined', async () => {
-      const [rosterSnap, staffList] = await Promise.all([
-        get(ref(null, this.ROSTER_PATH)),
-        getStaff().catch(() => [] as any[]),
-      ]);
-
-      const rosterData = rosterSnap.exists()
-        ? Object.keys(rosterSnap.val()).map(key => ({ ...rosterSnap.val()[key], id: key }))
-        : [];
-      const authStaffData = staffList.map(s => ({ ...s }));
-
-      const validRoster = rosterData.filter(g => (g.nama || g.name || "").trim().length > 0);
-      const combined = [...validRoster];
-      const seenNames = new Set(validRoster.map(g => String(g.nama || g.name || "").toLowerCase().trim()));
-      const seenIds = new Set(validRoster.map(g => String(g.id)));
-
-      authStaffData.forEach(s => {
-        const name = String(s.name || s.nama || "").trim();
-        const sid = String(s.id);
-        if (name && !seenNames.has(name.toLowerCase()) && !seenIds.has(sid)) {
-          combined.push({
-            id: sid,
-            nama: name,
-            jabatan: s.position || s.jabatan || "Staf",
-            jenisKelamin: s.gender || s.jenisKelamin || "",
-            source: 'auth'
-          });
-          seenNames.add(name.toLowerCase());
-          seenIds.add(sid);
-        }
-      });
-      return combined;
-    }, 10 * 60 * 1000);
+  static async getRoster(): Promise<RosterGuru[]> {
+    const [stafList, urutanIds] = await Promise.all([
+      getStaff().catch(() => [] as CachedStaffMember[]),
+      this.getRosterUrutan().catch(() => [] as string[]),
+    ]);
+    return susunRosterStaf(stafList, urutanIds);
   }
 
   // Students (Santri) — Cloudflare Worker (D1) lewat cache global

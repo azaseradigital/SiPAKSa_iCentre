@@ -70,6 +70,13 @@ export interface BarisStafHijrah {
   nip?: string | null;
 }
 
+/** Placeholder yang pernah terisi di kolom NIY dianggap kosong, bukan nomor nyata. */
+export function niyBersih(nilai?: string | null): string {
+  const s = String(nilai ?? '').trim();
+  if (!s) return '';
+  return ['-', '—', '–', 'null', 'undefined', 'n/a'].includes(s.toLowerCase()) ? '' : s;
+}
+
 /**
  * Apakah baris D1 milik pegawai Hijrah ini? NIY yang sama tetap harus
  * didukung nama yang cocok — data lama bisa salah menempelkan NIP orang lain
@@ -77,8 +84,8 @@ export interface BarisStafHijrah {
  */
 export function cocokStafHijrah(pegawai: BarisStafHijrah, baris: BarisStafIdentitas): boolean {
   if (pegawai.id && baris.id && pegawai.id === baris.id) return true;
-  const nipHijrah = String(pegawai.nip || '').trim();
-  const niyBaris = String(baris.niy || '').trim();
+  const nipHijrah = niyBersih(pegawai.nip);
+  const niyBaris = niyBersih(baris.niy);
   if (nipHijrah && niyBaris && niyBaris !== nipHijrah) return false;
   return isSameStaffName(pegawai.name, baris.name);
 }
@@ -99,8 +106,8 @@ export function identitasStafSama(
   const namaUtama = cleanStaffName(utama.name);
   if (!namaCalon || namaCalon !== namaUtama) return false;
 
-  const niyCalon = String(calon.niy || '').trim();
-  const niyUtama = String(utama.niy || '').trim();
+  const niyCalon = niyBersih(calon.niy);
+  const niyUtama = niyBersih(utama.niy);
   if (niyCalon && niyUtama && niyCalon !== niyUtama) return false;
   return true;
 }

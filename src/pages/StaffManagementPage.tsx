@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AlertCircle, Upload, PlusCircle, Trash2, Search, Pencil, RefreshCw, Mail } from 'lucide-react';
 import SyncHijrahModal from '@/components/SyncHijrahModal';
+import GuruRosterManager from '@/components/admin/GuruRosterManager';
 import StaffEmailMappingModal, { isDummyEmail } from '@/components/admin/StaffEmailMappingModal';
 import { useToast } from '@/components/ui/use-toast';
 import { useAuthorizedStaff } from '@/hooks/useAuthorizedStaff';
@@ -1059,7 +1060,7 @@ const StaffManagementPage = () => {
         <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <CardTitle>Daftar Staf yang Diotorisasi</CardTitle>
-            <CardDescription>Daftar akun staf aktif resmi Pesantren At-Tauhid.</CardDescription>
+            <CardDescription>Daftar staf aktif resmi Pesantren At-Tauhid. Data pegawai mengikuti sinkronisasi API Hijrah; staf yang tidak ada di Hijrah otomatis dinonaktifkan.</CardDescription>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Button
@@ -1227,6 +1228,8 @@ const StaffManagementPage = () => {
           </div>
         </CardContent>
       </Card>
+
+      <GuruRosterManager />
 
       {/* ─── MODAL EDIT STAF ─── */}
       <Dialog open={isEditOpen} onOpenChange={setIsEditOpen}>

@@ -298,7 +298,7 @@ export default function ScheduleBuilder({ masterGuru, jadwal, onRefresh }: Sched
   const handleSyncDatabaseOrder = async () => {
     const confirmed = await confirm({
       title: 'Sinkronkan urutan rotasi?',
-      description: 'Urutan rotasi akan disesuaikan dengan Master Data Staff/Guru saat ini.',
+      description: 'Urutan rotasi akan disesuaikan dengan Roster Guru di Data Kepegawaian saat ini.',
       confirmLabel: 'Sinkronkan',
       tone: 'danger',
     });

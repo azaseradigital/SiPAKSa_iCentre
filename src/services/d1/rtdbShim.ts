@@ -410,6 +410,12 @@ export async function update(target: DRef, partial: Record<string, unknown>): Pr
       const path = [target.path, rel].filter(Boolean).join('/');
       const t = ref(null, path);
       if (!t.id) throw new Error(`path update tidak valid: ${path}`);
+      // Seperti RTDB: nilai null pada update berarti hapus node. Tanpa ini
+      // patch kosong hanya menulis ulang dokumen dan penghapusan diam-diam gagal.
+      if (value === null) {
+        await remove(t);
+        continue;
+      }
       await update(t, value as Record<string, unknown>);
     }
     return;
