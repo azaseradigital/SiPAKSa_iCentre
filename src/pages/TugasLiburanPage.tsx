@@ -6,7 +6,21 @@ import { HolidayTaskOverallReport } from '@/components/HolidayTaskOverallReport'
 // Tugas liburan disimpan di dokumen D1: koleksi `settings` (id `holiday_tasks`)
 // untuk rentang tanggal dan koleksi `holiday_tasks` (id `{santriId}/{yyyy-MM}`)
 // untuk isian harian. Profil santri aktif orang tua dibaca dari tabel `users`.
-import { ref, get, update, remove } from '@/services/d1/rtdbShim';
+import { ref, get, update } from '@/services/d1/rtdbShim';
+import {
+  SESI_KEYS,
+  SESI_SUB_WAKTU,
+  makeTilawahSesiRecord,
+  makeMurojaahSesiRecord,
+  resetTilawahSesiItem,
+  resetMurojaahSesiItem,
+  sesiQuranTerisi,
+  buildHolidayDayPayload,
+  applyHolidayUpdates,
+  type SesiKey,
+  type TilawahSesiItem,
+  type MurojaahSesiItem,
+} from '@/utils/holidayTaskSave';
 import { getUserProfile, upsertUserProfile } from '@/services/userProfileService';
 import { cocokKunciSantri, siswaTertaut, susunKunciTertaut } from '@/utils/santriLink';
 import { holidayDayHasData, visibleCardDays, cardWeekCount, type CardDayFilter } from '@/utils/holidayCardView';
@@ -60,22 +74,6 @@ import { QURAN_SURAH_LIST, getSurahsInJuz, getVerseRangeInJuz } from '@/utils/qu
 import { formatInstitution } from '@/lib/utils';
 import { mootabaahService } from '@/services/mootabaahService';
 
-/**
- * Padanan `update(ref(null), updates)` ala RTDB untuk dokumen D1:
- * kunci path absolut (mis. 'holiday_tasks/{santri}/{yyyy-MM}/{hari}') ditulis
- * pada dokumen tersebut, dan nilai `null` berarti hapus dokumen (beserta turunannya).
- */
-const applyHolidayUpdates = async (updates: Record<string, any>) => {
-  const writes: Record<string, any> = {};
-  const deletions: string[] = [];
-  for (const [path, value] of Object.entries(updates || {})) {
-    if (value === null || value === undefined) deletions.push(path);
-    else writes[path] = value;
-  }
-  if (Object.keys(writes).length > 0) await update(ref(null), writes);
-  for (const path of deletions) await remove(ref(null, path));
-};
-
 interface SholatData {
   subuh: boolean;
   dhuhr: boolean;
@@ -127,27 +125,6 @@ interface DailyTask {
   catatan: string;
   tilawahSesi?: TilawahSesiItem[];
   murojaahSesi?: MurojaahSesiItem[];
-}
-
-interface TilawahSesiItem {
-  waktu: string;
-  juz: string;
-  surat: string;
-  awalAyat: string;
-  akhirAyat: string;
-  awalHalaman?: string;
-  akhirHalaman?: string;
-}
-
-interface MurojaahSesiItem {
-  waktu: string;
-  juz: string;
-  surat: string;
-  awalAyat: string;
-  akhirAyat: string;
-  keterangan: string;
-  awalHalaman?: string;
-  akhirHalaman?: string;
 }
 
 interface ZiyadahData {
@@ -270,9 +247,6 @@ const getFormattedMonthYear = (yearMonthStr: string): string => {
   return date.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
 };
 
-const SESI_KEYS = ['subuh', 'dhuha', 'zhuhur', 'ashar', 'maghrib', 'isya_malam'] as const;
-type SesiKey = typeof SESI_KEYS[number];
-
 const SESI_LABELS: Record<SesiKey, string> = {
   subuh: 'Subuh',
   dhuha: 'Dhuha',
@@ -289,15 +263,6 @@ const SESI_ICONS: Record<SesiKey, string> = {
   ashar: '🌇',
   maghrib: '🌅',
   isya_malam: '🌃'
-};
-
-const SESI_SUB_WAKTU: Record<SesiKey, string[]> = {
-  subuh: ["Qobla Shubuh", "Ba'da Shubuh"],
-  dhuha: ["Waktu Dhuha"],
-  zhuhur: ["Qobla Zhuhur", "Ba'da Zhuhur"],
-  ashar: ["Qobla Ashar", "Ba'da Ashar"],
-  maghrib: ["Qobla Maghrib", "Ba'da Maghrib"],
-  isya_malam: ["Qobla Isya'", "Ba'da Isya'", "Sebelum Tidur", "Malam Hari"]
 };
 
 const getSesiList = (sesiData: any, fallback: any, type: 'tilawah' | 'murojaah'): any[] => {
@@ -770,21 +735,45 @@ const calculateQuranPages = (juzStr: string, surahName: string, awalAyatStr: str
   return (pageB - pageA + 1).toFixed(1);
 };
 
-const makeTilawahSesiRecord = (): Record<SesiKey, TilawahSesiItem> => {
-  return Object.fromEntries(SESI_KEYS.map(k => [k, { waktu: SESI_SUB_WAKTU[k][0], juz: '', surat: '', awalAyat: '', akhirAyat: '', awalHalaman: '', akhirHalaman: '' }])) as Record<SesiKey, TilawahSesiItem>;
+const hydrateMonthTasks = (dbTasks: any, yearMonth: string): HolidayTasks => {
+  const fullTasks = generateEmptyTasks(yearMonth);
+  if (!dbTasks || typeof dbTasks !== 'object') return fullTasks;
+  Object.keys(dbTasks).forEach((day) => {
+    if (fullTasks[day]) {
+      fullTasks[day] = {
+        sholat: { ...fullTasks[day].sholat, ...(dbTasks[day].sholat || {}) },
+        tilawah: { ...fullTasks[day].tilawah, ...(dbTasks[day].tilawah || {}) },
+        murojaah: { ...fullTasks[day].murojaah, ...(dbTasks[day].murojaah || {}) },
+        ziyadah: { ...fullTasks[day].ziyadah, ...(dbTasks[day].ziyadah || {}) },
+        membantOrangTua: !!dbTasks[day].membantOrangTua,
+        dzikirPagi: !!dbTasks[day].dzikirPagi,
+        dzikirSore: !!dbTasks[day].dzikirSore,
+        verifiedByParent: !!dbTasks[day].verifiedByParent,
+        verifiedByGuru: !!dbTasks[day].verifiedByGuru,
+        catatan: dbTasks[day].catatan || '',
+        tilawahSesi: dbTasks[day].tilawahSesi || undefined,
+        murojaahSesi: dbTasks[day].murojaahSesi || undefined
+      };
+    }
+  });
+  return fullTasks;
 };
 
-const makeMurojaahSesiRecord = (): Record<SesiKey, MurojaahSesiItem> => {
-  return Object.fromEntries(SESI_KEYS.map(k => [k, { waktu: SESI_SUB_WAKTU[k][0], juz: '', surat: '', awalAyat: '', akhirAyat: '', keterangan: '', awalHalaman: '', akhirHalaman: '' }])) as Record<SesiKey, MurojaahSesiItem>;
+const ambilTugasBulan = async (studentId: string, yearMonth: string): Promise<HolidayTasks> => {
+  const snapshot = await get(ref(null, `holiday_tasks/${studentId}/${yearMonth}`));
+  return snapshot.exists() ? hydrateMonthTasks(snapshot.val(), yearMonth) : generateEmptyTasks(yearMonth);
+};
+
+const ambilSemuaTugasSiswa = async (): Promise<any> => {
+  const snapshot = await get(ref(null, 'holiday_tasks'));
+  return snapshot.exists() ? snapshot.val() : {};
 };
 
 const getDayStatus = (dayData?: DailyTask): 'full' | 'partial' | 'empty' => {
   if (!dayData) return 'empty';
   const hasSholat = Object.values(dayData.sholat).some(Boolean);
-  const hasTilawahSesi = dayData.tilawahSesi && Object.values(dayData.tilawahSesi).some((s: any) => s.juz || s.surat);
-  const hasTilawah = !!(dayData.tilawah?.juz || dayData.tilawah?.surat) || !!hasTilawahSesi;
-  const hasMurojaahSesi = dayData.murojaahSesi && Object.values(dayData.murojaahSesi).some((s: any) => s.juz || s.surat);
-  const hasMurojaah = !!(dayData.murojaah?.juz || dayData.murojaah?.surat) || !!hasMurojaahSesi;
+  const hasTilawah = sesiQuranTerisi(dayData.tilawahSesi) || !!(dayData.tilawah?.juz || dayData.tilawah?.surat);
+  const hasMurojaah = sesiQuranTerisi(dayData.murojaahSesi) || !!(dayData.murojaah?.juz || dayData.murojaah?.surat);
   const hasZiyadah = !!(dayData.ziyadah?.juz || dayData.ziyadah?.surat);
   const hasQuran = hasTilawah || hasMurojaah || hasZiyadah;
   const hasBantu = !!dayData.membantOrangTua;
@@ -1197,18 +1186,18 @@ const TugasLiburanPage = () => {
     }
   }, [students, role, selectedStudentId]);
 
-  // 2b. OPTIMIZED: All tasks overview - one-time fetch (guru lihat snapshot, bukan real-time)
+  // 2b. Rekap keseluruhan dimuat saat tab Rekap dibuka agar selalu memuat data terbaru
   useEffect(() => {
-    if (role === 'ortu') return;
+    if (role === 'ortu' || activeMainTab !== 'overall') return;
     setLoadingAllTasks(true);
-    get(ref(null, 'holiday_tasks')).then(snapshot => {
-      setAllStudentsTasks(snapshot.exists() ? snapshot.val() : {});
+    ambilSemuaTugasSiswa().then(data => {
+      setAllStudentsTasks(data);
       setLoadingAllTasks(false);
     }).catch(error => {
       console.error('Error fetching all students tasks:', error);
       setLoadingAllTasks(false);
     });
-  }, [role]);
+  }, [role, activeMainTab]);
 
   // 2.5 Auto-detect other months with data
   useEffect(() => {
@@ -1244,34 +1233,9 @@ const TugasLiburanPage = () => {
 
     const fetchStudentTasks = async () => {
       try {
-        const snapshot = await get(ref(null, `holiday_tasks/${selectedStudentId}/${selectedYearMonth}`));
+        const fullTasks = await ambilTugasBulan(selectedStudentId, selectedYearMonth);
         if (!isMounted) return;
-
-        if (snapshot.exists()) {
-          const dbTasks = snapshot.val();
-          const fullTasks = generateEmptyTasks(selectedYearMonth);
-          Object.keys(dbTasks).forEach((day) => {
-            if (fullTasks[day]) {
-              fullTasks[day] = {
-                sholat: { ...fullTasks[day].sholat, ...(dbTasks[day].sholat || {}) },
-                tilawah: { ...fullTasks[day].tilawah, ...(dbTasks[day].tilawah || {}) },
-                murojaah: { ...fullTasks[day].murojaah, ...(dbTasks[day].murojaah || {}) },
-                ziyadah: { ...fullTasks[day].ziyadah, ...(dbTasks[day].ziyadah || {}) },
-                membantOrangTua: !!dbTasks[day].membantOrangTua,
-                dzikirPagi: !!dbTasks[day].dzikirPagi,
-                dzikirSore: !!dbTasks[day].dzikirSore,
-                verifiedByParent: !!dbTasks[day].verifiedByParent,
-                verifiedByGuru: !!dbTasks[day].verifiedByGuru,
-                catatan: dbTasks[day].catatan || '',
-                tilawahSesi: dbTasks[day].tilawahSesi || undefined,
-                murojaahSesi: dbTasks[day].murojaahSesi || undefined
-              };
-            }
-          });
-          setTasks(fullTasks);
-        } else {
-          setTasks(generateEmptyTasks(selectedYearMonth));
-        }
+        setTasks(fullTasks);
         setTasksLoadedKey(`${selectedStudentId}/${selectedYearMonth}`);
       } catch (error) {
         console.error('Error fetching tasks:', error);
@@ -1422,7 +1386,7 @@ const TugasLiburanPage = () => {
     const expandT: Record<SesiKey, boolean> = Object.fromEntries(SESI_KEYS.map(k => [k, false])) as Record<SesiKey, boolean>;
     const expandM: Record<SesiKey, boolean> = Object.fromEntries(SESI_KEYS.map(k => [k, false])) as Record<SesiKey, boolean>;
 
-    if (dayData.tilawahSesi && typeof dayData.tilawahSesi === 'object' && !Array.isArray(dayData.tilawahSesi)) {
+    if (sesiQuranTerisi(dayData.tilawahSesi) && !Array.isArray(dayData.tilawahSesi)) {
       // New keyed format
       SESI_KEYS.forEach(k => {
         const item = (dayData.tilawahSesi as any)[k];
@@ -1447,7 +1411,7 @@ const TugasLiburanPage = () => {
       expandT['subuh'] = true;
     }
 
-    if (dayData.murojaahSesi && typeof dayData.murojaahSesi === 'object' && !Array.isArray(dayData.murojaahSesi)) {
+    if (sesiQuranTerisi(dayData.murojaahSesi) && !Array.isArray(dayData.murojaahSesi)) {
       SESI_KEYS.forEach(k => {
         const item = (dayData.murojaahSesi as any)[k];
         if (item) { murojaahRec[k] = { waktu: item.waktu || SESI_SUB_WAKTU[k][0], juz: item.juz || '', surat: item.surat || '', awalAyat: item.awalAyat || '', akhirAyat: item.akhirAyat || '', keterangan: item.keterangan || '', awalHalaman: item.awalHalaman || '', akhirHalaman: item.akhirHalaman || '' }; if (item.juz || item.surat) expandM[k] = true; }
@@ -1654,6 +1618,17 @@ const TugasLiburanPage = () => {
       // Perform updates
       await applyHolidayUpdates(updates);
 
+      try {
+        if (selectedStudentId) {
+          setTasks(await ambilTugasBulan(selectedStudentId, selectedYearMonth));
+        }
+        if (role !== 'ortu') {
+          setAllStudentsTasks(await ambilSemuaTugasSiswa());
+        }
+      } catch (refreshErr) {
+        console.warn('Gagal memuat ulang data setelah penghapusan:', refreshErr);
+      }
+
       toast({
         title: 'Penghapusan Sukses',
         description: `Berhasil menghapus permanen ${deleteCount} data pengisian di luar rentang tanggal.`,
@@ -1676,26 +1651,10 @@ const TugasLiburanPage = () => {
     if (!selectedStudentId || !activeEditDay) return;
 
     try {
-      const updates: any = {};
-      // Build tilawahSesi keyed object (only store filled sessions)
-      const tilawahSesiToSave: Record<string, any> = {};
-      SESI_KEYS.forEach(k => {
-        const s = editTilawahSesi[k];
-        if (s.juz || s.surat) tilawahSesiToSave[k] = { waktu: s.waktu || SESI_SUB_WAKTU[k][0], juz: s.juz, surat: s.surat, awalAyat: s.awalAyat, akhirAyat: s.akhirAyat, awalHalaman: s.awalHalaman || '', akhirHalaman: s.akhirHalaman || '' };
-      });
-      // Build murojaahSesi keyed object
-      const murojaahSesiToSave: Record<string, any> = {};
-      SESI_KEYS.forEach(k => {
-        const s = editMurojaahSesi[k];
-        if (s.juz || s.surat) murojaahSesiToSave[k] = { waktu: s.waktu || SESI_SUB_WAKTU[k][0], juz: s.juz, surat: s.surat, awalAyat: s.awalAyat, akhirAyat: s.akhirAyat, keterangan: s.keterangan || '', awalHalaman: s.awalHalaman || '', akhirHalaman: s.akhirHalaman || '' };
-      });
-
-      updates[`holiday_tasks/${selectedStudentId}/${selectedYearMonth}/${activeEditDay}`] = {
+      const payload = buildHolidayDayPayload({
         sholat: editSholat,
-        tilawah: { ...editTilawah, waktu: editWaktuSelected.join(', ') },
-        tilawahSesi: tilawahSesiToSave,
-        murojaah: editMurojaah,
-        murojaahSesi: murojaahSesiToSave,
+        tilawahSesi: editTilawahSesi,
+        murojaahSesi: editMurojaahSesi,
         ziyadah: editZiyadah,
         membantOrangTua: editMembantOrangTua,
         dzikirPagi: editDzikirPagi,
@@ -1705,10 +1664,13 @@ const TugasLiburanPage = () => {
         verifiedByGuru: editVerifiedByGuru,
         catatan: editCatatan,
         updatedAt: new Date().toISOString(),
-        updatedBy: currentUser?.email || 'Anonymous'
-      };
+        updatedBy: currentUser?.email || 'Anonymous',
+      });
 
-      await applyHolidayUpdates(updates);
+      await applyHolidayUpdates({
+        [`holiday_tasks/${selectedStudentId}/${selectedYearMonth}/${activeEditDay}`]: payload,
+      });
+      setTasks(await ambilTugasBulan(selectedStudentId, selectedYearMonth));
       setIsEditDialogOpen(false);
       toast({
         title: 'Sukses',
@@ -1824,6 +1786,11 @@ const TugasLiburanPage = () => {
       });
 
       await applyHolidayUpdates(updates);
+      try {
+        setTasks(await ambilTugasBulan(selectedStudentId, selectedYearMonth));
+      } catch (refreshErr) {
+        console.warn('Gagal memuat ulang data setelah sinkronisasi:', refreshErr);
+      }
 
       toast({
         title: 'Sinkronisasi Sukses',
@@ -1882,26 +1849,27 @@ const TugasLiburanPage = () => {
       if (dayData.sholat.maghrib) { totalSholatDone++; maghribCount++; }
       if (dayData.sholat.isya)    { totalSholatDone++; isyaCount++; }
 
-      const hasTilawahSesi = dayData.tilawahSesi && (Array.isArray(dayData.tilawahSesi) ? dayData.tilawahSesi.length > 0 : Object.keys(dayData.tilawahSesi).length > 0) && Object.values(dayData.tilawahSesi).some((s: any) => s.juz || s.surat);
+      const hasTilawahSesi = sesiQuranTerisi(dayData.tilawahSesi);
       if (dayData.tilawah?.juz || dayData.tilawah?.surat || dayData.tilawah?.awalAyat || dayData.tilawah?.akhirAyat || hasTilawahSesi) totalDaysWithTilawah++;
-      const hasMurojaahSesi = dayData.murojaahSesi && (Array.isArray(dayData.murojaahSesi) ? dayData.murojaahSesi.length > 0 : Object.keys(dayData.murojaahSesi).length > 0) && Object.values(dayData.murojaahSesi).some((s: any) => s.juz || s.surat);
+      const hasMurojaahSesi = sesiQuranTerisi(dayData.murojaahSesi);
       if (dayData.murojaah?.juz || dayData.murojaah?.surat || dayData.murojaah?.awalAyat || dayData.murojaah?.akhirAyat || hasMurojaahSesi) totalDaysWithMurojaah++;
       
       // Ziyadah accumulation rule: only allowed if synced from Mootabaah or verified by Guru
       const canAccumulateZiyadah = !!(dayData.ziyadah?.isMootabaah || dayData.verifiedByGuru);
       if (canAccumulateZiyadah && (dayData.ziyadah?.juz || dayData.ziyadah?.surat || dayData.ziyadah?.awalAyat || dayData.ziyadah?.akhirAyat)) totalDaysWithZiyadah++;
 
-      // Akumulasi halaman tilawah (data lama + sesi baru)
-      addPages(dayData.tilawah, 'tilawah');
-      if (dayData.tilawahSesi && typeof dayData.tilawahSesi === 'object') {
+      // Akumulasi halaman: sesi terisi menggantikan field lama (tidak dijumlah ganda)
+      if (hasTilawahSesi) {
         const sessions = Array.isArray(dayData.tilawahSesi) ? dayData.tilawahSesi : Object.values(dayData.tilawahSesi);
         sessions.forEach((s: any) => addPages(s, 'tilawah'));
+      } else {
+        addPages(dayData.tilawah, 'tilawah');
       }
-      // Akumulasi halaman murojaah
-      addPages(dayData.murojaah, 'murojaah');
-      if (dayData.murojaahSesi && typeof dayData.murojaahSesi === 'object') {
+      if (hasMurojaahSesi) {
         const sessions = Array.isArray(dayData.murojaahSesi) ? dayData.murojaahSesi : Object.values(dayData.murojaahSesi);
         sessions.forEach((s: any) => addPages(s, 'murojaah'));
+      } else {
+        addPages(dayData.murojaah, 'murojaah');
       }
       // Akumulasi halaman ziyadah (hanya jika memenuhi syarat)
       if (canAccumulateZiyadah) {
@@ -3561,8 +3529,9 @@ const TugasLiburanPage = () => {
                                   tone: 'danger',
                                 });
                                 if (confirmed) {
-                                  setEditTilawahSesi(prev => ({ ...prev, [sesiKey]: { ...prev[sesiKey], juz: '', surat: '', awalAyat: '', akhirAyat: '' } })); 
-                                  setExpandedTilawahSesi(prev => ({ ...prev, [sesiKey]: false })); 
+                                  setEditTilawahSesi(prev => ({ ...prev, [sesiKey]: resetTilawahSesiItem(sesiKey) }));
+                                  setExpandedTilawahSesi(prev => ({ ...prev, [sesiKey]: false }));
+                                  setLockedTilawahSesi(prev => ({ ...prev, [sesiKey]: false }));
                                 }
                               }}
                               className="text-[9px] text-red-400 hover:text-red-600 font-bold px-1.5 py-0.5 rounded border border-red-100 hover:border-red-300 transition-colors"
@@ -3854,8 +3823,9 @@ const TugasLiburanPage = () => {
                                   tone: 'danger',
                                 });
                                 if (confirmed) {
-                                  setEditMurojaahSesi(prev => ({ ...prev, [sesiKey]: { ...prev[sesiKey], juz: '', surat: '', awalAyat: '', akhirAyat: '', keterangan: '' } })); 
-                                  setExpandedMurojaahSesi(prev => ({ ...prev, [sesiKey]: false })); 
+                                  setEditMurojaahSesi(prev => ({ ...prev, [sesiKey]: resetMurojaahSesiItem(sesiKey) }));
+                                  setExpandedMurojaahSesi(prev => ({ ...prev, [sesiKey]: false }));
+                                  setLockedMurojaahSesi(prev => ({ ...prev, [sesiKey]: false }));
                                 }
                               }}
                               className="text-[9px] text-red-400 hover:text-red-600 font-bold px-1.5 py-0.5 rounded border border-red-100 hover:border-red-300 transition-colors"
