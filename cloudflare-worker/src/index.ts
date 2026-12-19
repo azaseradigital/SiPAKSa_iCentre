@@ -77,6 +77,7 @@ import {
 } from './routes/dormitories';
 import { handleAttendance, createAbsensiSantri, updateAbsensiSantri, deleteAbsensiSantri, bulkUpsertAbsensiSantri } from './routes/attendance';
 import { handleIzinPtk } from './routes/izin-ptk';
+import { handleKedisiplinan } from './routes/kedisiplinan';
 import { handleCalendar } from './routes/calendar';
 import { handleRaport } from './routes/raport';
 import { handleIjazah } from './routes/ijazah';
@@ -611,6 +612,11 @@ export default {
       // ── /api/izin-ptk ─────────────────────────────────────────────────────
       if (resource === 'izin-ptk') {
         return handleIzinPtk(request, env, corsHeaders, user, id);
+      }
+
+      // ── /api/kedisiplinan ─────────────────────────────────────────────────
+      if (resource === 'kedisiplinan') {
+        return handleKedisiplinan(request, env, corsHeaders, user, id, action);
       }
 
       // ── /api/calendar ─────────────────────────────────────────────────────

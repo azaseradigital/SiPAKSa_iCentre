@@ -43,7 +43,8 @@
     "check:cocok-staf": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/lib/cocok-staf.check.ts",
     "check:points-bulk": "esbuild src/routes/students-points.check.ts --bundle --platform=node --format=esm --external:node:sqlite --log-level=error | node --input-type=module --disable-warning=ExperimentalWarning",
     "check:sync-rustbase": "esbuild src/routes/sync-rustbase.check.ts --bundle --platform=node --format=esm --log-level=error | node --input-type=module --disable-warning=ExperimentalWarning",
-    "check:pelanggaran-points": "esbuild src/routes/pelanggaran-points.check.ts --bundle --platform=node --format=esm --external:node:sqlite --log-level=error | node --input-type=module --disable-warning=ExperimentalWarning"
+    "check:pelanggaran-points": "esbuild src/routes/pelanggaran-points.check.ts --bundle --platform=node --format=esm --external:node:sqlite --log-level=error | node --input-type=module --disable-warning=ExperimentalWarning",
+    "check:kedisiplinan": "esbuild src/routes/kedisiplinan.check.ts --bundle --platform=node --format=esm --external:node:sqlite --log-level=error | node --input-type=module --disable-warning=ExperimentalWarning"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20240925.0",

@@ -120,6 +120,7 @@ import QrPresensiPage from './pages/QrPresensiPage';
 import AbsenPtkPage from './pages/AbsenPtkPage';
 import IzinPtkPage from './pages/IzinPtkPage';
 import RekapIzinPtkPage from './pages/RekapIzinPtkPage';
+import KedisiplinanPage from './pages/kedisiplinan/KedisiplinanPage';
 import AbsenPtkDashboardPage from './pages/AbsenPtkDashboardPage';
 import StaffAttendanceReportPage from './pages/StaffAttendanceReportPage';
 import KeaktifanGuruTahfizhPage from './pages/KeaktifanGuruTahfizhPage';
@@ -211,6 +212,7 @@ const AppRoutes = () => {
             <Route path="/laporan-koordinator-musyrif" element={<LaporanKoordinatorMusyrifPage />} />
             <Route path="/musyrif" element={<LaporanKoordinatorMusyrifPage />} />
             <Route path="/pelanggaran" element={<PelanggaranPage />} />
+            <Route path="/kedisiplinan" element={<KedisiplinanPage />} />
             <Route path="/absen" element={<AbsenPage />} />
             <Route path="/absensi" element={<AbsenPage />} />
             <Route path="/izin-ptk" element={<IzinPtkPage />} />
