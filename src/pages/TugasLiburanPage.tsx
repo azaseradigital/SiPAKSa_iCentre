@@ -3481,19 +3481,22 @@ const TugasLiburanPage = () => {
                       : 'border-slate-200 dark:border-slate-800'
                   }`}>
                     {/* Session Header (always visible, tap to expand/collapse) */}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setExpandedTilawahSesi(prev => ({ ...prev, [sesiKey]: !prev[sesiKey] }));
-                        setLockedTilawahSesi(prev => ({ ...prev, [sesiKey]: false }));
-                      }}
-                      className={`w-full flex items-center justify-between px-3 py-2 text-left transition-colors ${
+                    <div
+                      className={`w-full flex items-center justify-between gap-2 px-3 py-2 transition-colors ${
                         isFilled
                           ? 'bg-emerald-50 dark:bg-emerald-950/20 hover:bg-emerald-100 dark:hover:bg-emerald-950/30'
                           : 'bg-slate-50 dark:bg-slate-800/30 hover:bg-slate-100 dark:hover:bg-slate-800/50'
                       }`}
                     >
-                      <span className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setExpandedTilawahSesi(prev => ({ ...prev, [sesiKey]: !prev[sesiKey] }));
+                          setLockedTilawahSesi(prev => ({ ...prev, [sesiKey]: false }));
+                        }}
+                        aria-expanded={isExpanded}
+                        className="flex flex-1 min-w-0 items-center gap-2 text-left"
+                      >
                         <span className="text-base">{SESI_ICONS[sesiKey]}</span>
                         <span className={`text-[11px] font-black ${
                           isFilled ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'
@@ -3505,8 +3508,8 @@ const TugasLiburanPage = () => {
                             {sesi.juz ? `Juz ${sesi.juz}` : ''}{sesi.surat ? ` · ${sesi.surat}` : ''}
                           </span>
                         )}
-                      </span>
-                      <span className="flex items-center gap-2">
+                      </button>
+                      <span className="flex shrink-0 items-center gap-2">
                         {isFilled && (
                           <>
                             <button
@@ -3540,9 +3543,20 @@ const TugasLiburanPage = () => {
                             </button>
                           </>
                         )}
-                        <span className={`text-xs transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''} text-slate-400`}>▼</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setExpandedTilawahSesi(prev => ({ ...prev, [sesiKey]: !prev[sesiKey] }));
+                            setLockedTilawahSesi(prev => ({ ...prev, [sesiKey]: false }));
+                          }}
+                          aria-expanded={isExpanded}
+                          aria-label={`${isExpanded ? 'Tutup' : 'Buka'} isian Sesi ${SESI_LABELS[sesiKey]}`}
+                          className="text-xs leading-none text-slate-400"
+                        >
+                          <span className={`inline-block transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}>▼</span>
+                        </button>
                       </span>
-                    </button>
+                    </div>
 
                     {/* Expanded form fields */}
                     {isExpanded && (
@@ -3775,19 +3789,22 @@ const TugasLiburanPage = () => {
                       ? 'border-violet-300 dark:border-violet-700/50'
                       : 'border-slate-200 dark:border-slate-800'
                   }`}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setExpandedMurojaahSesi(prev => ({ ...prev, [sesiKey]: !prev[sesiKey] }));
-                        setLockedMurojaahSesi(prev => ({ ...prev, [sesiKey]: false }));
-                      }}
-                      className={`w-full flex items-center justify-between px-3 py-2 text-left transition-colors ${
+                    <div
+                      className={`w-full flex items-center justify-between gap-2 px-3 py-2 transition-colors ${
                         isFilled
                           ? 'bg-violet-50 dark:bg-violet-950/20 hover:bg-violet-100 dark:hover:bg-violet-950/30'
                           : 'bg-slate-50 dark:bg-slate-800/30 hover:bg-slate-100 dark:hover:bg-slate-800/50'
                       }`}
                     >
-                      <span className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setExpandedMurojaahSesi(prev => ({ ...prev, [sesiKey]: !prev[sesiKey] }));
+                          setLockedMurojaahSesi(prev => ({ ...prev, [sesiKey]: false }));
+                        }}
+                        aria-expanded={isExpanded}
+                        className="flex flex-1 min-w-0 items-center gap-2 text-left"
+                      >
                         <span className="text-base">{SESI_ICONS[sesiKey]}</span>
                         <span className={`text-[11px] font-black ${
                           isFilled ? 'text-violet-700 dark:text-violet-400' : 'text-slate-500 dark:text-slate-400'
@@ -3799,8 +3816,8 @@ const TugasLiburanPage = () => {
                             {sesi.juz ? `Juz ${sesi.juz}` : ''}{sesi.surat ? ` · ${sesi.surat}` : ''}
                           </span>
                         )}
-                      </span>
-                      <span className="flex items-center gap-2">
+                      </button>
+                      <span className="flex shrink-0 items-center gap-2">
                         {isFilled && (
                           <>
                             <button
@@ -3834,9 +3851,20 @@ const TugasLiburanPage = () => {
                             </button>
                           </>
                         )}
-                        <span className={`text-xs transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''} text-slate-400`}>▼</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setExpandedMurojaahSesi(prev => ({ ...prev, [sesiKey]: !prev[sesiKey] }));
+                            setLockedMurojaahSesi(prev => ({ ...prev, [sesiKey]: false }));
+                          }}
+                          aria-expanded={isExpanded}
+                          aria-label={`${isExpanded ? 'Tutup' : 'Buka'} isian Sesi ${SESI_LABELS[sesiKey]}`}
+                          className="text-xs leading-none text-slate-400"
+                        >
+                          <span className={`inline-block transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}>▼</span>
+                        </button>
                       </span>
-                    </button>
+                    </div>
 
                     {isExpanded && (
                       <div className="px-3 py-3 space-y-2 bg-white dark:bg-slate-900/40 border-t border-slate-100 dark:border-slate-800">
