@@ -219,11 +219,14 @@ const KOLOM_MESIN = [
  * Pemegang kunci baca khusus Mootaba'ah (admin internal pesantren): kolom
  * akademik seperti Hijrah ditambah 7 kolom kependudukan/kontak yang diminta
  * admin Mootaba'ah (nik, tempatLahir, tanggalLahir, namaAyah, namaIbu, alamat,
- * hpOrtu). Kartu NFC, NIK turunan (hijrah/dapodik), email ortu, dan kolom lain
- * tetap tidak keluar. Hanya-baca, sama seperti kunci mesin.
+ * hpOrtu) dan pasangan halaqah (namaHalaqah, guruHalaqah) yang ikut dipakai
+ * untuk pencocokan data setoran. Kartu NFC, NIK turunan (hijrah/dapodik),
+ * email ortu, dan kolom lain tetap tidak keluar. Hanya-baca, sama seperti
+ * kunci mesin.
  */
 const KOLOM_MOOTABAAH = [
   ...KOLOM_MESIN,
+  'namaHalaqah', 'guruHalaqah',
   'nik', 'tempatLahir', 'tanggalLahir', 'namaAyah', 'namaIbu', 'alamat', 'hpOrtu',
 ] as const;
 

@@ -21,6 +21,7 @@ const santri: Baris[] = [
     id_santri: '24.01.136', tempatLahir: 'Sungailiat', tanggalLahir: '2017-11-13', hpOrtu: '6281234567890', kelas: '7A',
     tingkat: 'SMPITA', status: 'Aktif', nfcUid: '04:A5:B6', namaAyah: 'AYAH SATU', namaIbu: 'IBU SATU',
     alamat: 'Jl. Rahasia 1', emailOrtu: 'ortu.satu@gmail.com', jenisKelamin: 'L', dormitory: 'B', points: 0,
+    namaHalaqah: 'Halaqah A', guruHalaqah: 'Ust. Guru',
   },
   {
     id: 'uidSantriB', nama: 'Anak Dua', nis: '24.01.137', nisn: '00998878', nik: '1970010120000002',
@@ -371,13 +372,14 @@ async function main() {
   const barisMitra = jsonMitra?.data || [];
   const a = barisMitra.find((s: any) => s.id === 'uidSantriA') || {};
   cek(
-    'x-api-key mootabaah -> 200 11 kolom akademik + nik/tempatLahir/tanggalLahir/namaAyah/namaIbu/alamat/hpOrtu',
+    'x-api-key mootabaah -> 200 11 kolom akademik + halaqah + nik/tempatLahir/tanggalLahir/namaAyah/namaIbu/alamat/hpOrtu',
     mitra.status === 200 && barisMitra.length === 4
       && a.id_santri === '24.01.136' && a.kelas === '7A'
+      && a.namaHalaqah === 'Halaqah A' && a.guruHalaqah === 'Ust. Guru'
       && a.nik === '1970010120000001' && a.tempatLahir === 'Sungailiat'
       && a.tanggalLahir === '2017-11-13' && a.namaAyah === 'AYAH SATU'
       && a.namaIbu === 'IBU SATU' && a.alamat === 'Jl. Rahasia 1' && a.hpOrtu === '6281234567890',
-    JSON.stringify({ nik: a.nik, hpOrtu: a.hpOrtu, namaIbu: a.namaIbu })
+    JSON.stringify({ nik: a.nik, hpOrtu: a.hpOrtu, namaIbu: a.namaIbu, guruHalaqah: a.guruHalaqah })
   );
   cek(
     'x-api-key mootabaah -> kolom sensitif lain (nfcUid, emailOrtu, nik_hijrah, nik_dapodik) tetap null',

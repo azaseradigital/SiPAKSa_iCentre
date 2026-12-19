@@ -28,6 +28,8 @@ const baris = {
   nik: '1901010709100004',
   hpOrtu: '081234567890',
   emailOrtu: 'ortu@gmail.com',
+  namaHalaqah: 'Halaqah Uji',
+  guruHalaqah: 'Ust. Uji',
 };
 
 const santri = rowToStudent(baris);
@@ -48,6 +50,7 @@ cek('pembaca mootabaah menerima hpOrtu', untukMootabaah.hpOrtu, '081234567890');
 cek('pembaca mootabaah tidak menerima emailOrtu', untukMootabaah.emailOrtu, null);
 cek('pembaca mootabaah tidak menerima nfcUid', untukMootabaah.nfcUid, null);
 cek('pembaca mootabaah tetap menerima id_santri', 'id_santri' in untukMootabaah, true);
+cek('pembaca mootabaah menerima namaHalaqah & guruHalaqah', [untukMootabaah.namaHalaqah, untukMootabaah.guruHalaqah], ['Halaqah Uji', 'Ust. Uji']);
 
 if (gagal > 0) {
   console.error(`\n${gagal} cek gagal`);
