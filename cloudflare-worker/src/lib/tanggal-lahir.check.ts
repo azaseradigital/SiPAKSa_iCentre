@@ -6,8 +6,13 @@ import {
   normalisasiTanggalLahir,
   rapikanTempatLahir,
   selaraskanTanggalLahir,
+  tanggalLahirDariIsianManual,
   tanggalLahirDariNik,
+  tanggalLahirHasilSync,
 } from './tanggal-lahir.ts';
+
+// NIK contoh (bukan data nyata): wilayah 19.01.01, perempuan 15 Mei 2010, urut 9999.
+const NIK_CONTOH = '1901015505109999';
 
 let failures = 0;
 const cek = (label: string, actual: unknown, expected: unknown) => {
@@ -53,6 +58,29 @@ cek('NIK tidak sah jatuh ke normalisasi', selaraskanTanggalLahir('17/06/2011', '
 cek('tanpa NIK dan kosong jadi null', selaraskanTanggalLahir(null, ''), null);
 cek('format tak dikenal dipertahankan', selaraskanTanggalLahir('entah', null), 'entah');
 cek('tanda strip dianggap kosong', selaraskanTanggalLahir('-', null), null);
+
+// Isian manual pada satu santri (dialog Edit Data Santri / biodata wali)
+// NIK contoh (bukan data nyata): wilayah 19.01.01, perempuan 15 Mei 2010, urut 9999.
+cek('NIK contoh perempuan → 2010-05-15', tanggalLahirDariNik(NIK_CONTOH), '2010-05-15');
+cek('isian ISO mengalahkan NIK', tanggalLahirDariIsianManual('2010-05-20', NIK_CONTOH), '2010-05-20');
+cek('isian hh/bb/tttt mengalahkan NIK', tanggalLahirDariIsianManual('20/05/2010', NIK_CONTOH), '2010-05-20');
+cek('isian nama bulan mengalahkan NIK', tanggalLahirDariIsianManual('20 Mei 2010', NIK_CONTOH), '2010-05-20');
+cek('isian kosong jatuh ke NIK', tanggalLahirDariIsianManual(null, NIK_CONTOH), '2010-05-15');
+cek('isian strip dianggap kosong', tanggalLahirDariIsianManual('-', NIK_CONTOH), '2010-05-15');
+cek('isian tidak terbaca jatuh ke NIK', tanggalLahirDariIsianManual('entah', NIK_CONTOH), '2010-05-15');
+cek('isian mustahil jatuh ke NIK', tanggalLahirDariIsianManual('31/02/2010', NIK_CONTOH), '2010-05-15');
+cek('NIK tidak sah: isian manual tetap tersimpan', tanggalLahirDariIsianManual('20/05/2010', '123'), '2010-05-20');
+cek('tanpa NIK sama sekali: isian manual tersimpan', tanggalLahirDariIsianManual('2010-05-20', null), '2010-05-20');
+cek('kedua-duanya kosong jadi null', tanggalLahirDariIsianManual(null, null), null);
+
+// Patokan Sync Hijrah: field tanggal_lahir Hijrah > nilai D1 > hitungan NIK
+cek('Hijrah menang atas hitungan NIK', tanggalLahirHasilSync('2010-05-20', '2010-05-15', NIK_CONTOH), '2010-05-20');
+cek('Hijrah hh/bb/tttt diterima', tanggalLahirHasilSync('20/05/2010', null, NIK_CONTOH), '2010-05-20');
+cek('Hijrah kosong -> nilai D1 dipertahankan', tanggalLahirHasilSync(null, '2010-05-20', NIK_CONTOH), '2010-05-20');
+cek('Hijrah tidak terbaca -> nilai D1', tanggalLahirHasilSync('-', '2010-05-20', NIK_CONTOH), '2010-05-20');
+cek('Hijrah & D1 kosong -> hitungan NIK', tanggalLahirHasilSync(null, null, NIK_CONTOH), '2010-05-15');
+cek('Hijrah mustahil -> hitungan NIK', tanggalLahirHasilSync('31/02/2010', null, NIK_CONTOH), '2010-05-15');
+cek('tanpa sumber sama sekali -> null', tanggalLahirHasilSync(null, null, '123'), null);
 
 // Rapikan tempat lahir
 cek('tanggal di ujung tempat lahir dibuang', rapikanTempatLahir('PANGKALPINANG, 17 Jun 2011'), 'PANGKALPINANG');

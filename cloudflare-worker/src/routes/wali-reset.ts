@@ -24,7 +24,7 @@ import { json, error } from '../cors';
 import type { DecodedToken } from '../auth';
 import { staffGate, formatIndoDateToNumeric, studentLinkKeys, cleanKey } from './user-profiles';
 import { importServiceAccountKey, getAdminAccessToken, ServiceAccount } from './sso';
-import { selaraskanTanggalLahir } from '../lib/tanggal-lahir';
+import { tanggalLahirDariIsianManual } from '../lib/tanggal-lahir';
 
 const SA_SECRET_NAME = 'FIREBASE_SERVICE_ACCOUNT_KEY';
 const IDENTITY_TOOLKIT_UPDATE = 'https://identitytoolkit.googleapis.com/v1/accounts:update';
@@ -184,7 +184,7 @@ export async function resetWaliPassword(
   ).all<any>();
 
   const cocok = (calon.results || []).find((s: any) => {
-    if (!selaraskanTanggalLahir(s.tanggalLahir, s.nik)) return false;
+    if (!tanggalLahirDariIsianManual(s.tanggalLahir, s.nik)) return false;
     return studentLinkKeys(s).some((k) => akunKeys.has(k) || akunKeys.has(cleanKey(k)));
   });
 
@@ -192,7 +192,12 @@ export async function resetWaliPassword(
     return error('Santri tertaut akun ini tidak ditemukan di D1, jadi sandi baru tidak bisa dibentuk.', 400, corsHeaders);
   }
 
-  const tanggalLahirEfektif = selaraskanTanggalLahir(cocok.tanggalLahir, cocok.nik) || '';
+  // Sandi bawaan akun wali dibentuk dari tanggal lahir TERSIMPAN (lihat
+  // AccountService.syncGuardianAccount), jadi reset harus memakai dasar yang
+  // sama — kalau tidak, wali yang selama ini login dengan tanggal di kartu
+  // justru terkunci setelah direset. NIK hanya mengisi bila tanggal tersimpan
+  // kosong atau tidak terbaca.
+  const tanggalLahirEfektif = tanggalLahirDariIsianManual(cocok.tanggalLahir, cocok.nik) || '';
   const passwordBaru = formatIndoDateToNumeric(tanggalLahirEfektif);
   if (passwordBaru.length < 6 || passwordBaru === '123456') {
     return error(`Tanggal lahir santri (${tanggalLahirEfektif}) tidak sah, perbaiki dulu datanya.`, 400, corsHeaders);

@@ -36,6 +36,7 @@
     "sync:hijrah:spmb": "node scripts/sync-hijrah-to-cloudflare.cjs --spmb-only",
     "sync:hijrah:students": "node scripts/sync-hijrah-to-cloudflare.cjs --students-only",
     "check:tanggal-lahir": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/lib/tanggal-lahir.check.ts",
+    "check:ttl-isian": "npx tsx scripts/tanggal-lahir-isian.check.ts",
     "check:email-ortu": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/lib/email-ortu.check.ts",
     "check:email-ortu-santri": "esbuild src/routes/students-email-ortu.check.ts --bundle --platform=node --format=esm --external:node:sqlite --log-level=error | node --input-type=module --disable-warning=ExperimentalWarning",
     "check:wali-google": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/routes/wali-google-aturan.check.ts",

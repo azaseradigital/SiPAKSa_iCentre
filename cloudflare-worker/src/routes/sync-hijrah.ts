@@ -9,7 +9,7 @@ import { Env } from '../types';
 import { json, error } from '../cors';
 import type { DecodedToken } from '../auth';
 import { idSantriDariHijrah, maxSequencesByPrefix, nextIdSantriFromMaxMap } from '../lib/id-santri';
-import { rapikanTempatLahir, selaraskanTanggalLahir } from '../lib/tanggal-lahir';
+import { rapikanTempatLahir, tanggalLahirHasilSync } from '../lib/tanggal-lahir';
 import { cleanStaffName, cocokStafHijrah, identitasStafSama, niyBersih } from '../lib/cocok-staf';
 import { emailOrtuUtama } from '../lib/email-ortu';
 import { peranDariJabatanHijrah, resolusiPeranStafHijrah } from '../lib/peran-staf-hijrah';
@@ -538,7 +538,7 @@ export async function performHijrahSync(env: Env, syncType: 'all' | 'spmb' | 'st
         const effectiveNik = hsNik || effectiveNikDapodik || effectiveNikHijrah || match.nik || null;
         const effectiveKelas = targetKelas || match.kelas;
         const effectiveTingkat = targetTingkat || match.tingkat;
-        const effectiveTanggalLahir = selaraskanTanggalLahir(hsTanggalLahir ?? match.tanggalLahir ?? null, effectiveNik);
+        const effectiveTanggalLahir = tanggalLahirHasilSync(hsTanggalLahir, match.tanggalLahir, effectiveNik);
         const effectiveTempatLahir = hsTempatLahir || rapikanTempatLahir(match.tempatLahir) || null;
         const pemilikIdSantri = hsIdSantri ? idSantriPerSantri.get(hsIdSantri) : undefined;
         const targetIdSantri = hsIdSantri && (!pemilikIdSantri || pemilikIdSantri === match.id)
@@ -668,7 +668,7 @@ export async function performHijrahSync(env: Env, syncType: 'all' | 'spmb' | 'st
             targetTingkat,
             effectiveDormitory === 'ASRAMA' ? 'Asrama' : effectiveDormitory,
             hsTempatLahir,
-            selaraskanTanggalLahir(hsTanggalLahir, hsNik),
+            tanggalLahirHasilSync(hsTanggalLahir, null, hsNik),
             hsAlamat,
             hsNamaAyah,
             hsNamaIbu,

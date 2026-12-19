@@ -116,6 +116,37 @@ export function selaraskanTanggalLahir(tanggalLahir: unknown, nik: unknown): str
   return mentah;
 }
 
+/**
+ * Tanggal lahir untuk isian manusia pada satu santri (dialog Edit Data Santri,
+ * biodata wali): tanggal yang diketik dan terbaca sah disimpan apa adanya,
+ * walaupun berbeda dari turunan NIK — tanpa ini ketikan selalu balik ke
+ * tanggal NIK dan admin mengira fieldnya rusak.
+ *
+ * NIK baru dipakai sebagai pengisi bila isian kosong atau tidak terbaca sebagai
+ * tanggal. Jalur non-manusia (import massal, bulk-upsert, Sync Hijrah) tetap
+ * memakai selaraskanTanggalLahir agar NIK otoritatif di sana.
+ */
+export function tanggalLahirDariIsianManual(isian: unknown, nik: unknown): string | null {
+  return normalisasiTanggalLahir(isian) ?? selaraskanTanggalLahir(isian, nik);
+}
+
+/**
+ * Patokan tanggal lahir untuk Sync Hijrah (keputusan user 2026-12-19): field
+ * `tanggal_lahir` milik Hijrah yang disimpan, karena NIK dan biodata anak
+ * bersumber dari Hijrah. Urutannya Hijrah → nilai yang sudah ada di D1 →
+ * hitungan NIK. Selama Hijrah punya tanggal, koreksi manual di SiPAKSa akan
+ * kembali diselaraskan ke Hijrah pada sync berikutnya.
+ */
+export function tanggalLahirHasilSync(
+  hijrah: unknown,
+  tersimpan: unknown,
+  nik: unknown
+): string | null {
+  return normalisasiTanggalLahir(hijrah)
+    ?? normalisasiTanggalLahir(tersimpan)
+    ?? tanggalLahirDariNik(nik);
+}
+
 /** Cermin persis AccountService.formatIndoDateToNumeric di frontend. */
 export function formatIndoDateToNumeric(dateStr: string): string {
   if (!dateStr) return '123456';

@@ -38,7 +38,7 @@ import {
   nextIdSantriFromMaxMap,
   type IdSantriSource,
 } from '../lib/id-santri';
-import { rapikanTempatLahir, selaraskanTanggalLahir } from '../lib/tanggal-lahir';
+import { rapikanTempatLahir, selaraskanTanggalLahir, tanggalLahirDariIsianManual } from '../lib/tanggal-lahir';
 
 // ─── Student type ─────────────────────────────────────────────────────────────
 
@@ -751,7 +751,7 @@ export async function createStudent(
     || await nextIdSantriForStudent(env, body);
 
   const tempatLahir = rapikanTempatLahir(body.tempatLahir);
-  const tanggalLahir = selaraskanTanggalLahir(body.tanggalLahir, body.nik);
+  const tanggalLahir = tanggalLahirDariIsianManual(body.tanggalLahir, body.nik);
 
   const now = nowISO();
   await env.DB.prepare(`
@@ -829,7 +829,7 @@ export async function updateStudent(
   }
 
   const tempatLahir = rapikanTempatLahir(body.tempatLahir);
-  const tanggalLahir = selaraskanTanggalLahir(body.tanggalLahir, body.nik);
+  const tanggalLahir = tanggalLahirDariIsianManual(body.tanggalLahir, body.nik);
 
   await env.DB.prepare(`
     UPDATE students SET
@@ -935,14 +935,17 @@ export async function patchStudent(
     return error('Body tidak valid', 400, corsHeaders);
   }
 
-  // Tanggal lahir & tempat lahir selalu diselaraskan sebelum ditulis agar data
-  // ortu, dokumen, dan login memakai tanggal yang sama (NIK otoritatif).
+  // Tempat lahir selalu dibersihkan dari tanggal yang menempel. Untuk tanggal
+  // lahir, isian manusia pada satu santri dihormati (lihat tanggalLahirDariIsianManual);
+  // NIK baru jadi penentu saat isian kosong/tidak terbaca, atau saat hanya NIK
+  // yang diubah — supaya koreksi tanggal lewat UI tidak kembali ditimpa NIK.
   const patch: Record<string, unknown> = { ...body };
   if ('tempatLahir' in patch) patch.tempatLahir = rapikanTempatLahir(patch.tempatLahir);
   if ('tanggalLahir' in patch || 'nik' in patch) {
     const nikEfektif = 'nik' in patch ? patch.nik : existing.nik;
-    const tanggalEfektif = 'tanggalLahir' in patch ? patch.tanggalLahir : existing.tanggalLahir;
-    patch.tanggalLahir = selaraskanTanggalLahir(tanggalEfektif, nikEfektif);
+    patch.tanggalLahir = 'tanggalLahir' in patch
+      ? tanggalLahirDariIsianManual(patch.tanggalLahir, nikEfektif)
+      : selaraskanTanggalLahir(existing.tanggalLahir, nikEfektif);
   }
 
   // Bangun SET clause dinamis — hanya field yang dikirim
